@@ -1,0 +1,84 @@
+/* A15 / Bailian-inspired film stage, using PolaWan's own business footage. */
+#case-study.film-section{padding:80px 0 88px;background:#fafafc;color:#101114}
+#case-study .film-heading{text-align:center;margin-bottom:42px}
+#case-study .film-heading h2{font-size:40px;line-height:1.4;font-weight:500;letter-spacing:-1.3px}
+#case-study .film-heading p{font-size:16px;line-height:1.8;color:#77777f;margin-top:18px}
+#case-study .film-stage{position:relative;min-height:550px;border-radius:28px;overflow:hidden;background:#d6d8dc}
+#case-study .film-screen{position:absolute;inset:0;background:#12151b}
+#case-study .film-screen video{width:100%;height:100%;display:block;object-fit:cover;object-position:60% center}
+#case-study .film-menu{position:relative;z-index:2;width:28%;margin:12px;padding:10px 24px;border-radius:20px;background:#fff;display:flex;flex-direction:column;min-height:526px}
+#case-study .film-tab{position:relative;flex:1;display:flex;align-items:center;gap:14px;text-align:left;padding:21px 0;border:0;border-bottom:1px solid #e9e9ed;border-radius:0;background:transparent;color:#101114;min-width:0;cursor:pointer}
+#case-study .film-tab:last-child{border-bottom:0}
+#case-study .film-tab strong{display:block;font-size:21px;line-height:1.5;font-weight:500}
+#case-study .film-tab small{display:block;font-size:13px;line-height:1.65;color:#85858c;margin-top:3px}
+#case-study .film-tab>span{min-width:0}
+#case-study .film-tab .film-item-icon{width:0;opacity:0;flex-shrink:0;transition:width .25s,opacity .25s;stroke:currentColor;fill:none;stroke-width:1.5}
+#case-study .film-tab[aria-selected=true] .film-item-icon{width:30px;opacity:1}
+#case-study .film-tab[aria-selected=true] strong{font-weight:600}
+#case-study .film-tab:hover strong{color:#315de0}
+#case-study .film-tab:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:#7184e6;transform:scaleX(var(--film-progress,0));transform-origin:left}
+#case-study .film-tab:last-child:after{bottom:4px}
+#case-study .film-overlay{position:absolute;inset:auto 0 0 30%;padding:58px 26px 20px;background:linear-gradient(transparent,#050b186b);color:#fff}
+#case-study .film-caption-v15{font-size:17px;line-height:1.7;text-align:right;margin-bottom:16px;text-shadow:0 1px 7px #0008}
+#case-study .film-controls{display:flex;align-items:center;gap:12px}
+#case-study .film-controls button{flex-shrink:0;width:44px;height:44px;padding:8px;border-radius:50%;border:1px solid #ffffff70;background:#15203238;color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+#case-study .film-controls button:hover{background:#ffffff30}
+#case-study .film-controls button:disabled{opacity:.6;cursor:default;background:#15203238}
+#case-study .film-controls button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#case-study [data-film-play][data-paused=false] .film-play-icon,#case-study [data-film-play][data-paused=true] .film-pause-icon{display:none}
+#case-study [data-film-sound][data-muted=false] .film-muted-icon,#case-study [data-film-sound][data-muted=true] .film-sound-icon{display:none}
+#case-study .film-seek{flex:1;min-width:30px;height:24px;margin:0;accent-color:#fff;cursor:pointer;background:transparent}
+#case-study .film-time{font:12px/1.5 "PingFang SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+#case-study button:focus-visible,#case-study input:focus-visible{outline:2px solid #6194ff;outline-offset:4px}
+#case-study .film-error{position:absolute;inset:0 0 0 30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#182233e8;color:#fff;z-index:3;text-align:center;padding:24px}
+#case-study .film-error button{background:#fff;color:#1d2f4b;border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
+#case-study .film-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#case-study .film-screen:fullscreen{position:fixed;background:#080b11}
+#case-study .film-screen:fullscreen video{object-fit:contain}
+#case-study .film-screen:fullscreen .film-overlay{left:0;padding:70px 40px 25px}
+#case-study .film-screen:fullscreen .film-error{left:0}
+@media(max-width:1199px){
+ #case-study .film-stage{min-height:510px}
+ #case-study .film-menu{min-height:486px;width:29%;padding:6px 20px}
+ #case-study .film-tab strong{font-size:19px}
+ #case-study .film-tab small{font-size:12px}
+ #case-study .film-tab[aria-selected=true] .film-item-icon{width:26px}
+ #case-study .film-tab{gap:10px}
+ #case-study .film-overlay{left:32%;padding-right:22px;padding-left:18px}
+ #case-study .film-caption-v15{font-size:15px}
+}
+@media(max-width:899px){
+ #case-study.film-section{padding:64px 0}
+ #case-study .film-heading h2{font-size:34px}
+ #case-study .film-heading{margin-bottom:30px}
+ #case-study .film-stage{min-height:0;border:1px solid #e9e9ed;background:#fff;border-radius:24px}
+ #case-study .film-screen{position:relative;aspect-ratio:16/9}
+ #case-study .film-screen video{object-fit:cover;object-position:center}
+ #case-study .film-menu{width:auto;min-height:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 20px;gap:18px;border-radius:0}
+ #case-study .film-tab{display:block;padding:16px 0;border:0}
+ #case-study .film-tab .film-item-icon{display:none}
+ #case-study .film-tab strong{font-size:16px}
+ #case-study .film-tab small{font-size:12px}
+ #case-study .film-tab:after,#case-study .film-tab:last-child:after{bottom:5px}
+ #case-study .film-overlay{left:0;padding:40px 20px 15px}
+ #case-study .film-error{left:0}
+}
+@media(max-width:599px){
+ #case-study.film-section{padding:52px 0}
+ #case-study .film-heading h2{font-size:28px;letter-spacing:-.7px}
+ #case-study .film-heading p{font-size:14px;margin-top:14px}
+ #case-study .film-heading{margin-bottom:25px}
+ #case-study .film-stage{border-radius:20px}
+ #case-study .film-menu{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 18px 10px;gap:0 18px}
+ #case-study .film-tab{padding:15px 0;min-height:90px}
+ #case-study .film-tab:nth-child(-n+2){border-bottom:1px solid #e9e9ed}
+ #case-study .film-tab strong{font-size:16px}
+ #case-study .film-tab small{font-size:12px}
+ #case-study .film-caption-v15{font-size:12px;line-height:1.5;margin-bottom:8px;text-align:left}
+ #case-study .film-overlay{padding:28px 12px 9px}
+ #case-study .film-controls{gap:7px}
+ #case-study .film-controls button{width:44px;height:44px}
+ #case-study .film-time{font-size:10px}
+ #case-study .film-seek{height:36px}
+}
+@media(prefers-reduced-motion:reduce){#case-study .film-tab .film-item-icon{transition:none}}

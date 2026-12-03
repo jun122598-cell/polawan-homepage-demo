@@ -1,0 +1,17 @@
+/* The client's ice-blue reference becomes a quiet, continuously flowing capsule. */
+html .btn.primary{position:relative;isolation:isolate;overflow:hidden;color:#11355b;background:#c9edfa;border:1px solid #b5eeffcc;border-radius:999px;box-shadow:inset 0 1px 0 #ffffffb3,0 7px 28px -19px #4bbcec66;animation:none;z-index:0;text-shadow:none;transition:transform .25s,box-shadow .3s}
+html .btn.primary::before{content:"";position:absolute;z-index:-1;inset:-150% -60%;opacity:1;border-radius:42%;background:radial-gradient(ellipse at 22% 30%,#b4fff0 0%,transparent 35%),radial-gradient(ellipse at 72% 65%,#78a4ff 0%,transparent 38%),radial-gradient(ellipse at 38% 78%,#72dcf4 0%,transparent 32%),radial-gradient(ellipse at 65% 22%,#e4e4ff 0%,transparent 32%),linear-gradient(110deg,#eaf7ff,#a6dafa 48%,#d8edff);filter:blur(6px);transform-origin:50% 50%;animation:polawan-fluid 9s ease-in-out infinite;pointer-events:none;transition:none;left:-60%;top:-150%;width:auto;height:auto}
+html .btn.primary::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,#fff5,transparent 60%);pointer-events:none}
+html .btn.primary:hover{filter:none;transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 9px 30px -15px #67b8f17a;color:#103153}
+html .btn.primary:active{transform:translateY(0) scale(.985)}
+html .scene-index>button{transition:background .22s,color .22s,border-color .22s,box-shadow .22s}
+html .scene-index>button[aria-selected=true]{background:linear-gradient(110deg,#b6f0f3,#d5e4ff 58%,#d4e4ff);border-color:#caedff;box-shadow:inset 0 1px 0 #fff5;color:#133f77}
+html .scene-index>button[aria-selected=true] .scene-tab-title{color:#133f77}
+html .scene-index>button:focus-visible{outline:2px solid #a9e8ff;outline-offset:4px}
+.hero .film-caption{border:0;background:transparent;backdrop-filter:none;box-shadow:none;min-width:0;width:auto;right:6.5%;bottom:14%;padding:0;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+.hero:has(.orb-stage[data-phase=video]) .film-caption{opacity:1;transform:translateY(0)}
+.hero .film-caption-top{color:#bfd7f7;font-size:11px}.hero .film-caption strong{font-size:14px;font-weight:400;color:#e6efff}.hero .film-playback{display:none}
+@keyframes polawan-fluid{0%,100%{transform:translate(-3%,2%) rotate(-9deg) scale(1)}35%{transform:translate(5%,-5%) rotate(16deg) scale(1.08)}70%{transform:translate(-6%,4%) rotate(-16deg) scale(.94)}}
+html.motion-paused .btn.primary::before{animation-play-state:paused}
+@media(max-width:599px){.hero .film-caption{right:5px;bottom:95px}.hero .film-caption-top{font-size:10px}.hero .film-caption strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html .btn.primary::before{animation:none;transform:rotate(-9deg)}html .btn.primary:hover{transform:none}.hero .film-caption{opacity:1;transform:none;transition:none}}

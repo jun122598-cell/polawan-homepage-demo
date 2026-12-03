@@ -1,0 +1,45 @@
+#diagnosis.d-diagnosis { padding: 0; }
+#diagnosis #experience {
+  min-height: clamp(530px, 65svh, 740px);
+  padding-block: clamp(82px, 8vw, 140px);
+}
+#diagnosis .diagnose-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .81fr) minmax(0, 1.19fr);
+  width: min(1240px, calc(100% - 2 * var(--gutter)));
+  align-items: center;
+  gap: clamp(36px, 4.5vw, 84px);
+}
+#diagnosis .diagnosis-heading { text-align: left; }
+#diagnosis .composer-card { min-width: 0; }
+#diagnosis .stage-options label { position: relative; cursor: pointer; }
+#diagnosis .stage-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#diagnosis .stage-options span { display: inline-flex; align-items: center; background: #fafdffb3; }
+#diagnosis .stage-options input:focus-visible + span { outline: 2px solid #316ce7; outline-offset: 3px; }
+#diagnosis #d-draft-result { background: #fffffff0; padding: clamp(20px, 2.4vw, 36px); border: 1px solid #dbe5f3; border-radius: 24px; box-shadow: 0 12px 40px -24px #618bbe66; }
+#diagnosis .experience-note { color: #566680; }
+#diagnosis form[hidden] + .experience-note { display: none; }
+#diagnosis .composer-toolbar { flex-wrap: wrap; gap: 0 8px; }
+#diagnosis .composer-input-wrap { min-height: 68px; }
+#diagnosis #demand-input { min-height: 68px; padding-block: 15px; }
+#diagnosis .composer-stage { flex-wrap: wrap; gap: 4px 12px; }
+@media (min-width: 801px) and (max-width: 1050px) {
+  #diagnosis .diagnose-grid { grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); gap: 26px; }
+  #diagnosis .composer-input-wrap, #diagnosis #demand-input { min-height: 98px; }
+  #diagnosis .composer-inner { gap: 6px; }
+  #diagnosis .composer-example { font-size: 16px; line-height: 26px; }
+}
+@media (max-width: 800px) {
+  #diagnosis #experience { min-height: 0; padding-block: clamp(56px, 10vw, 80px); }
+  #diagnosis .diagnose-grid { grid-template-columns: minmax(0,1fr); gap: 34px; }
+}
+@media (max-width: 560px) {
+  #diagnosis .composer-input-wrap, #diagnosis #demand-input { min-height: 116px; }
+  #diagnosis #demand-input { padding-block: 7px; }
+  #diagnosis .composer-example { line-height: 26px; }
+  #diagnosis .result-actions { align-items: flex-start; }
+  #diagnosis .result-actions a { margin: 0; }
+}
+@media (max-width: 350px) {
+  #diagnosis .composer-input-wrap, #diagnosis #demand-input { min-height: 145px; }
+}

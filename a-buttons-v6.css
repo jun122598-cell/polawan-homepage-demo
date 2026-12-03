@@ -1,0 +1,58 @@
+/* A6: one animated accent for primary actions. Original neutral selection,
+   navigation, secondary-action and playback styles intentionally cascade intact. */
+html[data-button-theme="focused"] .btn.primary {
+  position:relative;isolation:isolate;overflow:hidden;border-radius:999px;
+  color:#fff;background:#3263e5;border:1px solid transparent;
+  text-shadow:none;filter:none;transform:none;translate:none;scale:1;
+  animation:none;z-index:0;
+  box-shadow:0 6px 24px -13px #5558f780;
+  transition:box-shadow .3s ease,scale .16s ease;
+}
+html[data-button-theme="focused"] .btn.primary::before {
+  content:"";position:absolute;inset:-1px;z-index:-2;width:auto;height:auto;
+  border-radius:inherit;opacity:1;pointer-events:none;filter:none;transform:none;
+  background:
+    radial-gradient(ellipse at 10% 90%,#8956ff66,transparent 58%),
+    radial-gradient(ellipse at 92% 10%,#62c2ff40,transparent 58%),
+    linear-gradient(112deg,#6843e8 0%,#385bef 48%,#1472dc 100%);
+  background-size:160% 160%,160% 160%,100% 100%;
+  background-position:0% 100%,100% 0%,0 0;
+  box-shadow:inset 0 0 12px -6px #ffffff99,inset 0 8px 32px -16px #ffffffcc;
+  animation:pw-primary-current 6s ease-in-out infinite alternate;
+  animation-play-state:paused;transition:none;
+}
+html[data-button-theme="focused"] .btn.primary::after {
+  content:"";display:block;position:absolute;inset:0;z-index:-1;
+  border-radius:inherit;pointer-events:none;transform:none;filter:none;animation:none;
+  background:radial-gradient(circle 60px at var(--pw-pointer-x,50%) var(--pw-pointer-y,50%),#ffffff88,transparent 100%);
+  mix-blend-mode:overlay;opacity:0;transition:opacity .3s ease;
+}
+html[data-button-theme="focused"] .btn.primary.button-in-view::before {animation-play-state:running}
+@media(hover:hover){
+  html[data-button-theme="focused"] .btn.primary:not(:disabled):hover {
+    color:#fff;filter:none;transform:none;translate:none;
+    box-shadow:0 7px 28px -9px #6861f79c,0 7px 24px -10px #39a0f563;
+  }
+  html[data-button-theme="focused"] .btn.primary:not(:disabled):hover::after {opacity:.5}
+}
+html[data-button-theme="focused"] .btn.primary:not(:disabled):active {scale:.985;transform:none;box-shadow:0 3px 17px -9px #575ee880}
+html[data-button-theme="focused"] .btn.primary:not(:disabled):active::after {opacity:.6}
+html[data-button-theme="focused"] .btn.primary:focus-visible {outline:3px solid #93cfff;outline-offset:5px}
+html[data-button-theme="focused"] :is(#settlement,#growth,.diagnosis-card,.contact-dialog) .btn.primary:focus-visible {outline-color:#3766dc}
+html[data-button-theme="focused"] .btn.primary:disabled {opacity:.65;scale:1;cursor:wait;box-shadow:none}
+html[data-button-theme="focused"] .btn.primary:disabled::before,
+html[data-button-theme="focused"].motion-paused .btn.primary::before,
+html[data-button-theme="focused"].page-hidden .btn.primary::before {animation-play-state:paused}
+@keyframes pw-primary-current {
+  0%{background-position:0% 100%,100% 0%,0 0}
+  50%{background-position:55% 50%,45% 55%,0 0}
+  100%{background-position:100% 0%,0% 100%,0 0}
+}
+/* Keep the pre-A5 switch colors and their progress indicators; retain legibility. */
+.payment-tabs button>span {color:inherit}
+@media(prefers-reduced-motion:reduce){
+  html[data-button-theme="focused"] .btn.primary,
+  html[data-button-theme="focused"] .btn.primary::before,
+  html[data-button-theme="focused"] .btn.primary::after {animation:none;transition:none;transform:none;translate:none;scale:1}
+  html[data-button-theme="focused"] .btn.primary:not(:disabled):is(:hover,:active) {transform:none;translate:none;scale:1}
+}

@@ -1,0 +1,191 @@
+/* Procurement reconciliation: a readable working flow, with one moving emphasis. */
+#teams.recon-section{--recon-ink:#121926;--recon-body:#475569;--recon-blue:#2860ed;--recon-line:#dce5f2;background:#fafafc;color:var(--recon-ink);padding:56px 0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+#teams.recon-section .recon-wrap{max-width:1280px}
+#teams .recon-heading {
+  text-align: center;
+  margin-bottom: clamp(32px, 5vw, 58px);
+}
+#teams .recon-eyebrow {
+  margin: 0 0 14px;
+  color: #345795;
+  font-size: 13px;
+  font-weight: 500;
+}
+#teams .recon-heading h2 {
+  margin: 0;
+  color: var(--recon-ink);
+  font-size: clamp(27px, 3.8vw, 54px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -.035em;
+}
+#teams .recon-heading h2 span { color: #2859c4; }
+#teams .recon-lead {
+  max-width: 38em;
+  margin: 18px auto 0;
+  color: var(--recon-body);
+  font-size: 16px;
+  line-height: 1.8;
+}
+#teams .recon-example-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 0 0 18px;
+}
+#teams .recon-example-heading h3 {
+  color: var(--recon-ink);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+}
+#teams .recon-example-heading p {
+  margin: 0;
+  color: var(--recon-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+#teams .recon-toolbar{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-bottom:20px}
+#teams .recon-stages{display:flex;gap:6px;flex:1;min-width:0}
+#teams .recon-stages button{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;flex:1;background:transparent;border:1px solid transparent;border-radius:999px;color:#475569;font-size:14px;padding:10px 12px;white-space:nowrap;overflow:hidden;transition:background .2s,border-color .2s,color .2s}
+#teams .recon-stages button>span{width:22px;height:22px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;background:#e9edf5;color:#475569;font-size:12px}
+#teams .recon-stages button[aria-selected=true]{background:#edf3ff;border-color:#d5e3ff;color:#214fb6}
+#teams .recon-stages button[aria-selected=true]>span{background:#2860ed;color:white}
+#teams .recon-stages button:hover{background:#eef3fa;color:#214fb6}
+#teams .recon-stages i{position:absolute;left:24px;right:24px;bottom:3px;height:2px;background:#77b3ff;transform:scaleX(var(--recon-progress,0));transform-origin:left}
+#teams .recon-controls{display:flex;gap:8px;flex-shrink:0}
+#teams .recon-controls button{min-height:44px;padding:9px 14px;border:1px solid #d8e0ec;border-radius:999px;background:#fff;color:#475569;font-size:13px;white-space:nowrap}
+#teams .recon-controls button:hover{border-color:#9ab6e3;color:#204da5;background:#f7faff}
+#teams .recon-controls button:disabled{opacity:1;cursor:default;color:#52627a;background:#f7f9fc;border-color:#d8e0ec}
+#teams .recon-stages button:focus-visible,#teams .recon-controls button:focus-visible{outline:3px solid #6594ef;outline-offset:3px}
+#teams .recon-canvas{padding:28px;border:1px solid #e2e7ef;border-radius:24px;background:#fff;overflow:hidden}
+#teams .recon-flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,18vw,252px) minmax(0,1.45fr);gap:clamp(32px,3.1vw,44px);align-items:center;min-width:0}
+#teams .recon-connections{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0;fill:none}
+#teams .recon-wire-base{stroke:#dbe5f3;stroke-width:1.5;fill:none}
+#teams .recon-wire{stroke:#4b86f1;stroke-width:2.25;stroke-linecap:round;fill:none;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--wire-progress,0));filter:drop-shadow(0 0 3px #77b3ff80)}
+#teams .recon-wire[data-recon-wire="0"]{stroke:#2860ed;stroke-width:2.75;filter:drop-shadow(0 0 4px #77b3ffaa)}
+#teams .recon-node{position:relative;z-index:1;transition:border-color .3s,background .3s,box-shadow .3s}
+#teams .recon-source{border:1px solid #e0e6ee;border-radius:16px;padding:22px 20px;background:#fbfcfe}
+#teams .recon-node-label{display:flex;gap:10px;align-items:center}
+#teams .recon-node-label strong{font-size:17px;font-weight:500;line-height:1.5}
+#teams .recon-source-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:#3e64a6;background:#edf3fc;flex-shrink:0}
+#teams .recon-source-icon svg{width:23px;height:23px}
+#teams .recon-request{font-size:14px;line-height:1.85;color:#35445b;margin:17px 0 20px}
+#teams .recon-files{display:flex;flex-direction:column;gap:8px}
+#teams .recon-files>span{display:flex;align-items:center;gap:9px;min-width:0;padding:8px 10px;background:#fff;border:1px solid #e0e8f1;border-radius:8px;font-size:14px;color:#35445b;overflow-wrap:anywhere}
+#teams .recon-files i{font:600 11px/1 sans-serif;display:grid;place-items:center;width:19px;height:22px;border-radius:3px;color:#287858;background:#e9f4ee;flex-shrink:0}
+#teams .recon-file-note{font-size:13px;line-height:1.7;color:#475569;margin-top:15px}
+#teams .recon-platform {
+  --recon-card-pad: 14px;
+  width: min(100%, 252px);
+  justify-self: center;
+  align-self: center;
+  padding: 15px var(--recon-card-pad) 0;
+  border: 1px solid #426ee3;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #254fc5, #315fd5 60%, #3b66d5);
+  box-shadow: 0 0 0 3px #edf3ff, 0 10px 26px -13px #315dc24d;
+  overflow: hidden;
+  z-index: 2;
+}
+#teams .recon-platform-brand { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#teams .recon-platform-brand img { width: 106px; height: auto; object-fit: contain; }
+#teams .recon-platform-brand > span {
+  padding: 3px 7px;
+  border: 1px solid #ffffff42;
+  border-radius: 999px;
+  background: #ffffff0c;
+  color: #f5f8ff;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+#teams .recon-platform h3 { margin: 13px 0 8px; color: #fff; font-size: 18px; font-weight: 500; line-height: 1.4; }
+#teams .recon-rules { display: flex; gap: 4px; flex-wrap: wrap; }
+#teams .recon-rules span {
+  padding: 3px 5px;
+  border: 1px solid #ffffff24;
+  border-radius: 5px;
+  background: #ffffff14;
+  color: #f0f5ff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#teams .recon-document {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 8px;
+  border: 1px solid #ffffffd6;
+  border-radius: 8px;
+  background: #f8faff;
+}
+#teams .recon-document svg { width: 19px; height: 23px; color: #4f78bd; flex-shrink: 0; }
+#teams .recon-document strong { display: block; color: #243b5c; font-size: 14px; font-weight: 500; }
+#teams .recon-document span { display: block; margin-top: 2px; color: #475569; font-size: 12px; line-height: 1.5; }
+#teams .recon-plan-count { display: flex; gap: 7px; justify-content: space-between; align-items: center; padding: 9px 0; }
+#teams .recon-plan-count > strong { color: #fff; font-size: 24px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+#teams .recon-plan-count > strong > span { color: #e3ecff; font-size: 12px; font-weight: 400; }
+#teams .recon-plan-count p { margin: 0; color: #edf3ff; font-size: 12px; line-height: 1.55; text-align: right; }
+#teams .recon-checkpoint {
+  margin-inline: calc(-1 * var(--recon-card-pad));
+  padding: 8px;
+  border-top: 1px solid #ffffff26;
+  background: #ffffff14;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+#teams .recon-tasks{display:grid;gap:9px;min-width:0}
+#teams .recon-task{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;align-items:center;border:1px solid #e1e7f0;background:#fff;border-radius:11px;padding:11px 13px;min-width:0}
+#teams .recon-task-number{grid-row:1/3;align-self:center;font-size:12px;color:#4b627f;font-variant-numeric:tabular-nums;border-right:1px solid #e5ebf2;padding-right:8px}
+#teams .recon-task-copy{min-width:0}
+#teams .recon-task h3{font-size:15px;line-height:1.45;font-weight:500;color:#172a47;margin:0}
+#teams .recon-task p{display:none}
+#teams .recon-task-owner{font-size:13px;line-height:1.6;color:#475569;grid-column:2;white-space:normal}
+#teams .recon-task.is-unfolding{background:#edf4ff;border-color:#82acf3;box-shadow:0 3px 14px -9px #2860ed77}
+#teams .recon-task.is-current{border-color:#94b8f6;background:#f3f7ff;box-shadow:0 0 0 2px #edf3ff}
+#teams .recon-task.is-current .recon-task-number{color:#2860ed;border-color:#c4d8f7}
+#teams .recon-task.is-assigned .recon-task-owner{color:#285bac}
+#teams .recon-source.is-current{border-color:#8ab0ef;box-shadow:0 0 0 3px #eef4ff}
+#teams .recon-platform.is-current{border-color:#92baff;box-shadow:0 0 0 3px #e5eeff,0 10px 27px -12px #315dc261,inset 0 1px 0 #ffffff35}
+#teams .recon-output{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:26px;padding-top:24px;margin-top:28px;border-top:1px solid #dfe7f2}
+#teams .recon-result-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+#teams .recon-result-heading h3{font-size:17px;line-height:1.5;font-weight:500;color:#172a47}
+#teams .recon-result-heading>span{font-size:12px;color:#475569;border:1px solid #dce4ee;padding:3px 8px;border-radius:5px;white-space:nowrap}
+#teams .recon-sample-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#teams .recon-sample-docs>div{padding:12px 14px;background:#f7f9fc;border:1px solid #e4eaf1;border-radius:9px;min-width:0}
+#teams .recon-sample-docs span{display:block;font-size:13px;color:#475569;line-height:1.5}
+#teams .recon-sample-docs strong{display:block;font-size:24px;line-height:1.4;font-weight:500;color:#1b3457;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+#teams .recon-sample-docs p{font-size:13px;color:#475569;line-height:1.5}
+#teams .recon-finding{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin-top:12px;background:#f0f5ff;border-radius:8px;color:#254f94}
+#teams .recon-finding strong{font-size:14px;font-weight:500;line-height:1.6}
+#teams .recon-finding>span{font-size:12px;white-space:nowrap;color:#3b5781}
+#teams .recon-evidence{margin-top:9px;font-size:13px;line-height:1.6;color:#475569}
+#teams .recon-human{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:17px 0 17px 25px;border-left:1px solid #dfe7f2;position:relative}
+#teams .recon-human-icon{display:grid;place-items:center;width:36px;height:36px;background:#edf3fc;border-radius:50%;color:#4168a7;margin-bottom:10px}
+#teams .recon-human-icon svg{width:23px;height:23px}
+#teams .recon-human h3{font-size:17px;font-weight:500;line-height:1.5;color:#172a47}
+#teams .recon-review-status{position:absolute;top:17px;right:0;border:1px solid #d5e2f4;background:#f7faff;color:#436394;border-radius:999px;font-size:12px;line-height:1.5;padding:3px 9px}
+#teams .recon-human p{font-size:14px;line-height:1.75;color:#475569;margin-top:10px}
+#teams[data-recon-stage="3"] .recon-receipt{border-color:#94b8f6;background:#edf4ff}
+#teams[data-recon-stage="3"] .recon-finding{background:#e5efff;color:#204fa7}
+#teams[data-recon-stage="3"] .recon-human-icon{background:#dceaff;color:#2860ed}
+#teams .recon-phase-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+#teams .recon-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:25px}
+#teams .recon-footer>p{font-size:14px;line-height:1.8;color:#475569}
+#teams .recon-footer .btn{font-size:14px;min-height:46px;flex-shrink:0}
+#teams .recon-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:1200px){#teams .recon-task{grid-template-columns:28px minmax(0,1fr) auto;column-gap:10px;min-height:54px;padding-block:11px}#teams .recon-task-number{grid-row:1}#teams .recon-task-owner{grid-column:3;grid-row:1;font-size:13px;white-space:nowrap;text-align:right}}
+@media(max-width:1199px){#teams .recon-flow{gap:36px;grid-template-columns:minmax(0,.97fr) 230px minmax(0,1.2fr)}#teams .recon-canvas{padding:22px}#teams .recon-task{padding:11px 9px;gap:2px 7px;grid-template-columns:25px minmax(0,1fr)}#teams .recon-task h3{font-size:14px}#teams .recon-source{padding:18px 15px}#teams .recon-toolbar{flex-wrap:wrap;gap:12px}#teams .recon-stages{flex-basis:100%}#teams .recon-controls{margin-left:auto}#teams .recon-output{grid-template-columns:minmax(0,1fr) 190px;gap:20px}#teams .recon-human{padding-left:20px}}
+@media(max-width:999px){#teams.recon-section{padding:64px 0}#teams .recon-flow{grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}#teams .recon-tasks{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:12px}#teams .recon-task{padding:14px 13px}#teams .recon-task h3{font-size:15px}#teams .recon-task p{display:block;font-size:13px;line-height:1.7;margin-top:5px;color:#475569}#teams .recon-task-owner{padding-top:3px}#teams .recon-source{padding:22px}#teams .recon-connections{display:none}#teams .recon-output{grid-template-columns:minmax(0,1fr)}#teams .recon-human{border-left:0;border-top:1px solid #e2e9f3;padding:18px 0 0;display:grid;grid-template-columns:36px 1fr auto;gap:3px 12px;align-items:center}#teams .recon-human-icon{grid-row:1/3;margin:0}#teams .recon-human p{grid-column:2/4;margin:0}#teams .recon-human p br{display:none}#teams .recon-review-status{position:static;grid-column:3;grid-row:1}}
+@media(max-width:599px){#teams.recon-section{padding:52px 0}#teams .recon-lead{font-size:14px;margin-top:14px}#teams .recon-example-heading{gap:4px 12px}#teams .recon-example-heading h3{font-size:17px}#teams .recon-stages{display:grid;grid-template-columns:1fr 1fr;gap:8px}#teams .recon-stages button{min-height:46px;font-size:13px;justify-content:flex-start;padding:10px 12px;background:#f1f4f9;border-color:#e5eaf2;gap:7px}#teams .recon-stages button>span{width:21px;height:21px}#teams .recon-controls{width:100%;justify-content:flex-end}#teams .recon-controls button{font-size:12px;min-height:44px}#teams .recon-canvas{padding:18px 15px;border-radius:18px}#teams .recon-flow{grid-template-columns:1fr;gap:23px}#teams .recon-source{padding-inline:19px}#teams .recon-tasks{grid-column:auto;grid-template-columns:1fr;gap:9px}#teams .recon-task{padding:13px 12px}#teams .recon-task p{display:none}#teams .recon-task h3{font-size:14px}#teams .recon-task-owner{font-size:13px}#teams .recon-source:after,#teams .recon-platform:after{content:"";position:absolute;left:50%;bottom:-24px;width:2px;height:23px;background:#c4d8f6}#teams .recon-source{overflow:visible}#teams .recon-platform{width:min(90%,252px);overflow:visible}#teams .recon-checkpoint{border-radius:0 0 14px 14px}#teams .recon-result-heading{display:block;margin-bottom:13px}#teams .recon-result-heading h3{font-size:16px}#teams .recon-result-heading>span{display:inline-block;margin-top:8px}#teams .recon-output{padding-top:21px;margin-top:23px;gap:20px}#teams .recon-sample-docs{gap:6px}#teams .recon-sample-docs>div{padding:10px 7px}#teams .recon-sample-docs span{font-size:11px;white-space:nowrap}#teams .recon-sample-docs strong{font-size:18px;letter-spacing:-.3px}#teams .recon-sample-docs p{font-size:11px;white-space:nowrap}#teams .recon-finding{align-items:flex-start;flex-direction:column;gap:3px;padding:11px 10px}#teams .recon-finding strong{font-size:13px}#teams .recon-evidence{font-size:12px}#teams .recon-human h3{font-size:16px}#teams .recon-human p{font-size:13px}#teams .recon-phase-note{font-size:13px;line-height:1.8}#teams .recon-footer{display:block;margin-top:21px}#teams .recon-footer>p{font-size:13px;line-height:1.85}#teams .recon-footer .btn{margin-top:17px;font-size:13px;width:100%;white-space:normal;text-align:center;min-height:46px}}
+@media(prefers-reduced-motion:reduce){#teams .recon-node,#teams .recon-stages button,#teams .recon-controls button{transition:none}#teams .recon-wire{filter:none}}
+
+@media(max-width:599px){#teams .recon-sample-docs{grid-template-columns:1fr;gap:8px}#teams .recon-sample-docs>div{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:11px 13px}#teams .recon-sample-docs span{font-size:14px}#teams .recon-sample-docs strong{grid-column:2;grid-row:1/3;align-self:center;font-size:23px;margin:0}#teams .recon-sample-docs p{font-size:13px}}
+
+@media(max-width:599px){#teams .recon-platform:after{background:#5686ed;box-shadow:0 0 5px #77b3ff66}}

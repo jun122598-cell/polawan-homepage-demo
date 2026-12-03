@@ -1,0 +1,84 @@
+#scenes.sc23 {
+  --sc23-card-width: clamp(245px, 22.15vw, 430px);
+  box-sizing: border-box;
+  position: relative;
+  padding: clamp(66px, 5.5vw, 92px) 0 clamp(52px, 5vw, 83px);
+  background: #fff;
+  color: #132238;
+  color-scheme: light;
+  scroll-margin-top: 60px;
+}
+.sc23 *, .sc23 *::before, .sc23 *::after { box-sizing: border-box; }
+.sc23-wrap { width: 100%; margin: 0 auto; }
+#scenes .sc23-title, .sc23-footer { width: min(1512px, calc(100% - 2 * var(--gut, 48px))); margin-inline: auto; }
+#scenes .sc23-title { margin-block: 0 clamp(23px, 2.5vw, 44px); text-align: center; color: #112139; font-size: clamp(30px, 3vw, 48px); line-height: 1.25; font-weight: 600; letter-spacing: -.045em; }
+.sc23-rail {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
+  align-items: stretch; justify-items: center;
+  width: min(100%, 2000px); margin-inline: auto;
+  padding: 10px 0 clamp(65px, 6.2vw, 114px);
+  overflow: clip; isolation: isolate; touch-action: pan-y pinch-zoom;
+  user-select: none; -webkit-user-select: none;
+}
+.sc23-rail::before {
+  content: ""; pointer-events: none; position: absolute; inset: 20% 0 0; z-index: -1;
+  background: radial-gradient(ellipse at 3% 62%, #e7e8ffb0 0, transparent 34%), radial-gradient(ellipse at 96% 47%, #e5f2ffbf 0, transparent 33%);
+}
+.sc23-card {
+  margin: 0; grid-area: 1/1; position: relative; display: flex; flex-direction: column;
+  width: var(--sc23-card-width); min-width: 0; transform-origin: 50% 50%;
+  overflow: hidden; border-radius: clamp(15px, 1.3vw, 22px); border: 1px solid #dce4ee;
+  background: #fff; box-shadow: 0 5px 19px -15px #1b3a6c6b;
+  backface-visibility: hidden; transition: box-shadow .22s ease, border-color .22s ease;
+}
+.sc23-card[data-active="true"] { border-color: #d1ddee; box-shadow: 0 10px 30px -19px #1b3a6c75; }
+.sc23-card:focus-within { border-color: #759ae0; }
+@media (hover:hover) {
+  .sc23-card:hover { border-color: #a2b9de; }
+  .sc23-rail { cursor: grab; }
+  .sc23-card:not([data-active="true"]) { cursor: pointer; }
+  .sc23-rail.is-dragging, .sc23-rail.is-dragging * { cursor: grabbing; }
+}
+.sc23-card-copy { padding: clamp(20px, 1.9vw, 31px) clamp(18px, 1.65vw, 27px) 0; display: flex; align-items: flex-start; flex-direction: column; flex: 1 0 auto; position: relative; z-index: 1; }
+.sc23-type { display: inline-flex; align-items: center; min-height: 23px; padding: 2px 7px; color: #4c4a9c; background: #f1effd; font-size: 11px; line-height: 1.5; font-weight: 550; border-radius: 4px; }
+.sc23-card:nth-child(3n+2) .sc23-type { background: #eaf3ff; color: #356295; }
+.sc23-card:nth-child(3n) .sc23-type { background: #eff0ff; color: #514d9d; }
+#scenes .sc23-card h3 { margin: 10px 0 8px; color: #111e35; font-size: clamp(22px, 1.9vw, 31px); line-height: 1.25; font-weight: 600; letter-spacing: -.035em; }
+#scenes .sc23-card-copy > p { margin: 0 0 14px; font-size: clamp(13px, .99vw, 16px); line-height: 1.72; color: #4b5a71; }
+.sc23-card .sc23-try { margin: auto 0 0; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 6px; padding: 8px 16px; min-height: 37px; color: #fff; background: #192b49; font-family: inherit; font-weight: 520; font-size: 13px; line-height: 1.45; letter-spacing: .01em; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+.sc23-card .sc23-try:hover { background: #214bab; }
+.sc23-card .sc23-try:active { transform: translateY(1px); }
+.sc23-media { width: 100%; position: relative; height: clamp(220px, 17.8vw, 295px); margin-top: 5px; overflow: hidden; pointer-events: none; user-select: none; }
+.sc23-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.sc23-resource { color: #32517b; font-size: 13px; text-decoration: none; display: inline-flex; gap: 7px; align-items: center; min-height: 38px; }
+.sc23-resource:hover { color: #184cbd; text-decoration: underline; }
+.sc23-controls { display: flex; gap: 8px; align-items: center; color: #50637f; }
+.sc23-controls button { cursor: pointer; color: #304766; border: none; font: inherit; line-height: 1; }
+.sc23-controls .sc23-play { min-height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 5px; background: transparent; font-size: 12px; }
+.sc23-play::before { content: ""; display: inline-block; width: 7px; height: 9px; border-inline: 2px solid currentColor; }
+.sc23-play[aria-pressed="true"]::before { width: 0; height: 0; border: 0; border-left: 7px solid currentColor; border-block: 5px solid transparent; }
+.sc23-play:disabled { opacity: .72; cursor: default; }
+.sc23-range { font-size: 12px; font-variant-numeric: tabular-nums; margin-inline: 5px; white-space: nowrap; }
+.sc23-controls .sc23-arrow { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: #f0f4fa; border: 1px solid #dae4f0; }
+.sc23-arrow svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sc23-controls .sc23-arrow:hover { color: #1049b9; border-color: #b4c9ee; background: #eaf1ff; }
+.sc23 :focus-visible { outline: 3px solid #3874e1; outline-offset: 2px; }
+.sc23-rail:focus-visible { outline-offset: -3px; }
+.sc23-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#scenes.sc23[data-sc23-motion="paused"] .sc23-media *,
+#scenes.sc23 .sc23-card:not(.sc23-in-view) .sc23-media * { animation-play-state: paused !important; }
+@media (min-width: 600px) and (max-width: 900px) { #scenes.sc23 { --sc23-card-width: clamp(245px, 35vw, 282px); } }
+@media (max-width: 599px) {
+  #scenes.sc23 { --sc23-card-width: min(70vw, 330px); padding: 58px 0 44px; }
+  #scenes .sc23-title { font-size: clamp(25px, 6.9vw, 34px); margin-bottom: 20px; text-align: center; }
+  .sc23-rail { padding: 10px 0 39px; }
+  .sc23-card-copy { padding: 23px 20px 0; }
+  #scenes .sc23-card h3 { font-size: 25px; }
+  #scenes .sc23-card-copy > p { font-size: 14px; margin-bottom: 14px; }
+  .sc23-media { height: clamp(214px, 62vw, 286px); }
+  .sc23-footer,.sc23-controls { gap: 5px; }
+  .sc23-range { margin-inline: 3px; }
+  .sc23-controls .sc23-arrow { width: 34px; height: 34px; }
+}
+@media (max-width: 375px) { .sc23-footer { flex-wrap: wrap; } .sc23-controls { margin-left:auto; } }
+@media (prefers-reduced-motion: reduce) { .sc23 *, .sc23 *::before, .sc23 *::after { animation: none !important; transition: none !important; } }

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5ff">
+  <meta name="description" content="从一个具体业务问题开始，了解 PolaWan 如何连接 AI 资源与交付团队，把需求带到验收。">
+  <title>PolaWan · 企业 AI 服务网络｜方案 4</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="d.css?v=d3-composer">
+  <link rel="stylesheet" href="d-work.css?v=d2-motion-20261203">
+  <link rel="stylesheet" href="d-stories.css?v=d2-motion-20261203">
+  <link rel="preload" href="assets/d-cloud-poster.jpg" as="image" fetchpriority="high">
+  <script src="d.js?v=d3-composer" defer></script>
+  <script src="d-prism.js?v=d2-motion-20261203" defer></script>
+  <script src="d-work.js?v=d2-motion-20261203" defer></script>
+  <script src="d-stories.js?v=d2-motion-20261203" defer></script>
+  <link rel="stylesheet" href="a-experience-v18.css">
+  <link rel="stylesheet" href="a-experience-flow-v20.css">
+  <link rel="stylesheet" href="a-experience-title-v20.css">
+  <link rel="stylesheet" href="d-samples.css?v=d3-composer">
+  <script type="module" src="d-samples.js?v=d3-composer"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="mast-inner shell">
+      <a class="wordmark" href="#top" aria-label="PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan" width="131" height="29"></a>
+      <nav class="site-nav" id="site-nav" aria-label="主要导航">
+        <a href="#scenes">业务场景</a><a href="#delivery">项目交付</a><a href="#cases">客户案例</a><a href="#partners">合作生态</a><a href="#diagnosis">需求诊断</a>
+      </nav>
+      <div class="mast-actions">
+        <a class="workbench-link" href="https://dev.polawan.com/workbench" target="_blank" rel="noopener">进入工作台<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <button class="hamburger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开导航"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="top" class="d-hero" aria-label="平台介绍" aria-roledescription="轮播">
+      <div class="hero-stage" id="hero-pane" role="tabpanel" aria-labelledby="hero-tab-0">
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-art art-feature is-shown">
+            <video class="spot-film" id="cloud-film" muted loop playsinline preload="auto" poster="assets/d-cloud-poster.jpg" src="assets/d-cloud-film.mp4"></video>
+          </div>
+          <div class="hero-art art-project art-glass">
+            <div class="prism-frame"><img src="assets/d-glass.jpg" alt=""><canvas id="d-prism" aria-hidden="true"></canvas></div>
+            <div class="plan-stack">
+              <div class="plan-back"></div>
+              <div class="plan-sheet">
+                <div class="sheet-bar"><img src="assets/logo-dark.png" alt=""><span>项目工作台</span></div>
+                <div class="sheet-inner"><small>采购对账 · 项目示例</small><strong>交付计划</strong>
+                  <div class="sheet-row"><i>01</i><b>需求说明书</b><em>已确认</em></div>
+                  <div class="sheet-row"><i>02</i><b>任务拆解</b><em>进行中</em></div>
+                  <div class="sheet-row"><i>03</i><b>联调与验收</b><em>待开始</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-art art-site"><video id="onsite-film" class="site-photo" src="assets/hero.mp4" poster="assets/factory.jpg" muted loop playsinline preload="metadata"></video></div>
+        </div>
+        <div class="shell hero-shell">
+      <div class="hero-selector">
+        <div class="hero-rail">
+          <div class="hero-tabs" role="tablist" aria-label="选择首页主题">
+            <button type="button" role="tab" aria-selected="true" aria-controls="hero-pane" id="hero-tab-0" class="theme-tab">
+              <svg viewBox="0 0 34 34" aria-hidden="true"><path d="m17 3 12 7v14l-12 7-12-7V10Z"/><path d="M5 10l12 7 12-7M17 17v14m-6-17.5 12-7"/></svg>
+              <span><strong>平台概览</strong><small>企业 AI 服务网络</small></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="hero-pane" id="hero-tab-1" tabindex="-1" class="theme-tab">
+              <svg viewBox="0 0 34 34" aria-hidden="true"><path d="m17 4 13 7-13 7-13-7Zm-13 13 13 7 13-7M4 23l13 7 13-7"/></svg>
+              <span><strong>项目协作</strong><small>从需求到验收</small></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="hero-pane" id="hero-tab-2" tabindex="-1" class="theme-tab">
+              <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="6" width="26" height="22" rx="4"/><path d="m15 12 7 5-7 5z"/></svg>
+              <span><strong>业务现场</strong><small>走进企业的每一天</small></span>
+            </button>
+          </div>
+          <button class="hero-playback" type="button" aria-label="暂停首页轮播" title="暂停首页轮播"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-sign" d="M9 6v12M15 6v12"/><path class="play-sign" d="m9 6 9 6-9 6z"/></svg></button>
+        </div>
+      </div>
+
+          <div class="hero-message">
+            <p class="hero-kicker"><span class="flare" aria-hidden="true">✦</span><span data-hero-label>PolaWan 企业 AI 服务网络</span></p>
+            <h1><span data-hero-line>把 AI 落进</span><span data-hero-line>每一家企业。</span></h1>
+            <p class="hero-description" data-hero-desc>连接 AI 工具、算力与专业团队。<br>从需求诊断到验收交付，让 AI 真正用进业务。</p>
+            <div class="hero-links">
+              <a class="d-button action-primary" data-hero-primary href="https://dev.polawan.com/agent" target="_blank" rel="noopener">发布企业需求</a>
+              <a class="d-button action-outline" data-hero-secondary href="https://dev.polawan.com/demand" target="_blank" rel="noopener">查看企业需求</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="shell hero-services" aria-label="服务入口">
+        <a href="#scenes"><div class="service-symbol symbol-pages" aria-hidden="true"><i></i><i></i><i></i></div><span><b>场景解决方案</b><small>探索六类业务应用</small></span></a>
+        <a href="#delivery"><div class="service-symbol symbol-project" aria-hidden="true"><i></i><i></i><i></i></div><span><b>项目交付流程</b><small>从需求拆解到里程碑验收</small></span></a>
+        <a href="#partners"><div class="service-symbol symbol-join" aria-hidden="true"><i></i><i></i><i></i></div><span><b>企业合作生态</b><small>了解行业协作与团队服务</small></span></a>
+      </nav>
+    </section>
+<section id="scenes" class="dw-section dw-scenes" aria-labelledby="d-scenes-heading">
+  <div class="shell">
+    <div class="dw-heading"><h2 id="d-scenes-heading">业务场景</h2><p>从每天重复的工作里，找到 AI 可以接手的一环。</p></div>
+    <div data-dw-tabs class="dw-scene-stage">
+      <div role="tablist" aria-label="选择业务场景" class="dw-scene-tabs"><button type="button" id="d-scene-tab-0" role="tab" aria-controls="d-scene-0" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M4 9h16M9 9v10m3-6h5m-5 3h3"/></svg>数据对账</button>
+<button type="button" id="d-scene-tab-1" role="tab" aria-controls="d-scene-1" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2c-3-2.1-6.2-2.1-9-1.4v13c3.4-.9 6-.5 9 1.4 3-1.9 5.6-2.3 9-1.4v-13c-2.8-.7-6-.7-9 1.4Zm0 0v13"/></svg>知识库客服</button>
+<button type="button" id="d-scene-tab-2" role="tab" aria-controls="d-scene-2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 2-5h14l2 5m-17 3v8h16v-8M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0ZM9 20v-5h6v5"/></svg>门店巡检</button>
+<button type="button" id="d-scene-tab-3" role="tab" aria-controls="d-scene-3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h9l4.5 4.7v3M14 3.5v5h4.5M10 20H5V3.5m3.5 8.7h4"/><circle cx="16" cy="16" r="3.1"/><path d="m18.4 18.4 3 3"/></svg>合同审查</button>
+<button type="button" id="d-scene-tab-4" role="tab" aria-controls="d-scene-4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M5 12h3l2-4 3 7 2.4-4H19m-10 10h6"/></svg>设备预警</button>
+<button type="button" id="d-scene-tab-5" role="tab" aria-controls="d-scene-5" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h4l11-5v14L8 15H4zM8 10v5m-3 0 1 5h3l-1-5"/></svg>营销内容</button>
+</div>
+      <article id="d-scene-0" class="dw-scene-panel" role="tabpanel" aria-labelledby="d-scene-tab-0">
+  <div class="dw-scene-copy">
+    <h3>让财务只复核有差异的账。</h3>
+    <p>把采购单、入库单和供应商账单放到一起，按约定的口径逐项核对。财务可以从差异清单回到原始单据。</p>
+<div class="dw-scene-evidence">
+      <div class="dw-evidence-head"><span>三单核对</span><small>示例</small></div>
+      <div class="dw-evidence-metric"><strong>¥80</strong><span>待复核差额</span></div>
+      <div class="dw-evidence-note">采购 100 箱 / 入库 99 箱</div>
+    </div>
+    <a href="#diagnosis" class="dw-action" data-d-scene-prompt="每月底都要核对采购单、入库单和供应商账单，希望自动列出差异，让财务回查原单。">用这个场景梳理需求 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="dw-scene-art dw-art-0" role="img" aria-label="三张采购与收货单据逐层展开，光带正在扫描差异。"><canvas data-dw-sculpture="0" aria-hidden="true"></canvas></div>
+</article>
+<article id="d-scene-1" class="dw-scene-panel" role="tabpanel" aria-labelledby="d-scene-tab-1" hidden>
+  <div class="dw-scene-copy">
+    <h3>让每个答案都能找到出处。</h3>
+    <p>把制度、产品资料和常见问题整理成可检索的知识库。员工按权限提问，每条回答都能追溯到引用的文档。</p>
+<div class="dw-scene-evidence">
+      <div class="dw-evidence-head"><span>知识检索</span><small>示例</small></div>
+      <div class="dw-evidence-metric"><strong>差旅标准</strong><span>已定位条款</span></div>
+      <div class="dw-evidence-note">引用来源 / 员工差旅制度</div>
+    </div>
+    <a href="#diagnosis" class="dw-action" data-d-scene-prompt="公司的制度、产品文档分散在不同文件夹，希望员工提问时能找到带出处的准确答案。">用这个场景梳理需求 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="dw-scene-art dw-art-1" role="img" aria-label="半透明知识书架与检索放大镜。"><canvas data-dw-sculpture="1" aria-hidden="true"></canvas></div>
+</article>
+<article id="d-scene-2" class="dw-scene-panel" role="tabpanel" aria-labelledby="d-scene-tab-2" hidden>
+  <div class="dw-scene-copy">
+    <h3>把巡检照片变成整改清单。</h3>
+    <p>按门店汇总现场照片，对照陈列标准标出待核实的问题。店长确认整改后，前后两次记录可以一起查看。</p>
+<div class="dw-scene-evidence">
+      <div class="dw-evidence-head"><span>门店巡检</span><small>示例</small></div>
+      <div class="dw-evidence-metric"><strong>陈列复查</strong><span>等待店长确认</span></div>
+      <div class="dw-evidence-note">复核依据 / 现场照片与陈列标准</div>
+    </div>
+    <a href="#diagnosis" class="dw-action" data-d-scene-prompt="我们有多家门店，希望汇总现场巡检照片，按照陈列标准识别问题并跟踪整改。">用这个场景梳理需求 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="dw-scene-art dw-art-2" role="img" aria-label="玻璃门店模型与巡检扫描带。"><canvas data-dw-sculpture="2" aria-hidden="true"></canvas></div>
+</article>
+<article id="d-scene-3" class="dw-scene-panel" role="tabpanel" aria-labelledby="d-scene-tab-3" hidden>
+  <div class="dw-scene-copy">
+    <h3>让审合同的人先看到重点。</h3>
+    <p>按付款、履约和责任条款汇总风险线索，保留原文位置和修改记录，方便法务逐条复核。</p>
+<div class="dw-scene-evidence">
+      <div class="dw-evidence-head"><span>合同审阅</span><small>示例</small></div>
+      <div class="dw-evidence-metric"><strong>付款期限</strong><span>待法务复核</span></div>
+      <div class="dw-evidence-note">定位原文 / 合同付款条款</div>
+    </div>
+    <a href="#diagnosis" class="dw-action" data-d-scene-prompt="旺季合同积压，希望整理付款、责任等关键条款和风险线索，交由法务人工复核。">用这个场景梳理需求 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="dw-scene-art dw-art-3" role="img" aria-label="合同原文上浮现复核签字。"><canvas data-dw-sculpture="3" aria-hidden="true"></canvas></div>
+</article>
+<article id="d-scene-4" class="dw-scene-panel" role="tabpanel" aria-labelledby="d-scene-tab-4" hidden>
+  <div class="dw-scene-copy">
+    <h3>在异常读数出现时提醒值班员。</h3>
+    <p>把设备运行数据与现场规则结合起来，标记超出阈值的读数。值班人员据此排查、处置，留下完整记录。</p>
+<div class="dw-scene-evidence">
+      <div class="dw-evidence-head"><span>设备监测</span><small>示例</small></div>
+      <div class="dw-evidence-metric"><strong>温度偏高</strong><span>等待现场排查</span></div>
+      <div class="dw-evidence-note">排查依据 / 温度读数与运行记录</div>
+    </div>
+    <a href="#diagnosis" class="dw-action" data-d-scene-prompt="希望对设备运行数据建立异常预警，及时提醒值班人员并保留人工排查记录。">用这个场景梳理需求 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="dw-scene-art dw-art-4" role="img" aria-label="运行监测波形与设备模型。"><canvas data-dw-sculpture="4" aria-hidden="true"></canvas></div>
+</article>
+<article id="d-scene-5" class="dw-scene-panel" role="tabpanel" aria-labelledby="d-scene-tab-5" hidden>
+  <div class="dw-scene-copy">
+    <h3>从一份商品资料开始写内容。</h3>
+    <p>把商品信息和品牌规范整理在一起，生成不同渠道的内容草稿。运营人员可以集中校对卖点和措辞，再安排发布。</p>
+<div class="dw-scene-evidence">
+      <div class="dw-evidence-head"><span>内容工作台</span><small>示例</small></div>
+      <div class="dw-evidence-metric"><strong>渠道文案</strong><span>等待运营审核</span></div>
+      <div class="dw-evidence-note">草稿依据 / 商品资料与品牌规范</div>
+    </div>
+    <a href="#diagnosis" class="dw-action" data-d-scene-prompt="希望根据商品资料和品牌规范辅助生成不同渠道的营销文案，再由运营人员审核发布。">用这个场景梳理需求 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="dw-scene-art dw-art-5" role="img" aria-label="三张不同渠道的素材海报。"><canvas data-dw-sculpture="5" aria-hidden="true"></canvas></div>
+</article>
+<div class="dw-transport"><span data-dw-position>01 / 06</span><span class="dw-meter" aria-hidden="true"><i></i></span><button type="button" data-dw-play>暂停展示</button></div>
+    </div>
+  </div>
+</section>
+<section id="delivery" class="dw-section dw-delivery" aria-labelledby="d-delivery-heading">
+  <div id="teams" class="shell">
+    <div class="dw-heading"><h2 id="d-delivery-heading">从一个业务目标，<br>到可交付的 AI 项目。</h2><p>以采购对账为例，看需求如何变成一份说明书、一支团队和一套能验收的流程。</p></div>
+    <div class="dw-workbench" data-dw-tabs>
+      <div class="dw-nav-stack"><div class="dw-stage-tabs" role="tablist" aria-label="项目交付阶段" aria-orientation="vertical"><button type="button" role="tab" aria-controls="d-stage-0" aria-selected="true" id="d-stage-tab-0" tabindex="0"><span class="dw-step-id">01</span><span>需求诊断</span><span class="dw-step-cue" aria-hidden="true">→</span></button><button type="button" role="tab" aria-controls="d-stage-1" aria-selected="false" id="d-stage-tab-1" tabindex="-1"><span class="dw-step-id">02</span><span>方案拆解</span><span class="dw-step-cue" aria-hidden="true">→</span></button><button type="button" role="tab" aria-controls="d-stage-2" aria-selected="false" id="d-stage-tab-2" tabindex="-1"><span class="dw-step-id">03</span><span>团队协作</span><span class="dw-step-cue" aria-hidden="true">→</span></button><button type="button" role="tab" aria-controls="d-stage-3" aria-selected="false" id="d-stage-tab-3" tabindex="-1"><span class="dw-step-id">04</span><span>阶段验收</span><span class="dw-step-cue" aria-hidden="true">→</span></button><button type="button" role="tab" aria-controls="d-stage-4" aria-selected="false" id="d-stage-tab-4" tabindex="-1"><span class="dw-step-id">05</span><span>结算归档</span><span class="dw-step-cue" aria-hidden="true">→</span></button></div><div class="dw-transport"><span data-dw-position>01 / 05</span><span class="dw-meter" aria-hidden="true"><i></i></span><button type="button" data-dw-play>暂停展示</button></div></div>
+      <div class="dw-desk"><article id="d-stage-0" role="tabpanel" aria-labelledby="d-stage-tab-0" class="dw-doc">
+      <header class="dw-doc-head"><span><span class="dw-document-icon" aria-hidden="true"></span>需求说明书</span><small>采购对账示例</small></header>
+      <div class="dw-doc-page"><h3>先把三张单据的口径说清楚。</h3><div class="dw-doc-diagram" aria-hidden="true"><canvas data-dw-diagram="0"></canvas></div><dl class="dw-doc-rows"><div><dt>业务目标</dt><dd>月底核对采购、入库与供应商账单</dd></div><div><dt>范围边界</dt><dd>从 ERP 导出 Excel，本期沿用已有接口</dd></div><div><dt>确认规则</dt><dd>单号映射、含税金额、到货批次</dd></div></dl></div>
+      <div class="dw-doc-foot"><span class="dw-doc-marker" aria-hidden="true"></span>企业确认后，按说明书拆解交付任务。</div>
+    </article>
+<article id="d-stage-1" role="tabpanel" aria-labelledby="d-stage-tab-1" class="dw-doc" hidden>
+      <header class="dw-doc-head"><span><span class="dw-document-icon" aria-hidden="true"></span>交付任务清单</span><small>采购对账示例</small></header>
+      <div class="dw-doc-page"><h3>把对账需求拆成六项工作。</h3><div class="dw-doc-diagram" aria-hidden="true"><canvas data-dw-diagram="1"></canvas></div><ol class="dw-doc-tasks"><li>口径与批次规则</li><li>单据导入与汇总</li><li>三单核对与差异识别</li><li>差异导出与历史记录</li><li>角色权限与数据隔离</li><li>联调测试与试点交付</li></ol></div>
+      <div class="dw-doc-foot"><span class="dw-doc-marker" aria-hidden="true"></span>每项任务都对应负责人、里程碑与验收标准。</div>
+    </article>
+<article id="d-stage-2" role="tabpanel" aria-labelledby="d-stage-tab-2" class="dw-doc" hidden>
+      <header class="dw-doc-head"><span><span class="dw-document-icon" aria-hidden="true"></span>项目分工表</span><small>采购对账示例</small></header>
+      <div class="dw-doc-page"><h3>把任务交给合适的人。</h3><div class="dw-doc-diagram" aria-hidden="true"><canvas data-dw-diagram="2"></canvas></div><dl class="dw-doc-rows"><div><dt>业务顾问 · OPC</dt><dd>与财务、仓库统一规则和批次口径</dd></div><div><dt>交付工程师 · FDE</dt><dd>配置导入、权限和对账流程，完成联调</dd></div><div><dt>数字员工</dt><dd>按规则核对三类单据，生成差异清单</dd></div></dl></div>
+      <div class="dw-doc-foot"><span class="dw-doc-marker" aria-hidden="true"></span>已有合作团队也可实名签约，按同一份计划协作。</div>
+    </article>
+<article id="d-stage-3" role="tabpanel" aria-labelledby="d-stage-tab-3" class="dw-doc" hidden>
+      <header class="dw-doc-head"><span><span class="dw-document-icon" aria-hidden="true"></span>差异复核清单</span><small>采购对账示例</small></header>
+      <div class="dw-doc-page"><h3>少收的一箱，差额从这里来。</h3><div class="dw-doc-diagram" aria-hidden="true"><canvas data-dw-diagram="3"></canvas></div><dl class="dw-doc-rows"><div><dt>采购单</dt><dd>100 箱 × ¥80 = ¥8,000</dd></div><div><dt>入库单</dt><dd>99 箱 × ¥80 = ¥7,920</dd></div><div><dt>供应商账单</dt><dd>100 箱 × ¥80 = ¥8,000</dd></div></dl></div>
+      <div class="dw-doc-foot"><span class="dw-doc-marker" aria-hidden="true"></span>差额 ¥80，仓库回查收货凭证，财务主管确认结果。</div>
+    </article>
+<article id="d-stage-4" role="tabpanel" aria-labelledby="d-stage-tab-4" class="dw-doc" hidden>
+      <header class="dw-doc-head"><span><span class="dw-document-icon" aria-hidden="true"></span>里程碑结算记录</span><small>采购对账示例</small></header>
+      <div class="dw-doc-page"><h3>验收一项，结算一项。</h3><div class="dw-doc-diagram" aria-hidden="true"><canvas data-dw-diagram="4"></canvas></div><dl class="dw-doc-rows"><div><dt>范围与费用</dt><dd>双方在线签约，明确交付范围和分期金额</dd></div><div><dt>资金安排</dt><dd>款项由持牌合作方存管，按节点验收放款</dd></div><div><dt>项目档案</dt><dd>验收记录、付款凭据与发票按项目归集</dd></div></dl></div>
+      <div class="dw-doc-foot"><span class="dw-doc-marker" aria-hidden="true"></span>双方可回看已签合同、验收成果与结算凭据。</div>
+    </article></div>
+    </div>
+  </div>
+</section><section class="ds-cases" id="cases" aria-labelledby="ds-case-heading">
+  <div class="shell">
+    <div class="ds-case-stage">
+      <video class="ds-city" muted playsinline loop preload="none" poster="assets/city.jpg" aria-hidden="true" data-preview-src="assets/city.mp4"></video>
+      <article class="ds-case-paper">
+        <p class="ds-case-kind">企业案例 <span></span> 汽车服务与租赁</p>
+        <h2 id="ds-case-heading">从 140 余套结算口径，<br>到一套经营账。</h2>
+        <p class="ds-case-intro">统一结算口径，接入司机拍照 OCR，让财务、队长与老板都能从同一套账里看到各自需要的数据。</p>
+        <details class="ds-case-detail">
+          <summary>查看案例交付内容</summary>
+          <dl>
+            <div><dt>结算规则</dt><dd>梳理并统一各车队的结算口径。</dd></div>
+            <div><dt>单据上报</dt><dd>司机拍照上报，OCR 识别后进入复核。</dd></div>
+            <div><dt>经营视图</dt><dd>按财务、队长与老板的工作需要配置视图。</dd></div>
+          </dl>
+        </details>
+        <p class="ds-case-credit">万联易达企业 AI 服务网络展示案例</p>
+      </article>
+      <div class="ds-stage-controls">
+        <button class="ds-film-toggle ds-round-control" type="button" aria-label="暂停现场影像" title="暂停现场影像" data-playing="false"></button>
+        <button class="ds-watch" type="button" aria-haspopup="dialog" aria-controls="ds-cinema"><span class="ds-play-icon" aria-hidden="true"></span>观看官网影像</button>
+      </div>
+    </div>
+  </div>
+  <dialog class="ds-cinema" id="ds-cinema" aria-labelledby="ds-cinema-title">
+    <div class="ds-dialog-head"><h3 id="ds-cinema-title">官网业务影像</h3><form method="dialog"><button aria-label="关闭影像窗口" autofocus><span aria-hidden="true">×</span></button></form></div>
+    <video controls playsinline muted preload="none" poster="assets/city.jpg" aria-label="城市企业宣传短片"></video>
+    <div class="ds-film-choices" aria-label="选择官网短片" role="group">
+      <button type="button" data-film="city" aria-pressed="true">城市企业</button>
+      <button type="button" data-film="factory" aria-pressed="false">生产制造</button>
+      <button type="button" data-film="warehouse" aria-pressed="false">仓储物流</button>
+      <button type="button" data-film="hero" aria-pressed="false">业务现场</button>
+    </div>
+    <p class="ds-film-error" role="status" hidden>此视频暂时无法播放。<a href="assets/city.mp4">直接打开短片</a></p>
+  </dialog>
+</section>
+<section class="ds-partners" id="partners" aria-labelledby="ds-partner-heading">
+  <div class="shell">
+    <header class="ds-partner-head">
+      <div><p class="ds-partner-label">交付合作网络</p><h2 id="ds-partner-heading">与行业伙伴一起交付。</h2></div>
+      <p class="ds-partner-note">合作企业演示 <span>企业名称与合作场景均为虚构</span></p>
+    </header>
+    <svg width="0" height="0" class="ds-logo-defs" aria-hidden="true"><defs>
+      <symbol id="ds-portmark" viewBox="0 0 64 64"><path fill="currentColor" d="M3 39c13 2 22-4 29-14L46 5h12L40 32C29 48 16 53 3 51zM13 55c12-2 23-8 32-21l13-19v18L49 46c-8 11-20 16-36 15z"/><path fill="currentColor" d="M5 29h9l13-18h12L21 36c-5 3-12 4-18 3z"/></symbol>
+      <symbol id="ds-ridgemark" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 2 61 18 32 34 3 18zm0 10-12 6 12 7 12-7zM3 24l29 16 29-16v10L32 50 3 34zm0 16 29 16 29-16v8L32 64 3 48z"/></symbol>
+      <symbol id="ds-arcmark" viewBox="0 0 64 64"><path fill="currentColor" d="M4 43V26h10v17a9 9 0 0 0 18 0V22a17 17 0 1 1 34 0v16H55V22a6 6 0 0 0-12 0v21a19.5 19.5 0 0 1-39 0Z" transform="translate(-1 -1)"/><path fill="currentColor" d="M4 7h20v10H4zM48 46h12v11H48z"/></symbol>
+      <symbol id="ds-leafmark" viewBox="0 0 64 64"><path fill="currentColor" d="M5 14 31 6v44L5 58zm30-8 10 7v44l-10-7zm14 8 10 6v41l-10-4z"/><path d="m12 25 12-4m-12 12 12-4" fill="none" stroke="var(--ds-mark-cut,#fff)" stroke-width="3"/></symbol>
+    </defs></svg>
+    <div class="ds-partner-show" aria-label="合作企业示例">
+      <div class="ds-partner-rail" role="group" aria-label="选择企业示例">
+        <button type="button" data-company="0" aria-pressed="true" aria-controls="ds-company-stage" style="--company-tone:#15558d">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ds-portmark"/></svg><span><strong>链舷物流</strong><small>Laneport</small></span>
+        </button>
+        <button type="button" data-company="1" aria-pressed="false" aria-controls="ds-company-stage" style="--company-tone:#344b9b">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ds-ridgemark"/></svg><span><strong>棱屿智造</strong><small>Ridgeform</small></span>
+        </button>
+        <button type="button" data-company="2" aria-pressed="false" aria-controls="ds-company-stage" style="--company-tone:#644780">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ds-arcmark"/></svg><span><strong>桥栈商业</strong><small>Arcstore</small></span>
+        </button>
+        <button type="button" data-company="3" aria-pressed="false" aria-controls="ds-company-stage" style="--company-tone:#335e77">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ds-leafmark"/></svg><span><strong>澄页数科</strong><small>Foliodata</small></span>
+        </button>
+      </div>
+      <div class="ds-company-stage" id="ds-company-stage">
+        <article data-company-panel="0" aria-hidden="false" style="--company-tone:#15558d">
+          <div class="ds-company-copy"><p>链舷物流 <span>／</span> 仓储物流</p><h3>冷链温度巡检</h3><p class="ds-company-desc">把在途温度与签收记录汇到一起，先找出超温的批次，再交给现场人员复核。</p><p class="ds-company-output"><span>交付物</span>异常批次清单</p></div>
+          <div class="ds-company-visual"><img src="assets/warehouse.jpg" alt="" width="1000" height="600" loading="lazy"><div class="ds-image-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ds-portmark"/></svg><span>Laneport</span></div></div>
+        </article>
+        <article data-company-panel="1" aria-hidden="true" style="--company-tone:#344b9b">
+          <div class="ds-company-copy"><p>棱屿智造 <span>／</span> 生产制造</p><h3>产线设备巡检</h3><p class="ds-company-desc">设备巡检单自动归档，异常记录进入待办，现场工程师逐项跟进。</p><p class="ds-company-output"><span>交付物</span>设备巡检工单</p></div>
+          <div class="ds-company-visual"><img src="assets/factory.jpg" alt="" width="1000" height="600" loading="lazy"><div class="ds-image-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ds-ridgemark"/></svg><span>Ridgeform</span></div></div>
+        </article>
+        <article data-company-panel="2" aria-hidden="true" style="--company-tone:#644780">
+          <div class="ds-company-copy"><p>桥栈商业 <span>／</span> 零售商业</p><h3>门店库存对账</h3><p class="ds-company-desc">每天汇总各门店的库存和订单，核对出入库差异，交给门店负责人确认。</p><p class="ds-company-output"><span>交付物</span>门店差异明细</p></div>
+          <div class="ds-company-visual"><img src="assets/store.jpg" alt="" width="1000" height="600" loading="lazy"><div class="ds-image-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ds-arcmark"/></svg><span>Arcstore</span></div></div>
+        </article>
+        <article data-company-panel="3" aria-hidden="true" style="--company-tone:#335e77">
+          <div class="ds-company-copy"><p>澄页数科 <span>／</span> 企业服务</p><h3>企业知识检索</h3><p class="ds-company-desc">整理分散在各部门的制度和手册，让员工提问时能找到答案和原文。</p><p class="ds-company-output"><span>交付物</span>带出处的知识库</p></div>
+          <div class="ds-company-visual"><img src="assets/desk.jpg" alt="" width="1000" height="600" loading="lazy"><div class="ds-image-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#ds-leafmark"/></svg><span>Foliodata</span></div></div>
+        </article>
+        <button class="ds-company-toggle ds-round-control" type="button" title="暂停企业展示" aria-label="暂停企业展示" data-playing="false"></button>
+      </div>
+    </div>
+    <nav class="ds-network-links" aria-label="加入交付合作">
+      <a href="https://dev.polawan.com/demand" target="_blank" rel="noopener"><strong>OPC 超级个体</strong><span>查看企业需求</span></a>
+      <a href="https://dev.polawan.com/training" target="_blank" rel="noopener"><strong>FDE 现场交付工程师</strong><span>了解培训认证</span></a>
+      <a href="https://dev.polawan.com/trust" target="_blank" rel="noopener"><strong>已有合作团队</strong><span>邀请团队签约</span></a>
+    </nav>
+  </div>
+</section>
+    <section id="diagnosis" class="d-diagnosis" aria-labelledby="experience-title">
+      <div id="experience" class="experience-v18">
+        <div class="shell diagnose-grid experience-layout">
+          <div class="diagnosis-heading">
+            <p class="d-eyebrow">需求诊断</p>
+            <h2 id="experience-title">一个具体问题，<br>就是项目的起点。</h2>
+            <p>从你熟悉的一项日常工作开始。写下想解决的问题，先整理业务目标与待确认事项。</p>
+          </div>
+          <div class="composer-card">
+            <form method="post" id="diagnosis-form">
+              <label class="composer-sr-only" for="demand-input">你想解决什么业务问题？</label>
+              <div class="composer-shell">
+                <div class="composer-inner">
+                  <button type="button" class="composer-plus" data-example-toggle aria-controls="composer-examples" aria-expanded="false" aria-label="选择示例问题" title="选择示例问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                  <div class="composer-input-wrap">
+                    <textarea name="need" required id="demand-input" rows="1" maxlength="600" placeholder="输入你的业务问题…" aria-describedby="input-error composer-help"></textarea>
+                    <div class="composer-example" data-example-overlay aria-hidden="true" hidden><span data-example-prefix></span><span data-example-tail>每天要核对多个门店的库存和订单，能不能自动找出差异？</span></div>
+                  </div>
+                  <button type="submit" class="diagnose-submit composer-send" aria-labelledby="composer-submit-label" title="整理需求草案" disabled><span class="composer-sr-only" id="composer-submit-label">整理需求草案</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
+                </div>
+              </div>
+              <p class="field-error" id="input-error" role="alert"></p>
+              <div class="composer-examples" id="composer-examples" aria-label="选择一个业务问题" hidden><button type="button" data-example-choice="0"><strong>数据对账</strong><span>每天的库存对账，能不能自动找出差异？</span></button>
+                <button type="button" data-example-choice="1"><strong>知识库客服</strong><span>资料太多，能不能快速找到带出处的答案？</span></button>
+                <button type="button" data-example-choice="2"><strong>门店巡检</strong><span>巡检照片，能不能自动整理问题和整改记录？</span></button>
+                <button type="button" data-example-choice="3"><strong>合同审查</strong><span>合同积压，能不能先整理风险线索？</span></button>
+                <button type="button" data-example-choice="4"><strong>设备预警</strong><span>发现设备异常，能不能及时提醒并协助排查？</span></button>
+                <button type="button" data-example-choice="5"><strong>营销内容</strong><span>根据品牌资料，能不能先生成内容初稿？</span></button></div>
+              <div class="composer-toolbar">
+                <div class="composer-example-caption"><span>问题示例</span><strong data-example-category>数据对账</strong><span class="composer-count" data-composer-count hidden>0 / 600</span></div>
+                <div class="composer-example-actions"><button type="button" data-example-use>使用这个问题</button><button type="button" data-example-next>换一个</button><button type="button" data-example-pause aria-pressed="false" aria-label="暂停问题展示">暂停展示</button></div>
+              </div>
+              <fieldset class="composer-stage"><legend>目前进展</legend><div class="stage-options"><label><input type="radio" name="stage" value="先梳理想法" checked><span>先梳理想法</span></label><label><input type="radio" name="stage" value="已有资料"><span>已有资料</span></label><label><input type="radio" name="stage" value="准备找团队"><span>准备找团队</span></label></div></fieldset>
+            </form>
+            <p class="experience-note" id="composer-help">草案仅在当前页面生成</p>
+            <div class="draft-result" id="d-draft-result" hidden>
+              <h3 tabindex="-1">你的需求草案</h3>
+              <dl><dt>业务目标</dt><dd id="draft-goal"></dd><dt>目前进展</dt><dd id="draft-stage"></dd><dt>准备资料</dt><dd id="draft-material"></dd><dt>验收时确认</dt><dd id="draft-check"></dd></dl>
+              <div class="result-actions"><button type="button" id="draft-edit">返回修改</button><button type="button" id="draft-copy">复制草案</button><a class="d-button action-primary" href="https://dev.polawan.com/agent" target="_blank" rel="noopener">前往平台诊断</a></div>
+              <span role="status" id="draft-message"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="d-footer"><div class="shell">
+    <div class="footer-main"><a href="#top" class="footer-logo" aria-label="PolaWan 回到顶部"><img src="assets/logo-white.svg" alt="PolaWan" width="135" height="30"></a>
+      <nav aria-label="平台链接"><a href="https://dev.polawan.com/demand" target="_blank" rel="noopener">需求大厅</a><a href="https://dev.polawan.com/market" target="_blank" rel="noopener">资源广场</a><a href="https://dev.polawan.com/trust" target="_blank" rel="noopener">平台保障</a><a href="https://dev.polawan.com/community" target="_blank" rel="noopener">社区交流</a></nav>
+    </div>
+    <div class="footer-base"><span>© 2026 PolaWan · 万联易达</span><a href="index.html">查看全部首页方案</a></div>
+  </div></footer>
+</body>
+</html>

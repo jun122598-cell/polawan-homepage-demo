@@ -1,0 +1,123 @@
+/* A17: one delivery path, with a living glass workspace. */
+#delivery.delivery-journey{--journey-ink:#f1f4f8;--journey-muted:#a0abbd;--journey-accent:#8cbcff;position:relative;isolation:isolate;overflow:hidden;background:#030810;color:var(--journey-ink);padding:96px 0;min-height:900px;display:flex;align-items:center;border:0;scroll-margin-top:0}
+#delivery::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 83% 48%,#0618374d,transparent 48%)}
+#delivery .journey-anchor{position:absolute;top:0;left:0;scroll-margin-top:0}
+#delivery .journey-layout{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:44px;width:min(1280px,calc(100% - var(--gut)*2))}
+#delivery .journey-copy{min-width:0;position:relative;z-index:2}
+#delivery .journey-eyebrow{color:#98a9c6;font-size:14px;letter-spacing:1px;margin:0 0 24px}
+#delivery h2{color:#f3f5f8;font-size:clamp(38px,3.5vw,54px);font-weight:550;line-height:1.3;letter-spacing:-1.5px;margin:0 0 24px}
+#delivery h2 em{font-style:normal;color:#87a9e4;white-space:nowrap}
+#delivery .journey-lead{font-size:16px;line-height:1.9;color:#aeb7c6;margin:0 0 32px;max-width:490px}
+#delivery .journey-steps{display:flex;flex-direction:column;gap:0;position:relative}
+#delivery .journey-steps::before{content:"";position:absolute;top:25px;bottom:30px;width:1px;background:#233149;left:17px}
+#delivery .journey-steps button{position:relative;display:flex;align-items:flex-start;gap:22px;min-height:72px;width:100%;padding:8px 0 12px;background:transparent;text-align:left;color:#c7ceda;border:0;border-radius:0;transition:color .2s;cursor:pointer;isolation:isolate}
+#delivery .journey-number{flex:none;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;border:1px solid #33425b;background:#030810;color:#8594af;font-size:12px;letter-spacing:.5px;margin-top:2px;transition:background .3s,color .3s,box-shadow .3s}
+#delivery .journey-step-copy{display:block;min-width:0;flex:1;padding:2px 0 0}
+#delivery .journey-step-copy strong{display:block;font-size:19px;line-height:1.5;font-weight:500;letter-spacing:.1px}
+#delivery .journey-step-copy small{display:block;font-size:14px;line-height:1.6;color:#828fa5;margin-top:5px}
+#delivery .journey-steps button[aria-selected=true] .journey-number{color:#06142b;border-color:#a3c0f3;background:#91b1e9;box-shadow:0 0 18px #6d99e528}
+#delivery .journey-steps button[aria-selected=true] strong{color:#a4c0ef}
+#delivery .journey-steps button[aria-selected=true] small{color:#bfc8d7}
+#delivery .journey-steps button:hover strong{color:#e5efff}
+#delivery .journey-steps button:hover .journey-number{border-color:#9fb8e3}
+#delivery .journey-steps button>i{position:absolute;height:1px;left:57px;bottom:5px;right:28px;background:#749bdd;transform:scaleX(var(--journey-progress,0));transform-origin:left;opacity:.5}
+#delivery .journey-controls{display:flex;align-items:center;gap:18px;margin-top:16px;font-size:12px;color:#818fa6}
+#delivery .journey-controls button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;color:#bfc9d9;border:1px solid #38455b;border-radius:999px;background:transparent;font-size:13px;white-space:nowrap;transition:background .2s,border-color .2s}
+#delivery .journey-controls button:hover{background:#142035;border-color:#637698}
+#delivery button:disabled{cursor:default;opacity:.65}
+#delivery button:focus-visible,#delivery summary:focus-visible{outline:2px solid #a5c1f1;outline-offset:5px}
+#delivery .journey-stage{position:relative;min-width:0;width:100%;padding:70px 64px 66px;isolation:isolate}
+#delivery .journey-fluid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#delivery .journey-fluid-fallback{position:absolute;inset:4% -3%;pointer-events:none;border-radius:48% 52% 42% 58%;background:radial-gradient(ellipse at 75% 65%,#4171c427,transparent 63%),radial-gradient(ellipse at 20% 30%,#104fbc30,transparent 60%);filter:blur(18px);z-index:-2}
+#delivery .journey-card{position:relative;border:1px solid #6b7b985c;border-radius:26px;background:linear-gradient(125deg,#17243a96,#070f1de8 48%,#091120ed);box-shadow:inset 0 1px 1px #ccd6e72b,inset 0 -1px 1px #7c92b839,0 24px 64px #0007;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);overflow:hidden;min-height:570px;display:flex;flex-direction:column;transform:translateZ(0)}
+#delivery .journey-card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,#d9e4f807,transparent 30%,transparent 70%,#6b94da06)}
+#delivery .journey-card-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:23px 28px;border-bottom:1px solid #aab8d01c;min-height:72px}
+#delivery .journey-card-head img{width:98px;height:auto;opacity:.95}
+#delivery .journey-card-head>span{font-size:12px;color:#94a2bb;text-align:right}
+#delivery .journey-card-content{padding:30px 28px 24px;min-height:444px;flex:1;position:relative}
+#delivery .journey-card-kicker{color:#8daadb;font-size:12px;letter-spacing:2px;margin:0 0 14px}
+#delivery .journey-card h3{font-size:25px;line-height:1.5;font-weight:550;letter-spacing:-.3px;margin:0 0 13px;color:#f3f6fb}
+#delivery .journey-card-intro{color:#9ca9c0;font-size:14px;line-height:1.85;max-width:430px;margin:0 0 25px}
+#delivery .journey-document{margin:0;border-top:1px solid #37435988}
+#delivery .journey-document>div{display:grid;grid-template-columns:76px 1fr;gap:15px;padding:18px 0;border-bottom:1px solid #3f4d6557;font-size:14px;line-height:1.7}
+#delivery .journey-document dt{color:#8d9bb4}
+#delivery .journey-document dd{margin:0;color:#e5e9f0}
+#delivery .journey-result{margin-top:25px;display:flex;align-items:flex-start;flex-direction:column;gap:7px;padding-left:14px;border-left:2px solid #688bc7}
+#delivery .journey-result>span{font-size:12px;color:#919fb8}
+#delivery .journey-result>strong{font-size:16px;color:#dde6f5;font-weight:500;line-height:1.65}
+#delivery .journey-data-list{border-top:1px solid #404e6680}
+#delivery .journey-data-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:12px;font-size:13px;line-height:1.7;padding:17px 0;border-bottom:1px solid #404e6659}
+#delivery .journey-data-row>span{color:#c4ccdb}
+#delivery .journey-data-row>strong{font-size:13px;font-weight:400;color:#f0f3f7}
+#delivery .journey-data-row>small{font-size:12px;color:#96a5bf;text-align:right}
+#delivery .journey-people .journey-data-row{grid-template-columns:1.4fr 1fr;padding:15px 0;gap:4px 12px}
+#delivery .journey-people .journey-data-row>span{display:flex;align-items:center;gap:10px;color:#e2e8f3;font-size:13px;grid-row:span 2}
+#delivery .journey-people .journey-data-row b{font-size:11px;min-width:35px;display:grid;place-items:center;width:35px;height:35px;background:#21365a64;border:1px solid #4f658a44;border-radius:10px;color:#95afdd;font-weight:500}
+#delivery .journey-people .journey-data-row>strong{color:#d8dfea;font-size:14px}
+#delivery .journey-people .journey-data-row>small{text-align:left;font-size:12px;color:#919eb5}
+#delivery .journey-work{margin-top:24px}
+#delivery .journey-work>span{font-size:12px;color:#8d9cb5}
+#delivery .journey-work>strong{float:right;font-size:13px;font-weight:400;color:#d9e1ee}
+#delivery .journey-work-meter{height:4px;border-radius:4px;background:#36425680;margin:13px 0 11px;overflow:hidden}
+#delivery .journey-work-meter i{display:block;width:44%;height:100%;background:linear-gradient(90deg,#32599c,#9bbcf4);border-radius:inherit}
+#delivery .journey-work>small{color:#95a2b9;font-size:12px}
+#delivery .journey-review{border-top:1px solid #42516a66}
+#delivery .journey-review>div{display:flex;align-items:center;gap:12px;font-size:14px;padding:17px 0;border-bottom:1px solid #42516a59}
+#delivery .journey-review>div>span{color:#8aabe5;font-size:18px;flex:none}
+#delivery .journey-review strong{font-weight:400;flex:1}
+#delivery .journey-review small{font-size:12px;color:#9dabc3}
+#delivery .journey-evidence{font-size:13px;color:#c0cbdf;margin:8px 0 12px}
+#delivery .journey-evidence summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none;border:0;padding:8px 0;font-size:13px}
+#delivery .journey-evidence summary::after{content:"＋";font-size:16px}
+#delivery .journey-evidence summary::-webkit-details-marker{display:none}
+#delivery .journey-evidence[open] summary::after{content:"－"}
+#delivery .journey-evidence p{margin:0;padding:0 0 16px;font-size:13px;line-height:1.8;color:#a5b4cd}
+#delivery .journey-approve{background:linear-gradient(105deg,#b6cdf4,#6d95db);color:#06142c;border:1px solid #b1c6e9;box-shadow:inset 0 1px 0 #fff9,0 4px 22px #7096d71f;display:flex;align-items:center;justify-content:center;gap:28px;width:100%;min-height:48px;border-radius:999px;font-size:14px;font-weight:500;transition:transform .2s,box-shadow .2s}
+#delivery .journey-approve:hover{transform:translateY(-2px);box-shadow:0 5px 30px #7096d738}
+#delivery .journey-approve:active{transform:scale(.985)}
+#delivery .journey-balance{position:relative;margin:0 0 18px;display:flex;flex-direction:column;gap:4px}
+#delivery .journey-balance>span{font-size:12px;color:#98a6bd}
+#delivery .journey-balance>strong{font-size:37px;line-height:1.25;letter-spacing:-1.5px;color:#e8eef8;font-weight:500}
+#delivery .journey-balance>small{font-size:12px;color:#9db2d7;position:absolute;bottom:8px;right:0}
+#delivery .journey-money{display:flex;gap:32px;margin-bottom:19px}
+#delivery .journey-money span{font-size:12px;color:#8f9db6;display:flex;flex-direction:column;gap:5px}
+#delivery .journey-money strong{color:#dce3ee;font-size:15px;font-weight:400}
+#delivery .journey-settled .journey-data-row{padding:12px 0}
+#delivery .journey-settled .journey-data-row>strong{text-align:right}
+#delivery .journey-files{font-size:12px;display:flex;gap:12px;margin-top:17px;color:#93a1b8}
+#delivery .journey-files strong{font-size:12px;font-weight:400;color:#b9c4d6}
+#delivery .journey-final-actions{display:flex;gap:14px;margin-top:17px}
+#delivery .journey-final-actions button{min-height:44px;padding:8px 16px;background:#23385b60;border:1px solid #52699277;border-radius:999px;color:#c2d2ed;font-size:13px}
+#delivery .journey-final-actions button:hover{background:#23385b}
+#delivery .journey-card-foot{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:auto;padding:14px 28px;border-top:1px solid #9cafd022;background:#040b184d;min-height:68px}
+#delivery .journey-card-foot>span{font-size:12px;color:#8a9ab5}
+#delivery .journey-card-foot button{display:flex;align-items:center;gap:12px;min-height:44px;font-size:13px;color:#bccce9;background:none;border:0;padding:4px 0;white-space:nowrap}
+#delivery .journey-card-foot button:hover{color:#fff}
+#delivery .journey-stage-note{display:flex;justify-content:center;align-items:center;gap:8px;position:relative;font-size:12px;color:#899cbd;letter-spacing:.5px;margin:24px 0 -24px}
+#delivery .journey-stage-note>span{font-size:17px;color:#8aa7d9}
+#delivery .journey-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:1600px){#delivery .journey-layout{max-width:1420px;gap:80px}#delivery h2{font-size:58px}#delivery .journey-stage{padding:74px 70px}#delivery .journey-card-content{min-height:462px;padding:34px}#delivery .journey-card-head,#delivery .journey-card-foot{padding-inline:34px}#delivery .journey-card h3{font-size:28px}#delivery .journey-card-intro{font-size:16px}#delivery .journey-document>div{font-size:16px;padding-block:20px}#delivery .journey-data-row{font-size:15px}#delivery .journey-data-row>strong{font-size:14px}}
+@media(max-width:1199px){#delivery.delivery-journey{padding:76px 0}#delivery .journey-layout{grid-template-columns:1fr 1.1fr;gap:24px}#delivery h2{font-size:38px}#delivery .journey-stage{padding:50px 15px}#delivery .journey-card-content{padding:25px 22px;min-height:446px}#delivery .journey-card-head,#delivery .journey-card-foot{padding-inline:22px}#delivery .journey-card h3{font-size:23px}#delivery .journey-lead br{display:none}#delivery .journey-controls{gap:10px}#delivery .journey-controls>span{font-size:11px}#delivery .journey-step-copy small{font-size:13px}#delivery .journey-data-row{gap:8px;font-size:12px}#delivery .journey-data-row>strong{font-size:12px}#delivery .journey-data-row>small{font-size:11px}}
+@media(max-width:899px){#delivery.delivery-journey{padding:64px 0;min-height:0}#delivery .journey-layout{grid-template-columns:1fr;gap:15px;max-width:680px}#delivery .journey-lead{max-width:100%;font-size:16px;margin-bottom:24px}#delivery .journey-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#delivery .journey-steps::before{left:20px;right:20px;top:27px;bottom:auto;width:auto;height:1px}#delivery .journey-steps button{display:flex;flex-direction:column;gap:8px;padding:8px 0;align-items:flex-start;min-height:100px}#delivery .journey-step-copy strong{font-size:14px;line-height:1.7}#delivery .journey-step-copy small{display:none}#delivery .journey-steps button>i{left:0;right:10px;bottom:0}#delivery .journey-controls{margin-top:12px;justify-content:space-between}#delivery .journey-controls>span{font-size:12px}#delivery .journey-stage{padding:40px 40px 50px}#delivery .journey-card-content{min-height:438px;padding:30px}#delivery .journey-card-head,#delivery .journey-card-foot{padding-inline:30px}#delivery .journey-card h3{font-size:25px}#delivery .journey-data-row{font-size:14px}#delivery .journey-data-row>strong{font-size:13px}#delivery .journey-data-row>small{font-size:12px}}
+@media(max-width:599px){#delivery.delivery-journey{padding:52px 0}#delivery .journey-layout{gap:4px}#delivery .journey-eyebrow{font-size:12px;margin-bottom:18px}#delivery h2{font-size:34px;letter-spacing:-1px;margin-bottom:20px}#delivery .journey-lead{font-size:14px;line-height:1.85;margin-bottom:20px}#delivery .journey-steps{gap:2px}#delivery .journey-steps button{gap:6px;min-height:98px}#delivery .journey-number{width:30px;height:30px;font-size:11px}#delivery .journey-steps::before{top:25px}#delivery .journey-step-copy strong{font-size:13px;max-width:62px}#delivery .journey-controls{gap:12px}#delivery .journey-controls>span{font-size:10px;max-width:128px;line-height:1.6}#delivery .journey-controls button{font-size:12px;padding-inline:13px}#delivery .journey-stage{padding:36px 0 50px}#delivery .journey-fluid{width:calc(100% + 36px);left:-18px}#delivery .journey-card{border-radius:22px;min-height:572px}#delivery .journey-card-head{padding:20px;gap:12px;min-height:64px}#delivery .journey-card-head img{width:85px}#delivery .journey-card-head>span{font-size:10px}#delivery .journey-card-content{padding:25px 20px;min-height:442px}#delivery .journey-card h3{font-size:22px}#delivery .journey-card-intro{font-size:13px;margin-bottom:20px}#delivery .journey-card-kicker{font-size:11px;margin-bottom:12px}#delivery .journey-document>div{grid-template-columns:58px 1fr;gap:10px;font-size:13px;padding:16px 0}#delivery .journey-result{margin-top:22px}#delivery .journey-result>strong{font-size:14px}#delivery .journey-data-row{grid-template-columns:1fr auto;gap:4px 8px;padding:13px 0;font-size:13px}#delivery .journey-data-row>span{grid-column:1;grid-row:1}#delivery .journey-data-row>strong{grid-column:1;font-size:12px;color:#95a4bd}#delivery .journey-data-row>small{grid-column:2;grid-row:1/3;font-size:12px}#delivery .journey-people .journey-data-row{grid-template-columns:1fr;gap:6px}#delivery .journey-people .journey-data-row>span{grid-row:1;grid-column:1}#delivery .journey-people .journey-data-row>strong{display:none}#delivery .journey-people .journey-data-row>small{grid-row:2;grid-column:1;padding-left:45px}#delivery .journey-review>div{font-size:12px;gap:7px}#delivery .journey-review small{font-size:11px}#delivery .journey-balance>strong{font-size:34px}#delivery .journey-balance>small{font-size:11px}#delivery .journey-money{gap:26px}#delivery .journey-settled .journey-data-row>strong{text-align:left}#delivery .journey-files{flex-direction:column;gap:6px}#delivery .journey-card-foot{padding:12px 20px;gap:10px}#delivery .journey-card-foot>span{font-size:10px}#delivery .journey-card-foot button{font-size:12px;gap:6px}#delivery .journey-stage-note{font-size:11px}}
+@media(max-width:359px){#delivery h2{font-size:29px}#delivery .journey-step-copy strong{font-size:12px;max-width:54px}#delivery .journey-card-content{padding-inline:16px}#delivery .journey-card-head,#delivery .journey-card-foot{padding-inline:16px}#delivery .journey-card h3{font-size:20px}#delivery .journey-card-head>span{font-size:9px}#delivery .journey-money strong{font-size:14px}#delivery .journey-balance>small{position:static;margin-top:4px}#delivery .journey-controls>span{max-width:113px}#delivery .journey-balance>strong{font-size:32px}}
+@media(prefers-reduced-motion:reduce){#delivery *,#delivery *::before,#delivery *::after{animation:none!important;transition:none!important}#delivery .journey-approve:hover{transform:none}}
+
+/* Brand continuity: PolaWan navy, electric blue and ice-blue highlights. */
+#delivery.delivery-journey{background:#050e1c;--journey-accent:#8dbbff}
+#delivery h2 em{color:#a9ccff}
+#delivery .journey-steps button[aria-selected=true] .journey-number{background:#c9deff;color:#133463;border-color:#dbe9ff;box-shadow:0 0 18px #629aff28}
+#delivery .journey-steps button[aria-selected=true] strong{color:#c1d9ff}
+#delivery .journey-approve{background:linear-gradient(105deg,#6269f4,#298af2);border-color:#88b0ff;color:white;box-shadow:inset 0 1px 0 #ffffff55,0 4px 22px #387bff1f}
+/* Let the light dissolve into the navy ground at the drawing surface edges. */
+#delivery .journey-fluid{
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+/* Reserve the tallest stage so automatic changes keep both columns steady. */
+#delivery .journey-card-content{min-height:550px}
+@media(min-width:900px){#delivery.delivery-journey{padding-block:72px}#delivery .journey-stage{padding-block:60px 54px}}
+@media(min-width:600px) and (max-width:899px){#delivery .journey-card-content{min-height:560px}}
+@media(max-width:599px){#delivery .journey-card-content{min-height:620px}}
+@media(max-width:359px){#delivery .journey-card-content{min-height:680px}}

@@ -1,0 +1,4 @@
+#experience-title .experience-title-letter{display:inline-block;color:#14223a;animation:experience-title-highlight 8s ease-in-out infinite;animation-delay:var(--letter-delay,0s);animation-play-state:paused}
+#experience-title[data-title-motion=running] .experience-title-letter{animation-play-state:running}
+@keyframes experience-title-highlight{0%,3%,19%,100%{color:#14223a;text-shadow:none}7%{color:#347aea;text-shadow:0 0 20px #5792f026}12%{color:#a17ae0;text-shadow:0 0 18px #9e7fe326}16%{color:#526ab2;text-shadow:none}}
+@media(prefers-reduced-motion:reduce){#experience-title .experience-title-letter{animation:none;color:#14223a;text-shadow:none}}

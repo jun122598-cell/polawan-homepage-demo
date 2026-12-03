@@ -1,0 +1,7 @@
+/* The same blue ribbon light field used by concept B's opening screen. */
+#experience.experience-v18{background:#f2f8ff;isolation:isolate}
+#experience>.experience-flow-v20{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,#e0f5ff 0%,#f9fcff 43%,#e6f0ff 100%)}
+#experience>.experience-flow-v20::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 70%,#fafafd 100%)}
+#experience .experience-flow-v20 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:.98;pointer-events:none}
+#experience>.experience-layout{position:relative;z-index:1}
+@media(max-width:650px){#experience>.experience-flow-v20{background:linear-gradient(130deg,#caeaff,#f5faff 55%,#ddf2ff)}}
