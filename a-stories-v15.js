@@ -1,212 +1,96 @@
-export function initBusinessFilms({root, reduce, getPaused, getUserPaused = () => false}) {
+export function initIndustryCases({root, reduce, getPaused}) {
   if (!root) return;
-  const menu = root.querySelector('.film-menu');
+  const menu = root.querySelector('[role="tablist"]');
+  const tabs = Array.from(menu.querySelectorAll('[role="tab"]'));
+  const groups = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const stage = root.querySelector('.film-stage');
-  const tabs = Array.from(menu.querySelectorAll('[data-film]'));
-  const cards = Array.from(stage.querySelectorAll('[data-film-card]'));
-  const video = stage.querySelector('#business-film');
-  const controls = stage.querySelector('.film-controls');
-  const play = controls.querySelector('[data-film-play]');
-  const sound = controls.querySelector('[data-film-sound]');
-  const seek = controls.querySelector('[data-film-seek]');
-  const clock = controls.querySelector('[data-film-time]');
-  const fullscreen = controls.querySelector('[data-film-fullscreen]');
-  const errorBox = stage.querySelector('[data-film-error]');
-  const status = root.querySelector('[data-film-status]');
   const narrow = matchMedia('(max-width: 767px)');
+  let current = 0;
+  let visible = false;
+  let reading = false;
+  let timer;
 
-  let active = 0;
-  let chosen = 0;
-  let onScreen = false;
-  let paused = false;
-  let explicitlyPlaying = false;
-  let fallbackTimer;
-  let previousPointer;
-
-  function mayPlay() {
-    return (onScreen || document.fullscreenElement === stage) && !document.hidden && !paused
-      && !getUserPaused() && (explicitlyPlaying || (!reduce.matches && !getPaused()));
-  }
-
-  function formatTime(seconds) {
-    return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
-  }
-
-  function paintPlayer() {
-    const duration = Number.isFinite(video.duration) ? video.duration : 0;
-    const current = video.currentTime || 0;
-    const playing = !video.paused && !video.ended;
-    play.disabled = getUserPaused();
-    play.dataset.paused = String(!playing);
-    play.setAttribute('aria-label', playing ? '暂停视频' : '播放视频');
-    play.setAttribute('aria-pressed', String(playing));
-    sound.dataset.muted = String(video.muted);
-    sound.setAttribute('aria-label', video.muted ? '开启声音' : '静音');
-    sound.setAttribute('aria-pressed', String(!video.muted));
-    seek.value = duration ? String(1000 * current / duration) : '0';
-    seek.setAttribute('aria-valuetext', formatTime(current) + '，共 ' + formatTime(duration));
-    clock.textContent = formatTime(current) + ' / ' + formatTime(duration);
-  }
-
-  function next() {
-    if (!mayPlay()) return;
-    chosen = (active + 1) % cards.length;
-    show(chosen);
-  }
-
-  // Keep the photo sequence usable if a device blocks autoplay or a clip stalls.
-  function armFallback() {
-    clearTimeout(fallbackTimer);
-    if (mayPlay()) fallbackTimer = setTimeout(next, 12000);
-  }
-
-  function syncPlayback() {
-    if (!mayPlay()) {
-      clearTimeout(fallbackTimer);
-      video.pause();
-      paintPlayer();
-      return;
+  function expand(group, selected = group.firstElementChild) {
+    for (const card of group.children) {
+      const expanded = card === selected;
+      card.classList.toggle('is-active', expanded);
+      card.querySelector('.case-compact').inert = expanded || narrow.matches;
+      card.querySelector('.case-detail').inert = !expanded && !narrow.matches;
     }
-    if (video.error) {
-      armFallback();
-      return;
-    }
-    const requested = active;
-    if (video.paused) {
-      video.play().catch(error => {
-        if (requested === active && error.name !== 'AbortError') armFallback();
-      });
-    }
-    if (video.readyState < 3) armFallback();
   }
 
-  function syncCardLayers() {
-    cards.forEach((card, i) => {
-      card.querySelector('.film-compact').inert = i === active || narrow.matches;
-      card.querySelector('.film-detail').inert = i !== active && !narrow.matches;
+  function schedule() {
+    clearTimeout(timer);
+    if (!visible || document.hidden || getPaused() || reduce.matches || reading ||
+        stage.contains(document.activeElement)) return;
+    timer = setTimeout(() => select((current + 1) % tabs.length), 8000);
+  }
+
+  function select(index) {
+    current = index;
+    tabs.forEach((tab, i) => {
+      const selected = index === i;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      groups[i].hidden = !selected;
     });
-  }
-
-  function show(index) {
-    if (index === active) return;
-    clearTimeout(fallbackTimer);
-    video.pause();
-    active = index;
-    cards.forEach((card, i) => {
-      const selected = i === index;
-      card.classList.toggle('is-active', selected);
-      tabs[i].tabIndex = selected ? 0 : -1;
-      tabs[i].setAttribute('aria-selected', String(selected));
-    });
-    syncCardLayers();
+    expand(groups[index]);
     menu.style.setProperty('--film-index', index);
-    const card = cards[index];
-    const label = tabs[index].textContent.trim();
-    errorBox.hidden = true;
-    const cover = card.querySelector('.film-cover');
-    cover.append(video);
-    card.querySelector('.film-detail').append(controls, errorBox);
-    video.poster = cover.querySelector('img').getAttribute('src');
-    video.setAttribute('aria-label', label + '影像');
-    video.src = card.dataset.filmSrc;
-    video.load();
-    paintPlayer();
-    syncPlayback();
-  }
-
-  function choose(index, fromTab = false) {
-    chosen = index;
-    show(index);
-    status.textContent = '已切换至' + tabs[index].textContent.trim();
-    if (fromTab && narrow.matches) {
-      cards[index].scrollIntoView({block: 'nearest', behavior: reduce.matches ? 'instant' : 'smooth'});
-    }
+    schedule();
   }
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => choose(i, true));
+    tab.addEventListener('click', () => select(i));
     tab.addEventListener('keydown', event => {
-      const step = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
       let index;
-      if (step) index = (i + step + tabs.length) % tabs.length;
-      else if (event.key === 'Home') index = 0;
-      else if (event.key === 'End') index = tabs.length - 1;
-      else return;
+      switch (event.key) {
+        case 'ArrowLeft': index = (i + tabs.length - 1) % tabs.length; break;
+        case 'ArrowRight': index = (i + 1) % tabs.length; break;
+        case 'Home': index = 0; break;
+        case 'End': index = tabs.length - 1; break;
+        default: return;
+      }
       event.preventDefault();
-      choose(index);
+      select(index);
       tabs[index].focus({preventScroll: true});
     });
   });
 
-  stage.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || narrow.matches || document.fullscreenElement === stage) return;
-    if (previousPointer?.x === event.clientX && previousPointer.y === event.clientY) return;
-    previousPointer = {x: event.clientX, y: event.clientY};
-    const card = event.target.closest('[data-film-card]');
-    if (card) show(Number(card.dataset.filmCard));
-  });
-  stage.addEventListener('pointerleave', () => {
-    previousPointer = undefined;
-    show(chosen);
-  });
-  stage.addEventListener('click', event => {
-    if (event.target.closest('.film-controls, [data-film-error]')) return;
-    const card = event.target.closest('[data-film-card]');
-    if (!card) return;
-    const index = Number(card.dataset.filmCard);
-    const watch = event.target.closest('[data-film-choose]');
-    choose(index);
-    if (watch) {
-      paused = false;
-      explicitlyPlaying = true;
-      syncPlayback();
-      if (event.detail === 0) play.focus({preventScroll: true});
+  for (const group of groups) {
+    for (const card of group.children) {
+      card.addEventListener('pointerenter', event => {
+        if (narrow.matches || event.pointerType !== 'mouse' || stage.contains(document.activeElement)) return;
+        reading = true;
+        clearTimeout(timer);
+        expand(group, card);
+      });
+      card.addEventListener('focusin', () => {
+        clearTimeout(timer);
+        expand(group, card);
+      });
+      card.addEventListener('click', event => {
+        if (!event.target.closest('a')) expand(group, card);
+      });
     }
-  });
-
-  play.addEventListener('click', () => {
-    paused = !video.paused;
-    explicitlyPlaying = !paused;
-    syncPlayback();
-  });
-  sound.addEventListener('click', () => { video.muted = !video.muted; });
-  seek.addEventListener('input', () => {
-    if (Number.isFinite(video.duration)) video.currentTime = video.duration * Number(seek.value) / 1000;
-  });
-  fullscreen.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (stage.requestFullscreen) await stage.requestFullscreen();
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-    } catch {
-      status.textContent = '当前浏览器暂不支持全屏。';
-    }
-  });
-  document.addEventListener('fullscreenchange', () => {
-    fullscreen.setAttribute('aria-label', document.fullscreenElement === stage ? '退出全屏' : '全屏观看');
-    syncPlayback();
-  });
-  video.addEventListener('ended', next);
-  video.addEventListener('playing', () => clearTimeout(fallbackTimer));
-  video.addEventListener('waiting', armFallback);
-  video.addEventListener('error', () => {
-    if (!video.error) return;
-    errorBox.hidden = false;
-    paintPlayer();
-    armFallback();
-  });
-  errorBox.querySelector('[data-film-retry]').addEventListener('click', () => {
-    errorBox.hidden = true;
-    video.load();
-    syncPlayback();
-  });
-  for (const event of ['timeupdate', 'loadedmetadata', 'play', 'pause', 'volumechange', 'seeked']) {
-    video.addEventListener(event, paintPlayer);
   }
+  stage.addEventListener('pointerleave', () => {
+    reading = false;
+    if (!stage.contains(document.activeElement)) expand(groups[current]);
+    schedule();
+  });
+  stage.addEventListener('focusout', event => {
+    if (!stage.contains(event.relatedTarget)) {
+      queueMicrotask(() => {
+        if (!reading) expand(groups[current]);
+        schedule();
+      });
+    }
+  });
 
   const visibility = new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    syncPlayback();
+    visible = entry.isIntersecting;
+    if (!visible) reading = false;
+    schedule();
   });
   visibility.observe(stage);
   const entrance = new IntersectionObserver(entries => {
@@ -217,12 +101,15 @@ export function initBusinessFilms({root, reduce, getPaused, getUserPaused = () =
       }
     }
   });
-  narrow.addEventListener('change', syncCardLayers);
-  syncCardLayers();
   root.classList.add('film-enhanced');
   for (const element of [root.querySelector('.film-heading'), menu, stage]) entrance.observe(element);
-  document.addEventListener('visibilitychange', syncPlayback);
-  reduce.addEventListener('change', () => { explicitlyPlaying = false; syncPlayback(); });
-  new MutationObserver(syncPlayback).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
-  paintPlayer();
+  narrow.addEventListener('change', () => {
+    reading = false;
+    expand(groups[current]);
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  reduce.addEventListener('change', schedule);
+  new MutationObserver(schedule).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
+  select(0);
 }

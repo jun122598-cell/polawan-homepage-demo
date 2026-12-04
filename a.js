@@ -2,7 +2,7 @@ import {initExperienceTitle} from './a-experience-title-v20.js?v=a20-flow-title-
 import {initExperienceFlow} from './a-experience-flow-v20.js?v=a20-flow-title-20261202';
 import {initDemandComposer} from './a-experience-v18.js?v=a20-flow-title-20261202';
 import {initDeliveryJourney} from './a-delivery-v17.js?v=a20-flow-title-20261202';
-import {initBusinessFilms} from './a-stories-v15.js?v=film-cases-1';
+import {initIndustryCases} from './a-stories-v15.js?v=industry-cases-2';
 import {initReconciliationFlow} from './a-reconciliation-v13.js?v=a20-flow-title-20261202';
 import {initSceneCarousel} from './a-scenes-v23.js?v=a24-fan';
 import {initButtonMaterial} from './a-buttons-v6.js?v=a20-flow-title-20261202';
@@ -55,7 +55,7 @@ deliveryJourney=initDeliveryJourney({root:$('#delivery'),reduce,getPaused:()=>mo
 
 // Fine-pointer depth follows the card, leaving scroll and keyboard navigation native.
 initHomepageContent();
-initBusinessFilms({root:$('#case-study'),reduce,getPaused:()=>motionPaused,getUserPaused:()=>motionManuallyPaused});
+initIndustryCases({root:$('#case-study'),reduce,getPaused:()=>motionPaused});
 initReconciliationFlow({root:$('#teams'),reduce,getPaused:()=>motionPaused,onStart:prompt=>{
  resetForm();$('#demand-input').value=prompt;$('#experience').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
  setTimeout(()=>$('#demand-input').focus({preventScroll:true}),350);

@@ -7,13 +7,15 @@
 
 #case-study .film-heading { margin-bottom: 32px; text-align: center }
 #case-study .film-heading h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.3; font-weight: 600; letter-spacing: -.04em }
-#case-study .film-heading p { margin-top: 14px; color: #596578; font-size: 16px; line-height: 1.65 }
+#case-study .film-heading p { margin-top: 12px; color: #596578; font-size: 14px; line-height: 1.65 }
+#case-study .film-heading a { color: inherit; text-underline-offset: .18em }
+#case-study .film-heading a:hover { text-decoration: underline }
 
 #case-study .film-menu {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: min(100%, 600px);
+  width: min(100%, 656px);
   margin: 0 auto 26px;
   border-radius: 999px;
   background: #f6f7fa;
@@ -55,166 +57,163 @@
 #case-study .film-tab .film-item-icon { width: 21px; height: 21px }
 
 #case-study .film-stage {
-  --film-gap: clamp(10px, 1.2vw, 20px);
-  --film-pad: clamp(14px, 1.65vw, 28px);
-  --film-row-space: calc(100cqw - 3 * var(--film-gap));
-  --film-open-width: calc(var(--film-row-space) * .48257);
-  --film-closed-width: calc(var(--film-row-space) * .17248);
-  container-type: inline-size;
-  display: flex;
-  gap: var(--film-gap);
   width: 100%;
+  container-type: inline-size;
+  --case-gap: clamp(12px, 1.2vw, 20px);
+  --case-pad: clamp(18px, 2vw, 32px);
 }
-#case-study .film-card {
+#case-study .case-group {
+  --cards-width: calc(100cqw - 2 * var(--case-gap));
+  --open-width: calc(var(--cards-width) / 2);
+  --closed-width: calc(var(--cards-width) / 4);
+  display: flex;
+  gap: var(--case-gap);
+}
+#case-study .case-group:has(.case-card:nth-child(2):last-child) {
+  --cards-width: calc(100cqw - var(--case-gap));
+  --open-width: calc(var(--cards-width) * 2 / 3);
+  --closed-width: calc(var(--cards-width) / 3);
+}
+#case-study .case-group[hidden] { display: none }
+
+#case-study .case-card {
   position: relative;
   isolation: isolate;
   flex: 1 1 0;
+  height: clamp(352px, 31.5cqw, 440px);
   min-width: 0;
-  height: clamp(295px, 29vw, 426px);
   overflow: hidden;
-  border-radius: 11px;
+  border-radius: 10px;
   background: #fff;
   box-shadow: inset 0 0 0 1px #e3e6eb;
   transition: flex-grow .4s ease;
 }
-#case-study .film-card.is-active { flex-grow: 2.798 }
-#case-study .film-cover,
-#case-study .film-compact,
-#case-study .film-detail {
+#case-study .case-card.is-active { flex-grow: 2 }
+#case-study .case-art,
+#case-study .case-compact,
+#case-study .case-detail {
   position: absolute;
   inset: 0 auto 0 0;
-  width: var(--film-open-width);
+  width: var(--open-width);
   transition: opacity .4s ease;
 }
-#case-study .film-cover {
+#case-study .case-art {
   left: 50%;
   transform: translateX(-50%);
-  background: #213042;
   opacity: 0;
+  background: #283744;
+  pointer-events: none;
 }
-#case-study .film-cover > img,
-#case-study .film-cover > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-#case-study .film-cover::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, #0a142e48, transparent 40%, #0b172c5c 61%, #081524db 100%);
+#case-study .case-bg { display: block; width: 100%; height: 100%; object-fit: cover }
+#case-study .case-compact,
+#case-study .case-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--case-pad);
 }
-#case-study .film-compact,
-#case-study .film-detail { display: flex; flex-direction: column; align-items: flex-start; padding: var(--film-pad) }
-#case-study .film-compact { width: var(--film-closed-width) }
-#case-study .film-compact > .film-item-icon { color: #345787 }
-#case-study .film-detail { color: #fff; opacity: 0; pointer-events: none }
-#case-study .film-detail > .film-item-icon { filter: drop-shadow(0 1px 4px #0007) }
-#case-study .film-card.is-active :is(.film-cover, .film-detail) { opacity: 1; pointer-events: auto }
-#case-study .film-card.is-active .film-compact { opacity: 0; pointer-events: none }
-#case-study .film-card h3 { margin: auto 0 0; font-size: clamp(17px, 1.55vw, 24px); line-height: 1.45; font-weight: 600 }
-#case-study .film-card p { margin: 7px 0 0; font-size: 14px; line-height: 1.65; text-wrap: pretty }
-#case-study .film-compact p { min-height: 3.3em; color: #4c5768 }
-#case-study .film-choose,
-#case-study .film-mobile-play {
+#case-study .case-compact { width: var(--closed-width) }
+#case-study .case-detail { color: #fff; opacity: 0; pointer-events: none }
+#case-study .case-card.is-active :is(.case-art, .case-detail) { opacity: 1 }
+#case-study .case-card.is-active .case-detail { pointer-events: auto }
+#case-study .case-card.is-active .case-compact { opacity: 0; pointer-events: none }
+#case-study .case-logo {
+  display: block;
+  flex: none;
+  width: auto;
+  height: clamp(27px, 2.35cqw, 36px);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+#case-study .case-card h3 {
+  margin: auto 0 0;
+  color: inherit;
+  font-size: clamp(17px, 1.65cqw, 23px);
+  font-weight: 600;
+  line-height: 1.42;
+}
+#case-study .case-card p {
+  margin: 7px 0 0;
+  color: inherit;
+  font-size: clamp(13px, 1.14cqw, 16px);
+  line-height: 1.65;
+}
+#case-study .case-compact p { min-height: 3.3em; color: #485568 }
+#case-study .case-detail p,
+#case-study .case-facts small { color: #f2f5fa }
+#case-study .case-facts {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(22px, 2.5vw, 48px);
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #ffffff45;
+}
+#case-study .case-facts span { display: grid; gap: 2px }
+#case-study .case-facts strong { font-size: clamp(17px, 1.5cqw, 22px); line-height: 1.35; font-weight: 600 }
+#case-study .case-facts small { font-size: 12px; line-height: 1.5 }
+#case-study .case-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 38px;
-  margin-top: 18px;
-  padding: 0 14px;
+  min-height: 36px;
+  margin-top: clamp(16px, 1.65vw, 26px);
+  padding: 3px 15px;
   border: 1px solid currentColor;
   border-radius: 6px;
   color: inherit;
-  background: transparent;
+  text-decoration: none;
   font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
+  font-weight: 600;
 }
-#case-study .film-choose:hover { color: #285bd9 }
-#case-study .film-mobile-play { display: none }
-#case-study .film-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 14px;
-  padding-top: 8px;
-  border-top: 1px solid #ffffff5c;
-}
-#case-study .film-controls button {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #fff;
-}
-#case-study .film-controls button:hover { background: #ffffff26 }
-#case-study .film-controls button:disabled { opacity: .55 }
-#case-study .film-controls svg {
-  width: 20px; height: 20px; fill: none; stroke: currentColor;
-  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-}
-#case-study [data-film-play][data-paused=false] .film-play-icon,
-#case-study [data-film-play][data-paused=true] .film-pause-icon,
-#case-study [data-film-sound][data-muted=false] .film-muted-icon,
-#case-study [data-film-sound][data-muted=true] .film-sound-icon { display: none }
-#case-study .film-seek { flex: 1; min-width: 24px; height: 32px; margin: 0; accent-color: #fff; cursor: pointer }
-#case-study .film-time { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap }
-#case-study :is(button, input):focus-visible { outline: 2px solid #4180ff; outline-offset: 2px }
-#case-study .film-error:not([hidden]) {
-  position: absolute; inset: 0;
-  display: grid; align-content: center; justify-items: center; gap: 16px;
-  background: #17283aeb;
-}
-#case-study .film-error button { padding: 10px 16px; border-radius: 6px; color: #17283a; background: #fff }
+#case-study .case-compact .case-link:hover { color: #2459c7 }
+#case-study .case-detail .case-link:hover { background: #fff; border-color: #fff; color: #152338 }
+#case-study :is(button, a, .case-card):focus-visible { outline: 2px solid #3b79ee; outline-offset: 3px }
 #case-study .film-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
-@media (min-width: 768px) and (max-width: 999px) {
-  #case-study .film-choose { padding-inline: 8px; gap: 2px }
-  #case-study .film-controls { gap: 3px }
-  #case-study .film-controls button { width: 32px }
-}
 @media (max-width: 767px) {
   #case-study .film-heading { margin-bottom: 22px }
-  #case-study .film-heading p { font-size: 14px }
   #case-study .film-menu {
     position: sticky;
-    z-index: 2;
     top: 8px;
+    z-index: 2;
     margin-bottom: 16px;
     box-shadow: 0 0 0 4px #f6f7fa;
   }
-  #case-study .film-tab { gap: 4px; min-height: 44px }
+  #case-study .film-tab { min-height: 44px; gap: 5px }
   #case-study .film-tab strong { font-size: 14px }
   #case-study .film-tab .film-item-icon { width: 16px; height: 16px }
-  #case-study .film-stage { flex-direction: column; --film-open-width: 100%; --film-pad: 20px }
-  #case-study .film-card { flex: none; height: clamp(240px, 60vw, 320px) }
-  #case-study .film-compact { display: none }
-  #case-study .film-card :is(.film-cover, .film-detail) { opacity: 1; pointer-events: auto }
-  #case-study .film-card h3 { font-size: 21px }
-  #case-study .film-card:not(.is-active) .film-mobile-play { display: inline-flex; min-height: 40px; margin-top: 12px }
-  #case-study .film-controls { gap: 4px; margin-top: 10px; padding-top: 4px }
-  #case-study .film-controls button { width: 36px; height: 42px }
+  #case-study .case-group { flex-direction: column }
+  #case-study .case-card {
+    flex: none;
+    height: auto;
+    background: #283744;
+  }
+  #case-study .case-card.is-active { flex: none }
+  #case-study .case-card .case-art { inset: 0; width: 100%; transform: none; opacity: 1 }
+  #case-study .case-card .case-compact { display: none }
+  #case-study .case-card .case-detail {
+    position: relative;
+    width: 100%;
+    min-height: clamp(328px, 76vw, 408px);
+    padding: clamp(21px, 4vw, 30px);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #case-study .case-logo { height: 29px }
+  #case-study .case-card h3 { padding-top: 26px; font-size: 21px }
+  #case-study .case-card p { font-size: 14px }
+  #case-study .case-link { min-height: 42px }
 }
-@media (max-width: 420px) {
-  #case-study .film-tab .film-item-icon { display: none }
-  #case-study .film-tab strong { font-size: 13px }
+@media (max-width: 540px) {
+  #case-study .film-menu { grid-template-columns: 1fr 1fr; border-radius: 14px }
+  #case-study .film-indicator { display: none }
+  #case-study .film-tab { border-radius: 14px; transition: color .3s, background .3s }
+  #case-study .film-tab[aria-selected=true] { background: #fff }
 }
-
-/* Keep the same fullscreen surface when the playlist advances. */
-#case-study .film-stage:fullscreen {
-  display: block;
-  width: 100%; height: 100%; margin: 0;
-  background: #080d16;
-}
-#case-study .film-stage:fullscreen .film-card { display: none }
-#case-study .film-stage:fullscreen .film-card.is-active { display: block; width: 100%; height: 100%; border-radius: 0; background: transparent }
-#case-study .film-stage:fullscreen .film-cover { width: 100%; background: #080d16 }
-#case-study .film-stage:fullscreen .film-cover video { object-fit: contain }
-#case-study .film-stage:fullscreen .film-detail { width: 100%; padding: clamp(20px, 4vw, 64px) }
-#case-study .film-stage:fullscreen .film-cover::after { background: linear-gradient(transparent 70%, #071120a8) }
-
 @media (prefers-reduced-motion: no-preference) {
   #case-study.film-enhanced :is(.film-heading, .film-menu, .film-stage) {
     transition: opacity .5s ease-in-out, transform .5s ease-in-out;
@@ -225,5 +224,5 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #case-study :is(.film-card, .film-compact, .film-detail, .film-cover, .film-tab, .film-indicator) { transition: none }
+  #case-study :is(.case-card, .case-art, .case-compact, .case-detail, .film-tab, .film-indicator) { transition: none }
 }
