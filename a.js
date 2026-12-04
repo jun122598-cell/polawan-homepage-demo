@@ -6,17 +6,13 @@ import {initBusinessFilms} from './a-stories-v15.js?v=a20-flow-title-20261202';
 import {initReconciliationFlow} from './a-reconciliation-v13.js?v=a20-flow-title-20261202';
 import {initSceneCarousel} from './a-scenes-v23.js?v=a24-fan';
 import {initButtonMaterial} from './a-buttons-v6.js?v=a20-flow-title-20261202';
-import {initHomepageContent} from './a-content-v3.js?v=a20-flow-title-20261202';
+import {initHomepageContent} from './a-content-v3.js?v=enterprise-nav-1';
 import {initUniverse} from './a-universe.js?v=a20-flow-title-20261202';
 const $=(s,r=document)=>r.querySelector(s); const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let motionPaused=reduce.matches,motionManuallyPaused=false;
 let deliveryJourney=null,demandComposer=null,experienceFlow=null,experienceTitle=null;
 const swap=el=>{if(reduce.matches)return;el.classList.remove('content-swap');void el.offsetWidth;el.classList.add('content-swap')};
-$('.menu-toggle').addEventListener('click',e=>{const b=e.currentTarget;const expanded=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(expanded));b.setAttribute('aria-label',expanded?'关闭导航':'打开导航');$('#nav-links').classList.toggle('open',expanded)});
-$$('#nav-links a').forEach(a=>a.addEventListener('click',()=>{$('#nav-links').classList.remove('open');$('.menu-toggle').setAttribute('aria-expanded','false');$('.menu-toggle').setAttribute('aria-label','打开导航')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#nav-links').classList.remove('open');$('.menu-toggle').setAttribute('aria-expanded','false');$('.menu-toggle').setAttribute('aria-label','打开导航')}});
-function keyboardTabs(elements,choose){elements.forEach((el,index)=>el.addEventListener('keydown',e=>{let n;if(['ArrowRight','ArrowDown'].includes(e.key))n=(index+1)%elements.length;if(['ArrowLeft','ArrowUp'].includes(e.key))n=(index+elements.length-1)%elements.length;if(e.key==='Home')n=0;if(e.key==='End')n=elements.length-1;if(n!==undefined){e.preventDefault();choose(n);elements[n].focus()}}))}
 const scenes=[
 {video:null,poster:'a-scenes-original/warehouse.jpg',tag:'数据对账 · 业务现场',description:'统一口径，核对差异。',deliver:'跨系统对账、差异追踪，把人留给异常复核。',prompt:'每月要核对采购单、入库单和供应商账单，希望自动找出差异并关联原单，交给财务复核。'},
 {video:null,poster:'a-scenes-original/office.jpg',tag:'知识库客服 · 企业知识管理',description:'业务知识，有据可查。',deliver:'整理分散资料，建立权限、引用与转人工规则。',prompt:'公司的制度、产品文档分散在不同文件夹，希望员工提问时能找到带出处的准确答案。'},
@@ -58,7 +54,7 @@ initUniverse({canvas:$('#orb'),video:orbVideo,reduce,getPaused:()=>motionPaused,
 deliveryJourney=initDeliveryJourney({root:$('#delivery'),reduce,getPaused:()=>motionPaused,onStart:()=>{resetForm();$('#demand-input').value='希望统一库存与订单的对账口径，自动核对差异并保留人工复核，按明确的里程碑交付与验收。';$('#experience').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});setTimeout(()=>$('#demand-input').focus({preventScroll:true}),350)}});
 
 // Fine-pointer depth follows the card, leaving scroll and keyboard navigation native.
-initHomepageContent({keyboardTabs});
+initHomepageContent();
 initBusinessFilms({root:$('#case-study'),reduce,getPaused:()=>motionPaused,getUserPaused:()=>motionManuallyPaused});
 initReconciliationFlow({root:$('#teams'),reduce,getPaused:()=>motionPaused,onStart:prompt=>{
  resetForm();$('#demand-input').value=prompt;$('#experience').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});

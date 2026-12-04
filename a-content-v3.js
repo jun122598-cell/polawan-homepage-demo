@@ -1,8 +1,5 @@
-export function initHomepageContent({keyboardTabs}) {
+export function initHomepageContent() {
  const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)];
- function showTaxMode(i){const company=i===0;$$('[data-tax-mode]').forEach((e,n)=>{e.setAttribute('aria-selected',String(n===i));e.tabIndex=n===i?0:-1});$('#settlement-mode-desc').textContent=company?'自己开发票给企业，平台存管资金，验收后放款。':'合作税务平台代征个税、代开发票，到手为税后金额。';$('#net-first').textContent=company?'¥30,000':'¥29,550';$('#net-second').textContent=company?'¥50,000':'¥49,250';$('#settlement-tax').textContent=company?'¥0':'¥1,200';$('#settlement-net').textContent=company?'¥80,000':'¥78,800'}
- $$('[data-tax-mode]').forEach((e,i)=>e.addEventListener('click',()=>showTaxMode(i)));keyboardTabs($$('[data-tax-mode]'),showTaxMode);
-
  const dialog=$('#contact-dialog');let opener=null;
  $$('.contact-open').forEach(e=>e.addEventListener('click',()=>{opener=e;dialog.showModal()}));
  $('.contact-cancel').addEventListener('click',()=>dialog.close());

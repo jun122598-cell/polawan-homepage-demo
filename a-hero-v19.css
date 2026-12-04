@@ -36,3 +36,27 @@
 @media(max-width:899px){#top .hero-copy h1{font-size:clamp(38px,5.6vw,49px)}#top .hero-lead{max-width:26em}}
 @media(max-width:599px){#top .hero-platform-label{font-size:12px;margin-bottom:12px}#top .hero-copy h1{font-size:clamp(30px,8.45vw,43px);margin-bottom:14px}#top .hero-lead{font-size:15px;line-height:1.7;max-width:30em}.trail-filaments{stroke-width:1.5}.trail-field{transform:translateY(235px) scaleY(.72)}}
 @media(prefers-reduced-motion:reduce){.trail-stream,.trail-light{animation:none}.hero-orbit-trails{transition:none}}
+
+.nav .nav-inner {gap:22px}
+.enterprise-nav,.enterprise-tools,.enterprise-account {display:flex;align-items:center}
+.enterprise-nav {margin-left:auto;gap:24px}
+.enterprise-nav a,.enterprise-account {min-height:44px;display:inline-flex;align-items:center;color:#e2ecff;font-size:14px;font-weight:500;white-space:nowrap}
+.enterprise-nav a:hover,.enterprise-account:hover {color:#fff}
+.enterprise-nav .enterprise-diagnosis {padding:0 20px;min-height:38px;border-radius:24px;color:white;background:linear-gradient(110deg,#5946cd,#265ad3);border:1px solid #7f9df1}
+.enterprise-tools {gap:10px;border-left:1px solid #34435e;padding-left:16px}
+.enterprise-notice {position:relative;display:grid;place-items:center;width:40px;height:44px;color:#e0eaff;border-radius:14px}
+.enterprise-notice:hover,.enterprise-account:hover {background:#23334c}
+.enterprise-notice svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.enterprise-notice i {position:absolute;top:8px;right:7px;width:7px;height:7px;background:#89acff;border-radius:50%;box-shadow:0 0 0 2px #0a1428}
+.enterprise-account {gap:8px;border-radius:22px;padding:0 9px 0 4px}
+.enterprise-avatar {display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#dae8ff;color:#375687;overflow:hidden}
+.enterprise-avatar svg {width:23px;height:23px;fill:currentColor}
+#scenes .sc23-footer {justify-content:flex-end}
+@media(max-width:700px){
+  .nav {height:103px}
+  .nav .nav-inner {display:grid;grid-template-columns:1fr auto;grid-template-rows:50px 48px;gap:0}
+  .enterprise-tools {grid-column:2;grid-row:1;border:0;padding:0;gap:2px}
+  .enterprise-nav {grid-column:1 / -1;grid-row:2;justify-self:end;gap:20px}
+  .enterprise-nav .enterprise-diagnosis {min-height:34px;padding-inline:16px}
+  #top .hero-inner {padding-top:132px}
+}
