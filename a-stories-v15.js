@@ -68,9 +68,7 @@ export function initIndustryCases({root, reduce, getPaused}) {
         clearTimeout(timer);
         expand(group, card);
       });
-      card.addEventListener('click', event => {
-        if (!event.target.closest('a')) expand(group, card);
-      });
+      card.addEventListener('click', () => expand(group, card));
     }
   }
   stage.addEventListener('pointerleave', () => {

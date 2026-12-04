@@ -8,8 +8,6 @@
 #case-study .film-heading { margin-bottom: 32px; text-align: center }
 #case-study .film-heading h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.3; font-weight: 600; letter-spacing: -.04em }
 #case-study .film-heading p { margin-top: 12px; color: #596578; font-size: 14px; line-height: 1.65 }
-#case-study .film-heading a { color: inherit; text-underline-offset: .18em }
-#case-study .film-heading a:hover { text-decoration: underline }
 
 #case-study .film-menu {
   position: relative;
@@ -141,37 +139,24 @@
 }
 #case-study .case-compact p { min-height: 3.3em; color: #485568 }
 #case-study .case-detail p,
-#case-study .case-facts small { color: #f2f5fa }
+#case-study .case-facts dt { color: #f2f5fa }
 #case-study .case-facts {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(22px, 2.5vw, 48px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
   width: 100%;
-  margin-top: 14px;
+  margin: 16px 0 0;
   padding-top: 14px;
   border-top: 1px solid #ffffff45;
 }
-#case-study .case-facts span { display: grid; gap: 2px }
-#case-study .case-facts strong { font-size: clamp(17px, 1.5cqw, 22px); line-height: 1.35; font-weight: 600 }
-#case-study .case-facts small { font-size: 12px; line-height: 1.5 }
-#case-study .case-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 36px;
-  margin-top: clamp(16px, 1.65vw, 26px);
-  padding: 3px 15px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  color: inherit;
-  text-decoration: none;
-  font-size: 13px;
+#case-study .case-facts dt { font-size: 12px; line-height: 1.5 }
+#case-study .case-facts dd {
+  margin: 4px 0 0;
+  font-size: clamp(15px, 1.36cqw, 20px);
+  line-height: 1.4;
   font-weight: 600;
 }
-#case-study .case-compact .case-link:hover { color: #2459c7 }
-#case-study .case-detail .case-link:hover { background: #fff; border-color: #fff; color: #152338 }
-#case-study :is(button, a, .case-card):focus-visible { outline: 2px solid #3b79ee; outline-offset: 3px }
+#case-study :is(button, .case-card):focus-visible { outline: 2px solid #3b79ee; outline-offset: 3px }
 #case-study .film-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
 @media (max-width: 767px) {
@@ -206,7 +191,6 @@
   #case-study .case-logo { height: 29px }
   #case-study .case-card h3 { padding-top: 26px; font-size: 21px }
   #case-study .case-card p { font-size: 14px }
-  #case-study .case-link { min-height: 42px }
 }
 @media (max-width: 540px) {
   #case-study .film-menu { grid-template-columns: 1fr 1fr; border-radius: 14px }
