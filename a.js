@@ -1,9 +1,9 @@
 import {initExperienceTitle} from './a-experience-title-v20.js?v=a20-flow-title-20261202';
 import {initExperienceFlow} from './a-experience-flow-v20.js?v=a20-flow-title-20261202';
 import {initDemandComposer} from './a-experience-v18.js?v=a20-flow-title-20261202';
-import {initDeliveryJourney} from './a-delivery-v17.js?v=a20-flow-title-20261202';
+import {initDeliveryJourney} from './a-delivery-v17.js?v=project-workflow-1';
 import {initIndustryCases} from './a-stories-v15.js?v=company-sequence-1';
-import {initReconciliationFlow} from './a-reconciliation-v13.js?v=a20-flow-title-20261202';
+import {initProjectWorkflow} from './a-reconciliation-v13.js?v=project-workflow-1';
 import {initSceneCarousel} from './a-scenes-v23.js?v=a24-fan';
 import {initButtonMaterial} from './a-buttons-v6.js?v=a20-flow-title-20261202';
 import {initHomepageContent} from './a-content-v3.js?v=enterprise-nav-1';
@@ -51,15 +51,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)orbVideo.pa
 // One rendering surface joins the film, atmosphere and orbital light.
 initUniverse({canvas:$('#orb'),video:orbVideo,reduce,getPaused:()=>motionPaused,getVisible:()=>heroVisible});
 
-deliveryJourney=initDeliveryJourney({root:$('#delivery'),reduce,getPaused:()=>motionPaused,onStart:()=>{resetForm();$('#demand-input').value='希望统一库存与订单的对账口径，自动核对差异并保留人工复核，按明确的里程碑交付与验收。';$('#experience').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});setTimeout(()=>$('#demand-input').focus({preventScroll:true}),350)}});
+function startProjectDiagnosis() {
+  resetForm();
+  $('#experience').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+  setTimeout(()=>$('#demand-input').focus({preventScroll:true}),350);
+}
+deliveryJourney=initDeliveryJourney({root:$('#delivery'),reduce,getPaused:()=>motionPaused,onStart:startProjectDiagnosis});
 
 // Fine-pointer depth follows the card, leaving scroll and keyboard navigation native.
 initHomepageContent();
 initIndustryCases({root:$('#case-study'),reduce,getPaused:()=>motionPaused});
-initReconciliationFlow({root:$('#teams'),reduce,getPaused:()=>motionPaused,onStart:prompt=>{
- resetForm();$('#demand-input').value=prompt;$('#experience').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
- setTimeout(()=>$('#demand-input').focus({preventScroll:true}),350);
-}});
+initProjectWorkflow({root:$('#teams'),reduce,getPaused:()=>motionPaused,onStart:startProjectDiagnosis});
 
 const fine=matchMedia('(hover:hover) and (pointer:fine)');
 $$('[data-tilt]').forEach(card=>{

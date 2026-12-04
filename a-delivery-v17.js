@@ -14,21 +14,19 @@ export function initDeliveryJourney({root,reduce,getPaused,onStart}){
  const duration=7200;
  function render(i){
   if(i===0)return first;
-  if(i===1)return head('交付计划','把目标拆成可验收的成果。','每项工作都有交付物，付款安排与里程碑共同确认。')+
-   '<div class="journey-data-list">'+row('01 · 诊断与数据基线','规则清单','¥20,000')+row('02 · 规则搭建与联调','可运行流程','¥30,000')+row('03 · 3 个月回放验证','测试与复核记录','¥30,000')+row('04 · 上线与维保','使用说明与交接','¥20,000')+'</div>'+
-   result('项目预算测算','¥100,000 · 按 4 个里程碑安排');
-  if(i===2)return head('项目协作','每一项工作，都有负责人。','资料、任务与进展在同一工作台留痕。')+
-   '<div class="journey-people">'+row('<b>OPC</b> 超级个体','业务与方案','需求、规则、验收标准')+row('<b>FDE</b> 现场交付工程师','实施与联调','数据接入、部署、测试')+row('<b>AI</b> 数字员工','辅助核对','差异识别、记录整理')+'</div>'+
-   '<div class="journey-work"><span>当前里程碑</span><strong>规则搭建与联调</strong><div class="journey-work-meter"><i></i></div><small>数据接入已确认 · 对账规则待联调</small></div>';
-  if(i===3)return head('验收工作台',accepted?'本阶段清单已核对。':'成果已就绪，等待你的确认。','对照约定标准核对成果，确认后再进入节点结算。')+
-   '<div class="journey-review"><div><span>✓</span><strong>数据导入与规则确认</strong><small>已核对</small></div><div><span>✓</span><strong>异常识别与人工复核</strong><small>已核对</small></div><div><span>'+(accepted?'✓':'○')+'</span><strong>使用说明与完整交接</strong><small>'+(accepted?'已确认':'待你确认')+'</small></div></div>'+
-   '<details class="journey-evidence"><summary>查看本阶段交付清单</summary><p>规则清单 · 测试记录 · 差异清单 · 复核记录 · 使用说明</p></details>'+
-   '<button class="journey-approve" type="button" data-journey-approve>'+(accepted?'查看结算记录':'核对验收清单')+' <span aria-hidden="true">✓</span></button>';
-  return head('结算与归档',accepted?'验收已确认，结算有记录。':'验收后结算，每一笔都有据。','资金状态与交付节点对应，成果与复核记录一同归档。')+
-   '<div class="journey-balance"><span>托管余额</span><strong>'+(accepted?'¥80,000':'¥100,000')+'</strong><small>'+(accepted?'预计首期结算':'等待首期验收')+'</small></div>'+
-   '<div class="journey-money"><span>企业付入<strong>¥100,000</strong></span><span>预计放款给团队<strong>'+(accepted?'¥20,000':'¥0')+'</strong></span></div>'+
-   '<div class="journey-data-list journey-settled">'+row('诊断与数据基线','¥20,000',accepted?'预计结算':'待验收')+row('剩余 3 个里程碑','¥80,000','按约定推进')+'</div>'+
-   '<div class="journey-files"><span>项目归档</span><strong>交付物 · 验收记录 · 结算记录</strong></div>'+
+  if(i===1)return head('交付方案','先定分工，再排里程碑。','需求发布后，PolaWan 按已确认的需求拆解任务，为企业推荐交付团队、工具和数字员工。')+
+   '<div class="journey-data-list">'+row('任务清单','做什么、谁负责')+row('资源推荐','可对接的团队与工具')+row('里程碑计划','交付时间与验收标准')+'</div>'+
+   result('双方确认','交付方案与里程碑计划');
+  if(i===2)return head('协作工作台','按里程碑提交成果。','交付团队按计划推进任务，企业和团队在工作台留下可追溯的记录。')+
+   '<div class="journey-data-list">'+row('任务进展','负责人、状态与更新时间')+row('协作记录','反馈、变更与双方确认')+row('交付记录','成果文件、版本与提交说明')+'</div>'+
+   result('提交验收','本节点成果及协作记录');
+  if(i===3)return head('节点验收',accepted?'企业已确认本节点成果。':'按约定的标准逐项验收。','企业对照里程碑计划核验成果；有待补充的内容，交回团队修订后再确认。')+
+   '<div class="journey-review"><div><span>✓</span><strong>交付内容与约定范围一致</strong><small>已核对</small></div><div><span>✓</span><strong>成果逐项符合验收标准</strong><small>已核对</small></div><div><span>'+(accepted?'✓':'○')+'</span><strong>企业确认本节点成果</strong><small>'+(accepted?'已确认':'待确认')+'</small></div></div>'+
+   '<details class="journey-evidence"><summary>查看本阶段交付清单</summary><p>阶段成果、验收标准、逐项核验记录及双方确认的变更说明。</p></details>'+
+   '<button class="journey-approve" type="button" data-journey-approve>'+(accepted?'查看节点结算':'确认本节点验收')+' <span aria-hidden="true">✓</span></button>';
+  return head('节点结算',accepted?'本节点可按约定结算。':'验收通过后，按节点结算。','结算对应已验收的里程碑。双方可从结算记录回查交付物与验收意见。')+
+   '<div class="journey-data-list">'+row('本节点成果','交付文件与版本')+row('验收记录',accepted?'企业已确认':'待企业确认')+row('结算状态',accepted?'待按约定结算':'等待节点验收')+'</div>'+
+   '<div class="journey-files"><span>归档内容</span><strong>交付成果 · 验收记录 · 节点结算记录</strong></div>'+
    '<div class="journey-final-actions"><button type="button" data-journey-start>梳理我的项目</button>'+(!accepted?'<button type="button" data-journey-review>返回验收</button>':'')+'</div>';
  }
  function show(i,{manual=false,animate=true}={}){

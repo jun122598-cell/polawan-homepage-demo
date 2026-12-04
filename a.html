@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="a-buttons-v6.css?v=a20-flow-title-20261202">
 <link rel="stylesheet" href="a-scenes-v23.css?v=a24-fan">
   <link rel="stylesheet" href="a-scene-media-v23.css?v=a23-scene-cards-20261203">
-  <link rel="stylesheet" href="a-reconciliation-v13.css?v=a21-workflow-intro-20261203">
+  <link rel="stylesheet" href="a-reconciliation-v13.css?v=project-workflow-1">
   <link rel="stylesheet" href="a-delivery-v17.css?v=a20-flow-title-20261202">
   <link rel="stylesheet" href="a-stories-v15.css?v=company-sequence-1">
   <link rel="stylesheet" href="a-experience-v18.css?v=a20-flow-title-20261202">
@@ -82,64 +82,58 @@
   </section>
 
 
-<section class="recon-section" id="teams" aria-labelledby="teams-title">
+<section class="recon-section" id="teams" aria-labelledby="teams-title" data-recon-stage="0">
   <div class="wrap recon-wrap">
     <div class="recon-heading">
       <p class="recon-eyebrow">PolaWan 工作方式</p>
       <h2 id="teams-title">从一个业务目标，<br>到<span>可交付的 AI 项目</span>。</h2>
-      <p class="recon-lead">PolaWan 帮你梳理需求、拆解任务、匹配协作团队，按约定的标准验收。</p>
+      <p class="recon-lead">企业先完成需求诊断，PolaWan 再介入。AI 辅助匹配服务方向、生成需求文档，由企业确认并发布到需求大厅。</p>
     </div>
-    <div class="recon-example-heading">
-      <h3>以采购对账为例</h3>
-      <p>从采购单、入库单和供应商账单开始，先统一对账口径，再拆出 6 项可交付的工作。</p>
+    <div class="recon-stages" role="tablist" aria-label="项目流程">
+      <button type="button" role="tab" id="recon-stage-0" data-recon-stage="0" aria-controls="recon-canvas" aria-selected="true" tabindex="0"><span>01</span>需求诊断<i aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="recon-stage-1" data-recon-stage="1" aria-controls="recon-canvas" aria-selected="false" tabindex="-1"><span>02</span>方案与里程碑<i aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="recon-stage-2" data-recon-stage="2" aria-controls="recon-canvas" aria-selected="false" tabindex="-1"><span>03</span>协同交付<i aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="recon-stage-3" data-recon-stage="3" aria-controls="recon-canvas" aria-selected="false" tabindex="-1"><span>04</span>阶段验收<i aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="recon-stage-4" data-recon-stage="4" aria-controls="recon-canvas" aria-selected="false" tabindex="-1"><span>05</span>结算归档<i aria-hidden="true"></i></button>
     </div>
-    <div class="recon-toolbar">
-      <div class="recon-stages" role="tablist" aria-label="采购对账交付流程">
-        <button type="button" id="recon-stage-0" role="tab" aria-selected="true" aria-controls="recon-canvas" tabindex="0" data-recon-stage="0"><span>1</span>确认说明书<i aria-hidden="true"></i></button>
-        <button type="button" id="recon-stage-1" role="tab" aria-selected="false" aria-controls="recon-canvas" tabindex="-1" data-recon-stage="1"><span>2</span>拆成 6 项任务<i aria-hidden="true"></i></button>
-        <button type="button" id="recon-stage-2" role="tab" aria-selected="false" aria-controls="recon-canvas" tabindex="-1" data-recon-stage="2"><span>3</span>确认并匹配<i aria-hidden="true"></i></button>
-        <button type="button" id="recon-stage-3" role="tab" aria-selected="false" aria-controls="recon-canvas" tabindex="-1" data-recon-stage="3"><span>4</span>财务复核<i aria-hidden="true"></i></button>
-      </div>
-      <div class="recon-controls"></div>
-    </div>
-    <div class="recon-canvas" id="recon-canvas" role="tabpanel" aria-labelledby="recon-stage-0">
+    <div class="recon-canvas" role="tabpanel" id="recon-canvas" aria-labelledby="recon-stage-0">
       <div class="recon-flow">
-        <svg class="recon-connections" aria-hidden="true"><path class="recon-wire" data-recon-wire="0"></path><path class="recon-wire" data-recon-wire="1"></path><path class="recon-wire" data-recon-wire="2"></path><path class="recon-wire" data-recon-wire="3"></path><path class="recon-wire" data-recon-wire="4"></path><path class="recon-wire" data-recon-wire="5"></path><path class="recon-wire" data-recon-wire="6"></path><path class="recon-wire" data-recon-wire="7"></path></svg>
-        <div class="recon-source recon-node" data-recon-node="source">
-          <div class="recon-node-label"><span class="recon-source-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v13H4zM8 7V4h8v3M4 12h16M10 12v3h4v-3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><strong>采购对账需求</strong></div>
-          <p class="recon-request">每月底，要把采购单、入库单和供应商账单，在 Excel 里逐条核对。</p>
-          <div class="recon-files" aria-label="输入资料"><span><i aria-hidden="true">X</i>采购单.xlsx</span><span><i aria-hidden="true">X</i>入库单.xlsx</span><span><i aria-hidden="true">X</i>供应商账单.xlsx</span></div>
-          <p class="recon-file-note">ERP 导出 Excel · 本期不改接口</p>
+        <svg class="recon-connections" aria-hidden="true" focusable="false"></svg>
+        <div class="recon-source recon-node is-current" data-recon-node="source">
+          <span class="recon-kicker">企业</span>
+          <h3 data-source-title>提出任务，完成需求诊断</h3>
+          <p data-source-copy>说明要解决的问题、已有条件和预期成果。</p>
+          <span class="recon-document-label" data-source-status>企业任务</span>
         </div>
         <div class="recon-platform recon-node" data-recon-node="platform">
-          <div class="recon-platform-brand"><img src="assets/logo-white.svg" alt="PolaWan" width="106" height="24"><span>需求诊断</span></div>
-          <h3>先统一对账口径</h3>
-          <div class="recon-rules"><span>单号映射</span><span>金额口径</span><span>日期范围</span></div>
-          <div class="recon-document"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><div><strong>需求说明书</strong><span>企业确认后，再拆解任务</span></div></div>
-          <div class="recon-plan-count"><strong>6<span> 项任务</span></strong><p>任务明细与建议工期<br>确认后，匹配协作团队</p></div>
-          <div class="recon-checkpoint" data-recon-checkpoint>先由企业确认需求说明书</div>
+          <img src="assets/logo-white.svg" alt="PolaWan" width="106" height="24">
+          <span class="recon-kicker">需求撮合平台</span>
+          <h3 data-platform-title>诊断完成后介入</h3>
+          <p data-platform-copy>根据企业的诊断结果，用 AI 匹配服务方向并生成需求文档。</p>
+          <span class="recon-document-label" data-platform-status>需求文档</span>
         </div>
-        <div class="recon-tasks" role="list" aria-label="六项具体任务">
-          <article class="recon-task recon-node" role="listitem" data-recon-task="0"><span class="recon-task-number">01</span><div class="recon-task-copy"><h3>确认口径与批次规则</h3><p>字段清单与匹配规则</p></div><span class="recon-task-owner">OPC · 财务 / 仓库</span></article>
-          <article class="recon-task recon-node" role="listitem" data-recon-task="1"><span class="recon-task-number">02</span><div class="recon-task-copy"><h3>单据导入与汇总底表</h3><p>导入校验与汇总</p></div><span class="recon-task-owner">FDE</span></article>
-          <article class="recon-task recon-node" role="listitem" data-recon-task="2"><span class="recon-task-number">03</span><div class="recon-task-copy"><h3>三单核对与差异识别</h3><p>按规则比对，定位差异</p></div><span class="recon-task-owner">FDE · 数字员工</span></article>
-          <article class="recon-task recon-node" role="listitem" data-recon-task="3"><span class="recon-task-number">04</span><div class="recon-task-copy"><h3>差异导出与历史记录</h3><p>清单导出与回查</p></div><span class="recon-task-owner">FDE · 数字员工</span></article>
-          <article class="recon-task recon-node" role="listitem" data-recon-task="4"><span class="recon-task-number">05</span><div class="recon-task-copy"><h3>角色权限与公司隔离</h3><p>区分角色与数据权限</p></div><span class="recon-task-owner">FDE · 财务主管</span></article>
-          <article class="recon-task recon-node" role="listitem" data-recon-task="5"><span class="recon-task-number">06</span><div class="recon-task-copy"><h3>联调测试与试点交付</h3><p>测试记录与使用说明</p></div><span class="recon-task-owner">FDE · 财务主管</span></article>
+        <div class="recon-tasks" role="list" aria-label="按已确认需求推荐的三类资源">
+          <article class="recon-task recon-node" role="listitem" data-recon-task="0">
+            <span class="recon-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></span>
+            <div><h3>交付团队</h3><p>匹配具备相应经验的负责人和执行团队。</p></div>
+          </article>
+          <article class="recon-task recon-node" role="listitem" data-recon-task="1">
+            <span class="recon-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7m-3.5-3.5v7"/></svg></span>
+            <div><h3>工具</h3><p>按任务需要推荐工具，列明用途和使用条件。</p></div>
+          </article>
+          <article class="recon-task recon-node" role="listitem" data-recon-task="2">
+            <span class="recon-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 3v4m-4 6h.01m8 0h.01m-6 3h4" stroke-linecap="round"/></svg></span>
+            <div><h3>数字员工</h3><p>匹配适合自动执行的环节，约定人工复核点。</p></div>
+          </article>
+        </div>
+        <div class="recon-output recon-node" data-recon-node="output">
+          <span class="recon-kicker">项目记录</span>
+          <h3 data-output-title>从需求文档开始</h3>
+          <p data-output-copy>企业确认的目标、范围和验收条件，是后续拆解任务的依据。</p>
         </div>
       </div>
-      <div class="recon-output recon-node" data-recon-node="output">
-        <div class="recon-differences"><div class="recon-result-heading"><h3>差异能定位，结果能复核</h3><span>脱敏验收样本</span></div>
-          <div class="recon-sample-docs" aria-label="三类单据数量与金额"><div><span>采购单</span><strong>¥8,000</strong><p>100 箱 × ¥80</p></div><div class="recon-receipt"><span>入库单</span><strong>¥7,920</strong><p>99 箱 × ¥80</p></div><div><span>供应商账单</span><strong>¥8,000</strong><p>100 箱 × ¥80</p></div></div>
-          <div class="recon-finding"><strong>入库记录少 1 箱 · 差异 ¥80</strong><span>待仓库复核</span></div>
-          <p class="recon-evidence">回查收货凭证，确认是分批到货还是记录待补齐。</p>
-        </div>
-        <div class="recon-human"><span class="recon-human-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M5 20v-3a7 7 0 0 1 14 0v3M8 20h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><h3>财务主管验收</h3><span class="recon-review-status">待确认</span><p>差异、原单与复核记录<br>一起交付，最终由人确认。</p></div>
-      </div>
-      <p class="recon-phase-note" data-recon-note>先把三单对账口径写清楚，再由企业确认说明书。</p>
     </div>
-    <div class="recon-footer"><p>从需求说明书到差异复核，每一步都有明确的交付物。</p><button class="btn primary" type="button" data-recon-start>梳理我的采购对账需求</button></div>
-    <span class="recon-live" role="status" aria-live="polite"></span>
+    <div class="recon-footer"><button class="btn primary" type="button" data-recon-start>开始需求诊断</button></div>
   </div>
 </section>
 
@@ -149,19 +143,19 @@
       <div class="journey-copy">
         <p class="journey-eyebrow">从需求到交付 · PolaWan</p>
         <h2 id="delivery-title">交付有路径，<br><em>每一步都看得见。</em></h2>
-        <p class="journey-lead">先约定范围和标准，再分阶段交付、验收与结算。<br>项目的进展、成果与资金去向，都有据可查。</p>
-        <div class="journey-steps" role="tablist" aria-label="交付与验收路径" aria-orientation="vertical"><button type="button" role="tab" id="journey-step-0" data-journey-step="0" aria-selected="true" aria-controls="delivery-card" tabindex="0"><span class="journey-number">01</span><span class="journey-step-copy"><strong>需求诊断</strong><small>目标、数据与边界，先一起问清楚。</small></span><i aria-hidden="true"></i></button>
-<button type="button" role="tab" id="journey-step-1" data-journey-step="1" aria-selected="false" aria-controls="delivery-card" tabindex="-1"><span class="journey-number">02</span><span class="journey-step-copy"><strong>方案与里程碑</strong><small>拆出交付物，约定标准与付款安排。</small></span><i aria-hidden="true"></i></button>
-<button type="button" role="tab" id="journey-step-2" data-journey-step="2" aria-selected="false" aria-controls="delivery-card" tabindex="-1"><span class="journey-number">03</span><span class="journey-step-copy"><strong>协同交付</strong><small>明确负责人，进展与资料持续留痕。</small></span><i aria-hidden="true"></i></button>
+        <p class="journey-lead">企业先完成需求诊断，PolaWan 再介入。<br>从发布需求到节点结算，每一阶段都有交付记录。</p>
+        <div class="journey-steps" role="tablist" aria-label="交付与验收路径" aria-orientation="vertical"><button type="button" role="tab" id="journey-step-0" data-journey-step="0" aria-selected="true" aria-controls="delivery-card" tabindex="0"><span class="journey-number">01</span><span class="journey-step-copy"><strong>需求诊断</strong><small>企业完成诊断，确认需求文档并发布。</small></span><i aria-hidden="true"></i></button>
+<button type="button" role="tab" id="journey-step-1" data-journey-step="1" aria-selected="false" aria-controls="delivery-card" tabindex="-1"><span class="journey-number">02</span><span class="journey-step-copy"><strong>方案与里程碑</strong><small>按已确认的需求拆解任务、推荐资源。</small></span><i aria-hidden="true"></i></button>
+<button type="button" role="tab" id="journey-step-2" data-journey-step="2" aria-selected="false" aria-controls="delivery-card" tabindex="-1"><span class="journey-number">03</span><span class="journey-step-copy"><strong>协同交付</strong><small>团队按计划提交成果，协作过程留痕。</small></span><i aria-hidden="true"></i></button>
 <button type="button" role="tab" id="journey-step-3" data-journey-step="3" aria-selected="false" aria-controls="delivery-card" tabindex="-1"><span class="journey-number">04</span><span class="journey-step-copy"><strong>阶段验收</strong><small>对照约定标准，由你逐项确认成果。</small></span><i aria-hidden="true"></i></button>
-<button type="button" role="tab" id="journey-step-4" data-journey-step="4" aria-selected="false" aria-controls="delivery-card" tabindex="-1"><span class="journey-number">05</span><span class="journey-step-copy"><strong>结算归档</strong><small>按节点结算，沉淀完整项目记录。</small></span><i aria-hidden="true"></i></button></div>
+<button type="button" role="tab" id="journey-step-4" data-journey-step="4" aria-selected="false" aria-controls="delivery-card" tabindex="-1"><span class="journey-number">05</span><span class="journey-step-copy"><strong>结算归档</strong><small>已验收的节点按约定结算、归档。</small></span><i aria-hidden="true"></i></button></div>
       </div>
       <div class="journey-stage">
         <div class="journey-fluid-fallback" aria-hidden="true"></div>
         <canvas class="journey-fluid" aria-hidden="true"></canvas>
         <div class="journey-card" id="delivery-card" role="tabpanel" aria-labelledby="journey-step-0">
-          <div class="journey-card-head"><img src="assets/logo-white.svg" alt="PolaWan" width="106" height="24"><span>采购对账项目</span></div>
-          <div class="journey-card-content" data-journey-content><p class="journey-card-kicker">需求说明书</p><h3>先确认，这次要解决什么。</h3><p class="journey-card-intro">把业务问题写清楚，作为后续交付与验收的依据。</p><dl class="journey-document"><div><dt>业务目标</dt><dd>统一库存与订单口径，定位差异。</dd></div><div><dt>输入资料</dt><dd>脱敏账单、业务规则与数据样本。</dd></div><div><dt>处理边界</dt><dd>AI 辅助核对，异常交由人工复核。</dd></div></dl><div class="journey-result"><span>本阶段交付物</span><strong>需求说明书与验收标准</strong></div></div>
+          <div class="journey-card-head"><img src="assets/logo-white.svg" alt="PolaWan" width="106" height="24"><span>项目交付记录</span></div>
+          <div class="journey-card-content" data-journey-content><p class="journey-card-kicker">需求文档</p><h3>把诊断结果整理成可发布的需求。</h3><p class="journey-card-intro">企业完成需求诊断后，PolaWan 介入，用 AI 匹配服务方向并生成需求文档。</p><dl class="journey-document"><div><dt>任务目标</dt><dd>企业要解决什么问题，希望收到什么成果。</dd></div><div><dt>工作范围</dt><dd>有哪些已有资料、时间要求和实施边界。</dd></div><div><dt>发布确认</dt><dd>企业核对需求文档，确认后发布到需求大厅。</dd></div></dl><div class="journey-result"><span>本阶段交付物</span><strong>经企业确认的需求文档</strong></div></div>
           <div class="journey-card-foot"><span data-journey-counter>01 / 05 · 需求诊断</span><button type="button" data-journey-next>查看下一步 <span aria-hidden="true">＋</span></button></div>
         </div>
       </div>
@@ -375,5 +369,5 @@
 </main>
 <footer class="closing" id="about"><div class="wrap"><div class="contact-band"><div><h2>让 AI 解决具体的业务问题。</h2><p>企业需求、交付合作与区域共建，欢迎联系平台团队。</p></div><div class="inline-actions"><a class="btn primary" href="#experience">整理企业需求</a><a class="btn soft-action" href="https://dev.polawan.com/trust" target="_blank" rel="noopener">已有团队，了解协作服务</a><button class="contact-open text-link" type="button">联系平台团队</button></div></div><div class="full-footer"><div class="footer-brand"><img src="assets/logo-white.svg" alt="PolaWan" width="150" height="34"><p>连接企业需求、AI 资源与专业团队，协同完成诊断、交付与验收。</p><span>需求、交付与验收记录可追溯。</span></div><nav aria-label="关于我们"><h3>关于我们</h3><a href="https://dev.polawan.com/trust" target="_blank" rel="noopener">平台保障</a><a href="https://dev.polawan.com/community" target="_blank" rel="noopener">社区交流</a><a href="https://dev.polawan.com/training" target="_blank" rel="noopener">培训认证</a></nav><nav aria-label="产品服务"><h3>产品服务</h3><a href="https://dev.polawan.com/demand" target="_blank" rel="noopener">需求广场</a><a href="https://dev.polawan.com/market" target="_blank" rel="noopener">资源广场</a><a href="https://dev.polawan.com/parks" target="_blank" rel="noopener">OPC 园区</a><a href="https://dev.polawan.com/agent" target="_blank" rel="noopener">需求经纪人</a><a href="https://dev.polawan.com/workbench" target="_blank" rel="noopener">工作台</a></nav><nav aria-label="解决方案"><h3>解决方案</h3><a href="https://dev.polawan.com/agent" target="_blank" rel="noopener">需求诊断与交付</a><a href="https://dev.polawan.com/market" target="_blank" rel="noopener">标准品直采</a><a href="https://dev.polawan.com/academy" target="_blank" rel="noopener">执业者入驻</a></nav><nav aria-label="帮助支持"><h3>帮助支持</h3><a href="https://dev.polawan.com/trust" target="_blank" rel="noopener">保障与费用</a><a href="https://dev.polawan.com/community" target="_blank" rel="noopener">社区交流</a><a href="#top">回到首页</a></nav></div><div class="footer-row"><span>© 2026 PolaWan · 万联易达</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026015288号-11</a></div></div></footer>
 <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title"><button class="dialog-close" aria-label="关闭联系窗口" type="button">×</button><span class="v3-eyebrow">与平台一起，让 AI 落地</span><h2 id="contact-title">联系平台团队</h2><p>请留下联系方式与具体事项。</p><form method="post" id="contact-form"><label for="contact-phone">手机号</label><input id="contact-phone" name="phone" type="tel" required autocomplete="tel" placeholder="请输入手机号"><div class="contact-form-grid"><div><label for="contact-name">联系人</label><input id="contact-name" name="name" required autocomplete="name" placeholder="如何称呼你"></div><div><label for="contact-company">企业／团队名称</label><input id="contact-company" name="company" required autocomplete="organization" placeholder="请输入名称"></div></div><label for="contact-matter">需求或合作事项</label><textarea id="contact-matter" name="matter" rows="3" required placeholder="请简单描述你的具体事项"></textarea><label for="contact-budget">预计预算（选填）</label><select id="contact-budget" name="budget"><option value="">请选择预算范围</option><option>10万以下</option><option>10–50万</option><option>50–100万</option><option>100万以上</option><option>暂不确定</option><option>自定义</option></select><input id="contact-custom-budget" name="customBudget" hidden placeholder="请输入预算范围" aria-label="自定义预算"><p class="contact-demo-note">先核对联系信息，确认后前往平台发送。</p><div class="contact-form-actions"><button type="button" class="contact-cancel btn soft-action">取消</button><button type="submit" class="btn primary" disabled>预览联系信息</button></div></form><div id="contact-preview" hidden><h3>联系信息已整理，待你发送。</h3><p id="contact-preview-text"></p><p>前往平台首页，点击“联系平台团队”完成提交。</p><a class="btn primary" href="https://dev.polawan.com/" target="_blank" rel="noopener">前往平台联系</a><button type="button" class="contact-edit text-link">返回修改</button></div></dialog>
-<script src="a.js?v=company-sequence-1" type="module"></script><script src="assets/motion/motion.js?v=a20-flow-title-20261202" type="module"></script>
+<script src="a.js?v=project-workflow-1" type="module"></script><script src="assets/motion/motion.js?v=a20-flow-title-20261202" type="module"></script>
 </body></html>

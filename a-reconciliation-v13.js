@@ -1,127 +1,220 @@
-/** A readable, guided procurement reconciliation flow. No service calls. */
-export function initReconciliationFlow({root,reduce,getPaused=()=>false,onStart=()=>{}}){
-  if(!root)return {destroy(){}};
-  const stages=[...root.querySelectorAll('[data-recon-stage]')],tasks=[...root.querySelectorAll('[data-recon-task]')];
-  const canvas=root.querySelector('.recon-canvas'),flow=root.querySelector('.recon-flow');
-  const source=root.querySelector('[data-recon-node="source"]'),platform=root.querySelector('[data-recon-node="platform"]');
-  const output=root.querySelector('[data-recon-node="output"]'),human=root.querySelector('.recon-human');
-  const wires=[...root.querySelectorAll('[data-recon-wire]')],svg=root.querySelector('.recon-connections');
-  const checkpoint=root.querySelector('[data-recon-checkpoint]'),note=root.querySelector('[data-recon-note]'),live=root.querySelector('.recon-live');
-  const durations=[3500,5200,4600,4500];
-  const files=[...root.querySelectorAll('.recon-files>span')],sampleDocs=[...root.querySelectorAll('.recon-sample-docs>div')];
-  const notes=[
-    '先把三单对账口径写清楚，再由企业确认说明书。',
-    '说明书确认后，生成六项工作建议；每项对应明确的交付物。',
-    '任务与分工由你确认，再匹配团队和档期。',
-    'AI 标记记录差异，仓库复核原因，财务主管按约定标准验收。'
-  ];
-  const checkpoints=['先由企业确认需求说明书','按已确认说明书拆解任务','确认任务后，再匹配团队','交付差异、原单与复核记录'];
-  let stage=0,elapsed=0,last=0,frame=0,resizeFrame=0,visible=false,hovering=false,destroyed=false;
-  let reducedMotion=Boolean(reduce?.matches),stopped=reducedMotion,hotTask=-1;
-  const basePaths=wires.map(w=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','recon-wire-base');svg.insertBefore(p,w);w.setAttribute('pathLength','1');return p});
-  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-  const focused=()=>canvas.contains(document.activeElement)||root.querySelector('.recon-stages').contains(document.activeElement);
-  const running=()=>visible&&!stopped&&!hovering&&!focused()&&!getPaused()&&!document.hidden&&!reduce?.matches;
-  function drawConnections(){
-    resizeFrame=0;if(destroyed)return;
-    const origin=flow.getBoundingClientRect();
-    const box=node=>{const r=node.getBoundingClientRect();return{x:r.left-origin.left,y:r.top-origin.top,w:r.width,h:r.height}};
-    const a=box(source),b=box(platform),out=box(output),end=box(human);
-    const mid=(x,y,toX,toY)=>`M${x},${y} C${x+(toX-x)*.48},${y} ${toX-(toX-x)*.48},${toY} ${toX},${toY}`;
-    const paths=[mid(a.x+a.w,a.y+a.h*.5,b.x,b.y+b.h*.5)];
-    tasks.forEach(task=>{const c=box(task);paths.push(mid(b.x+b.w,b.y+b.h*.5,c.x,c.y+c.h*.5))});
-    const tail=box(tasks[tasks.length-1]);
-    paths.push(`M${tail.x+tail.w*.73},${tail.y+tail.h} C${tail.x+tail.w*.73},${out.y-12} ${end.x+end.w*.5},${out.y-12} ${end.x+end.w*.5},${out.y}`);
-    wires.forEach((w,i)=>{w.setAttribute('d',paths[i]);basePaths[i].setAttribute('d',paths[i])});
+// The introductory stage follows the document from diagnosis to enterprise publication.
+const workflowScenes = [
+  {
+    enterprise: ['提出任务，完成需求诊断', '说明要解决的问题、已有条件和预期成果。', '企业任务'],
+    platform: ['诊断完成后介入', '根据企业的诊断结果，用 AI 匹配服务方向并生成需求文档。', '需求文档'],
+    record: ['从需求文档开始', '企业确认的目标、范围和验收条件，是后续拆解任务的依据。']
+  },
+  {
+    enterprise: ['完成需求诊断', '企业已说明任务目标、约束条件和预期成果。', '诊断结果'],
+    platform: ['AI 匹配需求，生成文档', 'PolaWan 此时介入，匹配适合的服务方向，把诊断结果整理成需求文档。', '交企业确认'],
+    record: ['待确认的需求文档', '企业可以补充资料、修订范围，核对期望交付的成果。']
+  },
+  {
+    enterprise: ['确认并发布需求', '企业核对需求文档，确认后发布到需求大厅。', '需求大厅 · 已发布'],
+    platform: ['把需求文档交回企业', '企业决定发布内容。PolaWan 按企业确认的版本安排后续匹配。', '已确认的需求文档'],
+    record: ['保留发布版本', '后续任务、方案与验收标准均对应这份已发布的需求。']
+  },
+  {
+    enterprise: ['已发布项目需求', '企业可比较推荐的资源，与交付团队一起确认项目方案。', '需求大厅 · 已发布'],
+    platform: ['拆解任务，推荐资源', '按已确认的需求拆解工作，推荐交付团队、工具与数字员工，给出方案与里程碑。', '任务分工与交付计划'],
+    record: ['约定方案与里程碑', '企业与团队逐项约定负责人、交付物、完成时间、验收标准和结算条件。']
+  },
+  {
+    enterprise: ['协同推进项目', '企业提供必要资料，在约定的节点确认进展与变更。', '里程碑计划'],
+    platform: ['按里程碑协同交付', '团队按分工推进任务，使用约定的工具与数字员工，提交本节点成果。', '任务进展与成果版本'],
+    record: ['协作过程留痕', '每次提交保留责任人、时间、版本与变更记录，可沿里程碑回查。']
+  },
+  {
+    enterprise: ['逐项验收成果', '企业对照约定标准核验交付物，记录通过项与待补充项。', '企业验收意见'],
+    platform: ['汇集本节点交付物', '把团队提交的文件、版本和协作记录关联到对应里程碑，供企业复核。', '节点验收清单'],
+    record: ['记录验收结论', '通过的成果进入节点结算，待补充的内容交回负责人修订后再验收。']
+  },
+  {
+    enterprise: ['确认节点交付', '企业依据本节点已通过的验收记录，与交付团队核对结算条件。', '已验收的交付物'],
+    platform: ['按节点交付结算', '把约定的结算安排与已通过的里程碑对应起来。', '里程碑结算记录'],
+    record: ['归档本节点成果', '交付物、验收意见与结算记录一同归档，后续节点继续按同一流程推进。']
   }
-  function queueResize(){if(!resizeFrame)resizeFrame=requestAnimationFrame(drawConnections)}
-  function status(){
-    const reduced=Boolean(reduce?.matches),globallyPaused=Boolean(getPaused());
-    root.dataset.reconPlayback=running()?'playing':reduced||globallyPaused||stopped?'paused':'reading';
+];
+
+export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
+  if (!root) return;
+  const tabs = Array.from(root.querySelectorAll('button[data-recon-stage]'));
+  const panel = root.querySelector('.recon-canvas');
+  const flow = root.querySelector('.recon-flow');
+  const svg = flow.querySelector('svg.recon-connections');
+  const source = flow.querySelector('.recon-source');
+  const platform = flow.querySelector('.recon-platform');
+  const output = flow.querySelector('.recon-output');
+  const tasks = Array.from(flow.querySelectorAll('[data-recon-task]'));
+  const narrow = matchMedia('(max-width: 767px)');
+  const durations = [8500, 6200, 5800, 5400, 5400];
+  let stage = 0;
+  let elapsed = 0;
+  let last = 0;
+  let frame = 0;
+  let geometryFrame = 0;
+  let visible = false;
+  let sceneIndex = -1;
+
+  function makeSvg(tag, className) {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    element.setAttribute('class', className);
+    svg.append(element);
+    return element;
   }
-  function syncPreference(){
-    const next=Boolean(reduce?.matches);
-    if(next!==reducedMotion){reducedMotion=next;stopped=next;updateMotion()}
-  }
-  function updateMotion(){
-    const progress=elapsed/durations[stage];
-    stages.forEach((button,i)=>button.style.setProperty('--recon-progress',String(i===stage?progress:0)));
-    const still=Boolean(reduce?.matches);
-    const segment=(delay,duration)=>still?1:clamp((elapsed-delay)/duration,0,1);
-    wires.forEach((wire,i)=>{
-      let amount=0;
-      if(i===0)amount=stage>0?1:segment(180,700);
-      else if(i<7)amount=stage>1?1:stage===1?segment(200+(i-1)*560,680):0;
-      else amount=stage===3?segment(150,850):0;
-      wire.style.setProperty('--wire-progress',String(amount));
+
+  // Two document exchanges, three resource recommendations, three delivery branches.
+  const wires = Array.from({length: 2 + tasks.length * 2}, (_, i) => {
+    const base = makeSvg('path', 'recon-wire-base');
+    const path = makeSvg('path', 'recon-wire');
+    path.dataset.reconWire = i;
+    path.setAttribute('pathLength', '1');
+    const dot = makeSvg('circle', 'recon-signal');
+    dot.setAttribute('r', '3');
+    return {base, path, dot, length: 0, progress: -1};
+  });
+
+  function drawConnections() {
+    geometryFrame = 0;
+    const origin = flow.getBoundingClientRect();
+    if (!origin.width) return;
+    const bounds = node => {
+      const rect = node.getBoundingClientRect();
+      return {
+        x: rect.left - origin.left, y: rect.top - origin.top,
+        right: rect.right - origin.left, bottom: rect.bottom - origin.top,
+        cx: rect.left + rect.width / 2 - origin.left, cy: rect.top + rect.height / 2 - origin.top
+      };
+    };
+    const enterprise = bounds(source), hub = bounds(platform), result = bounds(output);
+    const resources = tasks.map(bounds);
+    function curve(x, y, endX, endY) {
+      const middle = (x + endX) / 2;
+      return `M ${x} ${y} C ${middle} ${y}, ${middle} ${endY}, ${endX} ${endY}`;
+    }
+    const paths = narrow.matches
+      ? [`M ${enterprise.cx-9} ${enterprise.bottom} L ${hub.cx-9} ${hub.y}`,
+         `M ${hub.cx+9} ${hub.y} L ${enterprise.cx+9} ${enterprise.bottom}`]
+      : [curve(enterprise.right, enterprise.cy-10, hub.x, hub.cy-10),
+         curve(hub.x, hub.cy+10, enterprise.right, enterprise.cy+10)];
+    for (const card of resources) {
+      if (narrow.matches) {
+        const rail = card.x - 13;
+        paths.push(`M ${hub.x} ${hub.cy} H ${rail+6} Q ${rail} ${hub.cy} ${rail} ${hub.cy+6} V ${card.cy-6} Q ${rail} ${card.cy} ${rail+6} ${card.cy} H ${card.x}`);
+      } else {
+        paths.push(curve(hub.right, hub.cy, card.x, card.cy));
+      }
+    }
+    for (const card of resources) {
+      const rail = card.right + (narrow.matches ? 13 : 19);
+      const joinY = result.y - 12;
+      paths.push(`M ${card.right} ${card.cy} H ${rail-6} Q ${rail} ${card.cy} ${rail} ${card.cy+6} V ${joinY-6} Q ${rail} ${joinY} ${rail-6} ${joinY} H ${result.cx+6} Q ${result.cx} ${joinY} ${result.cx} ${joinY+6} V ${result.y}`);
+    }
+    wires.forEach((wire, i) => {
+      wire.base.setAttribute('d', paths[i]);
+      wire.path.setAttribute('d', paths[i]);
+      wire.length = wire.path.getTotalLength();
+      wire.progress = -1;
     });
-    const nextHot=stage===1?clamp(Math.floor(Math.max(0,elapsed-350)/660),0,5):stage===2?clamp(Math.floor(elapsed/720),0,5):-1;
-    if(nextHot!==hotTask){hotTask=nextHot;tasks.forEach((task,i)=>task.classList.toggle('is-current',i===hotTask))}
-    tasks.forEach((task,i)=>{
-      task.classList.toggle('is-assigned',stage>=2);
-      const start=460+i*560,local=(elapsed-start)/540;
-      const moving=stage===1&&!still&&local>=0&&local<1;
-      const x=moving?-12*Math.pow(1-local,3):0;
-      task.style.transform=x?`translateX(${x.toFixed(2)}px)`:'none';
-      task.classList.toggle('is-unfolding',moving);
+    paint();
+  }
+  function queueGeometry() {
+    if (!geometryFrame) geometryFrame = requestAnimationFrame(drawConnections);
+  }
+
+  function renderScene(index) {
+    if (sceneIndex === index) return;
+    sceneIndex = index;
+    const {enterprise, platform: platformCopy, record} = workflowScenes[index];
+    const set = (node, fields, text) => {
+      fields.forEach((field, i) => { node.querySelector(field).textContent = text[i]; });
+    };
+    set(source, ['h3','p','.recon-document-label'], enterprise);
+    set(platform, ['h3','p','.recon-document-label'], platformCopy);
+    set(output, ['h3','p'], record);
+    source.classList.toggle('is-current', [0, 2, 5].includes(index));
+    platform.classList.toggle('is-current', [1, 3, 4].includes(index));
+    output.classList.toggle('is-current', index >= 4);
+    queueGeometry();
+  }
+
+  function paint() {
+    const still = reduce.matches || getPaused();
+    const time = still ? durations[stage] : elapsed;
+    const progress = (start, span) => Math.min(1, Math.max(0, (time - start) / span));
+    const index = stage ? stage + 2 : time < 1700 ? 0 : time < 4800 ? 1 : 2;
+    renderScene(index);
+    tabs[stage].style.setProperty('--recon-progress', String(time / durations[stage]));
+    function draw(i, amount) {
+      const wire = wires[i];
+      if (wire.progress === amount) return;
+      wire.progress = amount;
+      wire.path.style.setProperty('--wire-progress', String(amount));
+      const moving = !still && wire.length && amount > 0 && amount < 1;
+      wire.dot.style.opacity = moving ? '1' : '0';
+      if (moving) {
+        const point = wire.path.getPointAtLength(amount * wire.length);
+        wire.dot.setAttribute('cx', point.x);
+        wire.dot.setAttribute('cy', point.y);
+      }
+    }
+    draw(0, stage === 0 ? progress(850, 850) : 1);
+    draw(1, stage === 0 ? progress(3950, 850) : 1);
+    tasks.forEach((task, i) => {
+      const dispatch = stage < 1 ? 0 : stage === 1 ? progress(480 + i * 850, 860) : 1;
+      const delivery = stage < 2 ? 0 : stage === 2 ? progress(650 + i * 900, 900) : 1;
+      draw(2 + i, dispatch);
+      draw(2 + tasks.length + i, delivery);
+      task.classList.toggle('is-current', (stage === 1 && dispatch > 0) || (stage === 2 && delivery > 0));
     });
-    files.forEach((file,i)=>{
-      const local=(elapsed-180-i*160)/620;
-      const x=stage===0&&!still&&local>=0&&local<1?-7*Math.pow(1-local,3):0;
-      file.style.transform=x?`translateX(${x.toFixed(2)}px)`:'none';
+  }
+
+  function select(index) {
+    stage = (index + tabs.length) % tabs.length;
+    elapsed = 0;
+    last = 0;
+    root.dataset.reconStage = stage;
+    tabs.forEach((tab, i) => {
+      tab.tabIndex = stage === i ? 0 : -1;
+      tab.setAttribute('aria-selected', String(stage === i));
+      tab.style.setProperty('--recon-progress', '0');
     });
-    sampleDocs.forEach((doc,i)=>{
-      const local=(elapsed-220-i*180)/600;
-      const y=stage===3&&!still&&local>=0&&local<1?5*Math.pow(1-local,3):0;
-      doc.style.transform=y?`translateY(${y.toFixed(2)}px)`:'none';
-    });
+    panel.setAttribute('aria-labelledby', tabs[stage].id);
+    paint();
   }
-  function select(index,{manual=false}={}){
-    stage=(index+4)%4;elapsed=0;hotTask=-2;root.dataset.reconStage=String(stage);
-    stages.forEach((button,i)=>{button.setAttribute('aria-selected',String(i===stage));button.tabIndex=i===stage?0:-1});
-    canvas.setAttribute('aria-labelledby',`recon-stage-${stage}`);
-    source.classList.toggle('is-current',stage===0);platform.classList.toggle('is-current',stage===0||stage===1);
-    checkpoint.textContent=checkpoints[stage];note.textContent=notes[stage];
-    if(manual){live.textContent=`${stages[stage].textContent.trim()}。${notes[stage]}`}
-    updateMotion();status();sync();
+  function tick(now) {
+    elapsed += last ? now - last : 0;
+    last = now;
+    if (elapsed >= durations[stage]) select(stage + 1);
+    else paint();
+    frame = requestAnimationFrame(tick);
   }
-  function tick(now){
-    frame=0;if(destroyed)return;
-    syncPreference();
-    if(!running()){last=0;status();return}
-    const dt=last?Math.min(now-last,100):0;last=now;elapsed+=dt;
-    if(elapsed>=durations[stage])select(stage+1);else updateMotion();
-    if(running()&&!frame)frame=requestAnimationFrame(tick);
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    paint();
+    if (visible && !document.hidden && !reduce.matches && !getPaused()) frame = requestAnimationFrame(tick);
   }
-  function sync(){
-    if(destroyed)return;
-    syncPreference();
-    if(running()){if(!frame){last=0;frame=requestAnimationFrame(tick)}}
-    else {if(frame)cancelAnimationFrame(frame);frame=0;last=0}
-    status();
-  }
-  stages.forEach((button,i)=>{
-    button.addEventListener('click',()=>select(i,{manual:true}));
-    button.addEventListener('keydown',event=>{
-      const keys={ArrowRight:stage+1,ArrowDown:stage+1,ArrowLeft:stage-1,ArrowUp:stage-1,Home:0,End:3};
-      if(event.key in keys){event.preventDefault();select(keys[event.key],{manual:true});stages[stage].focus({preventScroll:true})}
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const steps = {ArrowRight: i+1, ArrowDown: i+1, ArrowLeft: i-1, ArrowUp: i-1, Home: 0, End: tabs.length-1};
+      if (!(event.key in steps)) return;
+      event.preventDefault();
+      select(steps[event.key]);
+      tabs[stage].focus({preventScroll:true});
     });
   });
-  root.querySelector('[data-recon-start]').addEventListener('click',()=>{onStart('财务和仓库每月底核对采购单、入库单与供应商账单，希望先上传 ERP 导出的 Excel，统一公司、期间、供应商和单据匹配口径，自动整理差异清单与历史记录。仓库复核差异原因，财务主管确认验收，本期不改 ERP 接口。')});
-  const enter=event=>{if(event.pointerType==='mouse'){hovering=true;sync()}};
-  const leave=()=>{hovering=false;sync()};
-  const focusChange=()=>queueMicrotask(sync);
-  canvas.addEventListener('pointerenter',enter);canvas.addEventListener('pointerleave',leave);
-  root.addEventListener('focusin',sync);root.addEventListener('focusout',focusChange);
-  const onReduce=()=>{syncPreference();sync()};
-  document.addEventListener('visibilitychange',sync);reduce?.addEventListener('change',onReduce);
-  const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.18});io.observe(root);
-  const resize=new ResizeObserver(queueResize);resize.observe(canvas);
-  const globalState=new MutationObserver(sync);globalState.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  select(0);drawConnections();
-  return {
-    select:index=>select(index,{manual:true}),
-    syncMotion:sync,
-    destroy(){destroyed=true;if(frame)cancelAnimationFrame(frame);if(resizeFrame)cancelAnimationFrame(resizeFrame);io.disconnect();resize.disconnect();globalState.disconnect();canvas.removeEventListener('pointerenter',enter);canvas.removeEventListener('pointerleave',leave);root.removeEventListener('focusin',sync);root.removeEventListener('focusout',focusChange);document.removeEventListener('visibilitychange',sync);reduce?.removeEventListener('change',onReduce)}
-  };
+  root.querySelector('[data-recon-start]').addEventListener('click', onStart);
+  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
+  observer.observe(panel);
+  const resize = new ResizeObserver(queueGeometry);
+  for (const node of [flow, source, platform, ...tasks, output]) resize.observe(node);
+  document.addEventListener('visibilitychange', sync);
+  reduce.addEventListener('change', sync);
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+  select(0);
+  queueGeometry();
 }
