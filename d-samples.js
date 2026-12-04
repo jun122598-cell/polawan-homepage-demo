@@ -4,22 +4,16 @@ import {initExperienceTitle} from './a-experience-title-v20.js';
 
 const root = document.querySelector('#diagnosis .experience-v18');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const pause = root.querySelector('[data-example-pause]');
 const options = {root, reduce};
 const composer = initDemandComposer(options);
-const sceneMotion = {...options, getPaused: () => pause.getAttribute('aria-pressed') === 'true'};
-const heading = initExperienceTitle(sceneMotion);
-let flow;
+
+initExperienceTitle(options);
 
 const nearby = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   nearby.disconnect();
-  flow = initExperienceFlow(sceneMotion);
+  initExperienceFlow(options);
 }, {rootMargin: '180px'});
 nearby.observe(root);
 
-pause.addEventListener('click', () => {
-  flow?.sync();
-  heading.sync();
-});
 window.addEventListener('pageshow', composer.sync);

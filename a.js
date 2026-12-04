@@ -46,8 +46,8 @@ $('#diagnosis-form').addEventListener('submit',e=>{e.preventDefault();const valu
 });
 // Enable submission only after the local preventDefault handler is attached.
 document.querySelector('#diagnosis-form [type="submit"]').disabled = false;
-function setMotion(paused,manual=false){if(manual)motionManuallyPaused=paused;else if(!paused)motionManuallyPaused=false;motionPaused=paused;document.documentElement.classList.toggle('motion-paused',paused);$('.motion-toggle').setAttribute('aria-pressed',String(paused));$('.motion-toggle').setAttribute('aria-label',paused?'播放动态效果':'暂停动态效果');$('.motion-toggle span:first-child').textContent=paused?'▷':'Ⅱ';$('.motion-label').textContent=paused?'播放动效':'暂停动效';if(paused)orbVideo.pause();else if(heroVisible)playSafe(orbVideo);sceneCarousel.syncMotion();deliveryJourney?.sync();demandComposer?.sync();experienceFlow?.sync();experienceTitle?.sync()}
-$('.motion-toggle').addEventListener('click',()=>setMotion(!motionPaused,true));reduce.addEventListener('change',e=>setMotion(e.matches));
+function setMotion(paused,manual=false){if(manual)motionManuallyPaused=paused;else if(!paused)motionManuallyPaused=false;motionPaused=paused;document.documentElement.classList.toggle('motion-paused',paused);if(paused)orbVideo.pause();else if(heroVisible)playSafe(orbVideo);sceneCarousel.syncMotion();deliveryJourney?.sync();demandComposer?.sync();experienceFlow?.sync();experienceTitle?.sync()}
+reduce.addEventListener('change',e=>setMotion(e.matches));
 let heroVisible=true;
 const vis=new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;if(!heroVisible)orbVideo.pause();else if(!motionPaused)playSafe(orbVideo)},{threshold:.05});vis.observe($('#top'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)orbVideo.pause();else if(!motionPaused&&heroVisible)playSafe(orbVideo)});setMotion(motionPaused);

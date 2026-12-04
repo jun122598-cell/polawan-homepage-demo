@@ -3,20 +3,14 @@
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const toggle = document.querySelector('#motion-toggle');
   const canvas = document.querySelector('#flow-field');
   const hero = document.querySelector('.hero');
   let paused = reduced.matches, visible = true, tick = 0, last = 0, frame = 0;
   function setPaused(value) {
     paused = value || reduced.matches;
     root.dataset.motion = paused ? 'paused' : 'live';
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.innerHTML = `<svg class="icon"><use href="#b-${paused ? 'play' : 'pause'}"/></svg><span>${paused ? '开启动效' : '暂停动效'}</span>`;
-    toggle.disabled = reduced.matches;
-    if (reduced.matches) toggle.querySelector('span').textContent = '已减少动态效果';
     document.dispatchEvent(new CustomEvent('polawan-motion', {detail:{paused}}));
   }
-  toggle.addEventListener('click', () => setPaused(!paused));
   reduced.addEventListener('change', () => { setPaused(reduced.matches); renderStill(); });
   root.dataset.pageVisible = String(!document.hidden);
   document.addEventListener('visibilitychange', () => { root.dataset.pageVisible=String(!document.hidden); last=0; });

@@ -21,7 +21,6 @@ export function initDemandComposer({root, reduce, getPaused = () => false, onRes
   const category = find('[data-example-category]');
   const use = find('[data-example-use]');
   const next = find('[data-example-next]');
-  const pause = find('[data-example-pause]');
   const toggle = find('[data-example-toggle]');
   const menu = find('#composer-examples');
   const count = find('[data-composer-count]');
@@ -33,7 +32,6 @@ export function initDemandComposer({root, reduce, getPaused = () => false, onRes
   let index = 0;
   let length = isReduced() ? examples[0][1].length : 6;
   let phase = isReduced() ? 'holding' : 'typing';
-  let locallyPaused = false;
   let remaining = 80;
   let deadline = 0;
   let timer = null;
@@ -78,7 +76,7 @@ export function initDemandComposer({root, reduce, getPaused = () => false, onRes
 
   function canRun() {
     return !overlay.hidden && visible && !document.hidden && !isReduced()
-      && !locallyPaused && !getPaused() && (!menu || menu.hidden);
+      && !getPaused() && (!menu || menu.hidden);
   }
 
   function schedule() {
@@ -129,13 +127,6 @@ export function initDemandComposer({root, reduce, getPaused = () => false, onRes
     if (send) send.disabled = !input.value.trim() || busy;
     if (use) use.disabled = busy;
     for (const button of root.querySelectorAll('[data-example-choice]')) button.disabled = busy;
-    if (pause) {
-      const globalPaused = getPaused();
-      pause.disabled = isReduced() || globalPaused;
-      pause.setAttribute('aria-pressed', String(locallyPaused || globalPaused || isReduced()));
-      pause.textContent = isReduced() ? '静态展示' : globalPaused ? '动效已暂停' : locallyPaused ? '继续展示' : '暂停展示';
-      pause.setAttribute('aria-label', isReduced() ? '已按系统设置减少动态效果' : globalPaused ? '全局动态效果已暂停' : locallyPaused ? '继续问题展示' : '暂停问题展示');
-    }
     resizeInput();
     const running = canRun();
     if (running) schedule();
@@ -155,7 +146,7 @@ export function initDemandComposer({root, reduce, getPaused = () => false, onRes
   function setExample(value) {
     stopTimer();
     index = ((value % examples.length) + examples.length) % examples.length;
-    length = isReduced() || locallyPaused || getPaused() ? Array.from(examples[index][1]).length : 6;
+    length = isReduced() || getPaused() ? Array.from(examples[index][1]).length : 6;
     phase = length === Array.from(examples[index][1]).length ? 'holding' : 'typing';
     remaining = phase === 'holding' ? 2200 : 80;
     renderExample();
@@ -189,11 +180,6 @@ export function initDemandComposer({root, reduce, getPaused = () => false, onRes
   form.addEventListener('reset', () => queueMicrotask(sync));
   use?.addEventListener('click', () => applyExample(index));
   next?.addEventListener('click', () => setExample(index + 1));
-  pause?.addEventListener('click', () => {
-    if (isReduced() || getPaused()) return;
-    locallyPaused = !locallyPaused;
-    sync();
-  });
   toggle?.addEventListener('click', () => setMenu(menu.hidden));
   for (const button of root.querySelectorAll('[data-example-choice]')) {
     button.addEventListener('click', () => {

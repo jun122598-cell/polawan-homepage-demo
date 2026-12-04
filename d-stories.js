@@ -44,35 +44,23 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const preview = cases.querySelector('.ds-city');
-  const previewToggle = cases.querySelector('.ds-film-toggle');
   let previewVisible = false;
   let previewEnabled = !reduced.matches;
   let playRequest = 0;
 
-  function labelToggle(button, running, subject) {
-    const label = (running ? '暂停' : '播放') + subject;
-    button.dataset.playing = String(running);
-    button.setAttribute('aria-label', label);
-    button.title = label;
-  }
   function syncPreview() {
     const request = ++playRequest;
     const play = previewEnabled && previewVisible && !document.hidden && !dialog.open;
     if (!play) {
       preview.pause();
-      labelToggle(previewToggle, false, '现场影像');
       return;
     }
     if (!preview.getAttribute('src')) preview.src = preview.dataset.previewSrc;
-    preview.play().then(() => {
-      if (playRequest === request) labelToggle(previewToggle, true, '现场影像');
-    }).catch(() => {
+    preview.play().catch(() => {
       if (playRequest !== request) return;
       previewEnabled = false;
-      labelToggle(previewToggle, false, '现场影像');
     });
   }
-  previewToggle.addEventListener('click', () => { previewEnabled = !previewEnabled; syncPreview(); });
   new IntersectionObserver(([entry]) => {
     previewVisible = entry.isIntersecting;
     syncPreview();
@@ -81,7 +69,6 @@
   const show = document.querySelector('.ds-partner-show');
   const companyButtons = [...show.querySelectorAll('[data-company]')];
   const companyPanels = [...show.querySelectorAll('[data-company-panel]')];
-  const companyToggle = show.querySelector('.ds-company-toggle');
   let companyIndex = 0;
   let companyVisible = false;
   let companyEnabled = !reduced.matches;
@@ -94,14 +81,12 @@
   function runCompanyShow() {
     clearInterval(companyTimer);
     const running = companyEnabled && companyVisible && !document.hidden;
-    labelToggle(companyToggle, running, '企业展示');
     if (running) companyTimer = setInterval(() => showCompany((companyIndex + 1) % companyPanels.length), 4300);
   }
   companyButtons.forEach((button, index) => button.addEventListener('click', () => {
     showCompany(index);
     runCompanyShow();
   }));
-  companyToggle.addEventListener('click', () => { companyEnabled = !companyEnabled; runCompanyShow(); });
   new IntersectionObserver(([entry]) => {
     companyVisible = entry.isIntersecting;
     runCompanyShow();

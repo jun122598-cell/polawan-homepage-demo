@@ -274,8 +274,6 @@ function startShow(group) {
   const list = group.querySelector('[role="tablist"]');
   const tabs = [...list.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
-  const play = group.querySelector('[data-dw-play]');
-  if (!play) return;
   const position = group.querySelector('[data-dw-position]');
   const meter = group.querySelector('.dw-meter i');
   const models = panels.map(panel=>panel.querySelector('canvas'));
@@ -316,15 +314,12 @@ function startShow(group) {
   }
   function sync() {
     cancelAnimationFrame(frame);frame=0;last=0;
-    play.textContent=running?'暂停展示':'播放展示';
-    play.setAttribute('aria-label',(running?'暂停':'播放')+(stages?'交付流程':'业务场景')+'自动展示');
-    play.dataset.playing=String(running);
     if(visible&&!document.hidden) {
       paint();
       if(running)frame=requestAnimationFrame(tick);
     }
   }
-  const userSelect=(index,focus)=>{running=false;select(index,focus);sync();};
+  const userSelect=(index,focus)=>{select(index,focus);sync();};
 
   if(stages){
     const setOrientation=()=>list.setAttribute('aria-orientation',mobile.matches?'horizontal':'vertical');
@@ -339,14 +334,10 @@ function startShow(group) {
       event.preventDefault();userSelect(positions[event.key],true);
     });
   });
-  group.addEventListener('focusin',e=>{
-    if(running&&e.target.closest('[role="tabpanel"]')){running=false;sync();}
-  });
-  play.addEventListener('click',()=>{running=!running;sync();});
   const observation=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.14;sync();},{threshold:[0,.14]});
   observation.observe(group);
   new ResizeObserver(()=>{if(visible)paint();}).observe(group);
-  reduced.addEventListener('change',e=>{if(e.matches){running=false;sync();}});
+  reduced.addEventListener('change',e=>{running=!e.matches;sync();});
   document.addEventListener('visibilitychange',sync);
   sync();
 }

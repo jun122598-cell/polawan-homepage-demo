@@ -54,7 +54,6 @@
   const description = hero.querySelector('[data-hero-desc]');
   const primary = hero.querySelector('[data-hero-primary]');
   const secondary = hero.querySelector('[data-hero-secondary]');
-  const playback = hero.querySelector('.hero-playback');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const compactRail = matchMedia('(max-width:680px)');
   const dwell = 5000;
@@ -80,10 +79,6 @@
       timer = undefined;
     }
     hero.dataset.paused = String(frozen);
-    playback.dataset.stopped = String(stopped);
-    const controlLabel = stopped ? '播放首页轮播' : '暂停首页轮播';
-    playback.setAttribute('aria-label', controlLabel);
-    playback.title = controlLabel;
     films.forEach((film, index) => {
       if (!film) return;
       if (index === active && !frozen) film.play().catch(() => {});
@@ -137,17 +132,13 @@
       tabs[keys[event.key]].focus();
     });
   });
-  playback.addEventListener('click', () => {
-    stopped = !stopped;
-    updatePlayback();
-  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     updatePlayback();
   }).observe(panel);
   document.addEventListener('visibilitychange', updatePlayback);
   reduced.addEventListener('change', event => {
-    if (event.matches) stopped = true;
+    stopped = event.matches;
     updatePlayback();
   });
   updatePlayback();

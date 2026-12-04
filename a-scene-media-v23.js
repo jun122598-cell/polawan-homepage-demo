@@ -1,7 +1,7 @@
 // Each scene is an illustrative crop of the tool in use. Keep the UI at reading size.
 const scenes = [
   {
-    file: 'reconciliation', description: '财务人员核对订单。示例账单与流水相差 80 元，差异进入复核。',
+    file: 'reconciliation', description: '财务人员核对订单。账单与流水相差 80 元，差异进入复核。',
     view: `<div class="sm23-ledger sm23-surface">
       <div class="sm23-bar"><b>账单核对</b><span>单号 0821</span></div>
       <div class="sm23-amounts"><span>账单<strong>2,680</strong></span><i aria-hidden="true"></i><span>流水<strong>2,600</strong></span></div>

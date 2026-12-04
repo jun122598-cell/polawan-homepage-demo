@@ -6,7 +6,6 @@ export function initReconciliationFlow({root,reduce,getPaused=()=>false,onStart=
   const source=root.querySelector('[data-recon-node="source"]'),platform=root.querySelector('[data-recon-node="platform"]');
   const output=root.querySelector('[data-recon-node="output"]'),human=root.querySelector('.recon-human');
   const wires=[...root.querySelectorAll('[data-recon-wire]')],svg=root.querySelector('.recon-connections');
-  const pause=root.querySelector('[data-recon-pause]'),replay=root.querySelector('[data-recon-replay]');
   const checkpoint=root.querySelector('[data-recon-checkpoint]'),note=root.querySelector('[data-recon-note]'),live=root.querySelector('.recon-live');
   const durations=[3500,5200,4600,4500];
   const files=[...root.querySelectorAll('.recon-files>span')],sampleDocs=[...root.querySelectorAll('.recon-sample-docs>div')];
@@ -38,14 +37,11 @@ export function initReconciliationFlow({root,reduce,getPaused=()=>false,onStart=
   function queueResize(){if(!resizeFrame)resizeFrame=requestAnimationFrame(drawConnections)}
   function status(){
     const reduced=Boolean(reduce?.matches),globallyPaused=Boolean(getPaused());
-    pause.disabled=reduced||globallyPaused;
-    pause.textContent=reduced?'已减少动效':globallyPaused?'全局已暂停':stopped?'继续播放':'暂停播放';
-    pause.setAttribute('aria-pressed',String(reduced||globallyPaused||stopped));
     root.dataset.reconPlayback=running()?'playing':reduced||globallyPaused||stopped?'paused':'reading';
   }
   function syncPreference(){
     const next=Boolean(reduce?.matches);
-    if(next!==reducedMotion){reducedMotion=next;if(next)stopped=true;updateMotion()}
+    if(next!==reducedMotion){reducedMotion=next;stopped=next;updateMotion()}
   }
   function updateMotion(){
     const progress=elapsed/durations[stage];
@@ -86,7 +82,7 @@ export function initReconciliationFlow({root,reduce,getPaused=()=>false,onStart=
     canvas.setAttribute('aria-labelledby',`recon-stage-${stage}`);
     source.classList.toggle('is-current',stage===0);platform.classList.toggle('is-current',stage===0||stage===1);
     checkpoint.textContent=checkpoints[stage];note.textContent=notes[stage];
-    if(manual){stopped=true;live.textContent=`${stages[stage].textContent.trim()}。${notes[stage]}`}
+    if(manual){live.textContent=`${stages[stage].textContent.trim()}。${notes[stage]}`}
     updateMotion();status();sync();
   }
   function tick(now){
@@ -111,9 +107,7 @@ export function initReconciliationFlow({root,reduce,getPaused=()=>false,onStart=
       if(event.key in keys){event.preventDefault();select(keys[event.key],{manual:true});stages[stage].focus({preventScroll:true})}
     });
   });
-  pause.addEventListener('click',()=>{stopped=!stopped;sync()});
-  replay.addEventListener('click',()=>{stopped=Boolean(reduce?.matches);select(0);live.textContent='从确认说明书开始。'});
-  root.querySelector('[data-recon-start]').addEventListener('click',()=>{stopped=true;sync();onStart('财务和仓库每月底核对采购单、入库单与供应商账单，希望先上传 ERP 导出的 Excel，统一公司、期间、供应商和单据匹配口径，自动整理差异清单与历史记录。仓库复核差异原因，财务主管确认验收，本期不改 ERP 接口。')});
+  root.querySelector('[data-recon-start]').addEventListener('click',()=>{onStart('财务和仓库每月底核对采购单、入库单与供应商账单，希望先上传 ERP 导出的 Excel，统一公司、期间、供应商和单据匹配口径，自动整理差异清单与历史记录。仓库复核差异原因，财务主管确认验收，本期不改 ERP 接口。')});
   const enter=event=>{if(event.pointerType==='mouse'){hovering=true;sync()}};
   const leave=()=>{hovering=false;sync()};
   const focusChange=()=>queueMicrotask(sync);

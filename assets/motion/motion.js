@@ -196,8 +196,6 @@ function counts() {
 }
 
 /* ---------------------------------------------------------------- loops inside cards */
-const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>';
-const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>';
 const boxOf = el => el.closest('[data-ui-pause-host], .panel__screen, .panel, .frame') || el;
 const hostOf = el => el.closest('.card, .tile, .menu-card, a') || boxOf(el);
 
@@ -213,27 +211,6 @@ function restart(loop) {
   // restart only when the cycle is past its first quarter, so a quick in-and-out never stutters
   if (!d || (t % d) / d > 0.25) anims.forEach(a => { a.currentTime = 0; });
 }
-function setPaused(box, paused) {
-  box.querySelectorAll('[data-m-loop]').forEach(l => l.classList.toggle('is-m-paused', paused));
-  if (box.matches('[data-m-loop]')) box.classList.toggle('is-m-paused', paused);
-}
-function pauseButton(loop) {
-  const box = boxOf(loop);
-  if (box.querySelector(':scope > .loop-pause')) return;   // ui.js or the page put one there: it is shared
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'loop-pause m-own';
-  const show = paused => {
-    btn.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
-    btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} animation`);
-    btn.title = btn.getAttribute('aria-label');
-    btn.classList.toggle('is-paused', paused);
-  };
-  show(false);
-  if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-  box.append(btn);
-  btn.__show = show;
-}
 function loops() {
   const els = [...document.querySelectorAll('[data-m-loop]')].filter(el => !el.__mLoop);
   if (!els.length) return;
@@ -242,24 +219,10 @@ function loops() {
   els.forEach(el => {
     el.__mLoop = true;
     io.observe(el);
-    pauseButton(el);
     hostOf(el).addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') restart(el); });   // a mouse or pen, never a tap
     hostOf(el).addEventListener('focusin', e => { if (!e.target.closest('.loop-pause')) restart(el); });
   });
 }
-// one listener for every pause button: its own (m-own) toggles; a ui.js one is mirrored after ui.js ran
-document.addEventListener('click', e => {
-  const btn = e.target.closest('.loop-pause');
-  if (!btn) return;
-  const box = btn.parentElement;
-  if (btn.classList.contains('m-own')) {
-    const paused = !btn.classList.contains('is-paused');
-    btn.__show(paused);
-    setPaused(box, paused);
-    box.querySelectorAll('[data-ui]').forEach(r => { try { paused ? r.__ui?.pause() : r.__ui?.resume(); } catch { /* none */ } });
-  } else setPaused(box, btn.classList.contains('is-paused'));
-});
-
 /* ---------------------------------------------------------------- switches */
 document.addEventListener('click', e => {
   const sw = e.target.closest('.m-switch');

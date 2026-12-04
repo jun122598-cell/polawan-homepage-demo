@@ -27,7 +27,7 @@
  $$('[data-settle]').forEach(b=>b.addEventListener('click',()=>settle(b.dataset.settle)));
  const dialog=$('#contact-dialog');const close=()=>dialog.close();$('#contact-open').addEventListener('click',()=>dialog.showModal());$('#footer-contact').addEventListener('click',()=>dialog.showModal());$('.dialog-close').addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
  $('#contact-form select[name=budget]').addEventListener('change',e=>{$('#custom-budget-label').hidden=e.target.value!=='自定义'});
- $('#contact-form').addEventListener('submit',e=>{e.preventDefault();$('#contact-result').textContent='填写内容完整。此为页面演示，信息未发送；可前往原平台联系团队。'});
+ $('#contact-form').addEventListener('submit',e=>{e.preventDefault();$('#contact-result').textContent='联系信息已整理，请前往平台提交。'});
 // Enable submission only after the local preventDefault handler is attached.
 document.querySelector('#contact-form [type="submit"]').disabled = false;
 })();

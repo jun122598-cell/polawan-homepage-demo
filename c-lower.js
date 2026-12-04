@@ -19,6 +19,7 @@ export function initLower() {
   });
 
   const stages = [
+    { balance:"¥0", incoming:"¥0", out:"¥0", status:"范围待确认", description:"确认业务目标、资料与交付边界。", rows:["待开始","待开始","待开始","待开始"] },
     { balance: '¥0', incoming: '¥0', out: '¥0', status: '待付款', description: '明确交付物、里程碑和付款安排。', rows: ['待开始', '待开始', '待开始', '待开始'] },
     { balance: '¥100,000', incoming: '¥100,000', out: '¥0', status: '托管中', description: '团队按计划推进，资料与进展留痕。', rows: ['进行中', '待开始', '待开始', '待开始'] },
     { balance: '¥100,000', incoming: '¥100,000', out: '¥0', status: '验收中', description: '对照约定标准，核对每项交付成果。', rows: ['验收中', '待开始', '待开始', '待开始'] },
@@ -26,7 +27,6 @@ export function initLower() {
   ];
   const payTabs = $$('[data-c-pay]');
   const payRoot = $('.c-trust-demo');
-  const play = $('#c-payment-auto');
   let stageIndex = 0, manualPause = false, globalPause = document.documentElement.dataset.paused === 'true' || !!window.polaMotion?.paused, visible = false, hover = false, focus = false, elapsed = 0, last = performance.now();
   function showPayment(index) {
     stageIndex = index; const value = stages[index]; markTabs(payTabs, index);
@@ -35,13 +35,8 @@ export function initLower() {
     $('#c-escrow-panel').setAttribute('aria-labelledby', payTabs[index].id);
     $$('[data-c-pay-row]').forEach((row, i) => { row.textContent = value.rows[i]; row.classList.toggle('c-paid', value.rows[i] === '已放款'); });
   }
-  function syncPlay() {
-    play.disabled = globalPause || reduced.matches;
-    play.textContent = reduced.matches ? '减少动态效果已开启' : globalPause ? '已随页面暂停' : manualPause ? '继续自动演示' : '暂停自动演示';
-    play.setAttribute('aria-pressed', String(manualPause || globalPause || reduced.matches));
-  }
-  bindTabs(payTabs, index => { manualPause = true; elapsed = 0; showPayment(index); syncPlay(); });
-  play.addEventListener('click', () => { manualPause = !manualPause; elapsed = 0; syncPlay(); });
+  function syncPlay() { payRoot.dataset.autoPaused = String(globalPause || reduced.matches); }
+  bindTabs(payTabs, index => { elapsed = 0; showPayment(index); syncPlay(); });
   payRoot.addEventListener('pointerover', e => { if(e.target.closest('button,a')) hover = true; });
   payRoot.addEventListener('pointerout', e => { if(!e.relatedTarget || !e.relatedTarget.closest?.('button,a')) hover = false; });
   payRoot.addEventListener('focusin', () => { focus = true; });
@@ -91,7 +86,7 @@ export function initLower() {
       row.hidden = !match; if(match) count++;
     });
     $('#c-demand-empty').hidden = count !== 0;
-    $('#c-demand-count').textContent = `展示 ${count} 条需求 · 原站内容节选`;
+    $('#c-demand-count').textContent = `共 ${count} 条需求`;
   }
   $('#c-demand-search').addEventListener('input', filterDemands);
   $$('[data-c-demand-filter]').forEach(button => button.addEventListener('click', () => {

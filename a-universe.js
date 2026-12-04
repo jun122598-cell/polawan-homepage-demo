@@ -20,10 +20,6 @@ export function initUniverse({canvas,video,reduce,getPaused=()=>false,getVisible
  const retry=()=>{video.play().then(playing).catch(()=>{play.hidden=false});needsDraw=true};
  video.addEventListener('loadedmetadata',firstShot);video.addEventListener('loadeddata',loaded);video.addEventListener('playing',playing);play.addEventListener('click',retry);
  if(video.readyState>=1)firstShot();if(video.readyState>=2)loaded();
- const replay=document.createElement('button');replay.className='orb-replay';replay.type='button';replay.textContent='重播开场';replay.setAttribute('aria-label','重播粒子球体开场');
- hero.querySelector('.hero-foot')?.insertBefore(replay,hero.querySelector('.motion-toggle'));
- const replayIntro=()=>{if(reduce?.matches)return;elapsed=0;needsDraw=true;if(safePaused())hero.querySelector('.motion-toggle')?.click();startVideo()};
- replay.addEventListener('click',replayIntro);replay.hidden=!!reduce?.matches;
  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
  const resources={programs:[],shaders:[],buffers:[]};let filmProgram,particleProgram,quad,cloudBuffer,texture,filmUniforms={},particleUniforms={},count=0;
  const vertexSource=`attribute vec2 position;void main(){gl_Position=vec4(position,0.,1.);}`;
@@ -68,7 +64,7 @@ export function initUniverse({canvas,video,reduce,getPaused=()=>false,getVisible
  tint=mix(vec3(.21,.52,.93),vec3(.70,.86,1.),front);tint=mix(tint,vec3(.74,.92,1.),.5+.5*sin(id*81.));
  gl_PointSize=(1.0+front*.65+id*.45)*dpr*(1.+nearPointer*hover*.3);}`;
  const particleFragment=`precision mediump float;varying float alpha;varying vec3 tint;void main(){float d=length(gl_PointCoord-.5);float a=(1.-smoothstep(.16,.5,d))*alpha;gl_FragColor=vec4(tint,a);}`;
- const fallback=()=>{lost=true;stage.classList.add('universe-fallback');stage.classList.remove('universe-ready');stage.dataset.phase='video';replay.hidden=true;startVideo()};
+ const fallback=()=>{lost=true;stage.classList.add('universe-fallback');stage.classList.remove('universe-ready');stage.dataset.phase='video';startVideo()};
  if(gl){try{
   const compile=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));resources.shaders.push(sh);return sh};
   const program=(vs,fs)=>{const p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,vs));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));resources.programs.push(p);return p};
@@ -90,7 +86,7 @@ export function initUniverse({canvas,video,reduce,getPaused=()=>false,getVisible
  const poster=new Image();poster.onload=()=>{if(disposed||lost||uploadedFrames)return;try{gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,poster);aspect=poster.naturalWidth/poster.naturalHeight;ready=1;needsDraw=true}catch{}};poster.src=video.poster;
  const move=e=>{if(reduce?.matches||e.pointerType==='touch')return;const rect=stage.getBoundingClientRect();const x=(e.clientX-rect.left-cx)/radius,y=(cy-(e.clientY-rect.top))/radius;targetX=Math.max(-1,Math.min(1,x));targetY=Math.max(-1,Math.min(1,y));targetHover=Math.hypot(x,y)<1.18?1:0};
  const leave=()=>{targetX=0;targetY=0;targetHover=0};
- const invalidate=()=>{needsDraw=true;replay.hidden=!!reduce?.matches;if(reduce?.matches)elapsed=8;if(eligible())startVideo()};
+ const invalidate=()=>{needsDraw=true;if(reduce?.matches)elapsed=8;if(eligible())startVideo()};
  const seeked=()=>{needsDraw=true};hero.addEventListener('pointermove',move,{passive:true});hero.addEventListener('pointerleave',leave,{passive:true});document.addEventListener('visibilitychange',invalidate);reduce?.addEventListener('change',invalidate);video.addEventListener('seeked',seeked);
  const contextLost=e=>{e.preventDefault();fallback()};canvas.addEventListener('webglcontextlost',contextLost);
  function frame(now){if(disposed)return;raf=requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.1):0;const visible=!document.hidden&&safeVisible(),frozen=reduce?.matches||safePaused();
@@ -105,5 +101,5 @@ export function initUniverse({canvas,video,reduce,getPaused=()=>false,getVisible
   stage.dataset.phase=elapsed<2.35?'gather':elapsed<3.8?'sphere':elapsed<6.5?'reveal':'video';canvas.dataset.videoTime=String(video.currentTime);canvas.dataset.videoFrames=String(uploadedFrames);canvas.dataset.motionTime=elapsed.toFixed(3);canvas.dataset.particleCount=String(count);canvas.dataset.pointer=`${pointerX.toFixed(3)},${pointerY.toFixed(3)}`;needsDraw=false;
  }
  resize();startVideo();raf=requestAnimationFrame(frame);
- return {destroy(){disposed=true;cancelAnimationFrame(raf);observer.disconnect();hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);video.removeEventListener('loadedmetadata',firstShot);video.removeEventListener('loadeddata',loaded);video.removeEventListener('playing',playing);video.removeEventListener('seeked',seeked);play.removeEventListener('click',retry);replay.removeEventListener('click',replayIntro);document.removeEventListener('visibilitychange',invalidate);reduce?.removeEventListener('change',invalidate);canvas.removeEventListener('webglcontextlost',contextLost);if(gl){resources.programs.forEach(p=>gl.deleteProgram(p));resources.shaders.forEach(s=>gl.deleteShader(s));resources.buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteTexture(texture)}}};
+ return {destroy(){disposed=true;cancelAnimationFrame(raf);observer.disconnect();hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);video.removeEventListener('loadedmetadata',firstShot);video.removeEventListener('loadeddata',loaded);video.removeEventListener('playing',playing);video.removeEventListener('seeked',seeked);play.removeEventListener('click',retry);document.removeEventListener('visibilitychange',invalidate);reduce?.removeEventListener('change',invalidate);canvas.removeEventListener('webglcontextlost',contextLost);if(gl){resources.programs.forEach(p=>gl.deleteProgram(p));resources.shaders.forEach(s=>gl.deleteShader(s));resources.buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteTexture(texture)}}};
 }

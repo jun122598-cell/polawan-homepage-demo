@@ -14,7 +14,6 @@ export function initSceneCarousel({root, scenes, reduce, getPaused, onStart}) {
   const rail = root.querySelector('.sc23-rail');
   const previous = root.querySelector('[data-sc23-prev]');
   const next = root.querySelector('[data-sc23-next]');
-  const play = root.querySelector('[data-sc23-play]');
   const range = root.querySelector('.sc23-range');
   const status = root.querySelector('[data-sc23-status]');
   const names = scenes.map(scene => scene.tag.split(' · ')[0]);
@@ -49,7 +48,7 @@ export function initSceneCarousel({root, scenes, reduce, getPaused, onStart}) {
   const signedDistance = value => wrap(value + count / 2) - count / 2;
   let position = 0, destination = 0, active = 0, spacing = 320;
   let timer = 0, animation = 0, wheelTimer = 0;
-  let visible = false, localPause = reduce.matches;
+  let visible = false;
   let gesture = null, suppressClick = false;
 
   // A continuous position moves every card around the same shallow circle.
@@ -113,10 +112,7 @@ export function initSceneCarousel({root, scenes, reduce, getPaused, onStart}) {
   function syncMotion() {
     clearTimeout(timer);
     const globalPause = getPaused();
-    const paused = globalPause || localPause;
-    play.disabled = globalPause || count < 2;
-    play.setAttribute('aria-pressed', String(paused));
-    play.textContent = globalPause ? '动效已暂停' : localPause ? '继续展示' : '暂停展示';
+    const paused = globalPause || reduce.matches;
     root.dataset.sc23Motion = !visible || document.hidden || paused || reduce.matches ? 'paused' : 'playing';
     if (globalPause && animation) { stopTransition(); draw(destination); }
     const focused = document.activeElement;
@@ -127,7 +123,6 @@ export function initSceneCarousel({root, scenes, reduce, getPaused, onStart}) {
   }
   previous.addEventListener('click', () => moveTo(destination - 1, true));
   next.addEventListener('click', () => moveTo(destination + 1, true));
-  play.addEventListener('click', () => { localPause = !localPause; syncMotion(); });
   rail.addEventListener('keydown', event => {
     const keys = {ArrowLeft: destination - 1, ArrowRight: destination + 1,
       Home: destination + signedDistance(-destination),
@@ -204,7 +199,7 @@ export function initSceneCarousel({root, scenes, reduce, getPaused, onStart}) {
   }
   new ResizeObserver(resize).observe(rail);
   reduce.addEventListener('change', event => {
-    if (event.matches) { localPause = true; stopTransition(); draw(destination); }
+    if (event.matches) { stopTransition(); draw(destination); }
     syncMotion();
   });
   document.addEventListener('visibilitychange', syncMotion);
