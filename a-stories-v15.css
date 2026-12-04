@@ -1,84 +1,229 @@
-/* A15 / Bailian-inspired film stage, using PolaWan's own business footage. */
-#case-study.film-section{padding:80px 0 88px;background:#fafafc;color:#101114}
-#case-study .film-heading{text-align:center;margin-bottom:42px}
-#case-study .film-heading h2{font-size:40px;line-height:1.4;font-weight:500;letter-spacing:-1.3px}
-#case-study .film-heading p{font-size:16px;line-height:1.8;color:#77777f;margin-top:18px}
-#case-study .film-stage{position:relative;min-height:550px;border-radius:28px;overflow:hidden;background:#d6d8dc}
-#case-study .film-screen{position:absolute;inset:0;background:#12151b}
-#case-study .film-screen video{width:100%;height:100%;display:block;object-fit:cover;object-position:60% center}
-#case-study .film-menu{position:relative;z-index:2;width:28%;margin:12px;padding:10px 24px;border-radius:20px;background:#fff;display:flex;flex-direction:column;min-height:526px}
-#case-study .film-tab{position:relative;flex:1;display:flex;align-items:center;gap:14px;text-align:left;padding:21px 0;border:0;border-bottom:1px solid #e9e9ed;border-radius:0;background:transparent;color:#101114;min-width:0;cursor:pointer}
-#case-study .film-tab:last-child{border-bottom:0}
-#case-study .film-tab strong{display:block;font-size:21px;line-height:1.5;font-weight:500}
-#case-study .film-tab small{display:block;font-size:13px;line-height:1.65;color:#85858c;margin-top:3px}
-#case-study .film-tab>span{min-width:0}
-#case-study .film-tab .film-item-icon{width:0;opacity:0;flex-shrink:0;transition:width .25s,opacity .25s;stroke:currentColor;fill:none;stroke-width:1.5}
-#case-study .film-tab[aria-selected=true] .film-item-icon{width:30px;opacity:1}
-#case-study .film-tab[aria-selected=true] strong{font-weight:600}
-#case-study .film-tab:hover strong{color:#315de0}
-#case-study .film-tab:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:#7184e6;transform:scaleX(var(--film-progress,0));transform-origin:left}
-#case-study .film-tab:last-child:after{bottom:4px}
-#case-study .film-overlay{position:absolute;inset:auto 0 0 30%;padding:58px 26px 20px;background:linear-gradient(transparent,#050b186b);color:#fff}
-#case-study .film-caption-v15{font-size:17px;line-height:1.7;text-align:right;margin-bottom:16px;text-shadow:0 1px 7px #0008}
-#case-study .film-controls{display:flex;align-items:center;gap:12px}
-#case-study .film-controls button{flex-shrink:0;width:44px;height:44px;padding:8px;border-radius:50%;border:1px solid #ffffff70;background:#15203238;color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
-#case-study .film-controls button:hover{background:#ffffff30}
-#case-study .film-controls button:disabled{opacity:.6;cursor:default;background:#15203238}
-#case-study .film-controls button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#case-study [data-film-play][data-paused=false] .film-play-icon,#case-study [data-film-play][data-paused=true] .film-pause-icon{display:none}
-#case-study [data-film-sound][data-muted=false] .film-muted-icon,#case-study [data-film-sound][data-muted=true] .film-sound-icon{display:none}
-#case-study .film-seek{flex:1;min-width:30px;height:24px;margin:0;accent-color:#fff;cursor:pointer;background:transparent}
-#case-study .film-time{font:12px/1.5 "PingFang SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
-#case-study button:focus-visible,#case-study input:focus-visible{outline:2px solid #6194ff;outline-offset:4px}
-#case-study .film-error{position:absolute;inset:0 0 0 30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#182233e8;color:#fff;z-index:3;text-align:center;padding:24px}
-#case-study .film-error button{background:#fff;color:#1d2f4b;border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
-#case-study .film-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#case-study .film-screen:fullscreen{position:fixed;background:#080b11}
-#case-study .film-screen:fullscreen video{object-fit:contain}
-#case-study .film-screen:fullscreen .film-overlay{left:0;padding:70px 40px 25px}
-#case-study .film-screen:fullscreen .film-error{left:0}
-@media(max-width:1199px){
- #case-study .film-stage{min-height:510px}
- #case-study .film-menu{min-height:486px;width:29%;padding:6px 20px}
- #case-study .film-tab strong{font-size:19px}
- #case-study .film-tab small{font-size:12px}
- #case-study .film-tab[aria-selected=true] .film-item-icon{width:26px}
- #case-study .film-tab{gap:10px}
- #case-study .film-overlay{left:32%;padding-right:22px;padding-left:18px}
- #case-study .film-caption-v15{font-size:15px}
+#case-study.film-section {
+  color-scheme: light;
+  padding: clamp(56px, 6vw, 88px) 0;
+  color: #111c2e;
+  background: linear-gradient(180deg, #f6f7fa 74%, #fff);
 }
-@media(max-width:899px){
- #case-study.film-section{padding:64px 0}
- #case-study .film-heading h2{font-size:34px}
- #case-study .film-heading{margin-bottom:30px}
- #case-study .film-stage{min-height:0;border:1px solid #e9e9ed;background:#fff;border-radius:24px}
- #case-study .film-screen{position:relative;aspect-ratio:16/9}
- #case-study .film-screen video{object-fit:cover;object-position:center}
- #case-study .film-menu{width:auto;min-height:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 20px;gap:18px;border-radius:0}
- #case-study .film-tab{display:block;padding:16px 0;border:0}
- #case-study .film-tab .film-item-icon{display:none}
- #case-study .film-tab strong{font-size:16px}
- #case-study .film-tab small{font-size:12px}
- #case-study .film-tab:after,#case-study .film-tab:last-child:after{bottom:5px}
- #case-study .film-overlay{left:0;padding:40px 20px 15px}
- #case-study .film-error{left:0}
+
+#case-study .film-heading { margin-bottom: 32px; text-align: center }
+#case-study .film-heading h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.3; font-weight: 600; letter-spacing: -.04em }
+#case-study .film-heading p { margin-top: 14px; color: #596578; font-size: 16px; line-height: 1.65 }
+
+#case-study .film-menu {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 600px);
+  margin: 0 auto 26px;
+  border-radius: 999px;
+  background: #f6f7fa;
 }
-@media(max-width:599px){
- #case-study.film-section{padding:52px 0}
- #case-study .film-heading h2{font-size:28px;letter-spacing:-.7px}
- #case-study .film-heading p{font-size:14px;margin-top:14px}
- #case-study .film-heading{margin-bottom:25px}
- #case-study .film-stage{border-radius:20px}
- #case-study .film-menu{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 18px 10px;gap:0 18px}
- #case-study .film-tab{padding:15px 0;min-height:90px}
- #case-study .film-tab:nth-child(-n+2){border-bottom:1px solid #e9e9ed}
- #case-study .film-tab strong{font-size:16px}
- #case-study .film-tab small{font-size:12px}
- #case-study .film-caption-v15{font-size:12px;line-height:1.5;margin-bottom:8px;text-align:left}
- #case-study .film-overlay{padding:28px 12px 9px}
- #case-study .film-controls{gap:7px}
- #case-study .film-controls button{width:44px;height:44px}
- #case-study .film-time{font-size:10px}
- #case-study .film-seek{height:36px}
+#case-study .film-indicator {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 25%;
+  border-radius: inherit;
+  background: #fff;
+  transform: translateX(calc(var(--film-index, 0) * 100%));
+  transition: transform .3s ease-out;
+  pointer-events: none;
 }
-@media(prefers-reduced-motion:reduce){#case-study .film-tab .film-item-icon{transition:none}}
+#case-study .film-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #283548;
+  white-space: nowrap;
+  transition: color .3s ease-out;
+}
+#case-study .film-tab strong { font-size: 16px; font-weight: 600 }
+#case-study .film-tab[aria-selected=true] { color: #111c2e }
+#case-study .film-tab:hover { color: #285bd9 }
+#case-study .film-item-icon {
+  width: 32px; height: 32px;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+#case-study .film-tab .film-item-icon { width: 21px; height: 21px }
+
+#case-study .film-stage {
+  --film-gap: clamp(10px, 1.2vw, 20px);
+  --film-pad: clamp(14px, 1.65vw, 28px);
+  --film-row-space: calc(100cqw - 3 * var(--film-gap));
+  --film-open-width: calc(var(--film-row-space) * .48257);
+  --film-closed-width: calc(var(--film-row-space) * .17248);
+  container-type: inline-size;
+  display: flex;
+  gap: var(--film-gap);
+  width: 100%;
+}
+#case-study .film-card {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(295px, 29vw, 426px);
+  overflow: hidden;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e3e6eb;
+  transition: flex-grow .4s ease;
+}
+#case-study .film-card.is-active { flex-grow: 2.798 }
+#case-study .film-cover,
+#case-study .film-compact,
+#case-study .film-detail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--film-open-width);
+  transition: opacity .4s ease;
+}
+#case-study .film-cover {
+  left: 50%;
+  transform: translateX(-50%);
+  background: #213042;
+  opacity: 0;
+}
+#case-study .film-cover > img,
+#case-study .film-cover > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+#case-study .film-cover::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0a142e48, transparent 40%, #0b172c5c 61%, #081524db 100%);
+}
+#case-study .film-compact,
+#case-study .film-detail { display: flex; flex-direction: column; align-items: flex-start; padding: var(--film-pad) }
+#case-study .film-compact { width: var(--film-closed-width) }
+#case-study .film-compact > .film-item-icon { color: #345787 }
+#case-study .film-detail { color: #fff; opacity: 0; pointer-events: none }
+#case-study .film-detail > .film-item-icon { filter: drop-shadow(0 1px 4px #0007) }
+#case-study .film-card.is-active :is(.film-cover, .film-detail) { opacity: 1; pointer-events: auto }
+#case-study .film-card.is-active .film-compact { opacity: 0; pointer-events: none }
+#case-study .film-card h3 { margin: auto 0 0; font-size: clamp(17px, 1.55vw, 24px); line-height: 1.45; font-weight: 600 }
+#case-study .film-card p { margin: 7px 0 0; font-size: 14px; line-height: 1.65; text-wrap: pretty }
+#case-study .film-compact p { min-height: 3.3em; color: #4c5768 }
+#case-study .film-choose,
+#case-study .film-mobile-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  margin-top: 18px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#case-study .film-choose:hover { color: #285bd9 }
+#case-study .film-mobile-play { display: none }
+#case-study .film-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff5c;
+}
+#case-study .film-controls button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+}
+#case-study .film-controls button:hover { background: #ffffff26 }
+#case-study .film-controls button:disabled { opacity: .55 }
+#case-study .film-controls svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+#case-study [data-film-play][data-paused=false] .film-play-icon,
+#case-study [data-film-play][data-paused=true] .film-pause-icon,
+#case-study [data-film-sound][data-muted=false] .film-muted-icon,
+#case-study [data-film-sound][data-muted=true] .film-sound-icon { display: none }
+#case-study .film-seek { flex: 1; min-width: 24px; height: 32px; margin: 0; accent-color: #fff; cursor: pointer }
+#case-study .film-time { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap }
+#case-study :is(button, input):focus-visible { outline: 2px solid #4180ff; outline-offset: 2px }
+#case-study .film-error:not([hidden]) {
+  position: absolute; inset: 0;
+  display: grid; align-content: center; justify-items: center; gap: 16px;
+  background: #17283aeb;
+}
+#case-study .film-error button { padding: 10px 16px; border-radius: 6px; color: #17283a; background: #fff }
+#case-study .film-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+@media (min-width: 768px) and (max-width: 999px) {
+  #case-study .film-choose { padding-inline: 8px; gap: 2px }
+  #case-study .film-controls { gap: 3px }
+  #case-study .film-controls button { width: 32px }
+}
+@media (max-width: 767px) {
+  #case-study .film-heading { margin-bottom: 22px }
+  #case-study .film-heading p { font-size: 14px }
+  #case-study .film-menu {
+    position: sticky;
+    z-index: 2;
+    top: 8px;
+    margin-bottom: 16px;
+    box-shadow: 0 0 0 4px #f6f7fa;
+  }
+  #case-study .film-tab { gap: 4px; min-height: 44px }
+  #case-study .film-tab strong { font-size: 14px }
+  #case-study .film-tab .film-item-icon { width: 16px; height: 16px }
+  #case-study .film-stage { flex-direction: column; --film-open-width: 100%; --film-pad: 20px }
+  #case-study .film-card { flex: none; height: clamp(240px, 60vw, 320px) }
+  #case-study .film-compact { display: none }
+  #case-study .film-card :is(.film-cover, .film-detail) { opacity: 1; pointer-events: auto }
+  #case-study .film-card h3 { font-size: 21px }
+  #case-study .film-card:not(.is-active) .film-mobile-play { display: inline-flex; min-height: 40px; margin-top: 12px }
+  #case-study .film-controls { gap: 4px; margin-top: 10px; padding-top: 4px }
+  #case-study .film-controls button { width: 36px; height: 42px }
+}
+@media (max-width: 420px) {
+  #case-study .film-tab .film-item-icon { display: none }
+  #case-study .film-tab strong { font-size: 13px }
+}
+
+/* Keep the same fullscreen surface when the playlist advances. */
+#case-study .film-stage:fullscreen {
+  display: block;
+  width: 100%; height: 100%; margin: 0;
+  background: #080d16;
+}
+#case-study .film-stage:fullscreen .film-card { display: none }
+#case-study .film-stage:fullscreen .film-card.is-active { display: block; width: 100%; height: 100%; border-radius: 0; background: transparent }
+#case-study .film-stage:fullscreen .film-cover { width: 100%; background: #080d16 }
+#case-study .film-stage:fullscreen .film-cover video { object-fit: contain }
+#case-study .film-stage:fullscreen .film-detail { width: 100%; padding: clamp(20px, 4vw, 64px) }
+#case-study .film-stage:fullscreen .film-cover::after { background: linear-gradient(transparent 70%, #071120a8) }
+
+@media (prefers-reduced-motion: no-preference) {
+  #case-study.film-enhanced :is(.film-heading, .film-menu, .film-stage) {
+    transition: opacity .5s ease-in-out, transform .5s ease-in-out;
+  }
+  #case-study.film-enhanced :is(.film-heading, .film-menu, .film-stage):not(.film-in-view) {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #case-study :is(.film-card, .film-compact, .film-detail, .film-cover, .film-tab, .film-indicator) { transition: none }
+}

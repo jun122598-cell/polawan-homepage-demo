@@ -1,70 +1,228 @@
-// Existing PolaWan website business films; replace sources here when brand films arrive.
-export function initBusinessFilms({root,reduce,getPaused,getUserPaused=()=>false}) {
- if(!root)return;
- const $=s=>root.querySelector(s),tabs=[...root.querySelectorAll('[data-film]')];
- const films=[
-  {src:'assets/hero.mp4',poster:'assets/factory.jpg',caption:'从生产到仓储，走进业务发生的地方。'},
-  {src:'assets/factory.mp4',poster:'assets/factory.jpg',caption:'每一道工序，连接企业的生产日常。'},
-  {src:'assets/warehouse.mp4',poster:'assets/warehouse.jpg',caption:'让货物与信息，在每个环节有序流转。'},
-  {src:'assets/city.mp4',poster:'assets/city.jpg',caption:'城市里的每一家企业，都有自己的业务问题。'}
- ];
- const video=$('video'),play=$('[data-film-play]'),sound=$('[data-film-sound]'),seek=$('[data-film-seek]'),fullscreen=$('[data-film-fullscreen]'),status=$('[data-film-status]');
- let active=0,visible=false,userPaused=false,explicitPlay=false,hoverTimer=0,hovering=false,priorGlobal=getPaused();
- const format=t=>`${Math.floor((t||0)/60)}:${String(Math.floor((t||0)%60)).padStart(2,'0')}`;
- const blocked=()=>!visible||document.hidden||userPaused||getUserPaused()||(!explicitPlay&&(reduce.matches||getPaused()));
- function paint(){
-  const paused=video.paused;
-  play.disabled=getUserPaused();
-  play.setAttribute('aria-label',getUserPaused()?'全局动效已暂停':paused?'播放视频':'暂停视频');
-  play.setAttribute('aria-pressed',String(!paused));
-  play.dataset.paused=String(paused);
-  sound.setAttribute('aria-label',video.muted?'开启声音':'静音');sound.setAttribute('aria-pressed',String(!video.muted));sound.dataset.muted=String(video.muted);
-  const duration=Number.isFinite(video.duration)?video.duration:0;
-  seek.value=duration?String(video.currentTime/duration*1000):'0';
-  seek.setAttribute('aria-valuetext',`${format(video.currentTime)}，共 ${format(duration)}`);
-  $('[data-film-time]').textContent=`${format(video.currentTime)} / ${format(duration)}`;
-  tabs.forEach((t,i)=>t.style.setProperty('--film-progress',i===active&&duration?video.currentTime/duration:0));
- }
- function sync(){
-  if(blocked()){video.pause();paint();return;}
-  video.play().catch(()=>{paint()});
- }
- function select(i,manual=false){
-  if(i===active){if(manual)sync();return;}
-  video.pause();active=i;const film=films[i];
-  tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1});
-  $('#film-player').setAttribute('aria-labelledby',tabs[i].id);
-  $('[data-film-caption]').textContent=film.caption;
-  $('[data-film-error]').hidden=true;
-  video.poster=film.poster;video.src=film.src;video.load();paint();
-  if(manual)status.textContent=`已切换至${tabs[i].querySelector('strong').textContent}`;
-  sync();
- }
- tabs.forEach((tab,i)=>{
-  tab.addEventListener('click',()=>{clearTimeout(hoverTimer);select(i,true)});
-  tab.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;hovering=true;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>select(i,true),180)});
-  tab.addEventListener('pointerleave',()=>{hovering=false;clearTimeout(hoverTimer)});
-  tab.addEventListener('keydown',e=>{let n;if(['ArrowDown','ArrowRight'].includes(e.key))n=(i+1)%tabs.length;if(['ArrowUp','ArrowLeft'].includes(e.key))n=(i+tabs.length-1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();select(n,true);tabs[n].focus()}});
- });
- play.addEventListener('click',()=>{if(video.paused){userPaused=false;explicitPlay=true;sync()}else{userPaused=true;explicitPlay=false;video.pause()}});
- sound.addEventListener('click',()=>{video.muted=!video.muted;paint()});
- seek.addEventListener('input',()=>{if(Number.isFinite(video.duration)){video.currentTime=Number(seek.value)/1000*video.duration;paint()}});
- fullscreen.addEventListener('click',async()=>{
-  try{
-   if(document.fullscreenElement){await document.exitFullscreen();return;}
-   if($('.film-screen').requestFullscreen)await $('.film-screen').requestFullscreen();
-   else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
-  }catch{status.textContent='当前浏览器暂不支持全屏，可继续在页面中观看。'}
- });
- document.addEventListener('fullscreenchange',()=>fullscreen.setAttribute('aria-label',document.fullscreenElement?'退出全屏':'全屏观看'));
- video.addEventListener('ended',()=>{if(blocked())return;const reading=hovering||tabs.some(t=>t===document.activeElement);if(reading){video.currentTime=0;sync()}else select((active+1)%films.length)});
- ['timeupdate','loadedmetadata','play','pause','volumechange','seeked'].forEach(name=>video.addEventListener(name,paint));
- video.addEventListener('canplay',sync);
- video.addEventListener('error',()=>{$('[data-film-error]').hidden=false;paint()});
- $('[data-film-retry]').addEventListener('click',()=>{$('[data-film-error]').hidden=true;video.load();sync()});
- const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.2});observer.observe($('.film-screen'));
- document.addEventListener('visibilitychange',sync);
- reduce.addEventListener('change',()=>{explicitPlay=false;sync()});
- new MutationObserver(()=>{const now=getPaused();if(now!==priorGlobal){priorGlobal=now;explicitPlay=false;sync()}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
- paint();
+export function initBusinessFilms({root, reduce, getPaused, getUserPaused = () => false}) {
+  if (!root) return;
+  const menu = root.querySelector('.film-menu');
+  const stage = root.querySelector('.film-stage');
+  const tabs = Array.from(menu.querySelectorAll('[data-film]'));
+  const cards = Array.from(stage.querySelectorAll('[data-film-card]'));
+  const video = stage.querySelector('#business-film');
+  const controls = stage.querySelector('.film-controls');
+  const play = controls.querySelector('[data-film-play]');
+  const sound = controls.querySelector('[data-film-sound]');
+  const seek = controls.querySelector('[data-film-seek]');
+  const clock = controls.querySelector('[data-film-time]');
+  const fullscreen = controls.querySelector('[data-film-fullscreen]');
+  const errorBox = stage.querySelector('[data-film-error]');
+  const status = root.querySelector('[data-film-status]');
+  const narrow = matchMedia('(max-width: 767px)');
+
+  let active = 0;
+  let chosen = 0;
+  let onScreen = false;
+  let paused = false;
+  let explicitlyPlaying = false;
+  let fallbackTimer;
+  let previousPointer;
+
+  function mayPlay() {
+    return (onScreen || document.fullscreenElement === stage) && !document.hidden && !paused
+      && !getUserPaused() && (explicitlyPlaying || (!reduce.matches && !getPaused()));
+  }
+
+  function formatTime(seconds) {
+    return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+  }
+
+  function paintPlayer() {
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    const current = video.currentTime || 0;
+    const playing = !video.paused && !video.ended;
+    play.disabled = getUserPaused();
+    play.dataset.paused = String(!playing);
+    play.setAttribute('aria-label', playing ? '暂停视频' : '播放视频');
+    play.setAttribute('aria-pressed', String(playing));
+    sound.dataset.muted = String(video.muted);
+    sound.setAttribute('aria-label', video.muted ? '开启声音' : '静音');
+    sound.setAttribute('aria-pressed', String(!video.muted));
+    seek.value = duration ? String(1000 * current / duration) : '0';
+    seek.setAttribute('aria-valuetext', formatTime(current) + '，共 ' + formatTime(duration));
+    clock.textContent = formatTime(current) + ' / ' + formatTime(duration);
+  }
+
+  function next() {
+    if (!mayPlay()) return;
+    chosen = (active + 1) % cards.length;
+    show(chosen);
+  }
+
+  // Keep the photo sequence usable if a device blocks autoplay or a clip stalls.
+  function armFallback() {
+    clearTimeout(fallbackTimer);
+    if (mayPlay()) fallbackTimer = setTimeout(next, 12000);
+  }
+
+  function syncPlayback() {
+    if (!mayPlay()) {
+      clearTimeout(fallbackTimer);
+      video.pause();
+      paintPlayer();
+      return;
+    }
+    if (video.error) {
+      armFallback();
+      return;
+    }
+    const requested = active;
+    if (video.paused) {
+      video.play().catch(error => {
+        if (requested === active && error.name !== 'AbortError') armFallback();
+      });
+    }
+    if (video.readyState < 3) armFallback();
+  }
+
+  function syncCardLayers() {
+    cards.forEach((card, i) => {
+      card.querySelector('.film-compact').inert = i === active || narrow.matches;
+      card.querySelector('.film-detail').inert = i !== active && !narrow.matches;
+    });
+  }
+
+  function show(index) {
+    if (index === active) return;
+    clearTimeout(fallbackTimer);
+    video.pause();
+    active = index;
+    cards.forEach((card, i) => {
+      const selected = i === index;
+      card.classList.toggle('is-active', selected);
+      tabs[i].tabIndex = selected ? 0 : -1;
+      tabs[i].setAttribute('aria-selected', String(selected));
+    });
+    syncCardLayers();
+    menu.style.setProperty('--film-index', index);
+    const card = cards[index];
+    const label = tabs[index].textContent.trim();
+    errorBox.hidden = true;
+    const cover = card.querySelector('.film-cover');
+    cover.append(video);
+    card.querySelector('.film-detail').append(controls, errorBox);
+    video.poster = cover.querySelector('img').getAttribute('src');
+    video.setAttribute('aria-label', label + '影像');
+    video.src = card.dataset.filmSrc;
+    video.load();
+    paintPlayer();
+    syncPlayback();
+  }
+
+  function choose(index, fromTab = false) {
+    chosen = index;
+    show(index);
+    status.textContent = '已切换至' + tabs[index].textContent.trim();
+    if (fromTab && narrow.matches) {
+      cards[index].scrollIntoView({block: 'nearest', behavior: reduce.matches ? 'instant' : 'smooth'});
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => choose(i, true));
+    tab.addEventListener('keydown', event => {
+      const step = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
+      let index;
+      if (step) index = (i + step + tabs.length) % tabs.length;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      choose(index);
+      tabs[index].focus({preventScroll: true});
+    });
+  });
+
+  stage.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || narrow.matches || document.fullscreenElement === stage) return;
+    if (previousPointer?.x === event.clientX && previousPointer.y === event.clientY) return;
+    previousPointer = {x: event.clientX, y: event.clientY};
+    const card = event.target.closest('[data-film-card]');
+    if (card) show(Number(card.dataset.filmCard));
+  });
+  stage.addEventListener('pointerleave', () => {
+    previousPointer = undefined;
+    show(chosen);
+  });
+  stage.addEventListener('click', event => {
+    if (event.target.closest('.film-controls, [data-film-error]')) return;
+    const card = event.target.closest('[data-film-card]');
+    if (!card) return;
+    const index = Number(card.dataset.filmCard);
+    const watch = event.target.closest('[data-film-choose]');
+    choose(index);
+    if (watch) {
+      paused = false;
+      explicitlyPlaying = true;
+      syncPlayback();
+      if (event.detail === 0) play.focus({preventScroll: true});
+    }
+  });
+
+  play.addEventListener('click', () => {
+    paused = !video.paused;
+    explicitlyPlaying = !paused;
+    syncPlayback();
+  });
+  sound.addEventListener('click', () => { video.muted = !video.muted; });
+  seek.addEventListener('input', () => {
+    if (Number.isFinite(video.duration)) video.currentTime = video.duration * Number(seek.value) / 1000;
+  });
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (stage.requestFullscreen) await stage.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    } catch {
+      status.textContent = '当前浏览器暂不支持全屏。';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.setAttribute('aria-label', document.fullscreenElement === stage ? '退出全屏' : '全屏观看');
+    syncPlayback();
+  });
+  video.addEventListener('ended', next);
+  video.addEventListener('playing', () => clearTimeout(fallbackTimer));
+  video.addEventListener('waiting', armFallback);
+  video.addEventListener('error', () => {
+    if (!video.error) return;
+    errorBox.hidden = false;
+    paintPlayer();
+    armFallback();
+  });
+  errorBox.querySelector('[data-film-retry]').addEventListener('click', () => {
+    errorBox.hidden = true;
+    video.load();
+    syncPlayback();
+  });
+  for (const event of ['timeupdate', 'loadedmetadata', 'play', 'pause', 'volumechange', 'seeked']) {
+    video.addEventListener(event, paintPlayer);
+  }
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    syncPlayback();
+  });
+  visibility.observe(stage);
+  const entrance = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('film-in-view');
+        entrance.unobserve(entry.target);
+      }
+    }
+  });
+  narrow.addEventListener('change', syncCardLayers);
+  syncCardLayers();
+  root.classList.add('film-enhanced');
+  for (const element of [root.querySelector('.film-heading'), menu, stage]) entrance.observe(element);
+  document.addEventListener('visibilitychange', syncPlayback);
+  reduce.addEventListener('change', () => { explicitlyPlaying = false; syncPlayback(); });
+  new MutationObserver(syncPlayback).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
+  paintPlayer();
 }

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="a-scene-media-v23.css?v=a23-scene-cards-20261203">
   <link rel="stylesheet" href="a-reconciliation-v13.css?v=a21-workflow-intro-20261203">
   <link rel="stylesheet" href="a-delivery-v17.css?v=a20-flow-title-20261202">
-  <link rel="stylesheet" href="a-stories-v15.css?v=a20-flow-title-20261202">
+  <link rel="stylesheet" href="a-stories-v15.css?v=film-cases-1">
   <link rel="stylesheet" href="a-experience-v18.css?v=a20-flow-title-20261202">
   <link rel="stylesheet" href="a-experience-flow-v20.css?v=a20-flow-title-20261202">
   <link rel="stylesheet" href="a-hero-v19.css?v=enterprise-nav-1">
@@ -172,29 +172,76 @@
 <section class="film-section" id="case-study" aria-labelledby="film-title">
  <div class="wrap">
   <div class="film-heading"><h2 id="film-title">走进企业的每一天。</h2><p>生产、仓储与城市业务，都是 AI 落地的起点。</p></div>
+  <div class="film-menu" role="tablist" aria-label="选择业务影像" aria-orientation="horizontal">
+    <span class="film-indicator" aria-hidden="true"></span>
+    <button type="button" class="film-tab" id="film-tab-0" role="tab" data-film="0" aria-selected="true" aria-controls="film-panel-0" tabindex="0"><svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="m13 11 8 5-8 5Z"/></svg><span><strong>业务现场</strong></span></button>
+    <button type="button" class="film-tab" id="film-tab-1" role="tab" data-film="1" aria-selected="false" aria-controls="film-panel-1" tabindex="-1"><svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l9 4v-7l9 6V5h5v22ZM9 23h3m4 0h3m4 0h2"/></svg><span><strong>生产制造</strong></span></button>
+    <button type="button" class="film-tab" id="film-tab-2" role="tab" data-film="2" aria-selected="false" aria-controls="film-panel-2" tabindex="-1"><svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m3 12 13-8 13 8v16H3ZM8 28V16h16v12M8 21h16M8 25h16"/></svg><span><strong>仓储物流</strong></span></button>
+    <button type="button" class="film-tab" id="film-tab-3" role="tab" data-film="3" aria-selected="false" aria-controls="film-panel-3" tabindex="-1"><svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28h26M6 28V14h8v14M14 28V4h11v24M18 9h3m-3 5h3m-3 5h3M9 18h2m-2 5h2"/></svg><span><strong>城市企业</strong></span></button>
+  </div>
   <div class="film-stage">
-   <div class="film-screen" id="film-player" role="tabpanel" aria-labelledby="film-tab-0">
-    <video id="business-film" src="assets/hero.mp4" poster="assets/factory.jpg" muted playsinline preload="metadata" aria-label="PolaWan 官网业务影像"></video>
-    <div class="film-overlay">
-     <p class="film-caption-v15" data-film-caption>从生产到仓储，走进业务发生的地方。</p>
-     <div class="film-controls" role="group" aria-label="视频播放控制">
+    <article class="film-card is-active" id="film-panel-0" data-film-card="0" data-film-src="assets/hero.mp4" role="tabpanel" aria-labelledby="film-tab-0">
+     <div class="film-cover"><img class="film-poster" src="assets/hero-poster.jpg" alt="" loading="lazy" decoding="async"><video id="business-film" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted playsinline preload="metadata" aria-label="PolaWan 官网业务影像"></video></div>
+     <div class="film-compact" inert>
+      <svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="m13 11 8 5-8 5Z"/></svg>
+      <h3>业务现场</h3><p>从生产到仓储，连接每个现场</p>
+      <button type="button" class="film-choose" data-film-choose aria-label="观看业务现场影像">观看影像 <span aria-hidden="true">↗</span></button>
+     </div>
+     <div class="film-detail">
+      <svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="m13 11 8 5-8 5Z"/></svg>
+      <h3>业务现场</h3><p data-film-caption>从生产到仓储，走进业务发生的地方。</p>
+      <button type="button" class="film-mobile-play" data-film-choose aria-label="观看业务现场影像">观看影像 <span aria-hidden="true">▷</span></button>
+      <div class="film-controls" role="group" aria-label="视频播放控制">
       <button type="button" data-film-play data-paused="true" aria-label="播放视频" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="film-play-icon" d="m8 5 11 7-11 7Z"/><path class="film-pause-icon" d="M8 5v14M16 5v14"/></svg></button>
       <input class="film-seek" data-film-seek type="range" min="0" max="1000" step="1" value="0" aria-label="视频播放进度">
       <span class="film-time" data-film-time>0:00 / 0:12</span>
       <button type="button" data-film-sound data-muted="true" aria-label="开启声音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="film-muted-icon" d="m16 9 5 6m0-6-5 6"/><path class="film-sound-icon" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
       <button type="button" data-film-fullscreen aria-label="全屏观看"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
      </div>
-    </div>
-    <div class="film-error" data-film-error hidden><p>视频暂时无法播放，请重试。</p><button type="button" data-film-retry>重新加载</button></div>
-   </div>
-   <div class="film-menu" role="tablist" aria-label="选择业务影像" aria-orientation="vertical">
-    <button class="film-tab" id="film-tab-0" role="tab" data-film="0" aria-selected="true" aria-controls="film-player" tabindex="0"><svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="m13 11 8 5-8 5Z"/></svg><span><strong>业务现场</strong><small>从生产到仓储，连接每个现场</small></span></button>
-    <button class="film-tab" id="film-tab-1" role="tab" data-film="1" aria-selected="false" aria-controls="film-player" tabindex="-1"><svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l9 4v-7l9 6V5h5v22ZM9 23h3m4 0h3m4 0h2"/></svg><span><strong>生产制造</strong><small>看见产线上的每一道工序</small></span></button>
-    <button class="film-tab" id="film-tab-2" role="tab" data-film="2" aria-selected="false" aria-controls="film-player" tabindex="-1"><svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m3 12 13-8 13 8v16H3ZM8 28V16h16v12M8 21h16M8 25h16"/></svg><span><strong>仓储物流</strong><small>货物与信息，一起有序流转</small></span></button>
-    <button class="film-tab" id="film-tab-3" role="tab" data-film="3" aria-selected="false" aria-controls="film-player" tabindex="-1"><svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28h26M6 28V14h8v14M14 28V4h11v24M18 9h3m-3 5h3m-3 5h3M9 18h2m-2 5h2"/></svg><span><strong>城市企业</strong><small>每一家企业，都有新的可能</small></span></button>
-   </div>
+      <div class="film-error" data-film-error hidden><p>视频暂时无法播放，请重试。</p><button type="button" data-film-retry>重新加载</button></div>
+     </div>
+    </article>
+    <article class="film-card" id="film-panel-1" data-film-card="1" data-film-src="assets/factory.mp4" role="tabpanel" aria-labelledby="film-tab-1">
+     <div class="film-cover"><img class="film-poster" src="assets/factory.jpg" alt="" loading="lazy" decoding="async"></div>
+     <div class="film-compact">
+      <svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l9 4v-7l9 6V5h5v22ZM9 23h3m4 0h3m4 0h2"/></svg>
+      <h3>生产制造</h3><p>看见产线上的每一道工序</p>
+      <button type="button" class="film-choose" data-film-choose aria-label="观看生产制造影像">观看影像 <span aria-hidden="true">↗</span></button>
+     </div>
+     <div class="film-detail">
+      <svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l9 4v-7l9 6V5h5v22ZM9 23h3m4 0h3m4 0h2"/></svg>
+      <h3>生产制造</h3><p data-film-caption>每一道工序，连接企业的生产日常。</p>
+      <button type="button" class="film-mobile-play" data-film-choose aria-label="观看生产制造影像">观看影像 <span aria-hidden="true">▷</span></button>
+     </div>
+    </article>
+    <article class="film-card" id="film-panel-2" data-film-card="2" data-film-src="assets/warehouse.mp4" role="tabpanel" aria-labelledby="film-tab-2">
+     <div class="film-cover"><img class="film-poster" src="assets/warehouse.jpg" alt="" loading="lazy" decoding="async"></div>
+     <div class="film-compact">
+      <svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m3 12 13-8 13 8v16H3ZM8 28V16h16v12M8 21h16M8 25h16"/></svg>
+      <h3>仓储物流</h3><p>货物与信息，一起有序流转</p>
+      <button type="button" class="film-choose" data-film-choose aria-label="观看仓储物流影像">观看影像 <span aria-hidden="true">↗</span></button>
+     </div>
+     <div class="film-detail">
+      <svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m3 12 13-8 13 8v16H3ZM8 28V16h16v12M8 21h16M8 25h16"/></svg>
+      <h3>仓储物流</h3><p data-film-caption>让货物与信息，在每个环节有序流转。</p>
+      <button type="button" class="film-mobile-play" data-film-choose aria-label="观看仓储物流影像">观看影像 <span aria-hidden="true">▷</span></button>
+     </div>
+    </article>
+    <article class="film-card" id="film-panel-3" data-film-card="3" data-film-src="assets/city.mp4" role="tabpanel" aria-labelledby="film-tab-3">
+     <div class="film-cover"><img class="film-poster" src="assets/city.jpg" alt="" loading="lazy" decoding="async"></div>
+     <div class="film-compact">
+      <svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28h26M6 28V14h8v14M14 28V4h11v24M18 9h3m-3 5h3m-3 5h3M9 18h2m-2 5h2"/></svg>
+      <h3>城市企业</h3><p>每一家企业，都有新的可能</p>
+      <button type="button" class="film-choose" data-film-choose aria-label="观看城市企业影像">观看影像 <span aria-hidden="true">↗</span></button>
+     </div>
+     <div class="film-detail">
+      <svg class="film-item-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28h26M6 28V14h8v14M14 28V4h11v24M18 9h3m-3 5h3m-3 5h3M9 18h2m-2 5h2"/></svg>
+      <h3>城市企业</h3><p data-film-caption>城市里的每一家企业，都有自己的业务问题。</p>
+      <button type="button" class="film-mobile-play" data-film-choose aria-label="观看城市企业影像">观看影像 <span aria-hidden="true">▷</span></button>
+     </div>
+    </article>
   </div>
-  <span class="film-status" role="status" aria-live="polite" data-film-status></span>
+  <span class="film-status" role="status" data-film-status></span>
  </div>
 </section>
 <section class="experience-section experience-v18" id="experience" aria-labelledby="experience-title">
@@ -241,5 +288,5 @@
 </main>
 <footer class="closing" id="about"><div class="wrap"><div class="contact-band"><div><h2>让 AI 解决具体的业务问题。</h2><p>企业需求、交付合作与区域共建，欢迎联系平台团队。</p></div><div class="inline-actions"><a class="btn primary" href="#experience">整理企业需求</a><a class="btn soft-action" href="https://dev.polawan.com/trust" target="_blank" rel="noopener">已有团队，了解协作服务</a><button class="contact-open text-link" type="button">联系平台团队</button></div></div><div class="full-footer"><div class="footer-brand"><img src="assets/logo-white.svg" alt="PolaWan" width="150" height="34"><p>连接企业需求、AI 资源与专业团队，协同完成诊断、交付与验收。</p><span>需求、交付与验收记录可追溯。</span></div><nav aria-label="关于我们"><h3>关于我们</h3><a href="https://dev.polawan.com/trust" target="_blank" rel="noopener">平台保障</a><a href="https://dev.polawan.com/community" target="_blank" rel="noopener">社区交流</a><a href="https://dev.polawan.com/training" target="_blank" rel="noopener">培训认证</a></nav><nav aria-label="产品服务"><h3>产品服务</h3><a href="https://dev.polawan.com/demand" target="_blank" rel="noopener">需求广场</a><a href="https://dev.polawan.com/market" target="_blank" rel="noopener">资源广场</a><a href="https://dev.polawan.com/parks" target="_blank" rel="noopener">OPC 园区</a><a href="https://dev.polawan.com/agent" target="_blank" rel="noopener">需求经纪人</a><a href="https://dev.polawan.com/workbench" target="_blank" rel="noopener">工作台</a></nav><nav aria-label="解决方案"><h3>解决方案</h3><a href="https://dev.polawan.com/agent" target="_blank" rel="noopener">需求诊断与交付</a><a href="https://dev.polawan.com/market" target="_blank" rel="noopener">标准品直采</a><a href="https://dev.polawan.com/academy" target="_blank" rel="noopener">执业者入驻</a></nav><nav aria-label="帮助支持"><h3>帮助支持</h3><a href="https://dev.polawan.com/trust" target="_blank" rel="noopener">保障与费用</a><a href="https://dev.polawan.com/community" target="_blank" rel="noopener">社区交流</a><a href="#top">回到首页</a></nav></div><div class="footer-row"><span>© 2026 PolaWan · 万联易达</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026015288号-11</a></div></div></footer>
 <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title"><button class="dialog-close" aria-label="关闭联系窗口" type="button">×</button><span class="v3-eyebrow">与平台一起，让 AI 落地</span><h2 id="contact-title">联系平台团队</h2><p>请留下联系方式与具体事项。</p><form method="post" id="contact-form"><label for="contact-phone">手机号</label><input id="contact-phone" name="phone" type="tel" required autocomplete="tel" placeholder="请输入手机号"><div class="contact-form-grid"><div><label for="contact-name">联系人</label><input id="contact-name" name="name" required autocomplete="name" placeholder="如何称呼你"></div><div><label for="contact-company">企业／团队名称</label><input id="contact-company" name="company" required autocomplete="organization" placeholder="请输入名称"></div></div><label for="contact-matter">需求或合作事项</label><textarea id="contact-matter" name="matter" rows="3" required placeholder="请简单描述你的具体事项"></textarea><label for="contact-budget">预计预算（选填）</label><select id="contact-budget" name="budget"><option value="">请选择预算范围</option><option>10万以下</option><option>10–50万</option><option>50–100万</option><option>100万以上</option><option>暂不确定</option><option>自定义</option></select><input id="contact-custom-budget" name="customBudget" hidden placeholder="请输入预算范围" aria-label="自定义预算"><p class="contact-demo-note">先核对联系信息，确认后前往平台发送。</p><div class="contact-form-actions"><button type="button" class="contact-cancel btn soft-action">取消</button><button type="submit" class="btn primary" disabled>预览联系信息</button></div></form><div id="contact-preview" hidden><h3>联系信息已整理，待你发送。</h3><p id="contact-preview-text"></p><p>前往平台首页，点击“联系平台团队”完成提交。</p><a class="btn primary" href="https://dev.polawan.com/" target="_blank" rel="noopener">前往平台联系</a><button type="button" class="contact-edit text-link">返回修改</button></div></dialog>
-<script src="a.js?v=enterprise-nav-1" type="module"></script><script src="assets/motion/motion.js?v=a20-flow-title-20261202" type="module"></script>
+<script src="a.js?v=film-cases-1" type="module"></script><script src="assets/motion/motion.js?v=a20-flow-title-20261202" type="module"></script>
 </body></html>
