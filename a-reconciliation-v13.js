@@ -57,22 +57,42 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
   let visible = false;
   let sceneIndex = -1;
 
-  function makeSvg(tag, className) {
+  function makeSvg(parent, tag, className) {
     const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    element.setAttribute('class', className);
-    svg.append(element);
+    if (className) element.setAttribute('class', className);
+    parent.append(element);
     return element;
   }
 
-  // Two document exchanges, three resource recommendations, three delivery branches.
+  const defs = makeSvg(svg, 'defs');
+  const palette = makeSvg(defs, 'linearGradient');
+  palette.id = 'recon-pearl-stops';
+  for (const [offset, color, opacity] of [
+    [0, '#a095bc', 0], [.22, '#b5a1cd', .52], [.55, '#ac79b7', .96],
+    [.77, '#ce9398', 1], [.90, '#eab67f', 1], [1, '#fff6df', 1]
+  ]) {
+    const stop = makeSvg(palette, 'stop');
+    stop.setAttribute('offset', offset);
+    stop.setAttribute('stop-color', color);
+    stop.setAttribute('stop-opacity', opacity);
+  }
+  const tracks = makeSvg(svg, 'g');
+  const lights = makeSvg(svg, 'g');
   const wires = Array.from({length: 2 + tasks.length * 2}, (_, i) => {
-    const base = makeSvg('path', 'recon-wire-base');
-    const path = makeSvg('path', 'recon-wire');
-    path.dataset.reconWire = i;
-    path.setAttribute('pathLength', '1');
-    const dot = makeSvg('circle', 'recon-signal');
-    dot.setAttribute('r', '3');
-    return {base, path, dot, length: 0, progress: -1};
+    const base = makeSvg(tracks, 'path', 'recon-wire-base');
+    const gradient = makeSvg(defs, 'linearGradient');
+    gradient.id = 'recon-light-' + i;
+    gradient.setAttribute('href', '#' + palette.id);
+    gradient.setAttribute('gradientUnits', 'userSpaceOnUse');
+    const beam = makeSvg(lights, 'g', 'recon-beam');
+    beam.dataset.reconWire = i;
+    beam.setAttribute('stroke', 'url(#' + gradient.id + ')');
+    beam.style.opacity = '0';
+    const halo = makeSvg(beam, 'path', 'recon-wire-halo');
+    const path = makeSvg(beam, 'path', 'recon-wire');
+    const dot = makeSvg(beam, 'circle', 'recon-signal');
+    dot.setAttribute('r', '1.6');
+    return {base, gradient, beam, halo, path, dot, length: 0, trail: 0};
   });
 
   function drawConnections() {
@@ -113,9 +133,11 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
     }
     wires.forEach((wire, i) => {
       wire.base.setAttribute('d', paths[i]);
+      wire.halo.setAttribute('d', paths[i]);
       wire.path.setAttribute('d', paths[i]);
       wire.length = wire.path.getTotalLength();
-      wire.progress = -1;
+      wire.trail = Math.min(112, wire.length * .60);
+      wire.beam.setAttribute('stroke-dasharray', wire.trail + ' ' + (wire.length + 2 * wire.trail));
     });
     paint();
   }
@@ -139,34 +161,43 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
     queueGeometry();
   }
 
+  // Move one short gradient along the curve; the neutral rail stays visible between passes.
+  function sweep(wire, active, age, duration, still) {
+    wire.base.classList.toggle('is-routed', active);
+    const period = duration + 360;
+    const phase = (age % period) / duration;
+    if (!active || still || age < 0 || phase >= 1 || !wire.length) {
+      if (wire.beam.style.opacity !== '0') wire.beam.style.opacity = '0';
+      return;
+    }
+    const head = phase * (wire.length + wire.trail);
+    const tail = head - wire.trail;
+    const front = wire.path.getPointAtLength(Math.min(wire.length, head));
+    const back = wire.path.getPointAtLength(Math.max(0, tail));
+    wire.gradient.setAttribute('x1', back.x);
+    wire.gradient.setAttribute('y1', back.y);
+    wire.gradient.setAttribute('x2', front.x);
+    wire.gradient.setAttribute('y2', front.y);
+    wire.beam.setAttribute('stroke-dashoffset', -tail);
+    wire.beam.style.opacity = Math.min(1, head / 6, (wire.length - tail) / wire.trail);
+    wire.dot.setAttribute('cx', front.x);
+    wire.dot.setAttribute('cy', front.y);
+    wire.dot.style.opacity = head < wire.length ? '1' : '0';
+  }
+
   function paint() {
     const still = reduce.matches || getPaused();
     const time = still ? durations[stage] : elapsed;
-    const progress = (start, span) => Math.min(1, Math.max(0, (time - start) / span));
     const index = stage ? stage + 2 : time < 1700 ? 0 : time < 4800 ? 1 : 2;
     renderScene(index);
     tabs[stage].style.setProperty('--recon-progress', String(time / durations[stage]));
-    function draw(i, amount) {
-      const wire = wires[i];
-      if (wire.progress === amount) return;
-      wire.progress = amount;
-      wire.path.style.setProperty('--wire-progress', String(amount));
-      const moving = !still && wire.length && amount > 0 && amount < 1;
-      wire.dot.style.opacity = moving ? '1' : '0';
-      if (moving) {
-        const point = wire.path.getPointAtLength(amount * wire.length);
-        wire.dot.setAttribute('cx', point.x);
-        wire.dot.setAttribute('cy', point.y);
-      }
-    }
-    draw(0, stage === 0 ? progress(850, 850) : 1);
-    draw(1, stage === 0 ? progress(3950, 850) : 1);
+    sweep(wires[0], stage === 0 && (still || time < 3950), time - 400, 1650, still);
+    sweep(wires[1], stage === 0 && time >= 3950, time - 3950, 1600, still);
     tasks.forEach((task, i) => {
-      const dispatch = stage < 1 ? 0 : stage === 1 ? progress(480 + i * 850, 860) : 1;
-      const delivery = stage < 2 ? 0 : stage === 2 ? progress(650 + i * 900, 900) : 1;
-      draw(2 + i, dispatch);
-      draw(2 + tasks.length + i, delivery);
-      task.classList.toggle('is-current', (stage === 1 && dispatch > 0) || (stage === 2 && delivery > 0));
+      const age = time - i * 520;
+      sweep(wires[2 + i], stage === 1, age, 1720, still);
+      sweep(wires[2 + tasks.length + i], stage >= 2, age, 2580, still);
+      task.classList.toggle('is-current', (stage === 1 || stage === 2) && age >= 0);
     });
   }
 

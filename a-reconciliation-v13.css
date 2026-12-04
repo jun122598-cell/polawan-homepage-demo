@@ -105,23 +105,23 @@
   pointer-events: none;
 }
 #teams .recon-wire-base,
+#teams .recon-wire-halo,
 #teams .recon-wire {
   fill: none;
   stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
 }
-#teams .recon-wire-base { stroke: #becbe5; stroke-width: 1.4 }
-#teams .recon-wire {
-  stroke: #6482e8;
-  stroke-width: 2.6;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--wire-progress, 0));
-  filter: drop-shadow(0 0 2px #8496eb80);
+#teams .recon-wire-base {
+  stroke: #a399b1;
+  stroke-width: 1.1;
+  opacity: .44;
 }
+#teams .recon-wire-base.is-routed { stroke: #92829f; opacity: .65 }
+#teams .recon-wire-halo { stroke-width: 8; opacity: .68; filter: blur(2.6px) }
+#teams .recon-wire { stroke-width: 2.9 }
 #teams .recon-signal {
-  fill: #4a6ee6;
-  opacity: 0;
-  filter: drop-shadow(0 0 3px #7b93ff);
+  fill: #fffaf1;
+  stroke: none;
 }
 #teams .recon-node {
   position: relative;
@@ -270,5 +270,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #teams .recon-node, #teams .recon-stages button { transition: none }
-  #teams .recon-wire, #teams .recon-signal { filter: none }
+  #teams .recon-beam { display: none }
 }
