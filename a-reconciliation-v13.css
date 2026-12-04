@@ -1,11 +1,11 @@
 #teams.recon-section {
-  --workflow-ink: #152641;
-  --workflow-copy: #415674;
-  --workflow-blue: #2b59c9;
+  --workflow-ink: #1f2b40;
+  --workflow-copy: #516077;
+  --workflow-blue: #3d659b;
   color-scheme: light;
   padding: clamp(52px, 6vw, 88px) 0;
   color: var(--workflow-ink);
-  background: #fafbfd;
+  background: #fff;
 }
 #teams .recon-wrap { max-width: 1280px }
 #teams .recon-heading { text-align: center; margin: 0 auto 34px }
@@ -18,6 +18,9 @@
   letter-spacing: -.035em;
 }
 #teams .recon-heading h2 span { color: var(--workflow-blue) }
+@media (min-width: 1000px) {
+  #teams .recon-heading h2 br { display: none }
+}
 #teams .recon-lead {
   max-width: 43em;
   margin: 14px auto 0;
@@ -62,16 +65,16 @@
 }
 #teams .recon-stages button:hover { background: #edf1f8 }
 #teams .recon-stages button[aria-selected="true"] {
-  color: #183e9a;
-  border-color: #cddaf8;
-  background: #edf3ff;
+  color: #2e557c;
+  border-color: #dfebf4;
+  background: #f3f8fc;
 }
-#teams .recon-stages button[aria-selected="true"] > span { color: #fff; background: #365dc9 }
+#teams .recon-stages button[aria-selected="true"] > span { color: #375b8e; background: #e4edf9 }
 #teams .recon-stages i {
   position: absolute;
   inset: auto 22px 2px;
   height: 2px;
-  background: #4676ec;
+  background: linear-gradient(90deg,#c9e9f4,#88ade8);
   transform: scaleX(var(--recon-progress, 0));
   transform-origin: left;
 }
@@ -79,12 +82,12 @@
 
 #teams .recon-canvas {
   padding: clamp(22px, 3vw, 44px);
-  border: 1px solid #dce3f2;
-  border-radius: 24px;
+  border: 1px solid #e3ebf4;
+  border-radius: 20px;
   background:
-    radial-gradient(ellipse at 45% 11%, #e5e6fe 0%, transparent 53%),
-    radial-gradient(ellipse at 100% 100%, #dcecff 0%, transparent 58%),
-    linear-gradient(115deg, #f7f9ff, #eef3fd);
+    radial-gradient(ellipse at 44% 27%, #dfebff 0%, transparent 49%),
+    radial-gradient(ellipse at 91% 15%, #e4f3fc 0%, transparent 49%),
+    linear-gradient(165deg, #f6f8fd 10%, #f0f5fe 55%, #fbfdff 94%);
 }
 #teams .recon-flow {
   position: relative;
@@ -104,40 +107,41 @@
   fill: none;
   pointer-events: none;
 }
-#teams .recon-wire-base,
-#teams .recon-wire-halo,
-#teams .recon-wire {
+#teams .recon-wire-base {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-#teams .recon-wire-base {
-  stroke: #a399b1;
-  stroke-width: 1.1;
-  opacity: .44;
-}
-#teams .recon-wire-base.is-routed { stroke: #92829f; opacity: .65 }
-#teams .recon-wire-halo { stroke-width: 8; opacity: .68; filter: blur(2.6px) }
-#teams .recon-wire { stroke-width: 2.9 }
-#teams .recon-signal {
-  fill: #fffaf1;
-  stroke: none;
+  stroke: #bac8d9;
+  stroke-width: 1;
+  opacity: .68;
 }
 #teams .recon-node {
   position: relative;
   z-index: 1;
   min-width: 0;
-  border: 1px solid #ffffffdc;
-  border-radius: 16px;
-  background: #fffffff2;
-  box-shadow: 0 8px 22px -14px #53678e70, 0 0 0 1px #d0dbec8c;
-  transition: border-color .3s, box-shadow .3s, background .3s;
+  border: 1px solid #e1e8f1;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#fff,#fcfdff);
+  box-shadow: 0 5px 15px -10px #526d902e;
 }
-#teams .recon-node.is-current {
-  border-color: #7f9cf0;
-  background: #fff;
-  box-shadow: 0 0 0 3px #b8ccff5e, 0 10px 30px -16px #4863b8a8;
+/* The same rotating conic rim used by the AgentWan active composer. */
+@property --wf-rim-phase { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes wf-rim-travel { to { --wf-rim-phase: 360deg } }
+#teams .recon-node.is-current::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--wf-rim-phase),#a7caff 0deg,#78acff 54deg,#378aff 84deg,#98caff 105deg,#c3efff 139deg,#aecfff 191deg,#638ffd 228deg,#86aafe 254deg,#c2e7ff 304deg,#a7caff 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: wf-rim-travel 5s linear infinite paused;
 }
+#teams[data-flow-running="true"] .recon-node.is-current::before { animation-play-state: running }
 #teams .recon-node h3 {
   margin: 5px 0;
   font-size: clamp(17px, 1.5vw, 21px);
@@ -166,23 +170,22 @@
 #teams .recon-source { grid-column: 1; padding: clamp(17px, 1.7vw, 25px) }
 #teams .recon-platform {
   grid-column: 2;
-  width: min(100%, 275px);
+  width: min(100%, 254px);
   justify-self: center;
-  padding: clamp(18px, 1.7vw, 25px);
-  color: white;
-  border-color: #eef0ff80;
-  background: linear-gradient(140deg, #445bc2, #3552b6 56%, #3d55a8);
-  box-shadow: 0 0 0 1px #93a3e740, 0 14px 32px -15px #5367baaa;
+  padding: clamp(17px, 1.5vw, 22px);
+  background: linear-gradient(150deg,#fff 45%,#f5faff);
+  box-shadow: 0 12px 28px -15px #7599c774, inset 0 1px #fff;
 }
-#teams .recon-platform.is-current {
-  border-color: #d2ddff;
-  background: linear-gradient(140deg, #4c61cb, #3455be 56%, #3e58aa);
-  box-shadow: 0 0 0 3px #97aff769, 0 14px 32px -12px #5266bd95;
+#teams .recon-platform-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  margin: 0 0 10px;
 }
-#teams .recon-platform img { width: 98px; max-width: 100%; height: auto; display: block; margin-bottom: 15px }
-#teams .recon-platform p,
-#teams .recon-platform .recon-kicker { color: #eef2ff }
-#teams .recon-platform .recon-document-label { color: white; border-color: #ffffff52 }
+#teams .recon-platform img { width: 87px; max-width: 100%; height: auto; display: block }
+#teams .recon-platform .recon-kicker { color: #576981; font-size: 11px; font-weight: 500 }
+#teams .recon-platform .recon-document-label { font-size: 12px; color: #44658a; border-color: #e4edf5 }
 
 #teams .recon-tasks { grid-column: 3; display: grid; gap: 12px; min-width: 0 }
 #teams .recon-task {
@@ -213,14 +216,19 @@
 #teams .recon-output {
   grid-column: 1 / -1;
   justify-self: center;
-  width: min(100%, 690px);
+  width: min(100%, 590px);
   padding: 15px 24px;
   text-align: center;
 }
 #teams .recon-output h3 { margin: 3px 0 4px; font-size: 18px }
 #teams .recon-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 23px }
 #teams .recon-footer p { color: var(--workflow-copy); font-size: 14px; line-height: 1.65; margin: 0 }
-#teams .recon-footer .btn { min-height: 44px; font-size: 14px }
+#teams .recon-start {
+  min-height: 44px; padding: 9px 22px; border-radius: 22px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 550; color: #24496e;
+  background: #f2f7fd; border: 1px solid #cbdcef; box-shadow: none;
+}
+#teams .recon-start:hover { background: #e7f2ff; border-color: #98b7da }
 #teams .recon-live {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
@@ -257,7 +265,7 @@
     width: min(100% - 32px, 400px);
     padding: 15px 17px;
   }
-  #teams .recon-platform img { width: 86px; margin-bottom: 10px }
+  #teams .recon-platform img { width: 86px }
   #teams .recon-document-label { margin-top: 10px; padding-top: 7px }
   #teams .recon-tasks { grid-column: 1; width: min(100% - 44px, 412px); gap: 8px }
   #teams .recon-task { padding: 10px 12px; gap: 9px }
@@ -270,5 +278,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #teams .recon-node, #teams .recon-stages button { transition: none }
-  #teams .recon-beam { display: none }
+  #teams .recon-node.is-current::before { animation: none }
 }

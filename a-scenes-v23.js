@@ -1,4 +1,4 @@
-import {renderSceneMedia} from './a-scene-media-v23.js';
+import {renderSceneMedia} from './a-scene-media-v23.js?v=studio-1';
 
 const categories = ['财务与供应链', '企业知识管理', '零售运营', '法务协作', '生产运维', '品牌运营'];
 const summaries = [

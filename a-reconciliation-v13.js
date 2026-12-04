@@ -57,43 +57,22 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
   let visible = false;
   let sceneIndex = -1;
 
-  function makeSvg(parent, tag, className) {
-    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    if (className) element.setAttribute('class', className);
-    parent.append(element);
-    return element;
-  }
-
-  const defs = makeSvg(svg, 'defs');
-  const palette = makeSvg(defs, 'linearGradient');
-  palette.id = 'recon-pearl-stops';
-  for (const [offset, color, opacity] of [
-    [0, '#a095bc', 0], [.22, '#b5a1cd', .52], [.55, '#ac79b7', .96],
-    [.77, '#ce9398', 1], [.90, '#eab67f', 1], [1, '#fff6df', 1]
-  ]) {
-    const stop = makeSvg(palette, 'stop');
-    stop.setAttribute('offset', offset);
-    stop.setAttribute('stop-color', color);
-    stop.setAttribute('stop-opacity', opacity);
-  }
-  const tracks = makeSvg(svg, 'g');
-  const lights = makeSvg(svg, 'g');
-  const wires = Array.from({length: 2 + tasks.length * 2}, (_, i) => {
-    const base = makeSvg(tracks, 'path', 'recon-wire-base');
-    const gradient = makeSvg(defs, 'linearGradient');
-    gradient.id = 'recon-light-' + i;
-    gradient.setAttribute('href', '#' + palette.id);
-    gradient.setAttribute('gradientUnits', 'userSpaceOnUse');
-    const beam = makeSvg(lights, 'g', 'recon-beam');
-    beam.dataset.reconWire = i;
-    beam.setAttribute('stroke', 'url(#' + gradient.id + ')');
-    beam.style.opacity = '0';
-    const halo = makeSvg(beam, 'path', 'recon-wire-halo');
-    const path = makeSvg(beam, 'path', 'recon-wire');
-    const dot = makeSvg(beam, 'circle', 'recon-signal');
-    dot.setAttribute('r', '1.6');
-    return {base, gradient, beam, halo, path, dot, length: 0, trail: 0};
+  const wires = Array.from({length: 2 + tasks.length * 2}, () => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('class', 'recon-wire-base');
+    svg.append(path);
+    return path;
   });
+  // The order follows the party handling the work at this point in each stage.
+  const handoffs = [
+    [source, platform, source],
+    [platform, ...tasks, output],
+    [...tasks, output],
+    [source, output],
+    [source, platform, output]
+  ];
+  const reducedHighlights = [source, platform, output, source, output];
+  let highlighted = null;
 
   function drawConnections() {
     geometryFrame = 0;
@@ -131,15 +110,7 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
       const joinY = result.y - 12;
       paths.push(`M ${card.right} ${card.cy} H ${rail-6} Q ${rail} ${card.cy} ${rail} ${card.cy+6} V ${joinY-6} Q ${rail} ${joinY} ${rail-6} ${joinY} H ${result.cx+6} Q ${result.cx} ${joinY} ${result.cx} ${joinY+6} V ${result.y}`);
     }
-    wires.forEach((wire, i) => {
-      wire.base.setAttribute('d', paths[i]);
-      wire.halo.setAttribute('d', paths[i]);
-      wire.path.setAttribute('d', paths[i]);
-      wire.length = wire.path.getTotalLength();
-      wire.trail = Math.min(112, wire.length * .60);
-      wire.beam.setAttribute('stroke-dasharray', wire.trail + ' ' + (wire.length + 2 * wire.trail));
-    });
-    paint();
+    wires.forEach((wire, i) => wire.setAttribute('d', paths[i]));
   }
   function queueGeometry() {
     if (!geometryFrame) geometryFrame = requestAnimationFrame(drawConnections);
@@ -155,50 +126,24 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
     set(source, ['h3','p','.recon-document-label'], enterprise);
     set(platform, ['h3','p','.recon-document-label'], platformCopy);
     set(output, ['h3','p'], record);
-    source.classList.toggle('is-current', [0, 2, 5].includes(index));
-    platform.classList.toggle('is-current', [1, 3, 4].includes(index));
-    output.classList.toggle('is-current', index >= 4);
     queueGeometry();
   }
 
-  // Move one short gradient along the curve; the neutral rail stays visible between passes.
-  function sweep(wire, active, age, duration, still) {
-    wire.base.classList.toggle('is-routed', active);
-    const period = duration + 360;
-    const phase = (age % period) / duration;
-    if (!active || still || age < 0 || phase >= 1 || !wire.length) {
-      if (wire.beam.style.opacity !== '0') wire.beam.style.opacity = '0';
-      return;
-    }
-    const head = phase * (wire.length + wire.trail);
-    const tail = head - wire.trail;
-    const front = wire.path.getPointAtLength(Math.min(wire.length, head));
-    const back = wire.path.getPointAtLength(Math.max(0, tail));
-    wire.gradient.setAttribute('x1', back.x);
-    wire.gradient.setAttribute('y1', back.y);
-    wire.gradient.setAttribute('x2', front.x);
-    wire.gradient.setAttribute('y2', front.y);
-    wire.beam.setAttribute('stroke-dashoffset', -tail);
-    wire.beam.style.opacity = Math.min(1, head / 6, (wire.length - tail) / wire.trail);
-    wire.dot.setAttribute('cx', front.x);
-    wire.dot.setAttribute('cy', front.y);
-    wire.dot.style.opacity = head < wire.length ? '1' : '0';
-  }
-
   function paint() {
-    const still = reduce.matches || getPaused();
-    const time = still ? durations[stage] : elapsed;
-    const index = stage ? stage + 2 : time < 1700 ? 0 : time < 4800 ? 1 : 2;
-    renderScene(index);
-    tabs[stage].style.setProperty('--recon-progress', String(time / durations[stage]));
-    sweep(wires[0], stage === 0 && (still || time < 3950), time - 400, 1650, still);
-    sweep(wires[1], stage === 0 && time >= 3950, time - 3950, 1600, still);
-    tasks.forEach((task, i) => {
-      const age = time - i * 520;
-      sweep(wires[2 + i], stage === 1, age, 1720, still);
-      sweep(wires[2 + tasks.length + i], stage >= 2, age, 2580, still);
-      task.classList.toggle('is-current', (stage === 1 || stage === 2) && age >= 0);
-    });
+    const time = reduce.matches ? durations[stage] : elapsed;
+    const introStep = time < 1700 ? 0 : time < 4800 ? 1 : 2;
+    renderScene(stage === 0 ? introStep : stage + 2);
+
+    const progress = time / durations[stage];
+    const sequence = handoffs[stage];
+    const step = stage === 0 ? introStep : Math.min(sequence.length - 1, Math.floor(progress * sequence.length));
+    const next = reduce.matches ? reducedHighlights[stage] : sequence[step];
+    if (next !== highlighted) {
+      highlighted?.classList.remove('is-current');
+      next.classList.add('is-current');
+      highlighted = next;
+    }
+    tabs[stage].style.setProperty('--recon-progress', String(progress));
   }
 
   function select(index) {
@@ -225,7 +170,9 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
     cancelAnimationFrame(frame);
     last = 0;
     paint();
-    if (visible && !document.hidden && !reduce.matches && !getPaused()) frame = requestAnimationFrame(tick);
+    const running = visible && !document.hidden && !reduce.matches && !getPaused();
+    root.dataset.flowRunning = String(running);
+    if (running) frame = requestAnimationFrame(tick);
   }
 
   tabs.forEach((tab, i) => {
@@ -247,5 +194,6 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
   reduce.addEventListener('change', sync);
   new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
   select(0);
+  sync();
   queueGeometry();
 }
