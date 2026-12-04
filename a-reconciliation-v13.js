@@ -57,22 +57,48 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
   let visible = false;
   let sceneIndex = -1;
 
-  const wires = Array.from({length: 2 + tasks.length * 2}, () => {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('class', 'recon-wire-base');
-    svg.append(path);
-    return path;
+  const svgElement = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
+  const rails = svgElement('g');
+  rails.setAttribute('class', 'recon-wire-rails');
+  svg.append(rails);
+
+  // A repeating colour ramp in path-length units follows bends as well as straight runs.
+  // Its bands inherit a single animated dash offset per route.
+  const period = 120;
+  const stops = ['#a3d9ff', '#5598ef', '#7876df', '#adbcf5', '#d4f7fb', '#a3d9ff']
+    .map(hex => hex.slice(1).match(/../g).map(channel => parseInt(channel, 16)));
+  const bandCount = 40;
+  const bands = Array.from({length: bandCount}, (_, i) => {
+    const position = i / bandCount * (stops.length - 1);
+    const stop = Math.floor(position);
+    const mix = position - stop;
+    const rgb = stops[stop].map((v, channel) => Math.round(v + mix * (stops[stop + 1][channel] - v)));
+    const start = i * period / bandCount;
+    const width = Math.min(period - start, period / bandCount + .5);
+    return {color: 'rgb(' + rgb.join(',') + ')', dash: [0, start, width, period - start - width].join(' ')};
   });
-  // The order follows the party handling the work at this point in each stage.
-  const handoffs = [
-    [source, platform, source],
-    [platform, ...tasks, output],
-    [...tasks, output],
-    [source, output],
-    [source, platform, output]
-  ];
-  const reducedHighlights = [source, platform, output, source, output];
-  let highlighted = null;
+  const wires = Array.from({length: 2 + tasks.length * 2}, (_, index) => {
+    const rail = svgElement('path');
+    rail.setAttribute('id', 'recon-route-' + index);
+    rail.setAttribute('class', 'recon-wire-base');
+    rails.append(rail);
+    const ribbon = svgElement('g');
+    ribbon.setAttribute('class', 'recon-wire-flow');
+    ribbon.setAttribute('data-route', index);
+    for (const band of bands) {
+      const ink = svgElement('use');
+      ink.setAttribute('href', '#' + rail.id);
+      ink.setAttribute('stroke', band.color);
+      ink.setAttribute('stroke-dasharray', band.dash);
+      ribbon.append(ink);
+    }
+    svg.append(ribbon);
+    return {rail, ribbon};
+  });
+  const outgoing = tasks.map((_, i) => 2 + i);
+  const incoming = outgoing.map(i => i + tasks.length);
+  const toPlatform = [0], toEnterprise = [1];
+  let activeRoutes = null;
 
   function drawConnections() {
     geometryFrame = 0;
@@ -110,7 +136,14 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
       const joinY = result.y - 12;
       paths.push(`M ${card.right} ${card.cy} H ${rail-6} Q ${rail} ${card.cy} ${rail} ${card.cy+6} V ${joinY-6} Q ${rail} ${joinY} ${rail-6} ${joinY} H ${result.cx+6} Q ${result.cx} ${joinY} ${result.cx} ${joinY+6} V ${result.y}`);
     }
-    wires.forEach((wire, i) => wire.setAttribute('d', paths[i]));
+    wires.forEach(({rail, ribbon}, i) => {
+      if (rail.getAttribute('d') === paths[i]) return;
+      rail.setAttribute('d', paths[i]);
+      // Align the phase at the destination, so overlapping merge segments agree.
+      const length = Math.max(period, rail.getTotalLength());
+      rail.setAttribute('pathLength', length);
+      ribbon.style.setProperty('--route-phase', -(length % period) + 'px');
+    });
   }
   function queueGeometry() {
     if (!geometryFrame) geometryFrame = requestAnimationFrame(drawConnections);
@@ -135,13 +168,17 @@ export function initProjectWorkflow({root, reduce, getPaused, onStart}) {
     renderScene(stage === 0 ? introStep : stage + 2);
 
     const progress = time / durations[stage];
-    const sequence = handoffs[stage];
-    const step = stage === 0 ? introStep : Math.min(sequence.length - 1, Math.floor(progress * sequence.length));
-    const next = reduce.matches ? reducedHighlights[stage] : sequence[step];
-    if (next !== highlighted) {
-      highlighted?.classList.remove('is-current');
-      next.classList.add('is-current');
-      highlighted = next;
+    let routes;
+    switch (stage) {
+      case 0: routes = introStep < 2 ? toPlatform : toEnterprise; break;
+      case 1: routes = outgoing; break;
+      case 2: routes = incoming; break;
+      case 3: routes = progress < .45 ? incoming : toEnterprise; break;
+      default: routes = progress < .4 ? toPlatform : incoming;
+    }
+    if (routes !== activeRoutes) {
+      wires.forEach(({ribbon}, i) => ribbon.classList.toggle('is-active', routes.includes(i)));
+      activeRoutes = routes;
     }
     tabs[stage].style.setProperty('--recon-progress', String(progress));
   }

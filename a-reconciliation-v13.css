@@ -9,20 +9,26 @@
 }
 #teams .recon-wrap { max-width: 1280px }
 #teams .recon-heading { text-align: center; margin: 0 auto 34px }
-#teams .recon-eyebrow { color: #3c5a9b; font-size: 13px; font-weight: 600; margin: 0 0 13px }
+#teams .recon-eyebrow {
+  display: inline-block;
+  margin: 0 0 13px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  color: #36568e;
+  background: #eff5ff;
+  font-size: 13px;
+  font-weight: 550;
+}
 #teams .recon-heading h2 {
   margin: 0;
   font-size: clamp(28px, 3.6vw, 50px);
   font-weight: 550;
   line-height: 1.28;
   letter-spacing: -.035em;
-}
-#teams .recon-heading h2 span { color: var(--workflow-blue) }
-@media (min-width: 1000px) {
-  #teams .recon-heading h2 br { display: none }
+  text-wrap: balance;
 }
 #teams .recon-lead {
-  max-width: 43em;
+  max-width: 52em;
   margin: 14px auto 0;
   color: var(--workflow-copy);
   font-size: 16px;
@@ -107,13 +113,29 @@
   fill: none;
   pointer-events: none;
 }
-#teams .recon-wire-base {
-  fill: none;
+#teams .recon-wire-rails {
+  stroke: #bbc9db;
+  stroke-width: 1;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke: #bac8d9;
-  stroke-width: 1;
-  opacity: .68;
+  opacity: .76;
+}
+#teams .recon-wire-flow {
+  display: none;
+  fill: none;
+  stroke-width: 2;
+  stroke-dashoffset: var(--route-phase, 0px);
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+#teams .recon-wire-flow.is-active {
+  display: inline;
+  animation: recon-wire-travel 3.8s linear infinite paused;
+}
+#teams[data-flow-running="true"] .recon-wire-flow.is-active { animation-play-state: running }
+@keyframes recon-wire-travel {
+  from { stroke-dashoffset: var(--route-phase, 0px) }
+  to { stroke-dashoffset: calc(var(--route-phase, 0px) - 120px) }
 }
 #teams .recon-node {
   position: relative;
@@ -124,24 +146,6 @@
   background: linear-gradient(135deg,#fff,#fcfdff);
   box-shadow: 0 5px 15px -10px #526d902e;
 }
-/* The same rotating conic rim used by the AgentWan active composer. */
-@property --wf-rim-phase { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-@keyframes wf-rim-travel { to { --wf-rim-phase: 360deg } }
-#teams .recon-node.is-current::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--wf-rim-phase),#a7caff 0deg,#78acff 54deg,#378aff 84deg,#98caff 105deg,#c3efff 139deg,#aecfff 191deg,#638ffd 228deg,#86aafe 254deg,#c2e7ff 304deg,#a7caff 360deg);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  animation: wf-rim-travel 5s linear infinite paused;
-}
-#teams[data-flow-running="true"] .recon-node.is-current::before { animation-play-state: running }
 #teams .recon-node h3 {
   margin: 5px 0;
   font-size: clamp(17px, 1.5vw, 21px);
@@ -278,5 +282,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #teams .recon-node, #teams .recon-stages button { transition: none }
-  #teams .recon-node.is-current::before { animation: none }
+  #teams .recon-wire-flow.is-active { animation: none }
 }

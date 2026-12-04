@@ -11,7 +11,7 @@
 .sc23 *, .sc23 *::before, .sc23 *::after { box-sizing: border-box; }
 .sc23-wrap { width: 100%; margin: 0 auto; }
 #scenes .sc23-title, .sc23-footer { width: min(1512px, calc(100% - 2 * var(--gut, 48px))); margin-inline: auto; }
-#scenes .sc23-title { text-wrap: balance; margin-block: 0 clamp(23px, 2.5vw, 44px); text-align: center; color: #112139; font-size: clamp(30px, 3vw, 48px); line-height: 1.25; font-weight: 600; letter-spacing: -.045em; }
+#scenes .sc23-title { margin-block: 0 clamp(23px, 2.5vw, 44px); text-align: center; color: #112139; font-size: clamp(30px, 3vw, 48px); line-height: 1.25; font-weight: 600; letter-spacing: -.045em; }
 .sc23-rail {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
   align-items: stretch; justify-items: center;
