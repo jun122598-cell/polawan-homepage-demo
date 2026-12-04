@@ -5,17 +5,22 @@ export function initIndustryCases({root, reduce, getPaused}) {
   const groups = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const stage = root.querySelector('.film-stage');
   const narrow = matchMedia('(max-width: 767px)');
+  const count = root.querySelector('[data-company-count]');
   let current = 0;
+  let scheduledCard = groups[0].firstElementChild;
   let visible = false;
   let reading = false;
   let timer;
 
-  function expand(group, selected = group.firstElementChild) {
-    for (const card of group.children) {
+  function expand(selected) {
+    const cards = groups[current].children;
+    for (const [index, card] of Array.from(cards).entries()) {
       const expanded = card === selected;
       card.classList.toggle('is-active', expanded);
+      card.inert = narrow.matches && !expanded;
       card.querySelector('.case-compact').inert = expanded || narrow.matches;
-      card.querySelector('.case-detail').inert = !expanded && !narrow.matches;
+      card.querySelector('.case-detail').inert = !expanded;
+      if (expanded) count.textContent = (index + 1) + ' / ' + cards.length;
     }
   }
 
@@ -23,10 +28,22 @@ export function initIndustryCases({root, reduce, getPaused}) {
     clearTimeout(timer);
     if (!visible || document.hidden || getPaused() || reduce.matches || reading ||
         stage.contains(document.activeElement)) return;
-    timer = setTimeout(() => select((current + 1) % tabs.length), 8000);
+    timer = setTimeout(() => step(1), 8000);
   }
 
-  function select(index) {
+  function step(direction) {
+    const adjacent = direction > 0 ? scheduledCard.nextElementSibling : scheduledCard.previousElementSibling;
+    if (adjacent) {
+      scheduledCard = adjacent;
+      expand(scheduledCard);
+      schedule();
+    } else {
+      const index = (current + direction + groups.length) % groups.length;
+      select(index, direction > 0 ? groups[index].firstElementChild : groups[index].lastElementChild);
+    }
+  }
+
+  function select(index, card = groups[index].firstElementChild) {
     current = index;
     tabs.forEach((tab, i) => {
       const selected = index === i;
@@ -34,7 +51,9 @@ export function initIndustryCases({root, reduce, getPaused}) {
       tab.tabIndex = selected ? 0 : -1;
       groups[i].hidden = !selected;
     });
-    expand(groups[index]);
+    scheduledCard = card;
+    reading = false;
+    expand(scheduledCard);
     menu.style.setProperty('--film-index', index);
     schedule();
   }
@@ -56,30 +75,33 @@ export function initIndustryCases({root, reduce, getPaused}) {
     });
   });
 
+  root.querySelector('[data-company-prev]').addEventListener('click', () => step(-1));
+  root.querySelector('[data-company-next]').addEventListener('click', () => step(1));
+
   for (const group of groups) {
     for (const card of group.children) {
       card.addEventListener('pointerenter', event => {
         if (narrow.matches || event.pointerType !== 'mouse' || stage.contains(document.activeElement)) return;
         reading = true;
         clearTimeout(timer);
-        expand(group, card);
+        expand(card);
       });
       card.addEventListener('focusin', () => {
         clearTimeout(timer);
-        expand(group, card);
+        expand(card);
       });
-      card.addEventListener('click', () => expand(group, card));
+      card.addEventListener('click', () => expand(card));
     }
   }
   stage.addEventListener('pointerleave', () => {
     reading = false;
-    if (!stage.contains(document.activeElement)) expand(groups[current]);
+    if (!stage.contains(document.activeElement)) expand(scheduledCard);
     schedule();
   });
   stage.addEventListener('focusout', event => {
     if (!stage.contains(event.relatedTarget)) {
       queueMicrotask(() => {
-        if (!reading) expand(groups[current]);
+        if (!reading) expand(scheduledCard);
         schedule();
       });
     }
@@ -103,7 +125,7 @@ export function initIndustryCases({root, reduce, getPaused}) {
   for (const element of [root.querySelector('.film-heading'), menu, stage]) entrance.observe(element);
   narrow.addEventListener('change', () => {
     reading = false;
-    expand(groups[current]);
+    expand(scheduledCard);
     schedule();
   });
   document.addEventListener('visibilitychange', schedule);

@@ -159,6 +159,8 @@
 #case-study :is(button, .case-card):focus-visible { outline: 2px solid #3b79ee; outline-offset: 3px }
 #case-study .film-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
+#case-study .company-nav { display: none }
+
 @media (max-width: 767px) {
   #case-study .film-heading { margin-bottom: 22px }
   #case-study .film-menu {
@@ -191,6 +193,46 @@
   #case-study .case-logo { height: 29px }
   #case-study .case-card h3 { padding-top: 26px; font-size: 21px }
   #case-study .case-card p { font-size: 14px }
+  #case-study.film-enhanced .case-group:not([hidden]) { display: grid; gap: 0 }
+  #case-study.film-enhanced .case-card {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .4s ease, visibility 0s linear .4s;
+  }
+  #case-study.film-enhanced .case-card.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  #case-study.film-enhanced .company-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    color: #42526a;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  #case-study .company-nav button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #dce2ea;
+    border-radius: 50%;
+    background: #fff;
+    color: inherit;
+  }
+  #case-study .company-nav svg {
+    width: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 }
 @media (max-width: 540px) {
   #case-study .film-menu { grid-template-columns: 1fr 1fr; border-radius: 14px }
@@ -208,5 +250,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  #case-study.film-enhanced .case-card { transition: none }
   #case-study :is(.case-card, .case-art, .case-compact, .case-detail, .film-tab, .film-indicator) { transition: none }
 }
