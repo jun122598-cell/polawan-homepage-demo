@@ -64,8 +64,12 @@ section[id],footer[id] {scroll-margin-top:12px}
 .g-side-foot i {height:5px;width:5px;background:#64a8dc;border-radius:50%}
 .g-feature {position:relative;isolation:isolate;overflow:hidden;min-width:0;display:flex;align-items:flex-start;flex-direction:column;min-height:clamp(230px,20.2vw,338px);border-radius:clamp(23px,3vw,50px);padding:clamp(20px,2.6vw,43px);color:white;background:#3d9aee;box-shadow:inset 0 1px 1px #c4ecff}
 .g-feature {background:linear-gradient(112deg,#4ba1ef,#4598ed 56%,#428ce9)}
-.g-feature::before,.g-feature::after {content:"";pointer-events:none;position:absolute;z-index:-1;width:95%;height:115%;left:0;top:0;will-change:transform;background:radial-gradient(ellipse at center,rgba(211,240,255,.72) 0%,rgba(175,222,255,.42) 27%,rgba(142,205,254,.10) 51%,transparent 72%);animation:g-blue-light 3.1s linear infinite}
-.g-feature::after {animation-delay:-1.55s;opacity:.86}
+.g-feature::before,.g-feature::after {
+  content:"";pointer-events:none;position:absolute;z-index:-1;width:95%;height:115%;left:2.5%;top:-7.5%;
+  background:radial-gradient(ellipse at center,rgba(211,240,255,.72) 0%,rgba(175,222,255,.42) 27%,rgba(142,205,254,.10) 51%,transparent 72%);
+  animation:g-light-x 12s cubic-bezier(.37,0,.63,1) -1.5s infinite,g-light-y 12s cubic-bezier(.37,0,.63,1) -10.5s infinite;
+}
+.g-feature::after {animation-delay:-7.5s,-4.5s;opacity:.86}
 .g-feature-label {border:1px solid #ffffff52;background:#ffffff1f;border-radius:23px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;font-size:clamp(10px,.92vw,14px);color:#fff}
 .g-feature-label i {font-style:normal;line-height:1}
 .g-feature h2 {margin:clamp(15px,1.5vw,26px) 0 18px;font-size:clamp(23px,2.55vw,44px);line-height:1.14;font-weight:505;letter-spacing:-.055em;text-shadow:0 1px 6px #317ec166}
@@ -93,10 +97,10 @@ section[id],footer[id] {scroll-margin-top:12px}
 .g-explore {gap:7px;white-space:nowrap;color:#374955;font-size:12px;min-height:36px}
 .g-explore i {display:grid;place-items:center;width:20px;height:20px;background:#111b22;color:white;border-radius:50%;font-style:normal;transition:transform .2s}
 .g-explore:hover i {transform:translateY(2px)}
-@keyframes g-blue-light {
-  0%{transform:translate(-38%,-51%)} 20%{transform:translate(-4%,-52%)} 40%{transform:translate(38%,-42%)}
-  55%{transform:translate(42%,2%)} 70%{transform:translate(17%,36%)} 85%{transform:translate(-36%,34%)} 100%{transform:translate(-38%,-51%)}
-}
+@keyframes g-light-x {0%,100%{transform:translateX(-32%)}50%{transform:translateX(32%)}}
+@keyframes g-light-y {0%,100%{translate:0 -30%}50%{translate:0 30%}}
+@keyframes g-feature-arrive {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes g-case-copy {from{opacity:.48;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes g-clarify {0%{filter:blur(8px);opacity:.12;transform:translateY(5px)}100%{filter:none;opacity:1;transform:none}}
 @keyframes g-in {from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 @keyframes g-trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -105,7 +109,11 @@ section[id],footer[id] {scroll-margin-top:12px}
   .g-intro h1 span:nth-of-type(2) {animation-delay:95ms}.g-intro h1 span:nth-of-type(3) {animation-delay:185ms}.g-intro h1 span:nth-of-type(4) {animation-delay:275ms}.g-intro h1 span:nth-of-type(5) {animation-delay:365ms}
   .g-intro p {animation:g-in .55s .3s both}.g-hero-links {animation:g-in .55s cubic-bezier(.2,.76,.23,1) .87s both}
   .g-showcase.g-play>* {animation:g-card-arrive .69s cubic-bezier(.18,.74,.22,1) .29s backwards}
-  .g-showcase.g-play>*:nth-child(2){animation-delay:.49s}.g-showcase.g-play>*:nth-child(3){animation-delay:.69s}
+  .g-showcase.g-play>.g-feature {animation:g-feature-arrive 1.2s cubic-bezier(.32,0,.3,1) .49s backwards}
+  .g-showcase.g-play>*:nth-child(3){animation-delay:.69s}
+  .g-changing .g-feature-label,.g-changing .g-feature h2,.g-changing .g-feature-bottom p {animation:g-case-copy .9s cubic-bezier(.28,.1,.3,1) backwards}
+  .g-changing .g-feature h2 {animation-delay:60ms}
+  .g-changing .g-feature-bottom p {animation-delay:120ms}
   .g-intro .g-platform {animation:g-in .42s ease-out .1s backwards}
 }
 @media(max-width:910px) {

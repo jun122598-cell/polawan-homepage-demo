@@ -46,6 +46,8 @@
   let frame = 0;
   let userPosition = null;
   let inView = false;
+  let hasEntered = false;
+  let finishCards = null;
   let probeStep = -1;
   function showProbe(ratio) {
     const point = samples.find(p => p.x >= ratio*250) || samples[samples.length-1];
@@ -110,19 +112,23 @@
         showProbe(.08+.30*easeOut(scan));
       }
     };
-    if (motion.matches) {panel.classList.remove('g-play');paint(Infinity);return}
-    panel.classList.remove('g-play');
-    void panel.offsetWidth;
-    panel.classList.add('g-play');
+    if (motion.matches) {paint(Infinity);finishCards=null;return}
+    finishCards = () => {
+      cancelAnimationFrame(frame);
+      paint(Infinity);
+      finishCards = null;
+    };
     const started=performance.now();
     paint(0);
     const tick=now=>{
       paint(now-started);
       if(now-started<3160) frame=requestAnimationFrame(tick);
+      else finishCards=null;
     };
     frame=requestAnimationFrame(tick);
   }
   function select(index) {
+    if (index===selected) return;
     selected=index;
     tabs.forEach((tab,i)=>{
       tab.setAttribute('aria-selected',String(index===i));
@@ -131,6 +137,11 @@
     panel.setAttribute('aria-labelledby',tabs[index].id);
     fields.forEach(el=>{el.textContent=cases[index][el.dataset.gField]});
     feature.setAttribute('aria-label','梳理'+tabs[index].textContent+'需求');
+    if (!motion.matches) {
+      panel.classList.remove('g-changing');
+      void feature.offsetWidth;
+      panel.classList.add('g-changing');
+    }
     playCards();
   }
   tabs.forEach((tab,index) => {
@@ -149,8 +160,14 @@
   function updateVisibility(visible) {
     if (visible === inView) return;
     inView=visible;
-    if (visible) playCards();
-    else cancelAnimationFrame(frame);
+    if (visible && !hasEntered) {
+      hasEntered = true;
+      if (!motion.matches) panel.classList.add('g-play');
+      playCards();
+    } else if (!visible) {
+      finishCards?.();
+      panel.classList.remove('g-play','g-changing');
+    }
   }
   if ('IntersectionObserver' in window) {
     const observer=new IntersectionObserver(([entry])=>updateVisibility(entry.isIntersecting));
@@ -158,5 +175,10 @@
   } else {
     updateVisibility(true);
   }
-  motion.addEventListener('change',()=>{if(inView) playCards()});
+  motion.addEventListener('change',()=>{
+    if (motion.matches) {
+      finishCards?.();
+      panel.classList.remove('g-play','g-changing');
+    }
+  });
 })();
