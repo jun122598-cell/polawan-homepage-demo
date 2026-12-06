@@ -1,0 +1,95 @@
+/* The white interlude between the matchmaking diagram and the capability cards. */
+.e-positioning {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: clamp(545px, 85svh, 860px);
+  padding: clamp(72px, 11svh, 118px) var(--e-pad) clamp(108px, 19svh, 176px);
+  overflow: clip;
+  background: white;
+  color: #121a22;
+  text-align: center;
+  view-timeline-name: --positioning-view;
+}
+.e-positioning-copy { position: relative; z-index: 1; }
+.e-positioning h2 {
+  margin: 0;
+  font-size: clamp(38px, 4.85vw, 68px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+.e-positioning h2 span { display: block; }
+.e-positioning strong {
+  font-weight: 500;
+  color: #1477ba;
+  background: linear-gradient(105deg, #155890, #188fd4 68%, #1b6599);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.e-positioning p {
+  max-width: 38em;
+  margin: clamp(25px, 4.4svh, 44px) auto 0;
+  color: #4e5b69;
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.75;
+  text-wrap: balance;
+}
+.e-positioning a {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 6px;
+  color: #25728c;
+  border-radius: 50%;
+}
+.e-positioning a:hover { background: #eef8fb; }
+.e-positioning a svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.e-positioning-plane {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(65px, 13svh, 125px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, #b8e8fa, #dcf2fb 72%, #f7f8fb);
+  clip-path: polygon(16% 49%, 84% 49%, 87% 100%, 13% 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .e-positioning.is-arriving h2 span,
+  .e-positioning.is-arriving p,
+  .e-positioning.is-arriving a {
+    animation: positioning-reveal .64s cubic-bezier(.2,.73,.28,1) both;
+  }
+  .e-positioning.is-arriving h2 span:nth-child(2) { animation-delay: .16s; }
+  .e-positioning.is-arriving p { animation-delay: .34s; }
+  .e-positioning.is-arriving a { animation-delay: .45s; }
+  @keyframes positioning-reveal {
+    from { opacity: 0; filter: blur(2.5px); transform: translateY(7px); color: #7cafcd; }
+    to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+  @supports (animation-timeline: view()) {
+    .e-positioning-plane {
+      height: 26%;
+      clip-path: polygon(3% 0, 97% 0, 103% 100%, -3% 100%);
+      transform-origin: center bottom;
+      animation: positioning-rise linear both;
+      animation-timeline: --positioning-view;
+      animation-range: entry 80% exit 63%;
+    }
+    @keyframes positioning-rise {
+      from { transform: translateY(84%) scaleX(.72); }
+      to { transform: translateY(0) scaleX(1); }
+    }
+  }
+}
+@media (max-width: 660px) {
+  .e-positioning {
+    min-height: clamp(440px, 72svh, 640px);
+    padding: 76px 24px 118px;
+  }
+  .e-positioning p { max-width: 22em; }
+}

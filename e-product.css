@@ -211,3 +211,55 @@
   .ep-field-strip svg { width: 48px; }
   .ep-field-strip small { display:none; }
 }
+
+/* The demand square inside the laptop uses the product's own light interface. */
+.es-market {
+  display:flex; flex-direction:column; container-type:inline-size;
+  aspect-ratio: 16 / 10; background:#f7f8fa; color:#1c1916;
+}
+.es-appbar {
+  display:flex; flex:none; align-items:center; gap:2.1%; min-height:32px;
+  padding:1.2% 4.4%; border-bottom:1px solid #dededc; background:#fff;
+}
+.es-appbar img {width:12%; max-width:88px; height:auto; margin-right:auto}
+.es-appbar h2 {margin:0 auto 0 0; font-size:clamp(12px,2.4cqw,21px); font-weight:620; line-height:1.2}
+.es-appbar a {font-size:clamp(9px,1.6cqw,13px); font-weight:550}
+.es-appbar .es-diagnose {background:#191715; color:#fff; border-radius:99px; padding:.38em .9em}
+.es-browser {flex:1; min-height:0; overflow:auto; padding:2% 4.4% 3%; scrollbar-width:thin}
+.es-searchbar {display:flex; align-items:stretch; gap:1.6%}
+.es-search, .es-filter summary {border-radius:99px; border:1px solid #c8c9c9; background:white}
+.es-search {flex:1; display:flex; align-items:center; gap:7px; padding:0 2.4%; min-width:0}
+.es-search span {display:block; width:9px; height:9px; border:1.5px solid #68635a; border-radius:50%; position:relative}
+.es-search span::after {position:absolute; content:""; top:6px; left:6px; width:4px; height:1.5px; background:#68635a; transform:rotate(45deg)}
+.es-search input {flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:clamp(10px,1.7cqw,13px); padding: .54em 2px}
+.es-search input:focus-visible {outline:0}
+.es-search:focus-within {outline:2px solid #307be3}
+.es-filter {position:relative; z-index:2; font-size:clamp(10px,1.7cqw,13px)}
+.es-filter summary {cursor:pointer; list-style:none; padding:.55em 1.05em; line-height:1.25}
+.es-filter summary::-webkit-details-marker {display:none}
+.es-filter summary::after {content:"▾"; margin-left:4px}
+.es-filter-panel {position:absolute; right:0; top:calc(100% + 3px); width:clamp(182px,36cqw,245px); display:grid; gap:6px; padding:10px; background:#fff; border:1px solid #ccc; border-radius:8px; box-shadow:0 5px 16px #15171a18}
+.es-filter-panel label {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.es-filter-panel select {font:inherit; background:white; color:#25221e; padding:3px; border:1px solid #ccc; border-radius:4px; min-width:55%}
+.es-filter-panel button {font:inherit; background:#191715; color:white; border:0; border-radius:5px; padding:5px; cursor:pointer}
+.es-listhead {display:flex; align-items:baseline; gap:.7em; margin:2% 0 1.45%; font-size:clamp(10px,2cqw,16px)}
+.es-listhead span {font-size:.85em; color:#60625f}
+.es-market-list {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,1cqw,8px)}
+.es-project {min-width:0; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(6px,1.55cqw,14px); background:#fff; color:#24221e; border:1px solid #d9d9d6; border-radius:clamp(5px,1.55cqw,12px); text-decoration:none}
+.es-project:hover {border-color:#6d797e}
+.es-status, .es-type {font-size:clamp(8px,1.45cqw,12px); line-height:1.25}
+.es-type {color:#626863}
+.es-status {color:#dfe8ed}
+.es-status::before {display:inline-block; content:""; width:.55em; height:.55em; margin-right:.35em; border-radius:100%; background:#1c9fff}
+.es-project h3 {margin:.43em 0 .28em; font-weight:630; font-size:clamp(11px,2.05cqw,17px); line-height:1.28}
+.es-project p {color:#5c5e5b; font-size:clamp(9px,1.6cqw,13px); line-height:1.43; margin:0 0 .65em}
+.es-project footer {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:3px; width:100%; margin-top:auto; padding-top:.45em; border-top:1px solid #e4e4df; font-size:clamp(8px,1.4cqw,12px); color:#666761; background:transparent}
+.es-lead {grid-column:span 2; border-color:#191714; background:#191714; color:white}
+.es-lead h3 {font-size:clamp(14px,3.3cqw,27px); font-weight:590}
+.es-lead p {color:#d3d2cb}
+.es-lead footer {color:#e8e7e2; border-color:#454540}
+@container (max-width:410px) {
+  .es-project:not(.es-lead) p {display:none}
+  .es-market-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .es-lead {grid-column:1 / -1}
+}

@@ -1,5 +1,44 @@
 /* Base form and result styles used by the shared experience component. */
 #experience {font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+#publish #experience {
+  background:
+    linear-gradient(to bottom, #dfebf8 0%, rgb(223 235 248 / .96) 16%, rgb(223 235 248 / .82) 30%, rgb(223 235 248 / .53) 46%, rgb(223 235 248 / .19) 67%, transparent 89%),
+    radial-gradient(ellipse 31% 42% at 45% 69%, rgb(49 135 243 / .85) 0%, rgb(65 147 244 / .68) 40%, transparent 97%),
+    linear-gradient(90deg, #cee3f8 0%, #9cc3f6 10%, #60a2f5 19%, #388bf2 33%, #54b5f4 41%, #63e5f6 56%, #6ae8f6 69%, #99e9f7 83%, #cbe8f5 100%);
+}
+#publish #experience::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 18%, rgb(255 255 255 / .15) 20.8%, transparent 21.6%, transparent 24%, rgb(255 255 255 / .12) 26.1%, transparent 26.5%, transparent 32.7%, rgb(255 255 255 / .08) 34.3%, transparent 35.4%);
+  mask-image: linear-gradient(to bottom, transparent 6%, #000 32%, rgb(0 0 0 / .58) 55%, transparent 83%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #publish #experience::before {
+    animation: diagnosis-window-light 13s ease-in-out infinite alternate paused;
+  }
+  #publish #experience:has([data-title-motion="running"])::before {
+    animation-play-state: running;
+  }
+  @keyframes diagnosis-window-light {
+    from { transform: translateX(-1%); opacity: .65; }
+    to { transform: translateX(1%); opacity: 1; }
+  }
+}
+#publish .experience-copy > p,
+#publish .section-note,
+#publish .composer-toolbar,
+#publish .composer-count,
+#publish .composer-example-caption strong,
+#publish .composer-example-actions button,
+#publish .composer-stage legend,
+#publish .stage-options span,
+#publish .experience-note { color: #203c5e; }
+#publish #experience .composer-example-actions [data-example-use] { color: #164675; }
+#publish #experience .field-error { color: #641c2a; }
 #experience .section-note {display:block;margin:0 0 28px}
 #experience .stage-options label {position:relative;cursor:pointer}
 #experience .stage-options input {position:absolute;opacity:0;width:1px;height:1px}

@@ -1,25 +1,44 @@
 (() => {
-  const square = document.querySelector('#square');
-  const filters = [...square.querySelectorAll('select')];
-  const projects = [...square.querySelectorAll('.ep-list a')];
-  function filter() {
-    let count = 0;
+  const square = document.getElementById('square');
+  const search = square.querySelector('input[type="search"]');
+  const filterMenu = square.querySelector('.es-filter');
+  const filters = [...filterMenu.querySelectorAll('select')];
+  const projects = [...square.querySelectorAll('.es-project')];
+  const empty = square.querySelector('.ep-empty');
+  const count = square.querySelector('[data-project-count]');
+
+  function filterProjects() {
+    const query = search.value.trim().toLocaleLowerCase();
+    let shown = 0;
     for (const project of projects) {
-      project.hidden = filters.some(field => field.value && field.value !== project.dataset[field.name]);
-      if (!project.hidden) count++;
+      const matchesFilters = filters.every(field => !field.value || field.value === project.dataset[field.name]);
+      project.hidden = !matchesFilters || !project.textContent.toLocaleLowerCase().includes(query);
+      if (!project.hidden) shown++;
     }
-    square.querySelector('.ep-board-foot span').textContent = count + ' 个项目';
-    square.querySelector('.ep-empty').hidden = count > 0;
+    count.textContent = shown + ' 条需求';
+    empty.hidden = shown > 0;
   }
-  filters.forEach(field => field.addEventListener('change', filter));
-  square.querySelector('.ep-empty button').addEventListener('click', () => {
-    filters.forEach(field => { field.selectedIndex = 0; });
-    filter();
-    filters[0].focus();
+
+  search.addEventListener('input', filterProjects);
+  filterMenu.addEventListener('change', filterProjects);
+  function closeFilters() {
+    filterMenu.open = false;
+    filterMenu.querySelector('summary').focus({preventScroll:true});
+  }
+  filterMenu.querySelector('[data-apply-filter]').addEventListener('click', closeFilters);
+  filterMenu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeFilters();
   });
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const opening = square.querySelector('.ep-opening');
-  const cards = document.querySelectorAll('.ep-sheet');
+  document.addEventListener('pointerdown', event => {
+    if (filterMenu.open && !filterMenu.contains(event.target)) filterMenu.open = false;
+  });
+  empty.querySelector('button').addEventListener('click', () => {
+    search.value = '';
+    filters.forEach(field => { field.selectedIndex = 0; });
+    filterProjects();
+    search.focus({preventScroll:true});
+  });
+
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) {
@@ -28,29 +47,5 @@
       }
     }
   }, {threshold: .12});
-  cards.forEach(card => reveal.observe(card));
-
-  let openingVisible = false, pendingCamera = false;
-  function moveCamera() {
-    pendingCamera = false;
-    if (!openingVisible || reduced.matches) return;
-    const rect = opening.getBoundingClientRect();
-    const progression = Math.max(0, Math.min(1, -rect.top / rect.height));
-    opening.style.setProperty('--ep-rise', (-54 * progression).toFixed(1) + 'px');
-    opening.style.setProperty('--ep-scale', (1 + .12 * progression).toFixed(3));
-  }
-  function queueCamera() {
-    if (openingVisible && !pendingCamera && !reduced.matches) {
-      pendingCamera = true;
-      requestAnimationFrame(moveCamera);
-    }
-  }
-  new IntersectionObserver(([entry]) => {
-    openingVisible = entry.isIntersecting;
-    square.classList.toggle('ep-shown', openingVisible);
-    queueCamera();
-  }).observe(opening);
-  addEventListener('scroll', queueCamera, {passive:true});
-  addEventListener('resize', queueCamera);
-  reduced.addEventListener('change', queueCamera);
+  document.querySelectorAll('.ep-sheet').forEach(card => reveal.observe(card));
 })();
