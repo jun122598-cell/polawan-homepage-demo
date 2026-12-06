@@ -2,8 +2,8 @@
 .ep-square .ep-opening {
   display: grid;
   place-items: center;
-  min-height: calc(100svh - var(--nav-h));
-  padding: clamp(38px, 7vh, 88px) 20px;
+  min-height: 0;
+  padding: clamp(76px, calc(42svh - 13vw), 230px) 20px 0;
   overflow: clip;
   background:
     linear-gradient(to bottom,transparent 74%,#124cc3),
@@ -15,8 +15,8 @@
 .es-camera {
   width: min(46vw, 780px);
   min-width: min(510px, 100%);
-  padding-bottom: min(3vw, 40px);
-  transform: translateY(var(--es-lift, 0px));
+  /* Reserve space for the projected keyboard, which is outside normal flow. */
+  padding-bottom: clamp(36px, 5.4vw, 92px);
 }
 .ep-square .ep-computer {
   width: 100%;
@@ -68,7 +68,7 @@
     radial-gradient(ellipse at 53% 3%, #1381ed 0, transparent 58%),
     linear-gradient(to bottom,#124cc3 0%,#134dba 13%,#0e3475 38%,#101f3c 74%,#0f1c32);
 }
-.es-story { max-width: 1120px; margin: auto; padding: clamp(40px, 7.5vw, 112px) var(--e-pad) 0; }
+.es-story { max-width: 1120px; margin: auto; padding: clamp(28px, 2.9vw, 46px) var(--e-pad) 0; }
 .es-story-title {
   position: relative;
   z-index: 1;
@@ -163,9 +163,9 @@
   @keyframes es-holo-suspend { to { transform: translateY(-3px); } }
 }
 @media(max-width:700px) {
-  .ep-square .ep-opening { padding: 32px 12px; min-height: clamp(380px,74svh,620px); }
-  .es-camera { width: 95%; min-width: 0; padding-bottom: 14px; }
-  .es-story { padding: 52px 20px 0; }
+  .ep-square .ep-opening { padding: clamp(45px, 11svh, 100px) 12px 0; }
+  .es-camera { width: 95%; min-width: 0; padding-bottom: clamp(18px, 6vw, 40px); }
+  .es-story { padding: 28px 20px 0; }
   .es-story-title { font-size: clamp(28px,8vw,38px); padding-bottom: 46px; }
   .es-timeline::before { left: 14px; top: 0; }
   .es-timeline li:nth-child(n) { width: 100%; padding: 0 5px 27px 37px; text-align: left; }

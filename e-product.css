@@ -71,53 +71,6 @@
 .ep-empty {padding:18px 0;font-size:13px}
 .ep-empty button {color:#0758b8;border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit}
 
-.ep-features {
-  padding: clamp(56px, 6.5vw, 106px) var(--e-pad);
-  background: #f7f8fb;
-}
-.ep-features-inner { max-width: 1440px; margin: auto; }
-.ep-features h2 {
-  margin: 0 0 clamp(26px, 3vw, 48px);
-  font-size: var(--e-section-title);
-  font-weight: 510;
-  line-height: 1.25;
-  letter-spacing: -.035em;
-}
-.ep-deck {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.45vw, 24px);
-}
-.ep-sheet {
-  --ep-wash: #bfebf6;
-  --ep-accent: #29789f;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: clamp(17px, 1.9vw, 30px);
-  border: 1px solid #d8e4ed;
-  border-radius: 17px;
-  background: linear-gradient(165deg, white 30%, color-mix(in srgb, var(--ep-wash) 30%, white) 65%, var(--ep-wash));
-  color: #111d31;
-}
-.ep-sheet-market { --ep-wash: #b5d0ff; --ep-accent: #285bc2; }
-.ep-sheet-work { --ep-wash: #ebcfd9; --ep-accent: #9a4d6f; }
-.ep-sheet-copy { flex: 1; padding: 1px 0 clamp(18px, 2vw, 32px); }
-.ep-sheet h3 { margin: 0; font-size: clamp(23px, 2vw, 31px); line-height: 1.35; font-weight: 550; letter-spacing: -.032em; }
-.ep-sheet h3 a { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
-.ep-sheet h3 span {
-  width: 33px;
-  height: 33px;
-  display: grid;
-  place-items: center;
-  flex: none;
-  border-radius: 50%;
-  background: #eef3f8;
-  color: var(--ep-accent);
-  font: 19px/1 Arial, sans-serif;
-}
-.ep-sheet h3 a:hover span { background: var(--ep-accent); color: white; }
-.ep-sheet-copy p { margin: 10px 0 0; color: #49586a; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.7; }
 .ep-ui {
   overflow: hidden;
   background: #fff;
@@ -179,16 +132,12 @@
   .ep-shown .ep-field-strip a:nth-child(3) { animation-delay: .38s; }
   .ep-shown .ep-field-strip a:nth-child(4) { animation-delay: .45s; }
   @keyframes ep-type-in { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: none; } }
-  .ep-sheet.ep-entered .ep-ui { animation: ep-type-in .62s both; }
 }
 @media(prefers-reduced-motion:reduce) {
   .ep-square.ep-shown .ep-computer { animation: none; }
 }
 @media(max-width:850px) {
   .ep-computer { width: min(600px,73vw); }
-  .ep-deck { grid-template-columns: 1fr; max-width: 560px; margin: auto; }
-  .ep-features h2 { max-width: 560px; margin-inline: auto; }
-  .ep-sheet { padding: 23px; }
   .ep-ui { min-height: 0; }
   .ep-ui-title b { font-size: 16px; }
 }

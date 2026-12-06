@@ -1,41 +1,33 @@
-/* The white interlude between the matchmaking diagram and the capability cards. */
+/* The first coloured surface in the interlude is the matching card itself. */
 .e-positioning {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  min-height: clamp(545px, 85svh, 860px);
-  padding: clamp(72px, 11svh, 118px) var(--e-pad) clamp(108px, 19svh, 176px);
-  overflow: clip;
-  background: white;
-  color: #121a22;
+  background: #fff;
+  color: #151c25;
+  padding: clamp(52px, 9svh, 94px) var(--e-pad) clamp(20px, 4svh, 42px);
   text-align: center;
-  view-timeline-name: --positioning-view;
 }
-.e-positioning-copy { position: relative; z-index: 1; }
 .e-positioning h2 {
   margin: 0;
-  font-size: clamp(38px, 4.85vw, 68px);
+  font-size: clamp(35px, 4.35vw, 64px);
   font-weight: 400;
   letter-spacing: -.045em;
-  line-height: 1.2;
+  line-height: 1.16;
 }
 .e-positioning h2 span { display: block; }
 .e-positioning strong {
   font-weight: 500;
-  color: #1477ba;
-  background: linear-gradient(105deg, #155890, #188fd4 68%, #1b6599);
-  background-clip: text;
+  color: #187bbd;
+  background: linear-gradient(103deg, #125787, #1b92cd 70%, #17669b);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .e-positioning p {
-  max-width: 38em;
-  margin: clamp(25px, 4.4svh, 44px) auto 0;
+  max-width: 40em;
+  margin: clamp(18px, 2.8svh, 28px) auto 0;
   color: #4e5b69;
   font-size: clamp(14px, 1.15vw, 18px);
-  line-height: 1.75;
+  line-height: 1.7;
   text-wrap: balance;
 }
 .e-positioning a {
@@ -43,53 +35,170 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-top: 6px;
-  color: #25728c;
+  margin-top: 4px;
   border-radius: 50%;
+  color: #267696;
 }
 .e-positioning a:hover { background: #eef8fb; }
-.e-positioning a svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.e-positioning-plane {
-  position: absolute;
-  inset: auto 0 -1px;
-  height: clamp(65px, 13svh, 125px);
-  pointer-events: none;
-  background: linear-gradient(to bottom, #b8e8fa, #dcf2fb 72%, #f7f8fb);
-  clip-path: polygon(16% 49%, 84% 49%, 87% 100%, 13% 100%);
+.e-positioning a svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.ep-features {
+  --stage-height: calc(100svh - var(--nav-h));
+  --sheet-pad-x: clamp(24px, 6vw, 110px);
+  --sheet-pad-y: clamp(28px, 6svh, 70px);
+  background: #fff;
 }
+.ep-sheet {
+  --paper: #c1e8f9;
+  --ink: #10263b;
+  --accent: #066ad1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 4svh, 48px);
+  padding: var(--sheet-pad-y) var(--sheet-pad-x) clamp(24px, 4svh, 60px);
+  background: var(--paper);
+  color: var(--ink);
+  transform-origin: center top;
+}
+.ep-sheet-market { --paper: #136df2; --ink: #fff; --accent: #fff; }
+.ep-sheet-work { --paper: #f1bdc7; --ink: #2b1d29; }
+.ep-sheet-copy { width: 100%; padding-right: 100px; }
+.ep-sheet h3 {
+  display: flex;
+  align-items: center;
+  gap: .38em;
+  margin: 0;
+  font-size: clamp(26px, 3.1vw, 48px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.ep-sheet h3::before {
+  content: "";
+  width: .6em;
+  height: .6em;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 67% 33%, 100% 50%, 67% 67%, 50% 100%, 33% 67%, 0 50%, 33% 33%);
+}
+.ep-sheet-copy p { max-width: 44em; margin: 10px 0 14px; font-size: clamp(15px, 1.18vw, 19px); line-height: 1.65; }
+.ep-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  padding: 3px 5px 3px 17px;
+  border-radius: 100px;
+  color: var(--ink);
+  background: rgb(255 255 255 / .46);
+  font-size: 14px;
+}
+.ep-card-link span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: white; background: #1069c9; }
+.ep-card-link:hover span { background: #064b97; }
+.ep-sheet-market .ep-card-link { color: #fff; background: #0754c3; }
+.ep-sheet .ep-ui {
+  width: min(74vw, 1010px);
+  align-self: center;
+  min-height: 0;
+  border: 1px solid #d6e1ed;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px #18396215;
+}
+.ep-sheet .ep-ui-bar { height: clamp(38px, 5.5svh, 56px); padding-inline: clamp(16px, 2.1vw, 34px); gap: 12px; }
+.ep-sheet .ep-ui-bar img { width: clamp(65px, 6vw, 90px); }
+.ep-sheet .ep-ui-bar span { font-size: 12px; }
+.ep-preview-body { display: grid; grid-template-columns: 37% 1fr; }
+.ep-preview-body > div { padding: clamp(18px, 3.4svh, 36px) clamp(16px, 2.6vw, 48px); }
+.ep-context { background: #f3f7fc; border-right: 1px solid #dce6ef; }
+.ep-context > strong { font-size: clamp(14px, 1.2vw, 18px); font-weight: 550; color: #283a50; }
+.ep-context .ep-prompt { margin: 17px 0; padding: 10px 12px; background: #dfedff; font-size: clamp(13px, 1.05vw, 16px); }
+.ep-sheet .ep-ui-title b { font-size: clamp(16px,1.5vw,22px); }
+.ep-sheet .ep-ui dt { margin-top: clamp(12px, 2.3svh, 24px); font-size: clamp(12px,1vw,15px); }
+.ep-sheet .ep-ui dd { font-size: clamp(14px,1.15vw,17px); }
+.ep-sheet .ep-timeline { margin: 14px 0 0; }
+.ep-sheet .ep-timeline li { padding-block: 9px; }
+.ep-sheet .ep-timeline b, .ep-sheet .ep-timeline span { font-size: clamp(12px,1vw,15px); }
+
+.ep-features.is-stacked { height: calc(var(--stage-height) * 2.65); }
+.is-stacked .ep-features-inner {
+  position: sticky;
+  top: var(--nav-h);
+  height: var(--stage-height);
+  overflow: clip;
+}
+.is-stacked .ep-deck { height: 100%; position: relative; }
+.is-stacked .ep-sheet {
+  position: absolute;
+  inset: 0;
+  justify-content: flex-start;
+  will-change: transform;
+}
+.is-stacked .ep-sheet .ep-ui { margin-top: min(2svh, 22px); }
+.ep-layer-nav {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--sheet-pad-y) + clamp(38px, 4.4vw, 70px));
+  right: var(--sheet-pad-x);
+  color: #10263b;
+  text-align: right;
+}
+.ep-layer-nav.on-blue { color: white; }
+.ep-layer-count { position: absolute; top: var(--sheet-pad-y); right: var(--sheet-pad-x); display: block; font: 400 clamp(40px, 4.8vw, 76px)/.9 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+.ep-layer-nav div { display: flex; gap: 4px; margin-top: 6px; }
+.ep-layer-nav button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; }
+.ep-layer-nav button:hover:not([aria-disabled="true"]) { background: #ffffff50; }
+.ep-layer-nav button[aria-disabled="true"] { opacity: .35; cursor: default; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .e-positioning.is-arriving h2 span,
-  .e-positioning.is-arriving p,
-  .e-positioning.is-arriving a {
-    animation: positioning-reveal .64s cubic-bezier(.2,.73,.28,1) both;
+  .e-positioning.is-arriving h2 span, .e-positioning.is-arriving p {
+    animation: ep-copy-appear .56s ease-out backwards;
   }
-  .e-positioning.is-arriving h2 span:nth-child(2) { animation-delay: .16s; }
-  .e-positioning.is-arriving p { animation-delay: .34s; }
-  .e-positioning.is-arriving a { animation-delay: .45s; }
-  @keyframes positioning-reveal {
-    from { opacity: 0; filter: blur(2.5px); transform: translateY(7px); color: #7cafcd; }
-    to { opacity: 1; filter: blur(0); transform: translateY(0); }
-  }
-  @supports (animation-timeline: view()) {
-    .e-positioning-plane {
-      height: 26%;
-      clip-path: polygon(3% 0, 97% 0, 103% 100%, -3% 100%);
-      transform-origin: center bottom;
-      animation: positioning-rise linear both;
-      animation-timeline: --positioning-view;
-      animation-range: entry 80% exit 63%;
-    }
-    @keyframes positioning-rise {
-      from { transform: translateY(84%) scaleX(.72); }
-      to { transform: translateY(0) scaleX(1); }
-    }
-  }
+  .e-positioning.is-arriving h2 span:nth-child(2) { animation-delay: .10s; }
+  .e-positioning.is-arriving p { animation-delay: .22s; }
+  @keyframes ep-copy-appear { from { opacity: 0; color: #92cde8; transform: translateY(6px); } }
 }
-@media (max-width: 660px) {
-  .e-positioning {
-    min-height: clamp(440px, 72svh, 640px);
-    padding: 76px 24px 118px;
-  }
-  .e-positioning p { max-width: 22em; }
+@media (max-width: 650px) {
+  .e-positioning { padding: 48px 21px 18px; }
+  .e-positioning p { max-width: 21em; }
+  .ep-features { --sheet-pad-x: 20px; --sheet-pad-y: 28px; }
+  .ep-sheet { gap: 18px; }
+  .ep-sheet-copy { padding: 0; }
+  .ep-sheet h3 { min-height: 40px; padding-right: 100px; }
+  .ep-sheet-copy p { margin: 11px 0; font-size: 15px; }
+  .ep-layer-nav { top: 25px; display: flex; align-items: center; gap: 2px; }
+  .ep-layer-count { top: 29px; right: calc(var(--sheet-pad-x) + 78px); font-size: 32px; }
+  .ep-features:not(.is-stacked) .ep-layer-count { right: var(--sheet-pad-x); }
+  .ep-layer-nav div { margin: 0; gap: 0; }
+  .ep-layer-nav button { width: 35px; height: 38px; }
+  .ep-sheet .ep-ui { width: 100%; }
+  .ep-preview-body { grid-template-columns: 1fr; }
+  .ep-preview-body > div { padding: 14px 16px; }
+  .ep-context { border-right: 0; border-bottom: 1px solid #dce6ef; }
+  .ep-sheet-brief .ep-context dl { display: none; }
+  .ep-context .ep-prompt { margin: 7px 0 0; padding: 6px 10px; }
+  .ep-sheet-work .ep-context dl { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 10px; margin-top: 6px; }
+  .ep-sheet-work .ep-context dt, .ep-sheet-work .ep-context dd { margin: 0; }
+  .ep-sheet .ep-ui dt { margin-top: 7px; }
+  .ep-sheet .ep-timeline { margin-top: 4px; }
+  .ep-sheet .ep-timeline li { padding-block: 3px; }
+}
+.is-stacked .ep-sheet > * { opacity: var(--detail, 1); }
+.ep-ui-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: clamp(12px, 2.4svh, 25px) clamp(16px, 2.6vw, 48px);
+  border-top: 1px solid #dce6ef;
+  background: #fff;
+  color: #344960;
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+.ep-ui-foot b { flex: none; font-weight: 550; }
+.ep-layer-nav.turning:not(:focus-within) { opacity: 0; pointer-events: none; }
+@media (min-width: 851px) and (min-height: 800px) {
+  .ep-preview-body > div { padding-block: clamp(36px, 5.4svh, 62px); }
+}
+@media (max-width: 650px) {
+  .ep-ui-foot { padding: 10px 16px; gap: 10px; }
 }

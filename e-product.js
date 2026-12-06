@@ -39,13 +39,4 @@
     search.focus({preventScroll:true});
   });
 
-  const reveal = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('ep-entered');
-        reveal.unobserve(entry.target);
-      }
-    }
-  }, {threshold: .12});
-  document.querySelectorAll('.ep-sheet').forEach(card => reveal.observe(card));
 })();

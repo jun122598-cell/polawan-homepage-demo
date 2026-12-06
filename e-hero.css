@@ -142,7 +142,7 @@
   width: .62em; height: .62em;
   margin: 0 .045em 0 .065em;
   vertical-align: .045em;
-  background: linear-gradient(140deg,#0c4ab9 5%,#0967e2 61%,#7cdfff 106%);
+  background: linear-gradient(140deg,#287be9 5%,#1672ec 60%,#71d6ff);
   clip-path: var(--eh-star);
 }
 .eh-copy p {
@@ -205,6 +205,15 @@
 @keyframes eh-down { 50% { transform:translateY(4px); } }
 .eh-home a:focus-visible { outline: 3px solid #185cc6; outline-offset:4px; }
 .eh-portal { z-index: 3; clip-path: var(--eh-mask); translate: 0 var(--eh-lift); }
+.eh-portal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(140deg,#287be9,#1672ec 40%,#71d6ff);
+  opacity: var(--eh-star-cover, 1);
+  pointer-events: none;
+}
 .eh-home:is(.eh-starting,.eh-resting,.eh-page-hidden) .eh-atmosphere i::before,
 .eh-home:is(.eh-starting,.eh-resting,.eh-page-hidden) .eh-atmosphere i::after,
 .eh-home:is(.eh-resting,.eh-page-hidden) .eh-signal,

@@ -27,9 +27,6 @@
     } else if (naturalTop < navHeight + available * .44 && screen.bottom > navHeight + Math.min(screen.height, available) * .38) {
       square.classList.add('es-arrived');
     }
-    const exit = Math.min(1, Math.max(0, (navHeight - screen.top) / screen.height));
-    opening.style.setProperty('--es-lift', (-exit * Math.min(120, available * .15)).toFixed(1) + 'px');
-
     const bounds = timeline.getBoundingClientRect();
     const progress = Math.max(0, Math.min(1, (navHeight + available * .72 - bounds.top) / bounds.height));
     timeline.style.setProperty('--es-progress', (progress * 100).toFixed(1) + '%');
@@ -58,7 +55,6 @@
     square.classList.toggle('es-motion', !reduced.matches);
     square.classList.remove('es-arrived');
     timeline.style.removeProperty('--es-progress');
-    opening.style.removeProperty('--es-lift');
     schedule();
   }
   function visibility() {

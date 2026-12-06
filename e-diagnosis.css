@@ -2,9 +2,10 @@
 #experience {font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 #publish #experience {
   background:
-    linear-gradient(to bottom, #dfebf8 0%, rgb(223 235 248 / .96) 16%, rgb(223 235 248 / .82) 30%, rgb(223 235 248 / .53) 46%, rgb(223 235 248 / .19) 67%, transparent 89%),
-    radial-gradient(ellipse 31% 42% at 45% 69%, rgb(49 135 243 / .85) 0%, rgb(65 147 244 / .68) 40%, transparent 97%),
-    linear-gradient(90deg, #cee3f8 0%, #9cc3f6 10%, #60a2f5 19%, #388bf2 33%, #54b5f4 41%, #63e5f6 56%, #6ae8f6 69%, #99e9f7 83%, #cbe8f5 100%);
+    linear-gradient(to bottom, #dfebf8 0%, rgb(223 235 248 / .97) 12%, rgb(223 235 248 / .83) 26%, rgb(223 235 248 / .48) 43%, rgb(223 235 248 / .13) 65%, transparent 85%),
+    radial-gradient(ellipse 31% 43% at 42% 68%, rgb(32 125 246 / .88), rgb(52 145 244 / .66) 40%, transparent 97%),
+    radial-gradient(ellipse 45% 62% at 62% 103%, #00e5ef 4%, rgb(5 223 242 / .80) 29%, transparent 73%),
+    linear-gradient(90deg, #cbe5f9, #9bcafa 9%, #66aff8 17%, #2b95fa 25%, #087fee 34%, #29aff1 46%, #50dff3 60%, #64e8f5 72%, #99e8f7 83%, #d2e9f6);
 }
 #publish #experience::before {
   content: "";
@@ -13,8 +14,13 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, transparent 18%, rgb(255 255 255 / .15) 20.8%, transparent 21.6%, transparent 24%, rgb(255 255 255 / .12) 26.1%, transparent 26.5%, transparent 32.7%, rgb(255 255 255 / .08) 34.3%, transparent 35.4%);
-  mask-image: linear-gradient(to bottom, transparent 6%, #000 32%, rgb(0 0 0 / .58) 55%, transparent 83%);
+    linear-gradient(180deg, transparent, rgb(166 213 255 / .34) 25%, rgb(67 151 243 / .26) 65%, transparent) 10% 77% / 7.4% 87%,
+    linear-gradient(180deg, rgb(162 204 251 / .12), rgb(71 156 249 / .31) 48%, rgb(54 148 250 / .22) 71%, transparent) 19% 55% / 5.2% 84%,
+    linear-gradient(180deg, transparent, rgb(242 250 255 / .42) 28%, rgb(218 245 255 / .24) 61%, transparent) 22% 43% / 2.2% 77%,
+    linear-gradient(180deg, transparent, rgb(98 174 250 / .32) 33%, rgb(33 126 237 / .22) 63%, transparent) 24.8% 67% / 3.4% 84%,
+    linear-gradient(180deg, rgb(166 215 253 / .13), rgb(151 206 252 / .31) 43%, transparent) 29.2% 85% / 5.7% 63%,
+    linear-gradient(180deg, transparent, rgb(39 139 246 / .20) 47%, transparent) 34.2% 100% / 6.3% 65%;
+  background-repeat: no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
   #publish #experience::before {
@@ -24,8 +30,8 @@
     animation-play-state: running;
   }
   @keyframes diagnosis-window-light {
-    from { transform: translateX(-1%); opacity: .65; }
-    to { transform: translateX(1%); opacity: 1; }
+    from { transform: translateX(-.35%); opacity: .92; }
+    to { transform: translateX(.35%); opacity: 1; }
   }
 }
 #publish .experience-copy > p,

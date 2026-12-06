@@ -56,6 +56,7 @@
       square.classList.remove('eh-portal');
       square.style.removeProperty('--eh-mask');
       square.style.removeProperty('--eh-lift');
+      square.style.removeProperty('--eh-star-cover');
       lastShift = 0;
       return;
     }
@@ -66,6 +67,10 @@
     const extent = 2.8 * Math.hypot(innerWidth, stageHeight);
     const eased = progress * progress * (3 - 2 * progress);
     const r = mark.width / 2 + extent * eased;
+    // Keep the mark blue until the opening is large enough to read as the next scene.
+    const shortSide = Math.min(innerWidth, stageHeight);
+    const reveal = Math.max(0, Math.min(1, (r - shortSide * .22) / (shortSide * .56)));
+    const cover = 1 - reveal * reveal * (3 - 2 * reveal);
     const n = r * .095, k = r * .28;
     const outline = [
       'M',x,y-r,
@@ -77,6 +82,7 @@
     lastShift = -top;
     square.style.setProperty('--eh-lift', lastShift + 'px');
     square.style.setProperty('--eh-mask', 'path("' + outline + '")');
+    square.style.setProperty('--eh-star-cover', cover.toFixed(4));
     square.classList.add('eh-portal');
   }
 
