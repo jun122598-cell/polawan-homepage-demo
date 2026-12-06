@@ -77,7 +77,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
   align-items:center;
   gap:clamp(20px,2.45vw,48px);
 }
-.e-nav nav>a,.e-bench,.e-nav-action {
+.e-nav nav>a,.e-bench,.e-login,.e-nav-action {
   font-size:14px;
   font-weight:500;
 }
@@ -98,6 +98,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
   top:3px;
   left:50%;
 }
+.e-login { white-space:nowrap; padding-block:8px; }
+.e-login:hover { text-decoration:underline; }
 .e-nav-end {
   justify-self:end;
   gap:20px;
