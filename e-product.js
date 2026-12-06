@@ -66,5 +66,37 @@
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', schedule);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, {threshold:.35}).observe(deck);
-  new IntersectionObserver(([entry]) => square.classList.toggle('ep-shown', entry.isIntersecting), {threshold:.15}).observe(square);
+  const opening = square.querySelector('.ep-opening');
+  const bridge = square.querySelector('.ep-product-bridge');
+  bridge.classList.add('ep-cued');
+  const cue = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('ep-on', entry.isIntersecting);
+    }
+  }, {threshold:.13});
+  bridge.querySelectorAll('.ep-statement,.ep-brief-example,.ep-how-in,.ep-field-strip').forEach(el => cue.observe(el));
+
+  let openingVisible = false, pendingCamera = false;
+  function moveCamera() {
+    pendingCamera = false;
+    if (!openingVisible || reduced.matches) return;
+    const rect = opening.getBoundingClientRect();
+    const progression = Math.max(0, Math.min(1, -rect.top / rect.height));
+    opening.style.setProperty('--ep-rise', (-54 * progression).toFixed(1) + 'px');
+    opening.style.setProperty('--ep-scale', (1 + .12 * progression).toFixed(3));
+  }
+  function queueCamera() {
+    if (openingVisible && !pendingCamera && !reduced.matches) {
+      pendingCamera = true;
+      requestAnimationFrame(moveCamera);
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    openingVisible = entry.isIntersecting;
+    square.classList.toggle('ep-shown', openingVisible);
+    queueCamera();
+  }).observe(opening);
+  addEventListener('scroll', queueCamera, {passive:true});
+  addEventListener('resize', queueCamera);
+  reduced.addEventListener('change', queueCamera);
 })();

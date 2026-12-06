@@ -1,4 +1,5 @@
 :root {
+  --e-section-title: clamp(27px,2.75vw,42px);
   --e-ink:#101c2f;
   --e-blue:#116bea;
   --nav-h:64px;
@@ -134,7 +135,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
   display:grid;
   align-items:center;
   padding:clamp(66px,7.5vw,120px) var(--e-pad);
-  background:radial-gradient(ellipse at 82% -18%,#0873f8 0%,transparent 50%),linear-gradient(162deg,#0e3a81,#0e233e 57%,#0c1729 84%);
+  background:
+    linear-gradient(180deg,#101c2d,transparent 30%),
+    radial-gradient(ellipse at 82% 29%,#134779 0%,transparent 55%),
+    linear-gradient(162deg,#14263e,#10223a 57%,#0c1729 84%);
 }
 .e-match:before {
   content:"";
@@ -149,7 +153,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
   margin:auto;
 }
 .e-match h2,.e-publish h2 {
-  font-size:clamp(38px,4.6vw,84px);
+  font-size:var(--e-section-title);
   line-height:1.16;
   font-weight:500;
   letter-spacing:-.045em;
@@ -185,7 +189,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
   margin:0 auto 7px;
 }
 .e-node h3 {
-  font-size:clamp(23px,2.2vw,38px);
+  font-size:clamp(20px,1.65vw,26px);
   line-height:1.36;
   letter-spacing:-.035em;
   font-weight:500;
@@ -197,7 +201,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
   font-size:clamp(14px,1.3vw,20px);
 }
 .e-agree h3 {
-  font-size:clamp(16px,1.45vw,24px);
+  font-size:clamp(16px,1.25vw,20px);
 }
 .e-match-foot {
   border-top:1px solid #bde5fa35;
@@ -366,7 +370,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
   margin:0;
   letter-spacing:-.04em;
   font-weight:500;
-  font-size:clamp(32px,4vw,58px);
+  font-size:clamp(26px,2.55vw,38px);
 }
 .e-guide-intro p {
   margin:8px 0 26px;
@@ -478,7 +482,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
     padding:68px 18px 40px;
   }
   .e-match h2 {
-    font-size:clamp(28px,7vw,40px);
+    font-size:clamp(25px,6.3vw,32px);
   }
   .e-constellation {
     grid-template-columns:repeat(2,1fr);

@@ -14,24 +14,101 @@
   isolation: isolate;
   background: #edebee;
 }
-.eh-atmosphere { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-.eh-atmosphere i { position: absolute; display: block; pointer-events: none; }
-.eh-aqua {
-  width: max(51vw, 450px); height: 115%;
-  top: -17%; left: 38%;
-  background: radial-gradient(ellipse at 52% 50%, #a9fff8 0%, #b6fffc 28%, rgba(193,255,252,.83) 46%, rgba(217,245,244,.5) 60%, transparent 73%);
-  rotate: 11deg;
-  animation: eh-aqua-drift 15s ease-in-out infinite alternate;
+/* Separate blue sources darken where their soft edges overlap. */
+.eh-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  pointer-events: none;
+  background-color: #edeaed;
+}
+.eh-atmosphere i { position: absolute; inset: 0; pointer-events: none; }
+.eh-atmosphere i::before, .eh-atmosphere i::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--eh-diameter);
+  height: var(--eh-diameter);
+  margin: calc(var(--eh-diameter) / -2);
+  border-radius: 50%;
+  transform-origin: center;
+  animation-duration: 8.4s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
 }
 .eh-blue {
-  width: max(36vw, 400px); height: 81%;
-  top: 40%; left: 13%;
-  background: radial-gradient(ellipse at 47% 51%, #111be2 0%, #0b2af6 18%, #0750f7 33%, rgba(32,111,250,.95) 44%, rgba(92,161,250,.72) 55%, rgba(152,188,241,.38) 63%, transparent 73%);
-  filter: blur(clamp(12px, 1.5vw, 27px));
-  animation: eh-blue-drift 10s ease-in-out infinite alternate;
+  --eh-diameter: clamp(260px, 38vw, 770px);
+  mix-blend-mode: multiply;
 }
-@keyframes eh-blue-drift { from { transform: translate3d(-4%,3%,0) scale(.98); } to { transform: translate3d(9%,-2%,0) scale(1.08); } }
-@keyframes eh-aqua-drift { to { transform: translate3d(-9%,5%,0) rotate(-9deg); } }
+.eh-blue::before, .eh-blue::after {
+  background: radial-gradient(ellipse closest-side,
+    #4485ff 0%, #518fff 18%, rgba(91,153,255,.87) 39%,
+    rgba(114,170,255,.63) 57%, rgba(146,192,255,.25) 75%,
+    rgba(162,202,255,.06) 90%, transparent 100%);
+  transform: translate3d(32cqw,64cqh,0);
+  animation-name: eh-blue-orbit;
+}
+.eh-blue::after {
+  background: radial-gradient(ellipse closest-side,
+    #2c6eff 0%, #337dff 24%, rgba(69,137,255,.9) 42%,
+    rgba(95,153,255,.6) 60%, rgba(127,177,255,.2) 81%, transparent 100%);
+  mix-blend-mode: multiply;
+  transform: translate3d(31cqw,80cqh,0);
+  animation-name: eh-blue-cross;
+}
+.eh-aqua {
+  --eh-diameter: clamp(355px, 46vw, 970px);
+}
+.eh-aqua::before, .eh-aqua::after {
+  background: radial-gradient(ellipse closest-side,
+    #9cf9fc 0%, #abf8fc 24%, rgba(167,251,253,.78) 47%,
+    rgba(176,251,252,.35) 69%, rgba(184,251,251,.08) 87%, transparent 100%);
+  transform: translate3d(61cqw,33cqh,0);
+  animation-name: eh-aqua-orbit;
+}
+.eh-aqua::after {
+  opacity: .7;
+  transform: translate3d(66cqw,0cqh,0);
+  animation-name: eh-aqua-cross;
+}
+/* The opening two seconds follow the separated → diagonal → overlapped
+   silhouettes; the continuation lets the sources pass and circle back. */
+@keyframes eh-blue-orbit {
+  0%,100% {transform:translate3d(29cqw,54cqh,0) scale(.95,1)}
+  11% {transform:translate3d(30cqw,61cqh,0) scale(1.02,.97)}
+  25% {transform:translate3d(33cqw,67cqh,0) scale(1.02,.98)}
+  43% {transform:translate3d(39cqw,66cqh,0) scale(.96,1.04)}
+  62% {transform:translate3d(43cqw,61cqh,0) scale(.93,1)}
+  80% {transform:translate3d(34cqw,53cqh,0) scale(.92,.97)}
+}
+@keyframes eh-blue-cross {
+  0%,100% {transform:translate3d(-2cqw,74cqh,0) scale(.91,1)}
+  8% {transform:translate3d(12cqw,81cqh,0) scale(1,.98)}
+  18% {transform:translate3d(27cqw,83cqh,0) scale(1.02,1)}
+  29% {transform:translate3d(33cqw,81cqh,0) scale(.97,1.03)}
+  44% {transform:translate3d(38cqw,74cqh,0) scale(.93,.98)}
+  62% {transform:translate3d(29cqw,70cqh,0) scale(1,.95)}
+  79% {transform:translate3d(11cqw,66cqh,0) scale(.98,.99)}
+  92% {transform:translate3d(-2cqw,69cqh,0) scale(.91,.99)}
+}
+@keyframes eh-aqua-orbit {
+  0%,100% {transform:translate3d(61cqw,38cqh,0) scale(.86,1)}
+  13% {transform:translate3d(63cqw,53cqh,0) scale(.85,1.1)}
+  27% {transform:translate3d(63cqw,64cqh,0) scale(.82,1.03)}
+  49% {transform:translate3d(67cqw,59cqh,0) scale(.9,.98)}
+  72% {transform:translate3d(73cqw,40cqh,0) scale(.84,1.06)}
+  88% {transform:translate3d(66cqw,32cqh,0) scale(.82,1)}
+}
+@keyframes eh-aqua-cross {
+  0%,100% {transform:translate3d(54cqw,1cqh,0) scale(.85,1)}
+  21% {transform:translate3d(63cqw,7cqh,0) scale(1.05,.95)}
+  46% {transform:translate3d(72cqw,17cqh,0) scale(1,.95)}
+  75% {transform:translate3d(59cqw,14cqh,0) scale(.95,1.05)}
+}
 .eh-copy {
   position: absolute;
   z-index: 2;
@@ -46,7 +123,7 @@
   color: #121517;
   font-family: inherit;
   font-weight: 350;
-  font-size: clamp(60px, 5.7vw, 108px);
+  font-size: clamp(42px, 4.8vw, 76px);
   line-height: 1.1;
   letter-spacing: -.062em;
 }
@@ -116,7 +193,10 @@
 @keyframes eh-down { 50% { transform:translateY(4px); } }
 .eh-home a:focus-visible { outline: 3px solid #185cc6; outline-offset:4px; }
 .eh-portal { z-index: 3; clip-path: var(--eh-mask); translate: 0 var(--eh-lift); }
-.eh-resting .eh-atmosphere i,.eh-resting .eh-signal,.eh-resting .eh-down i {animation-play-state:paused;}
+.eh-home:is(.eh-starting,.eh-resting,.eh-page-hidden) .eh-atmosphere i::before,
+.eh-home:is(.eh-starting,.eh-resting,.eh-page-hidden) .eh-atmosphere i::after,
+.eh-home:is(.eh-resting,.eh-page-hidden) .eh-signal,
+.eh-home:is(.eh-resting,.eh-page-hidden) .eh-down i { animation-play-state: paused; }
 .eh-intro {
   position:fixed; z-index:9999; inset:0; display:grid; place-content:center;
   background:radial-gradient(ellipse at 70% 26%,#378bf8,transparent 54%),#226af0;
@@ -128,10 +208,10 @@
 @media (max-width: 740px) {
   .eh-stage { min-height: 510px; }
   .eh-copy { top:46%; width:92%; }
-  .eh-copy h1 { font-size:clamp(51px,10.8vw,77px); letter-spacing:-.065em; }
+  .eh-copy h1 { font-size:clamp(38px,9.6vw,52px); letter-spacing:-.065em; }
   .eh-copy p { font-size:14px; max-width:27em; padding:0 5%; line-height:1.7; }
-  .eh-aqua { left:15%; width:115%; }
-  .eh-blue { width:78%; height:59%; top:52%; left:-16%; }
+  .eh-blue { --eh-diameter: clamp(225px, 64vw, 345px); }
+  .eh-aqua { --eh-diameter: clamp(300px, 87vw, 530px); }
   .eh-actions {gap:8px; margin-top:26px;}
   .eh-action {min-height:46px; padding:0 9px 0 16px; font-size:14px; gap:7px;}
   .eh-action span { width:25px; height:25px; font-size:16px; }
@@ -140,7 +220,7 @@
   .eh-signal:nth-child(2) {top:82%;right:4%;}
   .eh-signal:nth-child(3) {display:none;}
 }
-@media(max-height:660px) and (min-width:741px){.eh-stage{min-height:460px}.eh-copy h1{font-size:clamp(50px,5.2vw,76px)}.eh-copy{top:50%}}
+@media(max-height:660px) and (min-width:741px){.eh-stage{min-height:460px}.eh-copy h1{font-size:clamp(39px,4.4vw,62px)}.eh-copy{top:50%}}
 @media(max-height:591px) and (max-width:740px){.eh-signal:nth-child(2){display:none}.eh-signal:nth-child(1){top:77%}}
-@media(prefers-reduced-motion:reduce){.eh-home *, .eh-intro {animation:none !important;transition:none !important;}.eh-intro{display:none;}}
+@media(prefers-reduced-motion:reduce){.eh-home *, .eh-home *::before, .eh-home *::after, .eh-intro {animation:none !important;transition:none !important;}.eh-intro{display:none;}}
 .eh-signal:hover,.eh-signal:focus-visible{animation-play-state:paused}

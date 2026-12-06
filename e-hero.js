@@ -5,6 +5,12 @@
   const spark = home.querySelector('.eh-spark');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  function updateVisibility() {
+    home.classList.toggle('eh-page-hidden', document.hidden);
+  }
+  document.addEventListener('visibilitychange', updateVisibility);
+  updateVisibility();
+
   home.querySelectorAll('[data-eh-need]').forEach(link => {
     link.addEventListener('click', () => {
       window.dispatchEvent(new CustomEvent('pola:prefill', {detail: {text: link.dataset.ehNeed}}));
@@ -19,11 +25,16 @@
     mark.alt = '';
     mark.src = 'assets/logo-white.svg';
     intro.appendChild(mark);
+    home.classList.add('eh-starting');
     document.body.appendChild(intro);
+    function finishIntro() {
+      home.classList.remove('eh-starting');
+      intro.remove();
+    }
     intro.addEventListener('animationend', event => {
-      if (event.target === intro) intro.remove();
+      if (event.target === intro) finishIntro();
     });
-    window.setTimeout(() => intro.remove(), 1100);
+    window.setTimeout(finishIntro, 1100);
   }
 
   if (!square || !spark) return;
