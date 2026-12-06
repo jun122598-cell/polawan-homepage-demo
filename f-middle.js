@@ -68,11 +68,13 @@
   const stopButtons = [...stops.querySelectorAll('button')];
   const readout = market.querySelector('.fm-readout');
   const values = [...readout.querySelectorAll('dd')];
+  const process = market.querySelector('.fm-process');
+  const colors = ['#73558e', '#7651a1', '#446956', '#826029'];
   let phase = 0;
-  let phaseTimer = 0;
-  let manualPhase = false;
-  let processVisible = false;
+  let manualY = null;
+  let phaseFrame = 0;
   function setPhase(index) {
+    const changed = index !== phase;
     phase = index;
     stopButtons.forEach((button, i) => {
       button.setAttribute('aria-selected', String(i === index));
@@ -80,31 +82,37 @@
     });
     readout.setAttribute('aria-labelledby', stopButtons[index].id);
     stops.style.setProperty('--fm-stop', index);
-    values.forEach((value,i) => value.textContent = phases[index][i]);
+    process.style.setProperty('--ft-ink', colors[index]);
+    values.forEach((value, i) => {
+      value.textContent = phases[index][i];
+      if (changed) window.polaTextRise?.(value, i * 55, 7);
+    });
   }
-  function schedulePhase() {
-    clearTimeout(phaseTimer);
-    if (motion.matches || manualPhase || !processVisible || document.hidden || phase >= phases.length - 1) return;
-    phaseTimer = setTimeout(() => {
-      setPhase(phase + 1);
-      schedulePhase();
-    }, 1950);
+  function syncPhase() {
+    phaseFrame = 0;
+    if (motion.matches) return;
+    if (manualY !== null && Math.abs(window.scrollY - manualY) < Math.max(85, innerHeight * .18)) return;
+    manualY = null;
+    const top = process.getBoundingClientRect().top;
+    const progress = Math.max(0, Math.min(1, (innerHeight * .79 - top) / (innerHeight * .55)));
+    process.style.setProperty('--ft-progress', progress.toFixed(3));
+    const index = Math.min(phases.length - 1, Math.floor(progress * phases.length));
+    if (index !== phase) setPhase(index);
   }
-  stopButtons.forEach((button,i) => button.addEventListener('click', () => {
-    manualPhase = true;
-    clearTimeout(phaseTimer);
+  function requestPhase() {
+    if (!phaseFrame) phaseFrame = requestAnimationFrame(syncPhase);
+  }
+  stopButtons.forEach((button, i) => button.addEventListener('click', () => {
+    manualY = window.scrollY;
+    process.style.setProperty('--ft-progress', i / (phases.length - 1));
     setPhase(i);
   }));
-  stops.addEventListener('focusin', () => {manualPhase = true; clearTimeout(phaseTimer)});
   keyboardTabs(stopButtons);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      processVisible = entry.isIntersecting;
-      schedulePhase();
-    }, {threshold: .55}).observe(market.querySelector('.fm-process'));
-  }
-  document.addEventListener('visibilitychange', schedulePhase);
-  motion.addEventListener('change', schedulePhase);
+  window.addEventListener('scroll', requestPhase, {passive:true});
+  window.addEventListener('resize', requestPhase, {passive:true});
+  motion.addEventListener('change', requestPhase);
+  setPhase(0);
+  requestPhase();
 
   const walk = match.querySelector('.fm-match-walk');
   const stage = match.querySelector('.fm-match-stage');
@@ -133,9 +141,12 @@
       party.querySelector('p').textContent = roles[index][i][1];
     });
     counter.textContent = '0' + (index + 1) + ' / 03';
-    if (!motion.matches && panels[index].animate) {
-      panels[index].animate([{opacity: .4,transform:'translateY(4px)'},{opacity: 1,transform:'translateY(0)'}], {duration:270,easing:'ease-out'});
-    }
+    window.polaTextRise?.(counter, 0, 5);
+    panels[index].querySelectorAll(':scope > *').forEach((row, i) => window.polaTextRise?.(row, i * 65, 8));
+    parties.forEach(party => {
+      window.polaTextRise?.(party.querySelector('strong'), 0, 9);
+      window.polaTextRise?.(party.querySelector('p'), 75, 9);
+    });
   }
   function pinMetrics() {
     const top = Number.parseFloat(getComputedStyle(stage).top) || 0;

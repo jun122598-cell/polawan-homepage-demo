@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#c8e4fb">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="企业发布需求，AI 拆解任务，OPC 精准匹配，里程碑节点验收，交付结算保证。">
   <title>PolaWan · 企业 AI 服务撮合平台</title>
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="g.css">
-  <link rel="stylesheet" href="g-middle.css">
-  <link rel="stylesheet" href="g-closing.css">
-  <script defer src="g.js"></script>
-  <script defer src="g-middle.js"></script>
-  <script defer src="g-closing.js"></script>
+  <link rel="stylesheet" href="g.css?v=web-motion2">
+  <link rel="stylesheet" href="g-middle.css?v=web-motion2">
+  <link rel="stylesheet" href="g-closing.css?v=web-motion2">
+  <script defer src="g.js?v=web-motion2"></script>
+  <script defer src="g-middle.js?v=web-motion2"></script>
+  <script defer src="g-closing.js?v=web-motion2"></script>
 </head>
 <body>
 <a class="g-skip" href="#main">跳至正文</a>
@@ -35,10 +35,10 @@
     </div>
     <div class="g-showcase" id="g-case-visual" role="tabpanel" aria-labelledby="g-case-0">
       <div class="g-input-card g-side-card">
-        <div class="g-input-top"><span class="g-card-label">业务资料</span><strong data-g-field="source">采购单、入库单</strong></div>
-        <div class="g-flow-divider" aria-hidden="true"><span>↓</span></div>
-        <div><span class="g-card-label">预期交付</span><strong data-g-field="deliverable">对账差异表</strong></div>
-        <div class="g-side-foot"><i aria-hidden="true"></i><span>需求诊断</span></div>
+        <div><span class="g-card-label" data-g-label="from">供应商账单</span><strong class="g-amount" data-g-number="from">¥2,680.00</strong></div>
+        <div class="g-flow-divider" aria-hidden="true"><i></i></div>
+        <div><span class="g-card-label" data-g-label="to">核对流水</span><strong class="g-amount" data-g-number="to">¥2,600.00</strong></div>
+        <div class="g-side-foot"><i aria-hidden="true"></i><span data-g-field="deliverable">对账差异表</span></div>
       </div>
       <a class="g-feature" href="#publish" aria-label="梳理数据对账需求">
         <span class="g-feature-label"><i aria-hidden="true">✧</i><span data-g-field="category">财务与供应链</span></span>
@@ -46,13 +46,16 @@
         <div class="g-feature-bottom"><p data-g-field="description">核对采购单、入库记录和供应商账单，标出差异并保留原单，供财务复核。</p><span class="g-feature-go" aria-hidden="true">↗</span></div>
       </a>
       <div class="g-metric g-side-card">
-        <div class="g-metric-head"><span class="g-card-label">交付计划</span><span class="g-nodes" aria-hidden="true"><i>企</i><i>服</i></span></div>
-        <div class="g-figure"><b>03</b><span>个里程碑</span></div>
-        <div class="g-spark" aria-hidden="true"><svg viewBox="0 0 250 65" preserveAspectRatio="none">
-          <defs><linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9d6ff" stop-opacity=".55"/><stop offset="1" stop-color="#edf6ff" stop-opacity="0"/></linearGradient></defs>
-          <path class="g-guide" d="M0 17H250M0 44H250"/><path class="g-chart-area" d="M0 53H27C41 53 40 43 51 43H70C83 43 80 32 91 32H112C128 32 126 37 135 37H151C163 37 165 20 176 20H195C209 20 213 9 225 9H250V65H0Z"/>
-          <path class="g-chart-line" pathLength="1" d="M0 53H27C41 53 40 43 51 43H70C83 43 80 32 91 32H112C128 32 126 37 135 37H151C163 37 165 20 176 20H195C209 20 213 9 225 9H250"/><circle class="g-chart-end" cx="244" cy="9" r="3"/>
-        </svg></div>
+        <div class="g-metric-head"><span class="g-card-label" data-g-label="readout">流水金额</span><span class="g-nodes" aria-hidden="true"><i>企</i><i>服</i></span></div>
+        <div class="g-figure"><b data-g-number="readout">¥2,600.00</b></div>
+        <small class="g-metric-note">待复核差额 ¥80.00</small>
+        <div class="g-spark" role="slider" tabindex="0" aria-label="查看项目核对阶段" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2" aria-valuetext="自动核对">
+          <svg aria-hidden="true" viewBox="0 0 250 72" preserveAspectRatio="none">
+            <path class="g-guide" d="M0 39H250"/>
+            <path class="g-chart-line" d="M0 34C9 28 15 51 24 49S36 34 43 40S56 63 65 49S77 29 85 40S94 49 102 32S118 19 126 40S145 63 151 48S163 36 171 44S187 62 196 42S207 18 216 20S229 37 237 28S245 19 250 21"/>
+          </svg>
+          <div class="g-probe" aria-hidden="true"><i></i><b>自动核对</b></div>
+        </div>
         <div class="g-chart-steps"><span data-g-field="step1">接入单据</span><span data-g-field="step2">自动核对</span><span data-g-field="step3">差异复核</span></div>
       </div>
     </div>
@@ -69,11 +72,12 @@
   <div class="g-wrap gm-market-grid">
     <div class="gm-market-intro">
       <span class="gm-kicker">需求广场</span>
-      <h2 id="gm-square-title">查看企业正在<br>寻找的服务。</h2>
+      <h2 id="gm-square-title"><span>查看企业</span><span>正在</span><br><span>寻找的</span><span>服务。</span></h2>
       <p>浏览项目方向、预算和合作内容，找到适合自己的企业需求。</p>
       <a class="gm-cta" href="https://dev.polawan.com/demand" target="_blank" rel="noopener">进入需求广场 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="gm-market-scene">
+      <div class="gm-market-photo" aria-hidden="true"></div>
       <div class="gm-market-notices" aria-hidden="true"><span><i></i>项目方向 <b>门店运营</b></span><span><i></i>项目预算 <b>面议</b></span></div>
       <div class="gm-market-window">
         <div class="gm-browser"><span aria-hidden="true"><i></i><i></i><i></i></span><span>PolaWan · 需求广场</span></div>
@@ -94,12 +98,13 @@
 </section>
 <section class="gm-section gm-matching" id="matching" aria-labelledby="gm-match-title">
   <div class="g-wrap gm-matching-inner">
-    <header class="gm-heading"><span class="gm-kicker">供需撮合</span><h2 id="gm-match-title">PolaWan 如何撮合供需方</h2><p>从需求诊断到里程碑验收，双方围绕同一份交付约定推进项目。</p></header>
+    <header class="gm-heading"><span class="gm-kicker">供需撮合</span><h2 id="gm-match-title"><span>PolaWan </span><span>如何撮合</span><span>供需方</span></h2><p>从需求诊断到里程碑验收，双方围绕同一份交付约定推进项目。</p></header>
     <div class="gm-network" data-gm-phase="0">
       <canvas aria-hidden="true" class="gm-globe"></canvas>
       <div class="gm-lanes" aria-hidden="true">
         <svg viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none"><path d="M100 100 C250 100 223 25 335 36 S410 100 500 100 M900 100 C750 100 777 25 665 36 S590 100 500 100"/><path d="M100 100 C260 100 235 179 355 157 S427 100 500 100 M900 100 C740 100 765 179 645 157 S573 100 500 100"/><path class="gm-direct" d="M110 100 H500 M890 100 H500"/><path class="gm-signal" pathLength="100" d="M100 100 C250 100 223 25 335 36 S410 100 500 100"/><path class="gm-signal" pathLength="100" d="M900 100 C750 100 777 25 665 36 S590 100 500 100"/></svg>
       </div>
+      <div class="gm-orbit-notes" aria-hidden="true"><span><i></i>企业需求文档</span><span><i></i>OPC 服务方案</span></div>
       <div class="gm-actors">
         <div class="gm-party gm-demand"><div class="gm-party-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5l11-2v18M15 9h5v12M2 21h20M7 8h2m2 0h1M7 12h2m2 0h1M7 16h2m2 0h1"/></svg></div><span>企业需求方</span><strong>描述业务目标</strong><p>明确需求与交付预期</p></div>
         <div class="gm-core"><div class="gm-core-id"><i aria-hidden="true"></i>PolaWan</div><strong>需求诊断</strong><span>产出需求文档</span></div>
@@ -116,13 +121,13 @@
 </section>
 <section class="gm-section gm-capabilities" id="capabilities" aria-labelledby="gm-cap-title">
   <div class="g-wrap gm-cap-inner">
-    <header class="gm-heading"><span class="gm-kicker">核心能力</span><h2 id="gm-cap-title">三层平台能力</h2><p>匹配、交付与生态服务，贯穿企业 AI 项目。</p></header>
+    <header class="gm-heading"><span class="gm-kicker">核心能力</span><h2 id="gm-cap-title"><span>三层</span><span>平台</span><span>能力</span></h2><p>匹配、交付与生态服务，贯穿企业 AI 项目。</p></header>
     <div class="gm-card-grid">
       <article class="gm-cap-card">
         <div class="gm-cap-art gm-cap-recommend">
           <div class="gm-cap-hud"><i class="gm-blue-dot"></i>OPC 智能推荐</div>
-          <div class="gm-score"><strong>&gt; 92<small>%</small></strong><span>匹配准确率</span></div>
-          <div class="gm-factor"><span><i>✓</i>需求结构化</span><span><i>✓</i>智能匹配</span></div>
+          <div class="gm-score"><svg class="gm-score-arc" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="17 34 15 34"/></svg><strong>&gt; 92<small>%</small></strong><span>匹配准确率</span></div>
+          <div class="gm-factor"><span><i>✓</i>需求结构化</span><span><i>✓</i>智能匹配</span><span><i>✓</i>OPC 推荐</span></div>
         </div>
         <div class="gm-card-copy"><span>匹配层</span><h3>智能匹配</h3><p>描述你的业务需求，让 AI 拆解服务包、推荐合适的 OPC 服务方。</p></div>
       </article>
@@ -137,8 +142,7 @@
       <article class="gm-cap-card">
         <div class="gm-cap-art gm-cap-ecosystem">
           <div class="gm-cap-hud"><i class="gm-blue-dot"></i>政策资金追溯</div>
-          <div class="gm-eco-flow"><span><i>申</i>项目申报</span><b aria-hidden="true">→</b><span><i>拨</i>资金拨付</span><b aria-hidden="true">→</b><span><i>溯</i>去向追溯</span></div>
-          <div class="gm-aux">产业数据 · 园区资源 · OPC 孵化</div>
+          <div class="gm-eco-flow"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7.5" ry="3"/><path d="M4.5 6.5v10c0 4 15 4 15 0v-10M4.5 11.5c0 4 15 4 15 0"/></svg></i>产业数据</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" aria-hidden="true"><path d="M3 20h18M5 20V8l7-4v16m1-10h6v10M8 10v2m0 2v2m8-3v2"/></svg></i>园区资源</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" aria-hidden="true"><circle cx="12" cy="7.5" r="3.3"/><path d="M5 20v-2.5a7 7 0 0 1 14 0V20z"/></svg></i>OPC 孵化</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></i>项目申报</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" aria-hidden="true"><path d="M4 7h16v13H4zM4 7l12-4v4M16 12h4v4h-4z"/></svg></i>资金拨付</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" aria-hidden="true"><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M6 14.5v-2.3c0-3 3-4 5.5-4H16"/></svg></i>去向追溯</span></div>
         </div>
         <div class="gm-card-copy"><span>生态层</span><h3>生态服务</h3><p>对接产业与园区资源，按项目追溯政府配套资金的发放去向。</p></div>
       </article>
@@ -167,26 +171,29 @@
       </div>
     </div>
   </div>
-  <div class="gc-phone-stage" aria-label="企业合作操作界面">
-    <div class="gc-phone-scene">
-      <div class="gc-orbit" aria-hidden="true">
-        <span><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span>
-        <span><svg viewBox="0 0 24 24"><path d="m8 8 3-3a4 4 0 0 1 6 6l-3 3m2 2-3 3a4 4 0 0 1-6-6l3-3m0 4 4-4"/></svg></span>
-        <span><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5zm1 5 8 4 8-4m-16 4 8 4 8-4"/></svg></span>
-        <span><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6l-8-3Zm-4 9 3 3 5-6"/></svg></span>
-      </div>
-      <div class="gc-phone">
-        <div class="gc-device">
-          <div class="gc-status" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 39 10"><path d="M1 8h2V6H1zm4 0h2V4H5zm4 0h2V2H9zm6-5q4-4 8 0l-1 1q-3-3-6 0zm2 2q2-2 4 0l-2 3zm10-3h9v6h-9zM37 4h1v2h-1z" fill="currentColor"/></svg></div>
-          <div class="gc-phone-nav"><span aria-hidden="true">‹</span><b>PolaWan</b></div>
-          <div class="gc-phone-page" data-gc-page="0">
-            <h4>企业需求诊断</h4><p>明确目标与预期交付</p><dl><dt>业务场景</dt><dd>门店要货汇总</dd><dt>业务目标</dt><dd>自动汇总各门店填报记录</dd><dt>预期交付物</dt><dd>门店填报入口与总部汇总表</dd></dl>
+  <div class="gc-workspace-stage" aria-label="PolaWan 企业合作工作台">
+    <div class="gc-workspace">
+      <header class="gc-workbar"><img src="assets/logo-dark.png" alt="PolaWan"><span>企业工作台</span><span class="gc-work-project">项目空间 / 门店要货汇总</span></header>
+      <div class="gc-work-layout">
+        <nav class="gc-worknav" aria-label="项目工作台页面">
+          <p>项目空间</p>
+          <button data-gc-desk="0" type="button" aria-pressed="true" aria-label="查看需求文档"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2.5h8l3.5 3.5v11.5H4zM12 2.5v4h3.5M7 10h5M7 13h5"/></svg><span>需求文档</span></button>
+          <button data-gc-desk="1" type="button" aria-pressed="false" aria-label="查看合作范围"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 6 2-2a3.5 3.5 0 0 1 5 5l-2 2M13 14l-2 2a3.5 3.5 0 0 1-5-5l2-2m-.5 3.5 5-5"/></svg><span>合作范围</span></button>
+          <button data-gc-desk="2" type="button" aria-pressed="false" aria-label="查看节点验收"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM6.2 10.2l2.6 2.6 5.1-5.4"/></svg><span>节点验收</span></button>
+        </nav>
+        <div class="gc-work-content">
+          <div class="gc-workpage" data-gc-page="0">
+            <div class="gc-work-title"><div><small>需求诊断</small><h4>门店要货汇总</h4></div><span>已生成文档</span></div>
+            <dl class="gc-spec"><div><dt>业务目标</dt><dd>将各门店的要货记录自动汇总至总部。</dd></div><div><dt>交付范围</dt><dd>门店填报入口、总部汇总表与差异清单。</dd></div><div><dt>验收依据</dt><dd>按门店和商品核对汇总数量。</dd></div></dl>
           </div>
-          <div class="gc-phone-page" data-gc-page="1" hidden>
-            <h4>确认合作范围</h4><p>企业与 OPC 服务方共同确认</p><dl><dt>项目方向</dt><dd>零售流程自动化</dd><dt>合作范围</dt><dd>门店填报、总部汇总、异常复核</dd><dt>验收约定</dt><dd>汇总数量与各门店记录一致</dd></dl>
+          <div class="gc-workpage" data-gc-page="1" hidden>
+            <div class="gc-work-title"><div><small>OPC 精准匹配</small><h4>项目合作范围</h4></div><span>双方已确认</span></div>
+            <div class="gc-scope-row"><b>所需能力</b><div><i>零售流程</i><i>数据自动化</i></div></div>
+            <dl class="gc-spec"><div><dt>服务范围</dt><dd>配置门店填报、采购汇总及异常复核流程。</dd></div><div><dt>试点交付</dt><dd>选定门店试填，双方核对样表。</dd></div></dl>
           </div>
-          <div class="gc-phone-page" data-gc-page="2" hidden>
-            <h4>里程碑验收</h4><p>核对本次交付及结算条件</p><dl><dt>本次交付</dt><dd>总部要货汇总表</dd><dt>验收内容</dt><dd>按门店、商品、日期核对数量</dd><dt>结算方式</dt><dd>验收通过后按约定释放资金</dd></dl>
+          <div class="gc-workpage" data-gc-page="2" hidden>
+            <div class="gc-work-title"><div><small>里程碑验收</small><h4>交付与结算</h4></div><span>项目进行中</span></div>
+            <table class="gc-ledger"><thead><tr><th>里程碑</th><th>交付物</th><th>节点状态</th></tr></thead><tbody><tr><td>需求确认</td><td>需求文档</td><td>已确认</td></tr><tr><td>汇总试点</td><td>总部汇总表</td><td>待验收</td></tr><tr><td>节点结算</td><td>验收记录</td><td>验收后释放</td></tr></tbody></table>
           </div>
         </div>
       </div>

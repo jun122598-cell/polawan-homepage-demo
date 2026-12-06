@@ -3,8 +3,8 @@
   scroll-margin-top:var(--f-nav-h,68px);
 }
 .fc-wrap {
-  width:calc(100% - 2 * var(--f-gutter,6vw));
-  max-width:1320px;
+  width:calc(100% - 2 * var(--f-gutter,3.2vw));
+  max-width:var(--f-content-width);
   margin-inline:auto;
 }
 .fc-sr {position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
@@ -47,7 +47,7 @@
 .fc-stage-state small {font-size:11px}
 .fc-after .fc-stage-state {left:auto;right:5%;color:#6740b5}
 .fc-window {
-  width:clamp(410px,48%,670px);
+  width:clamp(410px,48%,780px);
   height:76%;
   position:relative;overflow:hidden;
   border-radius:10px;background:white;
@@ -106,7 +106,7 @@
 .fc-invite:hover .fc-fold-three {transform:translateY(2px)}
 .fc-publish {
   position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;justify-content:center;
-  min-height:clamp(340px,32vw,485px);padding:clamp(56px,7vw,110px) var(--f-gutter,6vw);
+  min-height:clamp(340px,32vw,485px);padding:clamp(56px,7vw,110px) var(--f-gutter,3.2vw);
   background:radial-gradient(ellipse at 69% 48%,#d7c5f478,transparent 61%),linear-gradient(180deg,#fff 0%,#f7f3fb 14%,#e8ddf7 42%,#e3d5f5 55%,#f1eaf9 79%,#fff 100%);
 }
 .fc-contours {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}

@@ -7,7 +7,7 @@
 }
 .fm-section *, .fm-section *::before, .fm-section *::after {box-sizing: border-box}
 .fm-section :where(h2,h3,p,dl,dt,dd) {margin: 0}
-.fm-wrap {width: calc(100% - var(--f-gutter,6vw) * 2); max-width: 1320px; margin-inline: auto}
+.fm-wrap {width: calc(100% - var(--f-gutter,3.2vw) * 2); max-width: var(--f-content-width); margin-inline: auto}
 .fm-heading {text-align: center; margin-bottom: clamp(36px,4.3vw,72px)}
 .fm-heading h2 {font-size: clamp(29px,3.1vw,52px); font-weight: 570; letter-spacing: -.045em; line-height: 1.27; text-wrap: balance}
 .fm-heading h2 span {color: #777179}
@@ -86,7 +86,7 @@
 .fm-gallery-buttons {display: flex; gap: 5px}
 .fm-gallery-buttons button {border: 1px solid #e6e1e9; background: #f6f5f7; line-height: 1; height: 34px; width: 34px; border-radius: 50%; color: #3e3345}
 .fm-gallery-buttons button:disabled {opacity: .35; cursor: default}
-.fm-process {max-width: 1090px; margin: clamp(52px,6.6vw,98px) auto 0}
+.fm-process {margin: clamp(52px,6.6vw,98px) auto 0}
 .fm-stops {position: relative; display: grid; grid-template-columns: repeat(4,1fr); --fm-stop: 0; isolation: isolate}
 .fm-stops button {z-index: 1; border: 0; background: transparent; text-align: start; position: relative; justify-self: start; padding: 0 0 24px; font-size: clamp(12px,1vw,16px); line-height: 1.2; color: #716875}
 .fm-stops button::after {content: ''; position: absolute; bottom: 0; left: 0; width: 9px; height: 9px; border: 1.5px solid #c3bace; background: white; border-radius: 50%; transition: background .2s, border-color .2s}
@@ -113,7 +113,7 @@
 .fm-threads .fm-flow {stroke: #8462ae; stroke-width: 1.65; stroke-dasharray: 9 91; animation: fm-flow-down 2.1s linear infinite; animation-play-state: paused}
 .fm-match-stage.fm-visible .fm-flow {animation-play-state: running}
 @keyframes fm-flow-down {from {stroke-dashoffset:0} to {stroke-dashoffset:-100}}
-.fm-match-row {display: grid; grid-template-columns: 1fr minmax(280px,355px) 1fr; align-items: center; gap: clamp(16px,2.8vw,54px); max-width: 1180px}
+.fm-match-row {display: grid; grid-template-columns: 1fr minmax(280px,355px) 1fr; align-items: center; gap: clamp(16px,2.8vw,54px)}
 .fm-party {max-width: 245px}
 .fm-provider {justify-self: end}
 .fm-party > span {font-size: 12px; color: #6a5c77}

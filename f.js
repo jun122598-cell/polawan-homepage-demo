@@ -73,9 +73,9 @@
     });
     panel.setAttribute('aria-labelledby', tabs[index].id);
     fields.forEach(el => { el.textContent = entry[el.dataset.case]; });
-    if (!motion.matches && panel.animate) {
-      panel.animate([{opacity:.65, transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:220});
-    }
+    panel.querySelectorAll('.f-paperbody,.f-ticket,.f-case-result').forEach((node,i) => {
+      window.polaTextRise?.(node, i * 75, 8);
+    });
   };
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => showCase(index));
@@ -100,8 +100,8 @@
         number.textContent = '03';
         return;
       }
-      const t = Math.min(1,Math.max(0,(now - start) / 650));
-      number.textContent = String(Math.round(t * 3)).padStart(2,'0');
+      const t = Math.min(1,Math.max(0,(now - start) / 1000));
+      number.textContent = String(Math.round((1 - (1 - t) ** 3) * 3)).padStart(2,'0');
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

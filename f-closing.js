@@ -82,16 +82,51 @@
   });
   const slider = document.getElementById('fc-compare-range');
   const compare = slider.closest('.fc-compare');
-  function compareAt(value) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const caption = document.getElementById('fc-compare-desc');
+  const verdict = document.createElement('span');
+  verdict.className = 'ft-verdict';
+  verdict.textContent = caption.firstChild.textContent;
+  caption.replaceChild(verdict, caption.firstChild);
+  const splitButtons = [...document.querySelectorAll('[data-fc-split]')];
+  let manual = false;
+  let frame = 0;
+  function compareAt(value, message = '拖动对比') {
     slider.value = value;
     compare.style.setProperty('--fc-split', value + '%');
     slider.setAttribute('aria-valuetext', '合作前占 ' + value + '%，合作后占 ' + (100 - value) + '%');
+    splitButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.fcSplit) === Number(value))));
+    if (verdict.textContent !== message) {
+      verdict.textContent = message;
+      window.polaTextRise?.(verdict, 0, 8);
+    }
   }
+  function useManual() {
+    manual = true;
+    compare.classList.remove('ft-split-story');
+  }
+  function syncSplit() {
+    frame = 0;
+    compare.classList.toggle('ft-split-story', !manual && !reduced.matches);
+    if (manual || reduced.matches) return;
+    const q = (innerHeight - compare.getBoundingClientRect().top) / (innerHeight * .9);
+    const position = q < .55 ? 89 : q < .95 ? 50 : 11;
+    if (Number(slider.value) === position) return;
+    compareAt(position, position === 89 ? '合作前 · 逐店核对' : position === 11 ? '合作后 · 按商品汇总' : '拖动对比');
+  }
+  const requestSplit = () => {if (!frame) frame = requestAnimationFrame(syncSplit);};
+  slider.addEventListener('pointerdown', useManual);
+  slider.addEventListener('input', () => {useManual(); compareAt(slider.value);});
+  splitButtons.forEach(button => button.addEventListener('click', () => {
+    useManual();
+    const before = button.dataset.fcSplit === '100';
+    compareAt(button.dataset.fcSplit, before ? '合作前 · 逐店核对' : '合作后 · 按商品汇总');
+  }));
+  window.addEventListener('scroll', requestSplit, {passive:true});
+  window.addEventListener('resize', requestSplit, {passive:true});
+  reduced.addEventListener('change', requestSplit);
   compareAt(slider.value);
-  slider.addEventListener('input', () => compareAt(slider.value));
-  document.querySelectorAll('[data-fc-split]').forEach(button => {
-    button.addEventListener('click', () => compareAt(button.dataset.fcSplit));
-  });
+  syncSplit();
   const invite = document.querySelector('.fc-invite');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {

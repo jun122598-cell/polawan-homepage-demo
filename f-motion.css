@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+  .ft-wait:not(:focus-within) {opacity: 0}
+  .ft-split-story .fc-after {transition: clip-path .9s cubic-bezier(.65,0,.35,1)}
+  .ft-split-story .fc-divider {transition: left .9s cubic-bezier(.65,0,.35,1)}
+  .fm-process .fm-stops-line::before {width: 75%;transform-origin: 0 50%;transform: scaleX(var(--ft-progress,0));background: var(--ft-ink,#7c64a1);transition: background .25s}
+}
+.fm-process .fm-stops button[aria-selected=true]::after {background: var(--ft-ink,#7c64a1);border-color: var(--ft-ink,#7c64a1)}
+.fm-process .fm-readout dd {color: var(--ft-ink,#4c3958)}
+#fc-compare-desc .ft-verdict {display: inline-block}

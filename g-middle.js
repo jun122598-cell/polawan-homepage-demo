@@ -112,7 +112,7 @@
     if (!ctx || !canvasSize) return;
     const mid = canvasSize / 2;
     const radius = mid * .895;
-    const rotation = (47 + Math.sin(elapsed / 14000) * 10) * toRad;
+    const rotation = 47 * toRad + elapsed / 8500;
     ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
     ctx.clearRect(0,0,canvasSize,canvasSize);
     const tint = ctx.createRadialGradient(mid*.68,mid*.65,0,mid,mid,radius);
@@ -122,20 +122,38 @@
     ctx.strokeStyle='rgba(102,174,225,.3)';ctx.lineWidth=.65;ctx.stroke();
     ctx.save();
     ctx.translate(mid,mid);ctx.rotate(-.19);
+    const knots = [];
+    let point = 0;
     for (const [lon,cos,sin] of dots) {
+      const hub = point++ % 29 === 0;
       const angle = lon - rotation;
       const z = cos*Math.cos(angle);
       if (z < .012) continue;
       const x = cos*Math.sin(angle)*radius;
       const y = (-sin*.97 + z*.24)*radius;
       if (x*x + y*y > radius*radius) continue;
-      ctx.fillStyle = 'rgba(38,142,211,'+(.17 + z*.32).toFixed(2)+')';
-      ctx.beginPath();ctx.arc(x,y,.6+z*canvasSize*.0022,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle = hub ? 'rgba(40,147,216,.72)' : 'rgba(71,159,216,'+(.14 + z*.26).toFixed(2)+')';
+      ctx.beginPath();ctx.arc(x,y,hub ? 1.2+z*canvasSize*.0028 : .55+z*canvasSize*.0018,0,Math.PI*2);ctx.fill();
+      if (hub) knots.push([x,y]);
     }
+    ctx.strokeStyle='rgba(84,165,215,.22)';
+    ctx.lineWidth=.55;
+    ctx.beginPath();
+    for (let i=0; i<knots.length; i++) {
+      const [ax,ay]=knots[i];
+      for (let j=i+1; j<knots.length; j++) {
+        const [bx,by]=knots[j];
+        const gap=(ax-bx)**2+(ay-by)**2;
+        if (gap > radius*radius*.15 || gap < radius*radius*.018) continue;
+        ctx.moveTo(ax,ay);ctx.lineTo(bx,by);
+      }
+    }
+    ctx.stroke();
+
     ctx.strokeStyle='rgba(64,148,207,.32)';
     for (const angle of [-.45,.83]) {
       ctx.beginPath();ctx.ellipse(0,0,radius*1.04,radius*.38,angle,0,Math.PI*2);ctx.stroke();
-      const progress = elapsed/3350 + angle*3.4;
+      const progress = elapsed/2300 + angle*3.4;
       const x = Math.cos(progress) * radius * 1.04, y = Math.sin(progress) * radius * .38;
       ctx.beginPath();ctx.arc(x*Math.cos(angle)-y*Math.sin(angle),x*Math.sin(angle)+y*Math.cos(angle),2.2,0,Math.PI*2);ctx.fillStyle='#54a7df';ctx.fill();
     }
@@ -190,19 +208,28 @@
   else window.addEventListener('resize',resize);
   resize();
   if ('IntersectionObserver' in window) {
-    const entry = new IntersectionObserver(items => {
-      for (const item of items) if (item.isIntersecting) {
-        item.target.classList.add('gm-arrive');
-        entry.unobserve(item.target);
+    const revealObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.remove('gm-await');
+        entry.target.classList.add('gm-entered');
+        revealObserver.unobserve(entry.target);
       }
-    }, {threshold:.15});
-    entry.observe(market);entry.observe(document.querySelector('.gm-card-grid'));
+    }, {threshold:.13,rootMargin:'0px 0px -2% 0px'});
+    const reveals = document.querySelectorAll('.gm-market-intro,.gm-market-scene,.gm-heading,.gm-cap-card');
+    for (const element of reveals) {
+      element.classList.add('gm-await');
+      revealObserver.observe(element);
+    }
+    const ambientObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('gm-inview',entry.isIntersecting);
+    }, {threshold:.12});
+    for (const card of document.querySelectorAll('.gm-cap-card')) ambientObserver.observe(card);
     new IntersectionObserver(([item])=>{
       visible = item.isIntersecting;
       network.classList.toggle('gm-inview',visible);
       sync();
     },{threshold:.28}).observe(network);
-    new IntersectionObserver(([item])=>item.target.classList.toggle('gm-moving',item.isIntersecting)).observe(document.querySelector('.gm-eco-flow'));
   }
   media.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);

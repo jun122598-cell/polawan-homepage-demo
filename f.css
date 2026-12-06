@@ -4,7 +4,8 @@
   --f-muted: #635d66;
   --f-purple: #6740b5;
   --f-edge: #e7e3e9;
-  --f-gutter: clamp(20px, 6vw, 110px);
+  --f-gutter: clamp(20px, 3.2vw, 72px);
+  --f-content-width: 1760px;
   --f-nav-h: 68px;
   font-family: "DM Sans", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   color: var(--f-ink);
@@ -19,7 +20,7 @@ button {color:inherit}
 a {color:inherit}
 section[id],main[id] {scroll-margin-top:calc(var(--f-nav-h) + 12px)}
 :focus-visible {outline:2px solid #7850b1;outline-offset:4px}
-.f-wrap {width:calc(100% - 2 * var(--f-gutter));max-width:1320px;margin-inline:auto}
+.f-wrap {width:calc(100% - 2 * var(--f-gutter));max-width:var(--f-content-width);margin-inline:auto}
 .f-skip {position:fixed;top:8px;left:16px;z-index:100;background:white;padding:8px 16px;transform:translateY(-160%)}
 .f-skip:focus {transform:none}
 .f-header {position:sticky;z-index:40;top:0;background:rgb(255 255 255 / .96);backdrop-filter:blur(14px);border-bottom:1px solid transparent}
@@ -51,7 +52,7 @@ section[id],main[id] {scroll-margin-top:calc(var(--f-nav-h) + 12px)}
 .f-text-link {min-height:44px;display:inline-flex;gap:8px;align-items:center}
 .f-text-link span,.f-case-action span {display:inline-block;transition:transform .22s}
 .f-text-link:hover span,.f-case-action:hover span {transform:translate(2px,-2px)}
-.f-stage {position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(14px,1.8vw,26px);margin-top:clamp(24px,3vw,46px);padding:clamp(28px,4vw,64px) 4.6% clamp(16px,1.7vw,28px);display:grid;align-content:center;gap:clamp(18px,2.3vw,36px);min-height:clamp(430px,40.75vw,620px);background:#e5dfe5}
+.f-stage {position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(14px,1.8vw,26px);margin-top:clamp(24px,3vw,46px);padding:clamp(28px,4vw,64px) 3.8% clamp(16px,1.7vw,28px);display:grid;align-content:center;gap:clamp(18px,2.3vw,36px);min-height:clamp(430px,40.75vw,620px);background:#e5dfe5}
 .f-silk {position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(243,239,242,.80),rgba(244,236,240,.36) 39%,rgba(133,103,149,.13)),url("assets/f-petal.webp") center / cover no-repeat}
 .f-product {position:relative;display:grid;align-items:center;grid-template-columns:28.5% 30% 34.5%;gap:3.5%;min-width:0}
 .f-glass {position:relative;z-index:1;background:rgba(250,245,251,.71);border:1px solid rgba(255,255,255,.52);border-radius:clamp(10px,1.15vw,18px);box-shadow:0 8px 24px -16px rgba(64,42,70,.4);backdrop-filter:blur(8px)}

@@ -81,7 +81,8 @@
   });
 
   const partner = document.querySelector('.gc-partners');
-  const phone = partner.querySelector('.gc-phone-stage');
+  const workspace = partner.querySelector('.gc-workspace-stage');
+  const deskLinks = [...partner.querySelectorAll('[data-gc-desk]')];
   const steps = [...partner.querySelectorAll('.gc-step')];
   const pages = [...partner.querySelectorAll('[data-gc-page]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -107,6 +108,7 @@
       step.querySelector('button').setAttribute('aria-expanded', String(selected));
       step.querySelector('.gc-step-body').hidden = !selected;
       pages[i].hidden = !selected;
+      deskLinks[i].setAttribute('aria-pressed', String(selected));
     });
     schedule();
   }
@@ -131,6 +133,10 @@
       steps[next].querySelector('button').focus();
     });
   });
+  deskLinks.forEach((link, index) => link.addEventListener('click', () => {
+    manualStep();
+    showStep(index);
+  }));
   partner.addEventListener('focusin', manualStep, {once:true});
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
@@ -138,13 +144,14 @@
       schedule();
     }, {threshold:.35});
     observer.observe(partner);
-    const phoneObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        phone.classList.add('gc-phone-enter');
-        phoneObserver.disconnect();
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('gc-visible');
+        reveal.unobserve(entry.target);
       }
-    }, {threshold:.18});
-    phoneObserver.observe(phone);
+    }, {threshold:.15});
+    [workspace, document.querySelector('.gc-faq'), publish.querySelector('.gc-publish-grid'), document.querySelector('.gc-footer-grid')].forEach(el => reveal.observe(el));
   }
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', schedule);

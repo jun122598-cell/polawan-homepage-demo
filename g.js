@@ -34,22 +34,104 @@
     {source:'商品资料、规范',deliverable:'多渠道文案初稿',category:'品牌运营',title:'从商品资料生成营销文案',description:'结合品牌规范生成适合不同渠道的内容，交给运营人员审核后发布。',step1:'整理素材',step2:'生成文案',step3:'品牌审核'}
   ];
   const motion = window.matchMedia('(prefers-reduced-motion:reduce)');
+  const graph = panel.querySelector('.g-spark');
+  const curve = graph.querySelector('.g-chart-line');
+  const tooltip = graph.querySelector('.g-probe b');
+  const labels = [...panel.querySelectorAll('[data-g-label]')];
+  const counters = [...panel.querySelectorAll('[data-g-number]')];
+  const money = new Intl.NumberFormat('zh-CN', {style:'currency',currency:'CNY',currencyDisplay:'narrowSymbol'});
+  const length = curve.getTotalLength();
+  const samples = Array.from({length:151}, (_,i) => curve.getPointAtLength(length*i/150));
   let selected = 0;
+  let frame = 0;
+  let userPosition = null;
+  let inView = false;
+  let probeStep = -1;
+  function showProbe(ratio) {
+    const point = samples.find(p => p.x >= ratio*250) || samples[samples.length-1];
+    graph.style.setProperty('--probe-x', (point.x/250*100)+'%');
+    graph.style.setProperty('--probe-y', (point.y/72*100)+'%');
+    const index = Math.min(2,Math.floor(ratio*3));
+    if (index === probeStep) return;
+    probeStep = index;
+    const label = cases[selected]['step'+(index+1)];
+    tooltip.textContent = label;
+    graph.setAttribute('aria-valuenow', index+1);
+    graph.setAttribute('aria-valuetext', label);
+  }
+  function inspectAt(clientX) {
+    const box = graph.getBoundingClientRect();
+    userPosition = Math.max(.10,Math.min(.90,(clientX-box.left)/box.width));
+    showProbe(userPosition);
+  }
+  graph.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch') inspectAt(event.clientX);
+  });
+  graph.addEventListener('pointerdown', event => inspectAt(event.clientX));
+  graph.addEventListener('keydown', event => {
+    const keys={ArrowLeft:Math.max(0,probeStep-1),ArrowRight:Math.min(2,probeStep+1),Home:0,End:2};
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    userPosition = (keys[event.key]+.5)/3;
+    showProbe(userPosition);
+  });
+  function cardMetrics() {
+    if (selected === 0) return {
+      labels:['供应商账单','核对流水','流水金额'],
+      values:[2680,2600,2600],
+      note:'待复核差额 '+money.format(80),
+      format:number=>money.format(number)
+    };
+    const sources=cases[selected].source.split('、');
+    return {
+      labels:['业务资料','预期交付','交付计划'],
+      values:[sources.length,1,3],
+      note:sources.join('、'),
+      format:(number,i)=>Math.round(number)+[' 类',' 项',' 个里程碑'][i]
+    };
+  }
+  function playCards() {
+    cancelAnimationFrame(frame);
+    userPosition=null;
+    probeStep=-1;
+    const item=cardMetrics();
+    labels.forEach((el,i)=>{el.textContent=item.labels[i]});
+    panel.querySelector('.g-metric-note').textContent=item.note;
+    const easeOut = n => 1-(1-n)**3;
+    const paint = elapsed => {
+      counters.forEach((el,i)=>{
+        const start=i===2 ? 740 : 340;
+        const t=Math.max(0,Math.min(1,(elapsed-start)/1860));
+        const value=item.format(item.values[i]*easeOut(t),i);
+        if (el.textContent!==value) el.textContent=value;
+      });
+      if (userPosition===null) {
+        const scan=Math.max(0,Math.min(1,(elapsed-950)/2200));
+        showProbe(.08+.30*easeOut(scan));
+      }
+    };
+    if (motion.matches) {panel.classList.remove('g-play');paint(Infinity);return}
+    panel.classList.remove('g-play');
+    void panel.offsetWidth;
+    panel.classList.add('g-play');
+    const started=performance.now();
+    paint(0);
+    const tick=now=>{
+      paint(now-started);
+      if(now-started<3160) frame=requestAnimationFrame(tick);
+    };
+    frame=requestAnimationFrame(tick);
+  }
   function select(index) {
-    if (index === selected) return;
-    selected = index;
-    tabs.forEach((tab,i) => {
-      tab.setAttribute('aria-selected', String(index===i));
-      tab.tabIndex = index===i ? 0 : -1;
+    selected=index;
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(index===i));
+      tab.tabIndex=index===i ? 0 : -1;
     });
     panel.setAttribute('aria-labelledby',tabs[index].id);
-    const entry = cases[index];
-    fields.forEach(el => {el.textContent = entry[el.dataset.gField]});
+    fields.forEach(el=>{el.textContent=cases[index][el.dataset.gField]});
     feature.setAttribute('aria-label','梳理'+tabs[index].textContent+'需求');
-    if (motion.matches || !feature.animate) return;
-    [feature.querySelector('h2'),feature.querySelector('.g-feature-bottom'),panel.querySelector('.g-chart-steps')].forEach(el => {
-      el.animate([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:250,easing:'ease-out'});
-    });
+    playCards();
   }
   tabs.forEach((tab,index) => {
     tab.addEventListener('click',()=>select(index));
@@ -64,19 +146,17 @@
   feature.addEventListener('click', () => {
     window.dispatchEvent(new CustomEvent('pola:prefill',{detail:{text:cases[selected].description}}));
   });
-  if (!motion.matches && 'IntersectionObserver' in window) {
-    const value=document.querySelector('.g-figure b');
-    const observer=new IntersectionObserver(([entry])=>{
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start=performance.now()+350;
-      const tick=now=>{
-        const t=motion.matches?1:Math.min(1,Math.max(0,(now-start)/1550));
-        value.textContent=String(Math.round(3*t)).padStart(2,'0');
-        if (t<1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    },{threshold:.2});
-    observer.observe(value);
+  function updateVisibility(visible) {
+    if (visible === inView) return;
+    inView=visible;
+    if (visible) playCards();
+    else cancelAnimationFrame(frame);
   }
+  if ('IntersectionObserver' in window) {
+    const observer=new IntersectionObserver(([entry])=>updateVisibility(entry.isIntersecting));
+    observer.observe(panel);
+  } else {
+    updateVisibility(true);
+  }
+  motion.addEventListener('change',()=>{if(inView) playCards()});
 })();
