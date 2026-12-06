@@ -17,64 +17,18 @@
     filter();
     filters[0].focus();
   });
-  const deck = document.querySelector('.ep-deck');
-  const sheets = [...deck.querySelectorAll('.ep-sheet')];
-  const choices = [...deck.querySelectorAll('.ep-choices button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = 0, visible = false, timer, cover;
-  function show(index) {
-    if (active === index) return;
-    clearTimeout(cover);
-    const previous = active;
-    active = index;
-    deck.dataset.active = index;
-    sheets.forEach((sheet, i) => {
-      sheet.hidden = i !== index && i !== previous;
-      sheet.inert = i !== index;
-      sheet.classList.toggle('ep-entered', i === index);
-      choices[i].setAttribute('aria-pressed', String(i === index));
-    });
-    cover = setTimeout(() => { sheets[previous].hidden = true; }, reduced.matches ? 0 : 820);
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (visible && !reduced.matches && !document.hidden && !deck.contains(document.activeElement)) {
-      timer = setTimeout(() => { show((active + 1) % sheets.length); schedule(); }, 4500);
-    }
-  }
-  const featureSection = document.querySelector('#features');
-  let lastBand = -1, pendingScroll = false;
-  function followScroll() {
-    pendingScroll = false;
-    if (reduced.matches) return;
-    const top = featureSection.getBoundingClientRect().top;
-    const travel = featureSection.offsetHeight - deck.offsetHeight;
-    if (top > 100 || top < -travel || travel <= 0) return;
-    const band = Math.min(2, Math.floor(Math.max(0, (64 - top) / travel) * 3));
-    if (band !== lastBand) {
-      lastBand = band;
-      if (!deck.contains(document.activeElement)) show(band);
-      schedule();
-    }
-  }
-  window.addEventListener('scroll', () => {
-    if (!pendingScroll) { pendingScroll = true; requestAnimationFrame(followScroll); }
-  }, {passive:true});
-  choices.forEach((button, i) => button.addEventListener('click', () => { show(i); schedule(); }));
-  deck.addEventListener('focusin', schedule);
-  deck.addEventListener('focusout', () => setTimeout(schedule));
-  document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', schedule);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, {threshold:.35}).observe(deck);
   const opening = square.querySelector('.ep-opening');
-  const bridge = square.querySelector('.ep-product-bridge');
-  bridge.classList.add('ep-cued');
-  const cue = new IntersectionObserver(entries => {
+  const cards = document.querySelectorAll('.ep-sheet');
+  const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      entry.target.classList.toggle('ep-on', entry.isIntersecting);
+      if (entry.isIntersecting) {
+        entry.target.classList.add('ep-entered');
+        reveal.unobserve(entry.target);
+      }
     }
-  }, {threshold:.13});
-  bridge.querySelectorAll('.ep-statement,.ep-brief-example,.ep-how-in,.ep-field-strip').forEach(el => cue.observe(el));
+  }, {threshold: .12});
+  cards.forEach(card => reveal.observe(card));
 
   let openingVisible = false, pendingCamera = false;
   function moveCamera() {

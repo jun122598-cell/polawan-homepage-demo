@@ -1,0 +1,107 @@
+.ef-closing {
+  position: relative;
+  background: #061224;
+  color: #f5f8ff;
+  padding: 0 0 18px;
+  font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+.ef-wrap { width: min(1280px,calc(100% - clamp(40px,8vw,128px))); margin: auto; }
+.ef-closing :is(p,h2,h3), .ef-dialog :is(p,h2,h3) { margin: 0; }
+.ef-contact-band {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 38px; padding: 44px 0; border-bottom: 1px solid #9bb8dd26;
+}
+.ef-contact-band h2 { font-size: 28px; font-weight: 500; line-height: 1.45; letter-spacing: -.025em; }
+.ef-contact-band p { margin-top: 14px; font-size: 13px; line-height: 1.8; color: #b2c8e5; }
+.ef-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 14px; max-width: 390px; }
+.ef-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 18px; border: 1px solid #384d6b; border-radius: 999px;
+  color: #deebff; background: #0c1a30; text-decoration: none;
+  font-family: inherit; font-size: 13px; font-weight: 550; line-height: 1.5;
+  transition: transform .2s, border-color .2s;
+}
+.ef-primary {
+  background: linear-gradient(125deg,#6e58ef,#4f63ed 55%,#387cd6);
+  border-color: #6598f9; color: #fff;
+  box-shadow: inset 0 1px 8px #bacfff70,0 4px 12px #142e6726;
+}
+.ef-btn:hover { transform: translateY(-2px); border-color: #8dacdc; }
+.ef-closing button { font-family: inherit; }
+.ef-closing .ef-text {
+  flex: 0 0 100%; padding: 6px 0; border: 0; background: none;
+  color: #c5d8f2; text-align: right; text-decoration: underline;
+  text-underline-offset: 7px; text-decoration-color: #819dc166; font-size: 12px;
+}
+.ef-columns { display: grid; grid-template-columns: 2fr repeat(4,minmax(0,1fr)); gap: 38px; padding: 38px 0 28px; }
+.ef-brand img { width: 136px; height: auto; }
+.ef-brand p { font-size: 12px; line-height: 1.9; color: #a8c0df; max-width: 235px; margin: 17px 0 10px; }
+.ef-brand span { font-size: 11px; color: #8faacb; }
+.ef-columns h3 { margin-bottom: 14px; font-size: 13px; font-weight: 500; color: #dfeafb; }
+.ef-columns :is(nav a,nav button,summary) {
+  display: block; padding: 7px 0; margin: 0; border: 0; background: none;
+  text-align: left; color: #a8c0df; font-size: 12px; line-height: 1.6; text-decoration: none;
+}
+.ef-columns :is(nav a,nav button,summary):hover,.ef-text:hover,.ef-bottom a:hover { color: white; }
+.ef-questions summary { position: relative; list-style: none; padding-right: 16px; }
+.ef-questions summary::-webkit-details-marker { display: none; }
+.ef-questions summary::after { position: absolute; right: 0; content: '+'; color: #9eb5d2; }
+.ef-questions details[open] summary::after { content: '−'; }
+.ef-questions details p { margin: 3px 0 8px; color: #c6d8ed; font-size: 12px; line-height: 1.8; }
+.ef-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 18px; border-top: 1px solid #2d3d51; font-size: 11px; color: #8faacb; }
+.ef-bottom a { display: inline-flex; align-items: center; min-height: 32px; color: inherit; text-decoration: none; }
+.ef-dialog {
+  position: fixed; margin: auto; inset: 0; width: min(540px,calc(100% - 32px)); max-height: calc(100svh - 48px); overflow: auto;
+  border: 1px solid #d3dff1; border-radius: 28px; padding: 36px; background: #f5f8ff; color: #1c3153;
+  box-shadow: 0 30px 110px #0004; font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+.ef-dialog::backdrop { background: #06132899; backdrop-filter: blur(8px); }
+.ef-dialog [hidden] { display: none; }
+.ef-dialog .dialog-close {
+  position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: 50%; background: #e3ebf9; color: #2c4e7f; font-size: 24px;
+}
+.ef-dialog .v3-eyebrow { display: block; margin-bottom: 14px; font-size: 12px; color: #5774a2; }
+.ef-dialog h2 { font-size: 28px; font-weight: 500; }
+.ef-dialog > p { font-size: 14px; color: #56708f; line-height:1.8; margin: 18px 0 24px; }
+.ef-dialog label { display: block; font-size: 12px; color: #3c587d; margin: 13px 0 7px; }
+.ef-dialog :is(input,select,textarea) {
+  width: 100%; border: 1px solid #bfcee7; border-radius: 14px; padding: 11px 13px;
+  background: white; color: #213f68; font: inherit; font-size: 14px; min-height: 44px;
+}
+.ef-dialog textarea { min-height: 86px; resize: vertical; }
+.ef-dialog .contact-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ef-dialog .ef-note { font-size: 11px; color: #586f8c; margin-top: 12px; }
+.ef-dialog .contact-form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.ef-dialog .contact-cancel { color: #466493; border-color: #c4d4ee; background: #fff8; }
+.ef-dialog #contact-custom-budget { margin-top: 10px; }
+.ef-dialog #contact-preview h3 { font-size: 21px; font-weight: 500; }
+.ef-dialog #contact-preview p { font-size: 13px; line-height: 1.8; margin: 18px 0; color: #446388; }
+.ef-dialog #contact-preview-text { white-space: pre-wrap; padding: 17px; background: #e6eefb; border-radius: 16px; overflow-wrap: anywhere; }
+.ef-dialog .contact-edit { margin-left: 18px; color: #3e5e96; border: 0; background: none; font-size: 13px; }
+@media(max-width:900px) {
+  .ef-contact-band { display:block; }
+  .ef-actions { margin-top:24px; max-width:none; justify-content:flex-start; }
+  .ef-closing .ef-text { flex:0 0 auto; text-align:left; }
+  .ef-columns { grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px; }
+  .ef-brand { grid-column:1/-1; }
+}
+@media(max-width:600px) {
+  .ef-contact-band { padding:32px 0; }
+  .ef-contact-band h2 { font-size:25px; }
+  .ef-contact-band p { font-size:12px; }
+  .ef-actions { gap:10px; margin-top:22px; }
+  .ef-btn { font-size:12px; min-height:42px; padding:10px 14px; }
+  .ef-closing .ef-text { flex:0 0 100%; }
+  .ef-columns { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 26px; padding:28px 0 22px; }
+  .ef-columns h3 { margin-bottom:8px; }
+  .ef-brand p { margin:14px 0 9px; max-width:300px; }
+  .ef-bottom { flex-wrap:wrap; gap:0 16px; font-size:10px; padding-top:12px; }
+  .ef-dialog { padding:30px 23px; border-radius:23px; }
+}
+@media(max-width:359px) { .ef-dialog .contact-form-grid { grid-template-columns:1fr; gap:0; } }
+@media(prefers-reduced-motion:reduce) { .ef-btn { transition:none; } }
+.ef-preview-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ef-preview-actions .contact-edit { padding: 8px; margin: 0; }
+.ef-dialog .contact-copy { background: white; color: #365476; border-color: #bfcee7; }
+.ef-dialog .ef-copy-status:empty { display: none; }
