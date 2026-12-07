@@ -62,8 +62,16 @@
     {category:'品牌运营',title:'多渠道营销内容',request:'希望把商品资料整理成不同渠道的文案，交由运营审核。',sourceA:'商品资料',useA:'提取产品卖点',sourceB:'品牌规范',useB:'核对渠道表达',diagnosis:'明确发布渠道与审核标准',team:'匹配品牌内容服务团队',check:'运营按品牌规范审核初稿',plan:'素材整理、文案生成、渠道审核'}
   ];
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const rotation = stage.querySelector('.f-rotation');
+  const interval = 8000;
+  let remaining = interval;
+  let deadline = 0;
+  let timer = 0;
+  let visible = false;
+  let paused = motion.matches;
   let selected = 0;
   const showCase = index => {
+    if (index === selected) return;
     const entry = cases[index];
     selected = index;
     stage.classList.remove('is-playing');
@@ -77,14 +85,52 @@
       window.polaTextRise?.(node, i * 75, 8);
     });
   };
+  function stopClock() {
+    if (!timer) return;
+    clearTimeout(timer);
+    timer = 0;
+    remaining = Math.max(0, deadline - performance.now());
+  }
+  function startClock() {
+    if (timer || paused || !visible || document.hidden) return;
+    deadline = performance.now() + remaining;
+    timer = setTimeout(() => {
+      timer = 0;
+      if (paused || !visible || document.hidden) return;
+      showCase((selected + 1) % tabs.length);
+      remaining = interval;
+      startClock();
+    }, remaining);
+  }
+  function choose(index) {
+    stopClock();
+    showCase(index);
+    remaining = interval;
+    startClock();
+  }
+  function setPaused(value) {
+    paused = value;
+    rotation.textContent = paused ? '继续' : '暂停';
+    rotation.setAttribute('aria-label', paused ? '继续案例轮播' : '暂停案例轮播');
+    if (paused) stopClock();
+    else startClock();
+  }
+  rotation.hidden = false;
+  setPaused(paused);
+  rotation.addEventListener('click', () => setPaused(!paused));
+  motion.addEventListener('change', () => { if (motion.matches) setPaused(true); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopClock();
+    else startClock();
+  });
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => showCase(index));
+    tab.addEventListener('click', () => choose(index));
     tab.addEventListener('keydown', event => {
-      const target = {ArrowRight:(index + 1) % tabs.length,ArrowLeft:(index + tabs.length - 1) % tabs.length,Home:0,End:tabs.length - 1}[event.key];
+      const target = {ArrowRight:(selected + 1) % tabs.length,ArrowLeft:(selected + tabs.length - 1) % tabs.length,Home:0,End:tabs.length - 1}[event.key];
       if (target === undefined) return;
       event.preventDefault();
-      showCase(target);
-      tabs[target].focus();
+      choose(target);
+      tabs[target].focus({preventScroll:true});
     });
   });
   document.querySelector('.f-case-action').addEventListener('click', () => {
@@ -107,11 +153,18 @@
     requestAnimationFrame(tick);
   };
   if ('IntersectionObserver' in window) {
+    let entered = false;
     const observer = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) return;
-      observer.disconnect();
-      play();
+      const entry = entries[entries.length - 1];
+      visible = entry.isIntersecting && entry.intersectionRatio >= .13;
+      if (!visible) { stopClock(); return; }
+      if (!entered) { entered = true; play(); }
+      startClock();
     }, {threshold:.13});
     observer.observe(stage);
+  } else {
+    visible = true;
+    play();
+    startClock();
   }
 })();
