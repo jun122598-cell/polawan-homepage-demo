@@ -161,9 +161,10 @@ section[id],footer[id] {scroll-margin-top:12px}
   .g-figure b {font-size:30px}.g-figure {margin-top:2px}
   .g-spark {height:33px;margin:4px 0}.g-chart-steps {font-size:9px}
   .g-hero-bottom {margin-top:13px;padding-bottom:18px}
-  .g-case-picker {display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:6px}
-  .g-cases {grid-area:1 / 1 / 3 / 5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .g-rotation {grid-area:2 / 4;align-self:stretch;font-size:11px;padding:5px}
+  .g-case-picker {display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .g-cases {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .g-rotation {width:34px;height:34px;padding:0;border-color:#e7eef2}
+  .g-rotation span {display:none}
   .g-cases button {padding:6px 3px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce) {html{scroll-behavior:auto}.g-hero *,.g-hero *::before,.g-hero *::after,.g-header * {animation:none!important;transition:none!important}}
