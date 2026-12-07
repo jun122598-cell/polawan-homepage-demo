@@ -31,7 +31,8 @@
     {source:'巡检照片、清单',deliverable:'门店整改记录',category:'连锁运营',title:'集中复核门店巡检',description:'按门店汇总现场照片，找出需要人工复核的问题，记录整改结果。',step1:'明确标准',step2:'识别照片',step3:'复核整改'},
     {source:'合同、审查清单',deliverable:'条款复核清单',category:'企业法务',title:'定位合同里的关键条款',description:'从合同中提取交付、付款和责任约定，标出原文位置，交由法务逐项复核。',step1:'整理样本',step2:'提取条款',step3:'法务复核'},
     {source:'运行日志、工单',deliverable:'设备异常告警',category:'生产运维',title:'及时发现设备异常',description:'识别运行记录中的异常变化，提醒值班人员，保留现场排查和处置依据。',step1:'接入指标',step2:'配置告警',step3:'现场验证'},
-    {source:'商品资料、规范',deliverable:'多渠道文案初稿',category:'品牌运营',title:'从商品资料生成营销文案',description:'结合品牌规范生成适合不同渠道的内容，交给运营人员审核后发布。',step1:'整理素材',step2:'生成文案',step3:'品牌审核'}
+    {source:'商品资料、规范',deliverable:'多渠道文案初稿',category:'品牌运营',title:'从商品资料生成营销文案',description:'结合品牌规范生成适合不同渠道的内容，交给运营人员审核后发布。',step1:'整理素材',step2:'生成文案',step3:'品牌审核'},
+    {source:'门店要货单、商品清单',deliverable:'总部采购汇总表',category:'门店运营',title:'把门店要货汇成采购清单',description:'汇总各门店的要货记录，总部按商品生成采购清单，也能按门店和日期核对数量。',step1:'门店填报',step2:'总部汇总',step3:'核对数量'}
   ];
   const motion = window.matchMedia('(prefers-reduced-motion:reduce)');
   const graph = panel.querySelector('.g-spark');
@@ -42,6 +43,12 @@
   const money = new Intl.NumberFormat('zh-CN', {style:'currency',currency:'CNY',currencyDisplay:'narrowSymbol'});
   const length = curve.getTotalLength();
   const samples = Array.from({length:151}, (_,i) => curve.getPointAtLength(length*i/150));
+  const rotation = document.querySelector('.g-rotation');
+  const interval = 8000;
+  let paused = motion.matches;
+  let remaining = interval;
+  let deadline = 0;
+  let timer = 0;
   let selected = 0;
   let frame = 0;
   let userPosition = null;
@@ -112,7 +119,7 @@
         showProbe(.08+.30*easeOut(scan));
       }
     };
-    if (motion.matches) {paint(Infinity);finishCards=null;return}
+    if (motion.matches || !inView || document.hidden) {paint(Infinity);finishCards=null;return}
     finishCards = () => {
       cancelAnimationFrame(frame);
       paint(Infinity);
@@ -144,13 +151,50 @@
     }
     playCards();
   }
+  function scheduleRotation() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = 0;
+      remaining = Math.max(0, deadline - performance.now());
+    }
+    if (paused || !inView || document.hidden) return;
+    deadline = performance.now() + remaining;
+    timer = setTimeout(() => {
+      timer = 0;
+      if (paused || !inView || document.hidden) return;
+      select((selected + 1) % cases.length);
+      remaining = interval;
+      scheduleRotation();
+    }, remaining);
+  }
+  function choose(index) {
+    select(index);
+    clearTimeout(timer);
+    timer = 0;
+    remaining = interval;
+    scheduleRotation();
+  }
+  function setPaused(value) {
+    paused = value;
+    rotation.dataset.paused = String(value);
+    rotation.querySelector('span').textContent = value ? '继续' : '暂停';
+    rotation.setAttribute('aria-label', value ? '继续案例轮播' : '暂停案例轮播');
+    scheduleRotation();
+  }
+  rotation.hidden = false;
+  setPaused(paused);
+  rotation.addEventListener('click', () => setPaused(!paused));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) finishCards?.();
+    scheduleRotation();
+  });
   tabs.forEach((tab,index) => {
-    tab.addEventListener('click',()=>select(index));
+    tab.addEventListener('click',()=>choose(index));
     tab.addEventListener('keydown',event => {
-      const keys={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1};
+      const keys={ArrowLeft:(selected+tabs.length-1)%tabs.length,ArrowRight:(selected+1)%tabs.length,Home:0,End:tabs.length-1};
       if (!(event.key in keys)) return;
       event.preventDefault();
-      select(keys[event.key]);
+      choose(keys[event.key]);
       tabs[keys[event.key]].focus({preventScroll:true});
     });
   });
@@ -168,6 +212,7 @@
       finishCards?.();
       panel.classList.remove('g-play','g-changing');
     }
+    scheduleRotation();
   }
   if ('IntersectionObserver' in window) {
     const observer=new IntersectionObserver(([entry])=>updateVisibility(entry.isIntersecting));
@@ -177,6 +222,7 @@
   }
   motion.addEventListener('change',()=>{
     if (motion.matches) {
+      setPaused(true);
       finishCards?.();
       panel.classList.remove('g-play','g-changing');
     }

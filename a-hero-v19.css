@@ -38,11 +38,12 @@
 @media(prefers-reduced-motion:reduce){.trail-stream,.trail-light{animation:none}.hero-orbit-trails{transition:none}}
 
 .nav .nav-inner {gap:22px}
-.enterprise-nav,.enterprise-tools,.enterprise-account {display:flex;align-items:center}
+.enterprise-nav,.enterprise-actions,.enterprise-shortcuts,.enterprise-tools,.enterprise-account {display:flex;align-items:center}
 .enterprise-nav {margin-left:auto;gap:24px}
-.enterprise-nav a,.enterprise-account {min-height:44px;display:inline-flex;align-items:center;color:#e2ecff;font-size:14px;font-weight:500;white-space:nowrap}
-.enterprise-nav a:hover,.enterprise-account:hover {color:#fff}
-.enterprise-nav .enterprise-diagnosis {padding:0 20px;min-height:38px;border-radius:24px;color:white;background:linear-gradient(110deg,#5946cd,#265ad3);border:1px solid #7f9df1}
+.enterprise-actions,.enterprise-shortcuts {gap:22px}
+.enterprise-nav a,.enterprise-shortcuts a,.enterprise-account {min-height:44px;display:inline-flex;align-items:center;color:#e2ecff;font-size:14px;font-weight:500;white-space:nowrap}
+.enterprise-nav a:hover,.enterprise-shortcuts a:hover,.enterprise-account:hover {color:#fff}
+.enterprise-shortcuts .enterprise-diagnosis {padding:0 20px;min-height:38px;border-radius:24px;color:white;background:linear-gradient(110deg,#5946cd,#265ad3);border:1px solid #7f9df1}
 .enterprise-tools {gap:10px;border-left:1px solid #34435e;padding-left:16px}
 .enterprise-notice {position:relative;display:grid;place-items:center;width:40px;height:44px;color:#e0eaff;border-radius:14px}
 .enterprise-notice:hover,.enterprise-account:hover {background:#23334c}
@@ -52,11 +53,23 @@
 .enterprise-avatar {display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#dae8ff;color:#375687;overflow:hidden}
 .enterprise-avatar svg {width:23px;height:23px;fill:currentColor}
 #scenes .sc23-footer {justify-content:flex-end}
-@media(max-width:700px){
+@media(max-width:950px){
   .nav {height:103px}
   .nav .nav-inner {display:grid;grid-template-columns:1fr auto;grid-template-rows:50px 48px;gap:0}
-  .enterprise-tools {grid-column:2;grid-row:1;border:0;padding:0;gap:2px}
-  .enterprise-nav {grid-column:1 / -1;grid-row:2;justify-self:end;gap:20px}
-  .enterprise-nav .enterprise-diagnosis {min-height:34px;padding-inline:16px}
+  .enterprise-actions {grid-column:2;grid-row:1}
+  .enterprise-tools {border:0;padding:0;gap:2px}
+  .enterprise-nav {grid-column:1 / -1;grid-row:2;width:100%;justify-content:space-between;gap:8px}
+  .enterprise-shortcuts .enterprise-diagnosis {min-height:34px;padding-inline:16px}
   #top .hero-inner {padding-top:132px}
+}
+@media(max-width:500px){
+  .enterprise-actions,.enterprise-shortcuts {gap:6px}
+  .enterprise-notice {width:30px}
+  .enterprise-account {padding:0 2px}
+  .enterprise-account > span:last-child {display:none}
+  .enterprise-shortcuts a {font-size:13px}
+  .enterprise-shortcuts .enterprise-diagnosis {padding-inline:10px}
+}
+@media(max-width:350px){
+  .nav .brand img {width:88px}
 }
