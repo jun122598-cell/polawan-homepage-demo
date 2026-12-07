@@ -230,22 +230,10 @@
   to { transform: translate(1%, -.8%) rotate(1.5deg) scale(1.025); }
 }
 
-.eg-read-next {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: max(10px,env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  padding: 6px 12px;
-  border-radius: 30px;
-  color: #33475f;
-  font: 500 12px/1.35 system-ui,sans-serif;
-  text-decoration: none;
+@media (prefers-reduced-motion: no-preference) {
+  .eg-gate[data-animated] {overflow:clip;height:calc(150svh - var(--nav-h))}
+  .eg-gate[data-animated] .eg-field {position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));min-height:232px}
 }
-.eg-read-next span {margin-left: 4px}
-.eg-read-next:focus-visible {outline: 2px solid #285c91}
-.eg-gate[data-animated]:not(.eg-readable) .eg-read-next:not(:focus-visible) {opacity: 0;pointer-events: none}
-.eg-gate.eg-readable .eg-read-next {transition: opacity .3s ease}
 @media (max-width:640px), (max-height:530px) {
   .eg-map {
     display:grid;
