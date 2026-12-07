@@ -1,0 +1,43 @@
+/* Keep the conversation and its saved brief in the same reading column as the composer. */
+#wb-thread { min-width:0; overflow-wrap:anywhere; }
+.wb-app [hidden] { display:none !important; }
+.wb-msg { width:100%; margin:0 0 30px; }
+.wb-msg-user { display:flex; justify-content:flex-end; }
+.wb-msg-text,.wb-doc-value { white-space:pre-wrap; overflow-wrap:anywhere; }
+.wb-msg-text { max-width:100%; margin:0; color:#262b34; font-size:15px; line-height:1.8; }
+.wb-msg-user .wb-msg-text { max-width:min(87%,640px); padding:11px 16px; border-radius:16px 16px 4px 16px; background:#f0f6f5; color:#253b39; }
+.wb-msg-author { display:block; margin-bottom:6px; color:#4c5f65; font-size:12px; font-weight:600; }
+.wb-chat-actions,.wb-doc-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.wb-chat-actions { margin:-10px 0 6px; }
+.wb-chat-btn { appearance:none; min-height:38px; padding:7px 15px; border:1px solid #d9dfe0; border-radius:9px; background:#fff; color:#29323a; font:inherit; font-size:14px; cursor:pointer; }
+.wb-chat-btn:hover { border-color:#a4b6b6; background:#f2f6f6; }
+.wb-chat-btn-primary { border-color:#263737; background:#263737; color:#fff; }
+.wb-chat-btn-primary:hover { border-color:#162a2b; background:#162a2b; }
+.wb-chat-btn:focus-visible,.wb-question:focus-visible,.wb-recent-item:focus-visible,.wb-doc-control:focus-visible { outline:2px solid #387a96; outline-offset:3px; }
+.wb-doc { width:100%; padding:clamp(18px,3vw,38px); border:1px solid #e2e7e6; border-radius:15px; background:white; color:#212e32; }
+.wb-doc-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.wb-doc-eyebrow,.wb-doc-state { font-size:12px; line-height:1.6; }
+.wb-doc-eyebrow { color:#4c6265; }
+.wb-doc-state { padding:2px 9px; border-radius:20px; background:#eaf4f1; color:#355e57; }
+.wb-doc-title { margin:0 0 22px; color:#192626; font-size:clamp(21px,2.2vw,30px); line-height:1.4; }
+.wb-doc-field { display:block; margin:0; padding:16px 0; border-top:1px solid #edf0ef; }
+.wb-doc-label { display:block; margin:0 0 6px; color:#334348; font-size:14px; font-weight:600; line-height:1.45; }
+.wb-doc-value { margin:0; color:#39464b; font-size:15px; line-height:1.7; }
+.wb-doc-empty { color:#69767c; }
+.wb-doc-control { display:block; width:100%; max-width:100%; min-width:0; padding:9px 11px; border:1px solid #cad6d4; border-radius:8px; background:#fff; color:#1f2e31; font:inherit; font-size:15px; line-height:1.6; }
+textarea.wb-doc-control { resize:vertical; }
+.wb-doc-actions { margin-top:12px; }
+.wb-recent-item,.wb-recent-empty { display:block; width:100%; padding:7px 10px; overflow:hidden; font:inherit; font-size:13px; line-height:1.55; text-align:start; text-overflow:ellipsis; white-space:nowrap; }
+.wb-recent-item { border:0; border-radius:7px; background:transparent; color:inherit; cursor:pointer; }
+.wb-recent-item:hover,.wb-recent-item[aria-current] { background:#f0f4f2; }
+.wb-recent-empty { color:#68736f; }
+.wb-question { display:inline-flex; min-width:0; align-items:center; gap:7px; padding:7px 11px; border:1px solid #e2e5e6; border-radius:7px; background:rgba(255,255,255,.9); color:#37454a; font:inherit; font-size:13px; line-height:1.45; text-align:start; cursor:pointer; }
+.wb-question:hover { border-color:#adc6c8; background:#f4fbfa; }
+.wb-question-label { white-space:nowrap; }
+.wb-question-text { display:none; }
+@media (max-width:600px) {
+  .wb-msg { margin-bottom:22px; }
+  .wb-msg-user .wb-msg-text { max-width:91%; }
+  .wb-chat-btn,.wb-question,.wb-recent-item { min-height:40px; }
+  .wb-doc { padding:16px; }
+}

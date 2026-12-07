@@ -1,0 +1,28 @@
+.eh-down,
+.ef-brand span,
+.ef-bottom,
+.ef-dialog .ef-note {
+  font-size: 12px;
+}
+
+/* Keep the live marketplace legible as its laptop frame gets smaller. */
+.es-appbar a,
+.es-search input,
+.es-filter,
+.es-project p {
+  font-size: clamp(12px, 1.7cqw, 13px);
+}
+.es-listhead { font-size: clamp(12px, 2cqw, 16px); }
+.es-listhead span { font-size: max(12px, .85em); }
+.es-status, .es-type, .es-project footer { font-size: 12px; }
+.es-project:not(.es-lead) h3 { font-size: clamp(12px, 2.05cqw, 17px); }
+.es-rail-window .ep-field-strip small { font-size: clamp(12px, .85vw, 13px); }
+
+@media (max-width: 560px) {
+  #experience .composer-example-caption,
+  #experience .composer-example-actions button,
+  #experience .composer-stage legend,
+  #experience .stage-options span,
+  #experience .experience-note { font-size: 12px; }
+  #experience .stage-options { flex-wrap: wrap; }
+}

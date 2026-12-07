@@ -174,3 +174,5 @@ button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visibl
     display:none;
   }
 }
+
+@media(min-width:851px){.e-nav nav .e-mobile-bench{display:none}}

@@ -202,3 +202,12 @@
 @media (max-width: 650px) {
   .ep-ui-foot { padding: 10px 16px; gap: 10px; }
 }
+
+
+.ep-sheet-work .ep-ui {flex: none}
+.ep-network-description {
+  margin: 12px 0 0;
+  color: #33465c;
+  font-size: clamp(15px, 1.13vw, 18px);
+  line-height: 1.75;
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6fafb">
+  <title>企业工作台 · PolaWan</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="e-workbench-chat.css">
+  <link rel="stylesheet" href="e-workbench.css">
+  <script defer src="e-workbench.js"></script>
+  <script defer src="e-workbench-shell.js"></script>
+</head>
+<body class="wb-app" data-view="welcome">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="wb-icons">
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M13 14l-4 1 1-4 8-8 3 3z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7m-3-2v11h-5v-6h-2v6H6V9"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M14 3H6v18h13V8zM14 3v5h5M9 12h7m-7 4h5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 14a3 3 0 0 1-3 3H9l-5 4V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8m-8 4h5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.2 9a8 8 0 0 1 13.6-3l2.2 3M20 4v5h-5M19.8 15a8 8 0 0 1-13.6 3L4 15m0 5v-5h5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V8h8v13m0-17h7v17M2 21h20M7 12h2m-2 4h2m6-8h1m-1 4h1m-1 4h1"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></symbol>
+  </svg>
+  <a class="wb-skip" href="#wb-input">跳到需求输入框</a>
+  <aside id="wb-sidebar" aria-label="工作台侧栏">
+    <div class="wb-sidebar-top">
+      <a class="wb-wordmark" href="e.html" aria-label="返回 PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan"></a>
+      <button type="button" class="wb-icon-button wb-collapse" data-wb-toggle aria-controls="wb-sidebar" aria-expanded="true" aria-label="收起侧栏" title="收起侧栏"><svg><use href="#i-panel"/></svg></button>
+    </div>
+    <div class="wb-sidebar-scroll">
+      <button type="button" class="wb-new" data-new-chat><svg><use href="#i-edit"/></svg><span>新建需求会话</span></button>
+      <section class="wb-history"><h2><svg><use href="#i-sheet"/></svg>最近需求</h2><div id="wb-recents-demands"></div></section>
+      <section class="wb-history"><h2><svg><use href="#i-chat"/></svg>最近会话</h2><div id="wb-recents-chats"></div></section>
+    </div>
+    <a class="wb-backhome" href="e.html"><svg><use href="#i-home"/></svg>返回首页<svg class="wb-link-arrow"><use href="#i-up-right"/></svg></a>
+  </aside>
+  <button type="button" id="wb-backdrop" tabindex="-1" aria-label="关闭侧栏"></button>
+  <main id="wb-main">
+    <div class="wb-field" aria-hidden="true"><i class="wb-fold wb-fold-a"></i><i class="wb-fold wb-fold-b"></i><i class="wb-fold wb-fold-c"></i><i class="wb-grain"></i></div>
+    <header class="wb-topbar">
+      <button type="button" class="wb-icon-button wb-expand" data-wb-toggle aria-controls="wb-sidebar" aria-expanded="false" aria-label="展开侧栏" title="展开侧栏"><svg><use href="#i-panel"/></svg></button>
+      <span class="wb-crumb">企业工作台</span><span class="wb-slash" aria-hidden="true">/</span><span id="wb-page-title">需求接诊台</span>
+    </header>
+    <div class="wb-stage">
+      <header id="wb-welcome">
+        <span class="wb-star" aria-hidden="true"></span>
+        <h1>你想解决什么业务问题？</h1>
+        <p>从一件具体的工作说起，一起梳理需求、交付目标和验收方式。</p>
+      </header>
+      <section id="wb-thread" aria-label="需求会话与草案" hidden></section>
+      <form id="wb-form" aria-label="描述业务需求">
+        <div class="wb-entry">
+          <label for="wb-input" class="wb-sr">描述你的业务需求</label>
+          <textarea id="wb-input" rows="3" maxlength="500" placeholder="描述你的业务需求…"></textarea>
+          <div id="wb-hint" aria-hidden="true"></div>
+        </div>
+        <div class="wb-controls">
+          <span class="wb-mode"><span class="wb-mode-dot" aria-hidden="true"></span>需求诊断</span>
+          <div class="wb-send-group"><span id="wb-count">0/500</span><button type="submit" id="wb-send" aria-label="发送需求" title="发送需求" disabled><svg><use href="#i-arrow"/></svg></button></div>
+        </div>
+      </form>
+      <section id="wb-popular" aria-labelledby="wb-popular-title">
+        <div class="wb-popular-top"><h2 id="wb-popular-title">热门问题</h2><button type="button" id="wb-refresh"><svg><use href="#i-refresh"/></svg>换一批</button></div>
+        <div id="wb-questions"></div>
+      </section>
+    </div>
+    <p class="wb-sr" role="status" id="wb-status"></p>
+  </main>
+</body>
+</html>
