@@ -46,72 +46,63 @@
 .service-map { position:relative; width:100%; justify-self:end; }
 .service-map > svg { display:block; width:100%; max-height:410px; overflow:visible; }
 .map-key text { font:600 15px "PingFang SC","Microsoft YaHei",Arial,sans-serif; fill:#3d557b; }
-.map-replay {
-  position:absolute; right:4%; bottom:3%; display:grid; place-items:center;
-  width:32px; height:32px; border:1px solid #bdcce2; border-radius:50%;
-  background:#ffffffaf; color:#506a97;
-}
-.map-replay svg { display:block; width:17px; height:17px; }
-.map-replay:hover { border-color:#829ccc; background:white; }
-@media (prefers-reduced-motion:reduce) { .map-replay { display:none; } }
 @media (prefers-reduced-motion:no-preference) {
-  /* One shared clock keeps the repeat aligned across all three layers. */
-  [data-sequence] .service-map { --assembly-period: 7s; }
-  [data-sequence] .service-map > svg,
-  [data-sequence] .service-map svg :is(.map-floor,.map-wall,.map-middle,.match-node,.map-document,.map-guides,.map-key,.signal-path,.accept-check) {
-    animation-duration:var(--assembly-period);
-    animation-iteration-count:infinite;
-    animation-fill-mode:both;
-    animation-timing-function:cubic-bezier(.2,.7,.24,1);
+  .service-map { --entry-duration:1.85s; --process-duration:6.4s; }
+  .service-map .map-middle {
+    --entry-lift:24px;
+    --compression:8px;
+    --extension:-3px;
   }
-  [data-sequence] .service-map > svg { animation-name:map-cycle-fade; }
-  [data-sequence] .map-floor { animation-name:map-inlet; }
-  [data-sequence] .map-wall { transform-box:fill-box; transform-origin:center bottom; animation-name:map-enclosure; }
-  [data-sequence] .map-middle { animation-name:map-match-in; }
-  [data-sequence] .match-node { animation-name:module-in; animation-delay:var(--node-delay,0s); }
-  [data-sequence] .map-document { animation-name:map-report-in; }
-  [data-sequence] .map-guides,[data-sequence] .map-key { animation-name:map-label-in; }
-  [data-sequence] .service-map svg .signal-path { animation-name:route-brief; animation-timing-function:linear; }
-  [data-sequence] .accept-check { stroke-dasharray:40; animation-name:sign-delivery; }
-  .signal-hero[data-paused] .service-map > svg,
-  .signal-hero[data-paused] .service-map svg * { animation-play-state:paused; }
+  .service-map .map-document {
+    --entry-lift:50px;
+    --compression:18px;
+    --extension:-6px;
+  }
+  /* The first animation unfolds the stack once. The cycle takes over at exactly y=0. */
+  .service-map :is(.map-middle,.map-document) {
+    animation:
+      map-unfold var(--entry-duration) cubic-bezier(.28,0,.16,1) backwards,
+      map-layer-travel var(--process-duration) var(--entry-duration) ease-in-out infinite;
+  }
+  .service-map .signal-path {
+    stroke-dasharray:.14 .86;
+    animation:map-trace var(--process-duration) var(--pulse-delay,0s) linear infinite both;
+  }
+  .service-map .map-unit-light {
+    animation:map-node-pulse var(--process-duration) var(--pulse-delay,0s) ease-in-out infinite both;
+  }
+  .service-map .map-check {
+    stroke-dasharray:1 1;
+    animation:map-sign var(--process-duration) var(--entry-duration) ease-in-out infinite;
+  }
+  .signal-hero:not([data-sequence]) .service-map svg *,
+  .signal-hero[data-paused] .service-map svg * {
+    animation-play-state:paused;
+  }
 
-  @keyframes map-cycle-fade {
-    0%,100% { opacity:0; }
-    9%,78% { opacity:1; }
-    97% { opacity:0; }
+  @keyframes map-unfold {
+    0% { transform:translateY(var(--entry-lift)); }
+    100% { transform:translateY(0); }
   }
-  @keyframes map-inlet {
-    0% { opacity:.05; transform:translateY(9px); }
-    15%,100% { opacity:1; transform:none; }
+  @keyframes map-layer-travel {
+    0%,100% { transform:translateY(0); }
+    31% { transform:translateY(var(--compression)); }
+    72% { transform:translateY(var(--extension)); }
   }
-  @keyframes map-enclosure {
-    0%,6% { opacity:0; transform:scaleY(.05); }
-    21%,100% { opacity:1; transform:none; }
+  @keyframes map-trace {
+    0% { stroke-dashoffset:0; opacity:.28; }
+    24%,46% { opacity:.95; }
+    79%,100% { stroke-dashoffset:-1; opacity:.28; }
   }
-  @keyframes map-match-in {
-    0%,8% { opacity:0; transform:translateY(62px); }
-    25%,100% { opacity:1; transform:none; }
+  @keyframes map-node-pulse {
+    0%,45%,100% { opacity:.46; }
+    20%,28% { opacity:1; }
   }
-  @keyframes module-in {
-    0%,13% { opacity:0; }
-    23%,100% { opacity:1; }
-  }
-  @keyframes map-report-in {
-    0%,14% { opacity:0; transform:translateY(123px); }
-    37%,100% { opacity:1; transform:none; }
-  }
-  @keyframes map-label-in {
-    0%,25% { opacity:0; }
-    36%,100% { opacity:1; }
-  }
-  @keyframes route-brief {
-    0%,6% { stroke-dashoffset:0; }
-    84%,100% { stroke-dashoffset:-544; }
-  }
-  @keyframes sign-delivery {
-    0%,32% { stroke-dashoffset:40; }
-    43%,100% { stroke-dashoffset:0; }
+  @keyframes map-sign {
+    0%,48%,100% { stroke-dashoffset:0; opacity:1; }
+    55% { stroke-dashoffset:0; opacity:.15; }
+    58% { stroke-dashoffset:1; opacity:.15; }
+    72% { stroke-dashoffset:0; opacity:1; }
   }
 }
 .signal-stats {

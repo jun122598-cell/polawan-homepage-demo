@@ -108,11 +108,6 @@
     if (reduced.matches) { elapsed = duration; draw(1); }
     else if (!paused && elapsed < duration) frame = requestAnimationFrame(tick);
   }
-  hero.querySelector('.map-replay').addEventListener('click', () => {
-    hero.removeAttribute('data-sequence');
-    hero.getBoundingClientRect();
-    if (!reduced.matches) hero.setAttribute('data-sequence', '');
-  });
   if (!reduced.matches) draw(0);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
   document.addEventListener('visibilitychange', sync);
