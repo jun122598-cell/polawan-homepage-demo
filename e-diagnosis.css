@@ -1,29 +1,31 @@
 /* Base form and result styles used by the shared experience component. */
 #experience {font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-#publish #experience {
-  background: #dcecf8;
+/* This section uses the soft blue ribbon field from the original PolaWan composer. */
+#publish #experience { background: #f3f8fc; }
+#publish #experience .experience-flow-v20 canvas { filter: blur(3px); transform: scale(1.016); }
+#publish #experience .experience-flow-v20[data-flow-ready="false"] {
+  background: radial-gradient(ellipse 85% 38% at 9% -8%, #9bdded 0%, transparent 78%),
+              radial-gradient(ellipse 60% 39% at 2% 90%, #8cb8f4 0%, transparent 79%),
+              radial-gradient(ellipse 66% 42% at 100% 48%, #bfeaf4 0%, transparent 75%), #f4f8fb;
 }
-#publish #experience::before {
-  content: "";
-  position: absolute;
-  inset: -5%;
-  z-index: -1;
-  display: block;
-  pointer-events: none;
-  background: #dcecf8 url("assets/e-diagnosis-field.webp") center / cover no-repeat;
+@media (prefers-reduced-motion: no-preference) {
+  #publish #experience:has([data-title-motion="running"]) .experience-flow-v20[data-flow-ready="false"] {
+    background-size: 112% 112%;
+    animation: soft-ribbon-fallback 15s ease-in-out infinite alternate;
+  }
+  @keyframes soft-ribbon-fallback { from { background-position: 0% 15%; } to { background-position: 90% 85%; } }
 }
 #publish #experience {
-  min-height: clamp(460px, 39vw, 610px);
+  min-height: clamp(550px, 48.5vw, 790px);
   padding: clamp(44px, 4vw, 68px) 0;
 }
 #publish #experience .section-note { margin: 0 0 14px; }
 #publish #experience .experience-copy h2 { margin-top: 0; }
 #publish #experience .experience-copy > p { margin-top: 14px; }
 #publish #experience .composer-card { margin-top: 30px; }
-#publish .ep-flow-light { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #publish .experience-layout { position: relative; z-index: 1; }
 @media (max-width: 700px) {
-  #publish #experience { min-height: 0; padding: 52px 0 38px; }
+  #publish #experience { min-height: 0; padding: 68px 0 56px; }
   #publish #experience .composer-card { margin-top: 24px; }
 }
 #publish #experience .composer-input-wrap { display: grid; align-items: center; }
