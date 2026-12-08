@@ -35,8 +35,8 @@
 }
 .ef-columns { display: grid; grid-template-columns: 2fr repeat(4,minmax(0,1fr)); gap: 38px; padding: 38px 0 28px; }
 .ef-brand img { width: 136px; height: auto; }
-.ef-brand p { font-size: 12px; line-height: 1.9; color: #a8c0df; max-width: 235px; margin: 17px 0 10px; }
-.ef-brand span { font-size: 11px; color: #8faacb; }
+.ef-brand strong { display: block; margin: 17px 0 7px; color: #dfeafb; font-size: 14px; font-weight: 600; line-height: 22px; }
+.ef-brand p { max-width: 315px; color: #a8c0df; font-size: 13px; line-height: 24px; }
 .ef-columns h3 { margin-bottom: 14px; font-size: 13px; font-weight: 500; color: #dfeafb; }
 .ef-columns :is(nav a,nav button,summary) {
   display: block; padding: 7px 0; margin: 0; border: 0; background: none;
@@ -95,7 +95,7 @@
   .ef-closing .ef-text { flex:0 0 100%; }
   .ef-columns { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 26px; padding:28px 0 22px; }
   .ef-columns h3 { margin-bottom:8px; }
-  .ef-brand p { margin:14px 0 9px; max-width:300px; }
+  .ef-brand strong { margin-top:14px; }
   .ef-bottom { flex-wrap:wrap; gap:0 16px; font-size:10px; padding-top:12px; }
   .ef-dialog { padding:30px 23px; border-radius:23px; }
 }
