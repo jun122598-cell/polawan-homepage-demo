@@ -44,20 +44,6 @@
     get('detail-link').textContent = item.detail ? '前往项目页 ↗' : '前往平台广场 ↗';
     dialog.showModal();
   }
-  function card(item) {
-    const article = element('article', undefined, 'card');
-    const meta = element('div', undefined, 'card-top');
-    const state = element('span', item.status, item.status === '征集中' ? 'state open' : 'state');
-    meta.append(state, element('span', item.industry));
-    const footer = element('div', undefined, 'card-foot');
-    const price = element('div');
-    price.append(element('small','项目预算'),element('strong',item.budget));
-    const button = action('查看详情 →', () => showDetail(item));
-    button.setAttribute('aria-label', '查看详情：' + item.title);
-    footer.append(price,button);
-    article.append(meta, element('h4',item.title),element('p',item.summary),footer);
-    return article;
-  }
   function maxBudget(item) {
     const values = item.budget.replaceAll(',', '').match(/\d+/g);
     return values ? Math.max(...values.map(Number)) : -1;
@@ -77,7 +63,7 @@
     const count = Math.ceil(list.length / perPage);
     page = Math.max(1,Math.min(page,count));
     get('total').textContent = '找到 ' + list.length + ' 条需求';
-    get('cards').replaceChildren(...list.slice((page-1)*perPage,page*perPage).map(card));
+    get('cards').replaceChildren(...list.slice((page-1)*perPage,page*perPage).map(item => window.createDemandCard(item, showDetail)));
     get('empty').hidden = list.length !== 0;
     const pages = get('pages');
     pages.hidden = count <= 1;

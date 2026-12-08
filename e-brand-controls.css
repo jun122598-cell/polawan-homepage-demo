@@ -1,0 +1,9 @@
+:root {
+  --pw-ink: #101c2f;
+  --pw-blue: #116bea;
+  --pw-focus: #388ef7;
+  --pw-primary-fill: linear-gradient(125deg, #6e58ef, #4f63ed 55%, #387cd6);
+  --pw-primary-border: #6598f9;
+  --pw-primary-shadow: inset 0 1px 8px #bacfff70, 0 4px 12px #142e6726;
+  --pw-pill: 999px;
+}
