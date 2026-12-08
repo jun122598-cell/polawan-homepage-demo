@@ -1,7 +1,8 @@
 (() => {
-  if (new URLSearchParams(location.search).get('plaza') === '2') {
+  const plaza = new URLSearchParams(location.search).get('plaza');
+  if (plaza === '2' || plaza === '3') {
     document.querySelectorAll('a[href="e-demand.html"]').forEach(link => {
-      link.href = 'e-demand-network.html';
+      link.href = plaza === '3' ? 'e-demand-v3.html' : 'e-demand-network.html';
     });
   }
   const nav = document.querySelector('.e-nav');

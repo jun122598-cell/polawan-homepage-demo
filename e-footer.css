@@ -1,6 +1,7 @@
 @import url("e-brand-controls.css");
 .ef-closing {
   position: relative;
+  border-top: 0;
   background: #061224;
   color: #f5f8ff;
   padding: 0 0 18px;
@@ -49,7 +50,7 @@
 .ef-questions summary::after { position: absolute; right: 0; content: '+'; color: #9eb5d2; }
 .ef-questions details[open] summary::after { content: '−'; }
 .ef-questions details p { margin: 3px 0 8px; color: #c6d8ed; font-size: 12px; line-height: 1.8; }
-.ef-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 18px; border-top: 1px solid #2d3d51; font-size: 11px; color: #8faacb; }
+.ef-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 18px; border-top: 1px solid #2d3d51; font-size: 12px; color: #8faacb; }
 .ef-bottom a { display: inline-flex; align-items: center; min-height: 32px; color: inherit; text-decoration: none; }
 .ef-dialog {
   position: fixed; margin: auto; inset: 0; width: min(540px,calc(100% - 32px)); max-height: calc(100svh - 48px); overflow: auto;
@@ -72,7 +73,7 @@
 }
 .ef-dialog textarea { min-height: 86px; resize: vertical; }
 .ef-dialog .contact-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.ef-dialog .ef-note { font-size: 11px; color: #586f8c; margin-top: 12px; }
+.ef-dialog .ef-note { font-size: 12px; color: #586f8c; margin-top: 12px; }
 .ef-dialog .contact-form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
 .ef-dialog .contact-cancel { color: #466493; border-color: #c4d4ee; background: #fff8; }
 .ef-dialog #contact-custom-budget { margin-top: 10px; }
@@ -97,7 +98,7 @@
   .ef-columns { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 26px; padding:28px 0 22px; }
   .ef-columns h3 { margin-bottom:8px; }
   .ef-brand strong { margin-top:14px; }
-  .ef-bottom { flex-wrap:wrap; gap:0 16px; font-size:10px; padding-top:12px; }
+  .ef-bottom { flex-wrap:wrap; gap:0 16px; padding-top:12px; }
   .ef-dialog { padding:30px 23px; border-radius:23px; }
 }
 @media(max-width:359px) { .ef-dialog .contact-form-grid { grid-template-columns:1fr; gap:0; } }
@@ -106,3 +107,6 @@
 .ef-preview-actions .contact-edit { padding: 8px; margin: 0; }
 .ef-dialog .contact-copy { background: white; color: #365476; border-color: #bfcee7; }
 .ef-dialog .ef-copy-status:empty { display: none; }
+
+.ef-questions summary { cursor: pointer; }
+.ef-questions summary:focus-visible { outline: 3px solid var(--pw-focus); outline-offset: 4px; }
