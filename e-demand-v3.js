@@ -1,14 +1,48 @@
 (() => {
-  const search = document.getElementById('query');
-  for (const link of document.querySelectorAll('.scene-filters [data-query]')) {
-    link.addEventListener('click', () => {
-      document.querySelector('#industries button')?.click();
-      document.getElementById('status').value = '';
-      document.getElementById('budget').value = '';
-      search.value = link.dataset.query;
-      search.dispatchEvent(new Event('input', {bubbles:true}));
-    });
+  const region = document.getElementById('region');
+  const status = document.getElementById('status');
+  const budget = document.getElementById('budget');
+  const filter = document.getElementById('plaza-filter');
+  const filterCount = document.getElementById('filter-count');
+  const unspecifiedRegion = '未注明地区';
+  function regionOf(project) {
+    return project.region?.trim() || unspecifiedRegion;
   }
+  window.demandRegionFilter = {
+    connect(projects, refresh) {
+      const names = [...new Set(projects.map(regionOf))];
+      names.sort((a,b) => a === unspecifiedRegion ? 1 : b === unspecifiedRegion ? -1 : a.localeCompare(b, 'zh-CN'));
+      region.replaceChildren(new Option('全部区域',''), ...names.map(name=>new Option(name,name)));
+      region.addEventListener('change', refresh);
+    },
+    matches(project) {
+      return !region.value || regionOf(project) === region.value;
+    }
+  };
+  function showFilterCount() {
+    const count = Number(Boolean(status.value)) + Number(Boolean(budget.value));
+    filterCount.hidden = count === 0;
+    filterCount.textContent = count ? String(count) : '';
+  }
+  filter.addEventListener('change', showFilterCount);
+  document.getElementById('filter-reset').addEventListener('click', () => {
+    status.value = '';
+    budget.value = '';
+    budget.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  document.getElementById('clear').addEventListener('click', () => {
+    region.value = '';
+    filterCount.hidden = true;
+  });
+  document.addEventListener('click', event => {
+    if (filter.open && !filter.contains(event.target)) filter.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && filter.open) {
+      filter.open = false;
+      filter.querySelector('summary').focus();
+    }
+  });
   const icons = {
     stock: '<path d="m3 8 9-5 9 5-9 5z M3 8v9l9 5 9-5V8 M12 13v9"/>',
     order: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/>',

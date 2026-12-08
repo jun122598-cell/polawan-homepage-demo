@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8faff"><title>需求广场 · PolaWan</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="e-demand.css?v=shared-plaza"><link rel="stylesheet" href="e-demand-v3.css?v=solid-volume-1"><script defer src="e-demand-v3.js?v=solid-volume-1"></script><script defer src="e-demand-card.js?v=scene-cards"></script><script defer src="e-demand.js?v=service-grid-4"></script><link rel="stylesheet" href="e-footer.css?v=shared-plaza"><script defer src="e-footer.js?v=shared-plaza"></script><script type="application/json" id="public-plaza-briefs">[
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8faff"><title>需求广场 · PolaWan</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="e-demand.css?v=plaza-pair-3"><link rel="stylesheet" href="e-demand-v3.css?v=plaza-pair-3"><script defer src="e-demand-v3.js?v=plaza-pair-3"></script><script defer src="e-demand-card.js?v=scene-cards"></script><script defer src="e-demand.js?v=plaza-pair-3"></script><link rel="stylesheet" href="e-footer.css?v=shared-plaza"><script defer src="e-footer.js?v=shared-plaza"></script><script type="application/json" id="public-plaza-briefs">[
   [
     "玻璃管在线智能质检",
     "识别多种规格玻璃管的表面缺陷，辅助产线末端逐支判定。",
@@ -30,13 +30,13 @@
     "企业服务",
     "面议"
   ]
-]</script><link rel="stylesheet" href="e-plaza-transition.css?v=plazas1"><script src="e-plaza-transition.js?v=plazas1"></script></head>
+]</script><link rel="stylesheet" href="e-plaza-transition.css?v=plaza-pair-3"><script src="e-plaza-transition.js?v=plaza-pair-3"></script></head>
 <body class="signal-plaza">
 <a class="skip" href="#projects">跳到企业需求</a>
 <header class="top"><div class="nav-inner">
 <a class="brand" href="e.html?plaza=3" aria-label="PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan"></a>
 <nav id="main-nav" aria-label="产品导航"><a href="e-demand-v3.html" aria-current="page">需求广场</a><a href="e-market.html">资源广场</a><a href="https://dev.polawan.com/parks">OPC园区</a><a href="https://dev.polawan.com/community">社区交流</a><a href="https://dev.polawan.com/activities">市场活动</a></nav>
-<div class="account"><a href="e-workbench.html">工作台</a><a class="solid small" href="e-workbench.html">需求诊断</a><button class="menu" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="main-nav">☰</button></div></div></header>
+<div class="account"><a href="e-workbench.html">工作台</a><a class="solid small" href="e-workbench.html">需求诊断</a><a class="plaza-login" href="https://dev.polawan.com/workbench">登录</a><button class="menu" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="main-nav">☰</button></div></div></header>
 <main>
 <section class="signal-hero" aria-labelledby="hero-title">
   <div class="signal-layout">
@@ -63,9 +63,22 @@
   </div>
 </section>
 <section class="catalog" id="projects" aria-labelledby="catalog-heading"><div class="wrap">
-<header class="section-intro"><h2 id="catalog-heading">浏览企业需求</h2><p id="overview"></p></header>
-<div class="tools"><div class="industries" id="industries" aria-label="按行业浏览"></div>
-<div class="filter-row"><label class="search"><span aria-hidden="true">⚲</span><input id="query" type="search" placeholder="搜索需求名称、业务场景或关键词" aria-label="搜索需求"></label><label class="select">状态<select id="status"><option value="">全部状态</option><option>征集中</option><option>已接单</option><option>已关闭</option></select></label><label class="select">预算<select id="budget"><option value="">全部预算</option><option value="known">已列预算</option><option value="open">面议</option></select></label></div><div class="scene-filters"><span>按场景查找</span><a href="#projects" data-query="门店">门店运营</a><a href="#projects" data-query="单据">单据核对</a><a href="#projects" data-query="客服">客户服务</a></div></div>
+<header class="section-intro"><h2 id="catalog-heading">浏览企业需求</h2><p id="overview" hidden></p></header>
+<div class="plaza-toolbar">
+  <div class="industries" id="industries" role="group" aria-label="需求分类"></div>
+  <div class="plaza-controls">
+    <label class="plaza-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 4.7 4.7"/></svg><input id="query" type="search" placeholder="搜索需求、场景或关键词" aria-label="搜索需求"></label>
+    <select id="region" aria-label="按区域筛选"><option value="">全部区域</option></select>
+    <details class="plaza-filter" id="plaza-filter">
+      <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.3" fill="white"/><circle cx="15" cy="17" r="2.3" fill="white"/></svg>筛选<span id="filter-count" hidden></span></summary>
+      <div class="plaza-filter-panel">
+        <label>项目状态<select id="status"><option value="">全部状态</option><option>征集中</option><option>已接单</option><option>已关闭</option></select></label>
+        <label>项目预算<select id="budget"><option value="">全部预算</option><option value="known">已列预算</option><option value="open">面议</option></select></label>
+        <button type="button" id="filter-reset">重置筛选</button>
+      </div>
+    </details>
+  </div>
+</div>
 <div class="result-line"><h3 id="total" aria-live="polite"></h3><a class="my-projects" href="https://dev.polawan.com/workbench/my-demands">我的进行中 ↗</a><select id="sort" aria-label="项目排序"><option value="latest">最新发布</option><option value="budget">预算从高到低</option></select></div>
 <div id="cards"></div><div id="empty" hidden><p>没有找到符合条件的需求</p><button type="button" id="clear">清除筛选</button></div>
 <nav id="pages" aria-label="需求列表分页"></nav>

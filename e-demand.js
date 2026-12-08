@@ -60,6 +60,7 @@
     const status = get('status').value;
     const budget = get('budget').value;
     const list = projects.filter(item => {
+      if (window.demandRegionFilter && !window.demandRegionFilter.matches(item)) return false;
       const text = [item.title,item.summary,item.industry].join(' ').toLowerCase();
       return (selectedIndustry === '全部分类' || item.industry === selectedIndustry) &&
         (!status || item.status === status) &&
@@ -90,6 +91,7 @@
     for (const btn of get('industries').children) btn.setAttribute('aria-pressed',String(btn.textContent === selectedIndustry));
   }
   function resetPage() {page = 1;paint();}
+  window.demandRegionFilter?.connect(projects, resetPage);
   const options = ['全部分类',...new Set(projects.map(item => item.industry))];
   options.forEach(name => get('industries').append(action(name,() => {selectedIndustry = name;resetPage();})));
   get('overview').textContent = projects.length + ' 项企业需求　·　按项目方向、预算与业务场景查找合作机会';

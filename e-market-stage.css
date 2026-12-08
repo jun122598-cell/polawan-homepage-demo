@@ -1,23 +1,33 @@
-#market-stage .signal-layout {grid-template-rows:auto auto;column-gap:0;padding-block:clamp(32px,4.8vw,72px)}
-#market-stage .signal-copy {grid-column:1;grid-row:1;padding-bottom:0;align-self:end}
-.resource-art {grid-column:2;grid-row:1 / 3;align-self:center;width:100%;min-width:0}
-.resource-art > svg {display:block;width:100%;height:auto;max-height:435px}
-#market-stage .resource-stats {grid-column:1;grid-row:2;display:block;align-self:start;width:min(100%,340px);margin:26px 0 0}
-.resource-stats .metric {display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:17px}
-.resource-stats .metric dd {margin:0;white-space:nowrap}
-.resource-stats small {margin-left:6px;font-weight:400;line-height:1.4;font-family:"PingFang SC",sans-serif;font-size:13px;letter-spacing:0;color:#576982}
+/* The two plazas share their header grid, text block, statistic cards and breakpoints. */
+.resource-art {grid-column:2;grid-row:1;align-self:center;width:100%;min-width:0}
+.resource-art > svg {display:block;width:100%;height:auto;max-height:410px}
 .resource-art[data-paused] svg * {animation-play-state:paused!important}
-@media(max-width:700px) {
-  #market-stage .signal-layout {padding:32px 0 20px}
-  #market-stage .signal-copy,#market-stage .resource-stats {align-self:stretch}
-  .resource-art {width:min(98%,430px);margin:14px auto 0}
-  .resource-art > svg {max-height:270px}
-  #market-stage .resource-stats {width:100%;margin:4px auto 0}
-  .resource-stats .metric {padding:12px 18px}
-}
-/* A pale violet wash distinguishes the resource page during the horizontal handoff. */
+#market-stage .resource-stats {grid-template-columns:repeat(5,minmax(0,1fr))}
+.resource-stats .metric:nth-child(4) {background:linear-gradient(113deg,#ffffffbe,#eef5ff75 58%,#c4dcfa8a)}
+.resource-stats .metric:nth-child(5) {background:linear-gradient(113deg,#ffffffc0,#f7f3ff77 58%,#ded2f795)}
+.resource-stats .metric:nth-child(4) svg {color:#517ea9}
+.resource-stats .metric:nth-child(5) svg {color:#8777ba}
 .market-page .signal-hero {
-  background: radial-gradient(ellipse 48% 74% at 77% 43%,#fcfcff 0%,#ebeafa99 65%,transparent 98%),
-    radial-gradient(ellipse 58% 68% at 85% 100%,#cbdcf9,transparent 90%),
-    linear-gradient(115deg,#f8faff 8%,#f0f2fa 50%,#e5e4f8);
+  background:radial-gradient(ellipse 44% 72% at 76% 37%,#fff 0%,#e9eafa80 66%,transparent 98%),
+    radial-gradient(ellipse 48% 66% at 87% 72%,#d6e5fd 0%,transparent 94%),
+    linear-gradient(117deg,#f8faff 6%,#eff2fb 48%,#e8e7f9);
+}
+.market-page .signal-hero::before {
+  inset:0;
+  mask-image:radial-gradient(ellipse 83% 86% at 52% 13%,#000 17%,#000b 52%,transparent 88%);
+}
+.market-page .signal-hero::after {
+  inset:48% 0 0;
+  background:linear-gradient(180deg,#ffffff00 0%,#ffffff50 29%,#ffffffbc 67%,#fff 98%);
+}
+@media(min-width:701px) and (max-width:1000px) {
+  .resource-stats .metric {padding-inline:15px}
+  .resource-stats .metric dt {gap:6px}
+}
+@media(max-width:700px) {
+  .resource-art {width:min(96%,410px);margin:15px auto 2px}
+  .resource-art > svg {max-height:265px}
+  #market-stage .resource-stats {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .resource-stats .metric {grid-column:span 2}
+  .resource-stats .metric:nth-last-child(-n+2) {grid-column:span 3}
 }

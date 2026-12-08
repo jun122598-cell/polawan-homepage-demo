@@ -1,35 +1,100 @@
-/* Keep the navigation fixed while the two sets of titles and artwork trade places. */
-@view-transition { navigation: auto; }
+/* Text and navigation switch in a single frame. Only the hero artwork and its light move. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-plaza-motion^="snapshot-"] body > .top { view-transition-name: plaza-navigation; }
-  html[data-plaza-motion="snapshot-out"] :is(.hero-copy,.network-copy,.signal-copy) { view-transition-name: plaza-copy-out; }
-  html[data-plaza-motion="snapshot-out"] :is(.hero .art,.network-art,.service-map) { view-transition-name: plaza-object-out; }
-  html[data-plaza-motion="snapshot-in"] #market-stage .signal-copy.rc-copy { view-transition-name: plaza-copy-in; }
-  html[data-plaza-motion="snapshot-in"] #market-stage .resource-art.rc-art { view-transition-name: plaza-object-in; }
+  html[data-plaza-motion] {
+    --plaza-exit-x: -23%;
+    --plaza-enter-x: 30%;
+    --plaza-angle: 2deg;
+  }
+  html[data-plaza-direction="back"] {
+    --plaza-exit-x: 23%;
+    --plaza-enter-x: -30%;
+    --plaza-angle: -2deg;
+  }
 
-  html[data-plaza-motion^="snapshot-"]::view-transition-group(*) { animation-duration: 700ms; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-old(root) { animation: plaza-surface-out 660ms ease-in-out both; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-new(root) { animation: plaza-surface-in 660ms ease-in-out both; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-old(plaza-copy-out) { animation: plaza-copy-out 490ms cubic-bezier(.54,0,.84,.31) both; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-old(plaza-object-out) { animation: plaza-object-out 600ms cubic-bezier(.49,.01,.74,.37) both; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-new(plaza-copy-in) { animation: plaza-copy-in 570ms 110ms cubic-bezier(.19,.76,.2,1) both; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-new(plaza-object-in) { animation: plaza-object-in 700ms cubic-bezier(.2,.72,.18,1) both; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-navigation) { z-index: 4; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-old(plaza-navigation) { opacity: 0; animation: none; }
-  html[data-plaza-motion^="snapshot-"]::view-transition-new(plaza-navigation) { mix-blend-mode: normal; animation: none; }
+  html[data-plaza-motion="snapshot-out"] :is(.hero .art,.network-art,.service-map,.resource-art) {
+    view-transition-name: plaza-object-out;
+  }
+  html[data-plaza-motion="snapshot-in"] :is(.hero .art,.network-art,.service-map,.resource-art) {
+    view-transition-name: plaza-object-in;
+  }
+  html[data-plaza-motion^="snapshot-"] .top { view-transition-name: plaza-navigation; }
 
-  /* Local files and browsers without cross-document snapshots use the live DOM. */
-  html:is([data-plaza-motion="departing"],[data-plaza-motion="arriving"]) { overflow-x: clip; }
-  html[data-plaza-motion="departing"] :is(.hero-copy,.network-copy,.signal-copy) { animation: plaza-copy-out 260ms ease-in both; }
-  html[data-plaza-motion="departing"] :is(.hero .art,.network-art,.service-map) { animation: plaza-object-out 260ms ease-in both; }
-  html[data-plaza-motion="departing"] :is(.catalog,.scene-section) { animation: plaza-surface-out 270ms ease-in both; }
-  html[data-plaza-motion="arriving"] #market-stage .signal-copy.rc-copy { animation: plaza-copy-in 540ms cubic-bezier(.19,.76,.2,1) both; }
-  html[data-plaza-motion="arriving"] #market-stage .resource-art.rc-art { animation: plaza-object-in 670ms cubic-bezier(.2,.72,.18,1) both; }
-  html[data-plaza-motion="arriving"] :is(.resource-stats,#market-directory) { animation: plaza-surface-in 500ms ease-out both; }
+  html[data-plaza-motion^="snapshot-"]::view-transition-old(root),
+  html[data-plaza-motion^="snapshot-"]::view-transition-old(plaza-navigation) {
+    display: none;
+    animation: none;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-new(root),
+  html[data-plaza-motion^="snapshot-"]::view-transition-new(plaza-navigation) {
+    animation: none;
+    opacity: 1;
+    mix-blend-mode: normal;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-group(root),
+  html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-navigation) {
+    animation-duration: 0s;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-navigation) { z-index: 5; }
+  html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-object-out),
+  html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-object-in) {
+    overflow: clip;
+    z-index: 3;
+    animation-duration: 640ms;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-old(plaza-object-out) {
+    mix-blend-mode: normal;
+    animation: plaza-object-out 190ms cubic-bezier(.52,0,.8,.35) both;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-new(plaza-object-in) {
+    mix-blend-mode: normal;
+    animation: plaza-object-in 440ms 190ms cubic-bezier(.2,.72,.18,1) both;
+  }
+
+  .plaza-transit-light {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 52%;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse at 62% 45%,#b3c5fa85 0%,#d0ebff55 36%,transparent 72%);
+  }
+  html[data-plaza-motion="snapshot-in"] .plaza-transit-light {
+    view-transition-name: plaza-light;
+    opacity: 1;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-light) {
+    z-index: 1;
+    overflow: clip;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-new(plaza-light),
+  html[data-plaza-motion="arriving"] .plaza-transit-light {
+    animation: plaza-light-drift 630ms ease-in-out both;
+    mix-blend-mode: normal;
+  }
+
+  /* On local files the outgoing and incoming documents never share a paint layer. */
+  html:is([data-plaza-motion="departing"],[data-plaza-motion="arriving"])
+    :is(.hero .art,.network-art,.service-map,.resource-art) { overflow: clip; }
+  html[data-plaza-motion="departing"] :is(.hero .art,.network-art,.service-map,.resource-art) > * {
+    animation: plaza-object-out 190ms ease-in both;
+  }
+  html[data-plaza-motion="arriving"] :is(.hero .art,.network-art,.service-map,.resource-art) > * {
+    animation: plaza-object-in 440ms cubic-bezier(.2,.72,.18,1) both;
+  }
 }
-@keyframes plaza-surface-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes plaza-surface-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes plaza-copy-out { from { opacity: 1; translate: 0; } to { opacity: 0; translate: -33vw 0; } }
-@keyframes plaza-object-out { from { opacity: 1; translate: 0; rotate: 0deg; } to { opacity: 0; translate: -47vw 0; rotate: -3deg; } }
-@keyframes plaza-copy-in { from { opacity: 0; translate: 29vw 0; } to { opacity: 1; translate: 0; } }
-@keyframes plaza-object-in { from { opacity: .1; translate: 49vw 0; rotate: 4deg; } to { opacity: 1; translate: 0; rotate: 0deg; } }
+@keyframes plaza-object-out {
+  from { opacity: 1; translate: 0; }
+  to { opacity: 0; translate: var(--plaza-exit-x) 0; }
+}
+@keyframes plaza-object-in {
+  from { opacity: 0; translate: var(--plaza-enter-x) 0; rotate: var(--plaza-angle); }
+  to { opacity: 1; translate: 0; rotate: 0deg; }
+}
+@keyframes plaza-light-drift {
+  0% { opacity: 0; translate: var(--plaza-enter-x) 0; }
+  32% { opacity: .68; }
+  100% { opacity: 0; translate: 0; }
+}
