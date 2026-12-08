@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8faff"><title>需求广场 · PolaWan</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="e-demand.css"><link rel="stylesheet" href="e-demand-network.css"><script defer src="e-demand-network.js"></script><script defer src="e-demand.js"></script></head>
+<body class="network-plaza">
+<a class="skip" href="#projects">跳到企业需求</a>
+<header class="top"><div class="nav-inner">
+<a class="brand" href="e.html?plaza=2" aria-label="PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan"></a>
+<nav id="main-nav" aria-label="产品导航"><a href="e-demand-network.html" aria-current="page">需求广场</a><a href="https://dev.polawan.com/market">资源广场</a><a href="https://dev.polawan.com/parks">OPC园区</a><a href="https://dev.polawan.com/community">社区交流</a><a href="https://dev.polawan.com/activities">市场活动</a></nav>
+<div class="account"><a href="e-workbench.html">工作台</a><a class="solid small" href="e-workbench.html">需求诊断</a><button class="menu" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="main-nav">☰</button></div></div></header>
+<main>
+<section class="network-hero" aria-labelledby="hero-title">
+  <div class="network-copy">
+    <h1 id="hero-title">需求广场，连接企业与专业团队</h1>
+    <p>从业务现场出发，按项目方向、合作内容与预算，找到适合参与的需求。</p>
+    <div class="hero-actions"><a class="solid" href="#projects">浏览企业需求</a><a class="outline" href="e-workbench.html">发布企业需求</a></div>
+  </div>
+  <div class="network-art" aria-hidden="true"><canvas></canvas></div>
+</section>
+<section class="scene-section" aria-labelledby="scene-title">
+  <div class="wrap"><h2 id="scene-title">按业务场景查找</h2>
+    <div class="scene-grid">
+      <a href="#projects" data-query="门店"><img src="assets/a23-scenes/inspection.jpg" alt=""><span>门店运营</span><i aria-hidden="true">↗</i></a>
+      <a href="#projects" data-query="单据"><img src="assets/a23-scenes/reconciliation.jpg" alt=""><span>单据核对</span><i aria-hidden="true">↗</i></a>
+      <a href="#projects" data-query="客服"><img src="assets/a23-scenes/knowledge.jpg" alt=""><span>客户服务</span><i aria-hidden="true">↗</i></a>
+    </div>
+  </div>
+</section>
+<section class="catalog" id="projects" aria-labelledby="catalog-heading"><div class="wrap">
+<header class="section-intro"><h2 id="catalog-heading">企业需求广场</h2><p id="overview"></p></header>
+<div class="tools"><div class="industries" id="industries" aria-label="按行业浏览"></div>
+<div class="filter-row"><label class="search"><span aria-hidden="true">⚲</span><input id="query" type="search" placeholder="搜索需求名称、业务场景或关键词" aria-label="搜索需求"></label><label class="select">状态<select id="status"><option value="">全部状态</option><option>征集中</option><option>已接单</option><option>已关闭</option></select></label><label class="select">预算<select id="budget"><option value="">全部预算</option><option value="known">已列预算</option><option value="open">面议</option></select></label></div></div>
+<div class="result-line"><h3 id="total" aria-live="polite"></h3><a class="my-projects" href="https://dev.polawan.com/workbench/my-demands">我的进行中 ↗</a><select id="sort" aria-label="项目排序"><option value="latest">最新发布</option><option value="budget">预算从高到低</option></select></div>
+<div id="cards"></div><div id="empty" hidden><p>没有找到符合条件的需求</p><button type="button" id="clear">清除筛选</button></div>
+<nav id="pages" aria-label="需求列表分页"></nav>
+</div></section></main>
+<footer><div class="foot-inner"><a href="e.html?plaza=2" aria-label="PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan"></a><span>企业 AI 服务网络</span><div><a href="e.html?plaza=2">返回首页</a><a href="e-workbench.html">企业工作台 ↗</a></div></div></footer>
+<dialog id="detail"><button id="close" type="button" aria-label="关闭详情">×</button><p class="detail-meta"></p><h2 id="detail-title"></h2><p class="detail-body"></p><div class="detail-foot"><div><small>项目预算</small><strong id="detail-budget"></strong></div><a class="solid" id="detail-link" target="_blank" rel="noopener">前往项目页 ↗</a></div></dialog>
+</body></html>

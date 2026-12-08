@@ -1,4 +1,9 @@
 (() => {
+  if (new URLSearchParams(location.search).get('plaza') === '2') {
+    document.querySelectorAll('a[href="e-demand.html"]').forEach(link => {
+      link.href = 'e-demand-network.html';
+    });
+  }
   const nav = document.querySelector('.e-nav');
   const toggle = nav.querySelector('.e-menu-toggle');
   function menu(open) {

@@ -259,6 +259,80 @@ function initExperienceTitle({root, reduce, getPaused = () => false}) {
   return {sync};
 }
 
+// The illuminated strands bend in place, while highlights travel along each strand.
+function initFlowLight(root, reduce) {
+  const canvas = root.querySelector('.ep-flow-light');
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+  let width = 1, height = 1, frame = 0, last = 0, time = 0, visible = false;
+  const strands = [
+    {base:.77, tilt:-.27, amplitude:.15, phase:.3, speed:.096, hue:'88,224,255'},
+    {base:.61, tilt:.33, amplitude:.19, phase:2.9, speed:.075, hue:'145,187,255'},
+    {base:.78, tilt:-.18, amplitude:.19, phase:1.35, speed:.11, hue:'186,248,255'}
+  ];
+  function ordinate(u, s, t) {
+    return height*(s.base + s.tilt*(u-.5) + s.amplitude*Math.sin(5.1*u+s.phase+t*.20)
+      + .043*Math.sin(u*9.7-t*.31+s.phase));
+  }
+  function trace(s, t, first, end, offset, spread) {
+    for(let i=0;i<=64;i++){
+      const u=first+(end-first)*i/64;
+      const y=ordinate(u,s,t)+offset+spread*Math.sin(u*5.8+s.phase+t*.23);
+      if(i===0)ctx.moveTo(u*width,y);else ctx.lineTo(u*width,y);
+    }
+  }
+  function paint() {
+    ctx.clearRect(0,0,width,height);
+    ctx.save(); ctx.lineCap='round';ctx.lineJoin='round';
+    for(const s of strands){
+      // Several translucent filaments give the band width without a hard outer edge.
+      for(let i=-2;i<=2;i++){
+        ctx.beginPath();trace(s,time,-.04,1.04,i*3,i*height*.026);
+        ctx.strokeStyle='rgba('+s.hue+','+(i===0?.19:.1)+')';
+        ctx.lineWidth=(i===0?.052:.027)*height;ctx.stroke();
+      }
+      const head=((time*s.speed+s.phase*.31)%1.48)-.17, tail=head-.39;
+      const light=ctx.createLinearGradient(tail*width,0,(head+.12)*width,0);
+      light.addColorStop(0,'rgba('+s.hue+',0)');
+      light.addColorStop(.43,'rgba('+s.hue+',.65)');
+      light.addColorStop(.76,'rgba(248,255,255,.95)');
+      light.addColorStop(1,'rgba(248,255,255,0)');
+      for(let i=-1;i<=1;i++){
+        ctx.beginPath();trace(s,time,tail,head+.12,i*3,i*height*.028);
+        ctx.strokeStyle=light;ctx.lineWidth=i===0?3.5:1.25;ctx.stroke();
+      }
+      const gx=head*width,gy=ordinate(head,s,time),radius=Math.max(24,height*.095);
+      const halo=ctx.createRadialGradient(gx,gy,0,gx,gy,radius);
+      halo.addColorStop(0,'rgba(248,255,255,.78)');halo.addColorStop(.28,'rgba('+s.hue+',.36)');halo.addColorStop(1,'rgba('+s.hue+',0)');
+      ctx.fillStyle=halo;ctx.fillRect(gx-radius,gy-radius,radius*2,radius*2);
+    }
+    ctx.restore();
+  }
+  function tick(ms) {
+    frame=0;
+    if(!visible||document.hidden||reduce.matches)return;
+    const elapsed=ms-last;
+    if(elapsed>=32){time+=Math.min(elapsed,80)/1000;last=ms;paint();}
+    frame=requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);frame=0;
+    if(reduce.matches){time=0;paint();return;}
+    if(visible&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}
+  }
+  function size() {
+    const box=canvas.getBoundingClientRect();
+    width=Math.max(1,box.width);height=Math.max(1,box.height);
+    const dpr=Math.min(devicePixelRatio||1,1.5);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);paint();
+  }
+  size();new ResizeObserver(size).observe(canvas);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(root);
+  reduce.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+}
+
 const root = document.getElementById('experience');
 if (!root) return;
 const form = root.querySelector('#diagnosis-form');
@@ -288,6 +362,7 @@ function showEditor() {
 }
 const composer = initDemandComposer({root, reduce, onReset: showEditor});
 initExperienceTitle({root, reduce});
+initFlowLight(root, reduce);
 input.addEventListener('input', () => {
   error.textContent = '';
   input.removeAttribute('aria-invalid');

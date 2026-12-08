@@ -12,32 +12,19 @@
   pointer-events: none;
   background: #dcecf8 url("assets/e-diagnosis-field.webp") center / cover no-repeat;
 }
-/* The filmed desktop section exposes a 512 × 298 area of the centred image. */
-@media (min-width: 851px) {
-  #publish #experience { min-height: 58.2vw; }
+#publish #experience {
+  min-height: clamp(460px, 39vw, 610px);
+  padding: clamp(44px, 4vw, 68px) 0;
 }
-#publish #experience::after {
-  content: "";
-  position: absolute;
-  inset: -8%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 34% 58% at 22% 67%, #568dff4d, transparent),
-              radial-gradient(ellipse 33% 47% at 73% 43%, #72ece961, transparent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  #publish #experience::before { animation: ep-field-drift 16s ease-in-out infinite alternate paused; }
-  #publish #experience::after { animation: ep-aurora 11s ease-in-out infinite alternate paused; }
-  #publish #experience:has([data-title-motion="running"])::before,
-  #publish #experience:has([data-title-motion="running"])::after { animation-play-state: running; }
-  @keyframes ep-field-drift {
-    from { transform: translate3d(-2%, 1.5%, 0) scale(1.02); }
-    to { transform: translate3d(2%, -1.5%, 0) scale(1.07); }
-  }
-  @keyframes ep-aurora {
-    from { transform: translate3d(-5%, 2%, 0); opacity: .4; }
-    to { transform: translate3d(5%, -2%, 0); opacity: .95; }
-  }
+#publish #experience .section-note { margin: 0 0 14px; }
+#publish #experience .experience-copy h2 { margin-top: 0; }
+#publish #experience .experience-copy > p { margin-top: 14px; }
+#publish #experience .composer-card { margin-top: 30px; }
+#publish .ep-flow-light { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#publish .experience-layout { position: relative; z-index: 1; }
+@media (max-width: 700px) {
+  #publish #experience { min-height: 0; padding: 52px 0 38px; }
+  #publish #experience .composer-card { margin-top: 24px; }
 }
 #publish #experience .composer-input-wrap { display: grid; align-items: center; }
 #publish #experience .composer-input-wrap > * { grid-area: 1 / 1; }
