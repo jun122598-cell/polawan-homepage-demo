@@ -55,22 +55,64 @@
 .map-replay:hover { border-color:#829ccc; background:white; }
 @media (prefers-reduced-motion:reduce) { .map-replay { display:none; } }
 @media (prefers-reduced-motion:no-preference) {
-  [data-sequence] .map-floor { animation:map-inlet 1.05s ease-out both; }
-  [data-sequence] .map-wall { transform-box:fill-box; transform-origin:center bottom; animation:map-enclosure 1.05s .42s ease-out both; }
-  [data-sequence] .map-middle { animation:map-match-in 1.2s .53s cubic-bezier(.2,.7,.24,1) both; }
-  [data-sequence] .match-node { animation:module-in .65s calc(.85s + var(--node-delay)) ease-out both; }
-  [data-sequence] .map-document { animation:map-report-in 1.5s .78s cubic-bezier(.2,.72,.23,1) both; }
-  [data-sequence] .map-guides,[data-sequence] .map-key { animation:module-in .65s 1.65s ease-out both; }
-  [data-sequence] .signal-path { animation:route-brief 3.1s .2s linear 2 both; }
-  [data-sequence] .accept-check { stroke-dasharray:40; animation:sign-delivery .65s 2s ease-out both; }
+  /* One shared clock keeps the repeat aligned across all three layers. */
+  [data-sequence] .service-map { --assembly-period: 7s; }
+  [data-sequence] .service-map > svg,
+  [data-sequence] .service-map svg :is(.map-floor,.map-wall,.map-middle,.match-node,.map-document,.map-guides,.map-key,.signal-path,.accept-check) {
+    animation-duration:var(--assembly-period);
+    animation-iteration-count:infinite;
+    animation-fill-mode:both;
+    animation-timing-function:cubic-bezier(.2,.7,.24,1);
+  }
+  [data-sequence] .service-map > svg { animation-name:map-cycle-fade; }
+  [data-sequence] .map-floor { animation-name:map-inlet; }
+  [data-sequence] .map-wall { transform-box:fill-box; transform-origin:center bottom; animation-name:map-enclosure; }
+  [data-sequence] .map-middle { animation-name:map-match-in; }
+  [data-sequence] .match-node { animation-name:module-in; animation-delay:var(--node-delay,0s); }
+  [data-sequence] .map-document { animation-name:map-report-in; }
+  [data-sequence] .map-guides,[data-sequence] .map-key { animation-name:map-label-in; }
+  [data-sequence] .service-map svg .signal-path { animation-name:route-brief; animation-timing-function:linear; }
+  [data-sequence] .accept-check { stroke-dasharray:40; animation-name:sign-delivery; }
+  .signal-hero[data-paused] .service-map > svg,
   .signal-hero[data-paused] .service-map svg * { animation-play-state:paused; }
-  @keyframes map-inlet { from {opacity:.05;transform:translateY(9px)} to {opacity:1;transform:none} }
-  @keyframes map-enclosure { from {opacity:0;transform:scaleY(.05)} to {opacity:1;transform:none} }
-  @keyframes map-match-in { from {opacity:0;transform:translateY(62px)} to {opacity:1;transform:none} }
-  @keyframes map-report-in { from {opacity:0;transform:translateY(123px)} to {opacity:1;transform:none} }
-  @keyframes module-in { from {opacity:0} to {opacity:1} }
-  @keyframes route-brief { to {stroke-dashoffset:-272} }
-  @keyframes sign-delivery { from {stroke-dashoffset:40} to {stroke-dashoffset:0} }
+
+  @keyframes map-cycle-fade {
+    0%,100% { opacity:0; }
+    9%,78% { opacity:1; }
+    97% { opacity:0; }
+  }
+  @keyframes map-inlet {
+    0% { opacity:.05; transform:translateY(9px); }
+    15%,100% { opacity:1; transform:none; }
+  }
+  @keyframes map-enclosure {
+    0%,6% { opacity:0; transform:scaleY(.05); }
+    21%,100% { opacity:1; transform:none; }
+  }
+  @keyframes map-match-in {
+    0%,8% { opacity:0; transform:translateY(62px); }
+    25%,100% { opacity:1; transform:none; }
+  }
+  @keyframes module-in {
+    0%,13% { opacity:0; }
+    23%,100% { opacity:1; }
+  }
+  @keyframes map-report-in {
+    0%,14% { opacity:0; transform:translateY(123px); }
+    37%,100% { opacity:1; transform:none; }
+  }
+  @keyframes map-label-in {
+    0%,25% { opacity:0; }
+    36%,100% { opacity:1; }
+  }
+  @keyframes route-brief {
+    0%,6% { stroke-dashoffset:0; }
+    84%,100% { stroke-dashoffset:-544; }
+  }
+  @keyframes sign-delivery {
+    0%,32% { stroke-dashoffset:40; }
+    43%,100% { stroke-dashoffset:0; }
+  }
 }
 .signal-stats {
   grid-column: 1/-1; position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr));

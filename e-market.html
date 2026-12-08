@@ -8,23 +8,41 @@
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="e-demand.css?v=shared-plaza">
   <link rel="stylesheet" href="e-footer.css?v=shared-plaza">
-  <link rel="stylesheet" href="e-market-stage.css?v=cloud2">
-  <link rel="stylesheet" href="e-market-visual.css?v=cloud2">
+  <link rel="stylesheet" href="e-demand-v3.css?v=plazas1">
+  <link rel="stylesheet" href="e-market-stage.css?v=plazas1">
+  <link rel="stylesheet" href="e-market-visual.css?v=plazas1">
   <link rel="stylesheet" href="e-market-directory.css">
-  <script defer src="e-market-data.js"></script>
-  <script defer src="e-market-visual.js?v=cloud2"></script>
-  <script defer src="e-market-stage.js?v=cloud2"></script>
-  <script defer src="e-market-directory.js?v=cloud2"></script>
+  <script defer src="e-market-data.js?v=plazas1"></script>
+  <script defer src="e-market-visual.js?v=plazas1"></script>
+  <script defer src="e-market-stage.js?v=plazas1"></script>
+  <script defer src="e-market-directory.js?v=plazas1"></script>
   <script defer src="e-footer.js?v=shared-plaza"></script>
-</head>
-<body class="market-page">
+<link rel="stylesheet" href="e-plaza-transition.css?v=plazas1"><script src="e-plaza-transition.js?v=plazas1"></script></head>
+<body class="market-page signal-plaza">
 <a class="skip" href="#market-directory">跳到资源目录</a>
 <header class="top"><div class="nav-inner">
 <a class="brand" href="e.html?plaza=3" aria-label="PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan"></a>
 <nav id="main-nav" aria-label="产品导航"><a href="e-demand-v3.html">需求广场</a><a href="e-market.html" aria-current="page">资源广场</a><a href="https://dev.polawan.com/parks">OPC园区</a><a href="https://dev.polawan.com/community">社区交流</a><a href="https://dev.polawan.com/activities">市场活动</a></nav>
 <div class="account"><a href="e-workbench.html">工作台</a><a class="solid small" href="e-workbench.html">需求诊断</a><button class="menu" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="main-nav">☰</button></div></div></header>
 <main>
-  <section id="market-stage" aria-label="资源分类"></section>
+  <section id="market-stage" class="signal-hero" aria-labelledby="market-title">
+    <div class="signal-layout">
+      <div class="signal-copy rc-copy">
+        <h1 id="market-title"><em>让能力，</em><br>成为可用的资源</h1>
+        <p class="signal-intro">应用、工具、专家、团队与经营服务，一站检索。</p>
+        <div class="hero-actions">
+          <a class="solid" href="#market-directory">浏览资源 <span aria-hidden="true">↘</span></a>
+          <a class="outline" href="https://dev.polawan.com/market" target="_blank" rel="noopener">发布数字员工 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="resource-art rc-art" aria-hidden="true"></div>
+      <dl class="signal-stats resource-stats" aria-label="资源广场统计">
+        <div class="metric"><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></svg>平台资源总数</dt>
+          <dd><span id="resource-total" aria-hidden="true">249</span><span class="stat-spoken">249 项</span><small aria-hidden="true">项</small></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
   <section id="market-directory" aria-label="资源目录"></section>
 </main>
 <footer class="ef-closing" id="guide">

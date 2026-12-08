@@ -1,6 +1,9 @@
-.pmv-art {display:block;width:100%;height:100%;max-width:100%;overflow:visible;pointer-events:none;user-select:none;isolation:isolate}
-.pmv-art .pmv-float {animation:pmv-suspend 6s ease-in-out infinite}
-.pmv-art .pmv-glint {animation:pmv-shimmer 5.5s ease-in-out infinite alternate}
-@keyframes pmv-suspend {0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes pmv-shimmer {0%{opacity:.6}100%{opacity:1}}
-@media(prefers-reduced-motion:reduce) {.pmv-art .pmv-float,.pmv-art .pmv-glint {animation:none}}
+.prn-network {display:block;width:100%;height:100%;overflow:visible;user-select:none;pointer-events:none}
+.prn-node-label {font:500 15px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;fill:#435674;paint-order:stroke;stroke:#f3f7ff;stroke-opacity:.9;stroke-width:2.5px;stroke-linejoin:round}
+.prn-wordmark {font:610 22px/1.2 "Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.8px;fill:#fff;filter:drop-shadow(0 1px 1px #5365be94)}
+.prn-signal {stroke-dasharray:6 94;animation:prn-conduct 5.5s linear var(--prn-delay) infinite}
+.prn-cap {animation:prn-breathe 6s ease-in-out infinite}
+@keyframes prn-conduct {from {stroke-dashoffset:100;opacity:.68}to {stroke-dashoffset:0;opacity:.68}}
+@keyframes prn-breathe {0%,100% {transform:translateY(0)}50% {transform:translateY(-2.5px)}}
+@media(max-width:620px) {.prn-node-label {font-size:20px}.prn-wordmark {font-size:23px}}
+@media(prefers-reduced-motion:reduce) {.prn-signal,.prn-cap {animation:none}.prn-signal {opacity:0}}
