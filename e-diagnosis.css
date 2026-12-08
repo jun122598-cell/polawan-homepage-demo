@@ -5,16 +5,38 @@
 #publish #experience .experience-flow-v20 { background: transparent; }
 #publish #experience .experience-flow-v20::after { content: none; }
 #publish #experience .experience-flow-v20 canvas { filter: blur(3px); transform: scale(1.016); }
-#publish #experience .experience-flow-v20[data-flow-ready="false"] {
-  background: radial-gradient(ellipse 65% 24% at 12% 68%, #e2f8ff85, transparent 85%),
-              radial-gradient(ellipse 68% 26% at 85% 37%, #8adcf76b, transparent 88%);
+/* Compose a curved highlight and its blue shoulder even without WebGL. */
+#publish #experience .experience-flow-v20[data-flow-ready="false"]::before,
+#publish #experience .experience-flow-v20[data-flow-ready="false"]::after {
+  content: "";
+  position: absolute;
+  inset: -18% -22%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 72% 71% at 44% 9%, transparent 57%, #e7ffffad 69%, #f4ffffcf 75%, #367de769 89%, transparent 99%);
+  transform: translate(-4%, 4%) rotate(-7deg);
+}
+#publish #experience .experience-flow-v20[data-flow-ready="false"]::after {
+  background: radial-gradient(ellipse 70% 80% at 89% 4%, transparent 52%, #60dfefd4 70%, #badff931 86%, transparent 95%);
+  transform: translate(4%, -3%) rotate(8deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  #publish #experience:has([data-title-motion="running"]) .experience-flow-v20[data-flow-ready="false"] {
-    background-size: 112% 112%;
-    animation: soft-ribbon-fallback 15s ease-in-out infinite alternate;
+  #publish #experience .experience-flow-v20[data-flow-ready="false"]::before,
+  #publish #experience .experience-flow-v20[data-flow-ready="false"]::after {
+    animation: diagnosis-light-sweep 6s ease-in-out -1.6s infinite alternate paused;
   }
-  @keyframes soft-ribbon-fallback { from { background-position: 0% 15%; } to { background-position: 90% 85%; } }
+  #publish #experience .experience-flow-v20[data-flow-ready="false"]::after {
+    animation-direction: alternate-reverse;
+    animation-duration: 7.5s;
+    animation-delay: -3s;
+  }
+  #publish #experience:has([data-title-motion="running"]) .experience-flow-v20[data-flow-ready="false"]::before,
+  #publish #experience:has([data-title-motion="running"]) .experience-flow-v20[data-flow-ready="false"]::after {
+    animation-play-state: running;
+  }
+  @keyframes diagnosis-light-sweep {
+    from { transform: translate(-8%, 8%) rotate(-11deg) scaleY(.92); }
+    to { transform: translate(7%, -5%) rotate(9deg) scaleY(1.10); }
+  }
 }
 #publish #experience {
   min-height: clamp(550px, 48.5vw, 790px);

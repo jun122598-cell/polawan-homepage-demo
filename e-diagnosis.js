@@ -284,26 +284,34 @@ function initExperienceFlow({root, reduce, getPaused = () => false}) {
     uniform vec2 u_resolution;
     uniform float u_time;
 
-    float ribbon(vec2 p, float offset, float phase, float width) {
-      float crest = .19 * sin(p.x * 2.1 + u_time * .43 + phase)
-                  + .065 * sin(p.x * 4.4 - u_time * .27 + phase);
-      float distanceToCrest = (p.y - crest - offset) / width;
-      return exp(-distanceToCrest * distanceToCrest);
+    float feather(float distance, float width) {
+      float normalized = distance / width;
+      return exp(-normalized * normalized);
     }
 
     void main() {
       vec2 uv = gl_FragCoord.xy / u_resolution;
-      vec2 p = (uv - .5) * vec2(u_resolution.x / u_resolution.y, 1.4);
-      p.y += .25 * p.x;
-      float pearl = ribbon(p, -.24, .6, .17 + .025 * sin(u_time * .3));
-      float blue = ribbon(p, .38, 2.2, .22);
-      float shimmer = .85 + .15 * sin(p.x * 2.6 - u_time * .56);
-      float pearlAlpha = .50 * pearl * shimmer;
-      float blueAlpha = .34 * blue;
-      float alpha = pearlAlpha + blueAlpha;
-      vec3 tint = (pearlAlpha * vec3(.87, .99, 1.) +
-                   blueAlpha * vec3(.35, .78, .99)) / max(alpha, .0001);
-      gl_FragColor = vec4(tint, min(alpha, .62));
+      float x = (uv.x - .5) * clamp(u_resolution.x / u_resolution.y, .85, 2.35);
+      float phase = u_time * .92;
+      // The two waves travel in opposite directions, bending the meeting edge.
+      float fold = .32 + .14 * sin(2.7 * x - phase + .2)
+                       + .07 * sin(4.0 * x + .57 * phase)
+                       - .13 * x;
+      float distance = uv.y - fold;
+      float broad = feather(distance, .135);
+      float leadingEdge = feather(distance - .018, .049);
+      float lit = .72 + .28 * sin(3.4 * x - phase * 1.3 + .6);
+      float pearl = (.49 * broad + .39 * leadingEdge) * lit;
+      float shoulder = .48 * feather(distance + .12, .105);
+      float upperFold = .70 + .12 * sin(2.2 * x + .76 * phase) - .19 * x;
+      float cyan = .58 * feather(uv.y - upperFold, .108);
+      vec3 coolColor = mix(vec3(.15, .43, .9), vec3(.24, .87, .97),
+                           cyan / max(.0001, cyan + shoulder));
+      float cool = min(.70, shoulder + cyan);
+      float opacity = pearl + cool * (1. - pearl);
+      vec3 color = (vec3(.94, 1., 1.) * pearl + coolColor * cool * (1. - pearl))
+                   / max(.0001, opacity);
+      gl_FragColor = vec4(color, opacity);
     }`;
 
   function running() {
@@ -318,7 +326,7 @@ function initExperienceFlow({root, reduce, getPaused = () => false}) {
   function resize() {
     if (!gl || !paint || contextLost) return;
     const rect = root.getBoundingClientRect();
-    const scale = Math.min(devicePixelRatio || 1, 1);
+    const scale = Math.min(1, 1000 / Math.max(rect.width, rect.height));
     const width = Math.max(1, Math.round(rect.width * scale));
     const height = Math.max(1, Math.round(rect.height * scale));
     if (canvas.width === width && canvas.height === height) return;
