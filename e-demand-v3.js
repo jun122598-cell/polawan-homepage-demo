@@ -20,13 +20,13 @@
   };
   const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + icons[key] + '</svg>';
   const samples = [
-    {match:/库存盘点|食安巡检/, key:'stock', title:'门店盘点单', result:'差异清单', theme:'lilac'},
-    {match:/要货|补货/, key:'order', title:'门店要货单', result:'总部汇总', theme:'blue'},
-    {match:/租赁|单据/, key:'match', title:'租赁单据复核', result:'口径核对', theme:'indigo'},
-    {match:/健康|红外/, key:'health', title:'健康数据分析', result:'指标趋势', theme:'aqua'},
-    {match:/客服|对话/, key:'chat', title:'货主服务台', result:'异常件跟进', theme:'blue'},
-    {match:/玻璃管|质检/, key:'inspect', title:'在线检测工位', result:'缺陷复核', theme:'aqua'},
-    {match:/排产/, key:'plan', title:'生产排程', result:'工序安排', theme:'lilac'}
+    {match:/库存盘点|食安巡检/, key:'stock', displayTitle:'门店库存盘点自动化', title:'门店盘点单', result:'差异清单', theme:'lilac'},
+    {match:/要货|补货/, key:'order', displayTitle:'门店要货上报工具', title:'门店要货单', result:'总部汇总', theme:'blue'},
+    {match:/租赁|单据/, key:'match', displayTitle:'汽车租赁单据数字化', title:'租赁单据复核', result:'口径核对', theme:'indigo'},
+    {match:/健康|红外/, key:'health', displayTitle:'红外健康设备服务', title:'健康数据分析', result:'指标趋势', theme:'aqua'},
+    {match:/客服|对话/, key:'chat', displayTitle:'物流客服对话系统', title:'货主服务台', result:'异常件跟进', theme:'blue'},
+    {match:/玻璃管|质检/, key:'inspect', displayTitle:'玻璃管在线智能质检', title:'在线检测工位', result:'缺陷复核', theme:'aqua'},
+    {match:/排产/, key:'plan', displayTitle:'设备制造智能排产', title:'生产排程', result:'工序安排', theme:'lilac'}
   ];
   const sampleBody = {
     stock: '<div class="ui-stock"><div class="scan-box"><i></i></div><div><b>商品条码</b><span class="tiny-rule"></span><span class="tiny-rule short"></span></div></div><div class="ui-ledger"><span>账面库存</span><i></i><span>实盘库存</span><i></i></div>',
@@ -40,6 +40,10 @@
   function illustrate(card) {
     const sample = samples.find(row => row.match.test(card.querySelector('h4').textContent));
     if (!sample) return;
+    const heading = card.querySelector('h4');
+    heading.title = heading.textContent;
+    heading.textContent = sample.displayTitle;
+    card.querySelector('.card-foot small').textContent = '预算';
     const cover = card.querySelector('.card-cover');
     const meta = card.querySelector('.card-industry');
     const status = cover.querySelector('.state');
@@ -98,11 +102,17 @@
   function sync() {
     const paused = !visible || document.hidden || reduced.matches;
     hero.toggleAttribute('data-paused', paused);
+    if (!paused) hero.setAttribute('data-sequence', '');
     cancelAnimationFrame(frame);
     previous = null;
     if (reduced.matches) { elapsed = duration; draw(1); }
     else if (!paused && elapsed < duration) frame = requestAnimationFrame(tick);
   }
+  hero.querySelector('.map-replay').addEventListener('click', () => {
+    hero.removeAttribute('data-sequence');
+    hero.getBoundingClientRect();
+    if (!reduced.matches) hero.setAttribute('data-sequence', '');
+  });
   if (!reduced.matches) draw(0);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
   document.addEventListener('visibilitychange', sync);
