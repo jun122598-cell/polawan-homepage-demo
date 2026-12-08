@@ -1,13 +1,5 @@
 (() => {
 // The animated heading and question input use the shared PolaWan composer behavior.
-const examples = [
-  ['数据对账', '每天要核对多个门店的库存和订单，能不能自动找出差异？'],
-  ['知识库客服', '公司的文档太多，能不能快速给出带出处的答案？'],
-  ['门店巡检', '门店巡检照片越来越多，能不能自动整理问题并跟进整改？'],
-  ['合同审查', '合同积压了，能不能先找出风险条款，再交给法务复核？'],
-  ['设备预警', '设备记录里出现异常，能不能及时提醒并提供排查依据？'],
-  ['营销内容', '根据品牌资料，能不能先生成内容初稿，再由运营审核发布？'],
-];
 
 // The animated question is decorative. Only an explicit "use" action fills the field.
 function initDemandComposer({root, reduce, getPaused = () => false, onReset = () => {}}) {
@@ -25,9 +17,12 @@ function initDemandComposer({root, reduce, getPaused = () => false, onReset = ()
   const next = find('[data-example-next]');
   const toggle = find('[data-example-toggle]');
   const menu = find('#composer-examples');
-  const count = find('[data-composer-count]');
+  const choices = Array.from(root.querySelectorAll('[data-example-choice]'));
+  const examples = choices.map(button => [
+    button.querySelector('strong').textContent, button.querySelector('span').textContent
+  ]);
   const send = find('.composer-send');
-  if (!input || !form || !shell || !overlay || !prefix || !tail) return {sync() {}};
+  if (!input || !form || !shell || !overlay || !prefix || !tail || !examples.length) return {sync() {}};
 
   const placeholder = input.getAttribute('placeholder') || '输入你的业务问题…';
   const isReduced = () => Boolean(reduce?.matches);
@@ -62,7 +57,7 @@ function initDemandComposer({root, reduce, getPaused = () => false, onReset = ()
     root.dataset.exampleIndex = String(index);
     if (category) category.textContent = label;
     if (use) use.setAttribute('aria-label', `使用问题：${question}`);
-    for (const button of root.querySelectorAll('[data-example-choice]')) {
+    for (const button of choices) {
       button.dataset.selected = String(Number(button.dataset.exampleChoice) === index);
     }
   }
@@ -121,14 +116,10 @@ function initDemandComposer({root, reduce, getPaused = () => false, onReset = ()
     shell.dataset.exampleVisible = String(showExample);
     shell.dataset.hasValue = String(hasValue);
     shell.dataset.inputFocused = String(focused);
-    if (count) {
-      count.hidden = !hasValue;
-      count.textContent = `${input.value.length} / ${input.maxLength > 0 ? input.maxLength : 600}`;
-    }
     const busy = send?.getAttribute('aria-busy') === 'true';
     if (send) send.disabled = !input.value.trim() || busy;
     if (use) use.disabled = busy;
-    for (const button of root.querySelectorAll('[data-example-choice]')) button.disabled = busy;
+    for (const button of choices) button.disabled = busy;
     resizeInput();
     const running = canRun();
     if (running) schedule();
@@ -183,7 +174,7 @@ function initDemandComposer({root, reduce, getPaused = () => false, onReset = ()
   use?.addEventListener('click', () => applyExample(index));
   next?.addEventListener('click', () => setExample(index + 1));
   toggle?.addEventListener('click', () => setMenu(menu.hidden));
-  for (const button of root.querySelectorAll('[data-example-choice]')) {
+  for (const button of choices) {
     button.addEventListener('click', () => {
       const choice = Number(button.dataset.exampleChoice);
       if (Number.isInteger(choice) && choice >= 0 && choice < examples.length) applyExample(choice);
@@ -278,20 +269,14 @@ const resultTitle = output.querySelector('.result-title');
 const status = output.querySelector('.result-status');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const draftKey = 'polawan-enterprise-brief';
-const stageKey = 'polawan-enterprise-stage';
 
 function saveDraft() {
   try {
     sessionStorage.setItem(draftKey, input.value);
-    sessionStorage.setItem(stageKey, form.elements.stage.value);
   } catch { /* The form also works when browser storage is unavailable. */ }
 }
 try {
   input.value = sessionStorage.getItem(draftKey) || '';
-  const previousStage = sessionStorage.getItem(stageKey);
-  if (Array.from(form.elements.stage).some(option => option.value === previousStage)) {
-    form.elements.stage.value = previousStage;
-  }
 } catch { /* Offline browsers may disable storage for local files. */ }
 
 function showEditor() {
@@ -308,7 +293,6 @@ input.addEventListener('input', () => {
   input.removeAttribute('aria-invalid');
   saveDraft();
 });
-form.addEventListener('change', saveDraft);
 window.addEventListener('pola:prefill', event => {
   if (typeof event.detail?.text !== 'string') return;
   showEditor();
@@ -322,6 +306,12 @@ output.querySelector('#edit-demand').addEventListener('click', () => {
 });
 
 const directions = [
+  [/品质检|质检|缺陷检测/, '品质检测', '先从哪种零件和哪类缺陷开始？现场有合格品、缺陷照片和检验标准吗？'],
+  [/养老|老人房间/, '养老安全监测', '哪些情况需要提醒？由谁接收提醒、到场确认？房间里已经有哪些设备？'],
+  [/销售助手|跟进客户/, '销售跟进', '客户资料和跟进记录存在哪里？哪些提醒或联系动作需要销售确认？'],
+  [/仓储运输对账/, '仓储运输对账', '哪些仓、承运商和账期最常出现争议？能否按运单核对计费项目与签收记录？'],
+  [/AIGC|商品内容/, '商品内容生产', '商品参数、图片和品牌规范从哪里取？每天 500 条内容分别用于哪些渠道，由谁审核？'],
+  [/油纸伞|制伞/, '手工制伞工序', '哪道工序最耗时或最常返工？能否先选一道工序记录节拍和质量要求？'],
   [/采购单|供应商账单|入库单|对账|库存|订单/, '数据对账', '哪些单据可以关联？数量或金额有差异时由谁复核？'],
   [/文档|知识库|知识检索|出处的答案/, '知识库客服', '资料存在哪里？谁可以访问？回答需要怎样标明出处？'],
   [/门店|巡检|整改/, '门店巡检', '现场按照哪些标准检查？谁负责确认问题和复查整改结果？'],
@@ -343,12 +333,10 @@ form.addEventListener('submit', event => {
   const direction = directions.find(([match]) => match.test(value));
   const title = direction?.[1] || '企业业务需求';
   const questions = direction?.[2] || '谁会使用？目前怎样处理？用什么具体结果判断改善？';
-  const stage = form.elements.stage.value;
   resultTitle.textContent = title;
   output.querySelector('.result-brief').textContent = value;
-  output.querySelector('.result-stage').textContent = stage;
   output.querySelector('.result-questions').textContent = questions;
-  briefText = [title, value, '当前阶段：' + stage, '待确认事项：' + questions,
+  briefText = [title, value, '待确认事项：' + questions,
     '第一份交付物：业务流程、资料清单与可验收目标。'].join('\n');
   form.hidden = true;
   output.hidden = false;
