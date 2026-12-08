@@ -1,6 +1,15 @@
 (() => {
   const dialog = document.querySelector('.ef-dialog');
   if (!dialog) return;
+  const actions = document.querySelector('.ef-contact-band .ef-actions');
+  const contactButton = actions?.querySelector('.ef-contact-open');
+  if (contactButton) {
+    contactButton.classList.remove('ef-text');
+    contactButton.classList.add('ef-btn', 'ef-primary');
+    contactButton.setAttribute('aria-haspopup', 'dialog');
+    contactButton.setAttribute('aria-controls', dialog.id);
+    actions.replaceChildren(contactButton);
+  }
   const form = dialog.querySelector('form');
   const preview = dialog.querySelector('#contact-preview');
   const previewText = preview.querySelector('#contact-preview-text');

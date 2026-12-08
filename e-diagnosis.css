@@ -1,12 +1,13 @@
 /* Base form and result styles used by the shared experience component. */
 #experience {font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-/* This section uses the soft blue ribbon field from the original PolaWan composer. */
-#publish #experience { background: #f3f8fc; }
+/* Keep the grain stationary while the light changes shape above it. */
+#publish #experience { background: #dcecf8 url("assets/e-diagnosis-field.webp") center / cover no-repeat; }
+#publish #experience .experience-flow-v20 { background: transparent; }
+#publish #experience .experience-flow-v20::after { content: none; }
 #publish #experience .experience-flow-v20 canvas { filter: blur(3px); transform: scale(1.016); }
 #publish #experience .experience-flow-v20[data-flow-ready="false"] {
-  background: radial-gradient(ellipse 85% 38% at 9% -8%, #9bdded 0%, transparent 78%),
-              radial-gradient(ellipse 60% 39% at 2% 90%, #8cb8f4 0%, transparent 79%),
-              radial-gradient(ellipse 66% 42% at 100% 48%, #bfeaf4 0%, transparent 75%), #f4f8fb;
+  background: radial-gradient(ellipse 65% 24% at 12% 68%, #e2f8ff85, transparent 85%),
+              radial-gradient(ellipse 68% 26% at 85% 37%, #8adcf76b, transparent 88%);
 }
 @media (prefers-reduced-motion: no-preference) {
   #publish #experience:has([data-title-motion="running"]) .experience-flow-v20[data-flow-ready="false"] {

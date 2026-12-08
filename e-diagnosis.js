@@ -259,7 +259,7 @@ function initExperienceTitle({root, reduce, getPaused = () => false}) {
   return {sync};
 }
 
-// Concept B's original ribbon shader, scoped to the demand composer section.
+// A transparent ribbon of light reveals the original grain beneath it.
 function initExperienceFlow({root, reduce, getPaused = () => false}) {
   if (!root) return {sync() {}};
   let layer = root.querySelector('.experience-flow-v20');
@@ -281,40 +281,30 @@ function initExperienceFlow({root, reduce, getPaused = () => false}) {
   let gl = null, paint = null, contextLost = false;
   const vertex = 'attribute vec2 a_position;void main(){gl_Position=vec4(a_position,0.,1.);}';
   const fragment = `precision highp float;
-      uniform vec2 u_resolution;uniform float u_time;
-      float ribbon(vec2 p,float phase,float shift){
-        float wave=.18*sin(p.x*2.5+u_time*.45+phase)+.07*sin(p.x*5.2-u_time*.32+phase);
-        float ridge=p.y-wave-shift;
-        return exp(-ridge*ridge*43.0);
-      }
-      void main(){
-        vec2 uv=gl_FragCoord.xy/u_resolution;
-        vec2 p=(uv-.5)*vec2(u_resolution.x/u_resolution.y,1.7);
-        float a=-.48+.08*sin(u_time*.19);mat2 rot=mat2(cos(a),-sin(a),sin(a),cos(a));p=rot*p;
-        vec3 col=vec3(.962,.981,1.);
-        float band1=ribbon(p,0.,-.43+.10*sin(u_time*.27));
-        float band2=ribbon(p,1.9,.54+.10*cos(u_time*.31));
-        float band3=ribbon(p,3.,-.9+.12*sin(u_time*.29));
-        float edge=pow(abs(uv.x-.5)*2.,.85);
-        float protect=.34+.66*edge;
-        col=mix(col,vec3(.20,.58,.96),band1*.48*protect);
-        col=mix(col,vec3(.30,.79,.94),band2*.53*protect);
-        col=mix(col,vec3(.06,.39,.94),band3*.55);
-        for(int i=0;i<9;i++){
-          float f=float(i);float path=p.y+.43-.18*sin(p.x*2.5+u_time*.45)-.07*sin(p.x*5.2-u_time*.32);
-          path+=.022*f+.035*sin(p.x*2.8+u_time*.36+f*.35);
-          float line=exp(-path*path*11000.);
-          col=mix(col,vec3(.51,.80,1.),line*.22*protect);
-          float top=p.y-.54-.18*sin(p.x*2.5+u_time*.45+1.9)-.07*sin(p.x*5.2-u_time*.32+1.9);
-          top+=.022*f+.025*sin(p.x*3.7-u_time*.31+f*.22);
-          col=mix(col,vec3(.66,.94,1.),exp(-top*top*14000.)*.55*protect);
-        }
-        float light=.035*sin(p.x*2.8+p.y*3.4-u_time*.52);
-        col+=vec3(light*.5,light*.7,light);
-        float vignette=smoothstep(.55,.1,length((uv-.5)*vec2(.8,1.)));
-        col=mix(col,vec3(.978,.988,1.),vignette*.3);
-        gl_FragColor=vec4(col,1.);
-      }`;
+    uniform vec2 u_resolution;
+    uniform float u_time;
+
+    float ribbon(vec2 p, float offset, float phase, float width) {
+      float crest = .19 * sin(p.x * 2.1 + u_time * .43 + phase)
+                  + .065 * sin(p.x * 4.4 - u_time * .27 + phase);
+      float distanceToCrest = (p.y - crest - offset) / width;
+      return exp(-distanceToCrest * distanceToCrest);
+    }
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / u_resolution;
+      vec2 p = (uv - .5) * vec2(u_resolution.x / u_resolution.y, 1.4);
+      p.y += .25 * p.x;
+      float pearl = ribbon(p, -.24, .6, .17 + .025 * sin(u_time * .3));
+      float blue = ribbon(p, .38, 2.2, .22);
+      float shimmer = .85 + .15 * sin(p.x * 2.6 - u_time * .56);
+      float pearlAlpha = .50 * pearl * shimmer;
+      float blueAlpha = .34 * blue;
+      float alpha = pearlAlpha + blueAlpha;
+      vec3 tint = (pearlAlpha * vec3(.87, .99, 1.) +
+                   blueAlpha * vec3(.35, .78, .99)) / max(alpha, .0001);
+      gl_FragColor = vec4(tint, min(alpha, .62));
+    }`;
 
   function running() {
     return Boolean(paint && !contextLost && visible && !document.hidden && !reduce?.matches && !getPaused());
@@ -361,7 +351,7 @@ function initExperienceFlow({root, reduce, getPaused = () => false}) {
   }
   function setup() {
     try {
-      gl = canvas.getContext('webgl', {alpha: false, antialias: false, depth: false, powerPreference: 'low-power'});
+      gl = canvas.getContext('webgl', {alpha: true, premultipliedAlpha: false, antialias: false, depth: false, powerPreference: 'low-power'});
       if (!gl) throw new Error('WebGL unavailable');
       const shader = (kind, source) => {
         const result = gl.createShader(kind);
