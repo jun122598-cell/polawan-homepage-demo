@@ -17,6 +17,13 @@
       detail
     };
   });
+  // Additional anonymized briefs from the plaza reference supplied for this layout.
+  const briefs = document.getElementById('public-plaza-briefs');
+  if (briefs) {
+    for (const [title, summary, industry, budget] of JSON.parse(briefs.textContent)) {
+      projects.push({title, summary, industry, budget, status:'征集中', detail:false, href:'https://dev.polawan.com/demand'});
+    }
+  }
   const get = id => document.getElementById(id);
   const perPage = 9;
   let selectedIndustry = '全部分类';
@@ -63,7 +70,10 @@
     const count = Math.ceil(list.length / perPage);
     page = Math.max(1,Math.min(page,count));
     get('total').textContent = '找到 ' + list.length + ' 条需求';
-    get('cards').replaceChildren(...list.slice((page-1)*perPage,page*perPage).map(item => window.createDemandCard(item, showDetail)));
+    const cards = list.slice((page - 1) * perPage, page * perPage).map(item => window.createDemandCard(item, showDetail));
+    const useHighlights = window.groupPlazaHighlights && page === 1 && list.length === projects.length
+      && !query[0] && !status && !budget && get('sort').value === 'latest' && selectedIndustry === options[0];
+    get('cards').replaceChildren(...(useHighlights ? window.groupPlazaHighlights(cards) : cards));
     get('empty').hidden = list.length !== 0;
     const pages = get('pages');
     pages.hidden = count <= 1;
@@ -112,5 +122,9 @@
   document.getElementById('overview').textContent = '需求列表暂时未能载入。';
   const link = document.createElement('a');
   link.className = 'outline'; link.href = 'e-demand.html#projects'; link.textContent = '重新加载';
+  if (document.body.classList.contains('signal-plaza')) {
+    link.href = location.href;
+    link.addEventListener('click', event => { event.preventDefault(); location.reload(); });
+  }
   document.getElementById('cards').replaceChildren(link);
 });

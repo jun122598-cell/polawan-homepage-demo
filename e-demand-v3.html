@@ -1,5 +1,36 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8faff"><title>需求广场 · PolaWan</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="e-demand.css?v=shared-plaza"><link rel="stylesheet" href="e-demand-v3.css?v=1"><script defer src="e-demand-v3.js"></script><script defer src="e-demand-card.js?v=scene-cards"></script><script defer src="e-demand.js?v=scene-cards"></script><link rel="stylesheet" href="e-footer.css?v=shared-plaza"><script defer src="e-footer.js?v=shared-plaza"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8faff"><title>需求广场 · PolaWan</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="e-demand.css?v=shared-plaza"><link rel="stylesheet" href="e-demand-v3.css?v=service-ui-3"><script defer src="e-demand-v3.js?v=service-ui-3"></script><script defer src="e-demand-card.js?v=scene-cards"></script><script defer src="e-demand.js?v=service-ui-3"></script><link rel="stylesheet" href="e-footer.css?v=shared-plaza"><script defer src="e-footer.js?v=shared-plaza"></script><script type="application/json" id="public-plaza-briefs">[
+  [
+    "玻璃管在线智能质检",
+    "识别多种规格玻璃管的表面缺陷，辅助产线末端逐支判定。",
+    "工业制造",
+    "¥200,000 – ¥400,000"
+  ],
+  [
+    "设备制造智能排产",
+    "协调订单交期与设备产能，帮助生产人员安排工序。",
+    "工业制造",
+    "≤ ¥100,000"
+  ],
+  [
+    "油纸伞伞骨装配辅助测量",
+    "在手工装配环节验证辅助测量方法，减少尺寸偏差和返工。",
+    "工业制造",
+    "面议"
+  ],
+  [
+    "多仓运输月结对账",
+    "按月核对运单、签收单和发票，梳理不同账期的差异。",
+    "仓储物流",
+    "面议"
+  ],
+  [
+    "工业品 SKU 详情页与导购问答",
+    "从商品资料中整理规格参数，为运营人员生成可复核的内容初稿。",
+    "企业服务",
+    "面议"
+  ]
+]</script></head>
 <body class="signal-plaza">
 <a class="skip" href="#projects">跳到企业需求</a>
 <header class="top"><div class="nav-inner">
@@ -10,53 +41,32 @@
 <section class="signal-hero" aria-labelledby="hero-title">
   <div class="signal-layout">
     <div class="signal-copy">
-      <h1 id="hero-title">需求广场</h1>
-      <p class="signal-subtitle">连接企业与专业团队</p>
+      <p class="plaza-name">需求广场</p>
+      <h1 id="hero-title">让企业需求，<br><em>遇见专业团队。</em></h1>
       <p class="signal-intro">从业务现场出发，发现值得参与的 AI 项目。</p>
-      <div class="hero-actions"><a class="solid" href="#projects">浏览企业需求</a><a class="outline" href="e-workbench.html">发布企业需求</a></div>
+      <div class="hero-actions"><a class="solid" href="#projects">浏览企业需求 <span aria-hidden="true">↘</span></a><a class="outline" href="e-workbench.html">发布企业需求</a></div>
     </div>
-    <div class="signal-art" aria-hidden="true">
-      <div class="signal-stage">
-        <div class="stack-shadow"></div>
-        <div class="stack-beam"></div>
-        <div class="stack-level level-base"><div class="glass-plane base-plane">
-          <div class="floor-grid"></div><div class="floor-ring"></div>
-          <div class="floor-trace trace-one"></div><div class="floor-trace trace-two"></div>
-        </div></div>
-        <div class="stack-level level-middle"><div class="glass-plane middle-plane">
-          <div class="module-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div></div>
-        <div class="stack-level level-top"><div class="glass-plane top-plane">
-          <div class="orbit"><i></i><i></i><i></i></div><div class="star-tile"><b>✦</b></div>
-        </div></div>
-        <span class="stack-label label-base">企业需求</span>
-        <span class="stack-label label-middle">团队匹配</span>
-        <span class="stack-label label-top">项目交付</span>
-      </div>
-    </div>
-    <div class="signal-stats" role="group" aria-label="需求广场统计">
-      <strong>从业务现场出发</strong>
-      <dl>
-        <div><dt>公开需求</dt><dd data-total="24">24</dd></div>
-        <div><dt>正在征集</dt><dd data-total="16">16</dd></div>
-        <div><dt>已交付</dt><dd data-total="3">3</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-<section class="signal-scenes" aria-labelledby="scene-title">
-  <div class="wrap"><h2 id="scene-title">按业务场景查找</h2>
-    <div class="shortcut-grid">
-      <a href="#projects" data-query="门店"><img src="assets/a23-scenes/inspection.jpg" alt=""><span>门店运营</span><i aria-hidden="true">↗</i></a>
-      <a href="#projects" data-query="单据"><img src="assets/a23-scenes/reconciliation.jpg" alt=""><span>单据核对</span><i aria-hidden="true">↗</i></a>
-      <a href="#projects" data-query="客服"><img src="assets/a23-scenes/knowledge.jpg" alt=""><span>客户服务</span><i aria-hidden="true">↗</i></a>
-    </div>
+    <div class="service-map" role="img" aria-label="企业需求进入平台，经能力匹配后交付验收">
+<svg viewBox="44 -8 557 409" aria-hidden="true"><defs><linearGradient id="face" x2="100%" y2="100%"><stop offset="0.0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="50.0%" stop-color="#edf2ff" stop-opacity="1"/><stop offset="100.0%" stop-color="#dbe7fd" stop-opacity="1"/></linearGradient><linearGradient id="ice" x2="100%" y2="100%"><stop offset="0.0%" stop-color="#dffffc" stop-opacity="1"/><stop offset="50.0%" stop-color="#bfe7fc" stop-opacity="1"/><stop offset="100.0%" stop-color="#b9d9ff" stop-opacity="1"/></linearGradient><linearGradient id="tile" x2="100%" y2="100%"><stop offset="0.0%" stop-color="#f8faff" stop-opacity="1"/><stop offset="100.0%" stop-color="#c8d8ff" stop-opacity="1"/></linearGradient><linearGradient id="violet" x2="100%" y2="100%"><stop offset="0.0%" stop-color="#d6caff" stop-opacity="1"/><stop offset="50.0%" stop-color="#7b85f5" stop-opacity="1"/><stop offset="100.0%" stop-color="#5564db" stop-opacity="1"/></linearGradient><linearGradient id="blue" x2="100%" y2="100%"><stop offset="0.0%" stop-color="#bbd9ff" stop-opacity="1"/><stop offset="50.0%" stop-color="#729ef7" stop-opacity="1"/><stop offset="100.0%" stop-color="#677ce3" stop-opacity="1"/></linearGradient><linearGradient id="topPaper" x2="100%" y2="100%"><stop offset="0.0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="50.0%" stop-color="#f3f6ff" stop-opacity="1"/><stop offset="100.0%" stop-color="#dee7ff" stop-opacity="1"/></linearGradient><linearGradient id="wall" x2="0%" y2="100%"><stop offset="0%" stop-color="#d1edff" stop-opacity="0.03"/><stop offset="51%" stop-color="#b3d2fc" stop-opacity="0.15"/><stop offset="100%" stop-color="#72cfec" stop-opacity="0.53"/></linearGradient><linearGradient id="sideWall" x2="0%" y2="100%"><stop offset="0%" stop-color="#c6efff" stop-opacity="0.09"/><stop offset="95%" stop-color="#80c8ed" stop-opacity="0.4"/></linearGradient><pattern id="technical-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#6ba8cc" stroke-width="0.7" opacity=".6"/></pattern><filter id="ambient" x="-30%" y="-50%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="tileShadow" x="-60%" y="-60%" width="240%" height="250%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
+<ellipse cx="300" cy="354" rx="171" ry="24" fill="#9db0d9" opacity=".23" filter="url(#ambient)"/>
+<g class="map-floor"><g transform="matrix(.94 .30 -.78 .425 248 214)"><rect width="238" height="192" rx="9" fill="url(#ice)" stroke="#83bfdc" stroke-width="1.4"/><rect x="3" y="2" width="232" height="187" rx="8" fill="url(#technical-grid)"/><g fill="none" stroke="#7eb5cf" stroke-width="2"><path d="M5 153H83Q92 153 92 144V113h40v-36h100"/><path d="M4 122h55v-16h48V60h91"/><path d="M150 188v-39h38v-22h45"/></g><path class="signal-path" d="M5 153H83Q92 153 92 144V113h40v-36h100" fill="none" stroke="white" stroke-width="3.5" stroke-dasharray="32 240"/><rect x="94" y="87" width="53" height="43" rx="6" fill="#576daf" opacity=".23" filter="url(#tileShadow)"/><g transform="translate(91 81)"><path d="M0 0h53v43H0z" fill="#8699dd"/><path d="M0 43h53l-3 -3h-53z" fill="#98a9df"/><path d="M53 0v43l-3 -3V-3z" fill="#7289d0"/><g transform="translate(-3 -3)"><rect width="53" height="43" rx="5" fill="url(#tile)" stroke="#f6faff" stroke-width="1.7"/><g transform="translate(16 11)" fill="none" stroke="#6688cc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 2h16v19H0z M4 8h8 M4 14h7"/></g></g></g></g><g class="map-key" transform="translate(490 312)"><path d="M-35 1.5h22l6 -5" fill="none" stroke="#97a9c9"/><circle cx="-35" cy="1.5" r="2.3" fill="#94a7cf"/><text y="4">需求接入</text></g></g>
+<path d="M98 231.6 322 303 322 365.0 98 293Z" fill="url(#wall)" stroke="#9dc8e2" stroke-width="1" stroke-opacity=".62"/>
+<path d="M322 303 472 222 472 285.4 322 365Z" fill="url(#sideWall)" stroke="#a5c9ec" stroke-width="1" stroke-opacity=".6"/>
+<g class="map-guides" stroke="#a5b9dc" stroke-width="1" stroke-dasharray="3 6" opacity=".65"><path d="M98 119v112M472 110v111M322 190v113"/></g>
+<g class="map-middle"><g transform="matrix(.94 .30 -.78 .425 248 149)"><rect width="238" height="192" rx="9" fill="url(#face)" stroke="#c5d8f1" stroke-width="1.4"/><path d="M52 48h64v94h72 M60 148h50v-65h68" stroke="#a9b8e8" stroke-width="2" stroke-dasharray="4 3" fill="none"/><rect x="43" y="41" width="44" height="34" rx="6" fill="#576daf" opacity=".23" filter="url(#tileShadow)"/><g transform="translate(40 35)"><path d="M0 0h44v34H0z" fill="#8699dd"/><path d="M0 34h44l-4 -4h-44z" fill="#98a9df"/><path d="M44 0v34l-4 -4V-4z" fill="#7289d0"/><g transform="translate(-4 -4)"><rect width="44" height="34" rx="5" fill="url(#tile)" stroke="#f6faff" stroke-width="1.7"/><g transform="translate(16 11)" fill="none" stroke="#747dd4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 12V2h13v10 M-2 14h17"/></g></g></g><rect x="158" y="45" width="44" height="35" rx="6" fill="#576daf" opacity=".23" filter="url(#tileShadow)"/><g transform="translate(155 39)"><path d="M0 0h44v35H0z" fill="#8699dd"/><path d="M0 35h44l-4 -4h-44z" fill="#98a9df"/><path d="M44 0v35l-4 -4V-4z" fill="#7289d0"/><g transform="translate(-4 -4)"><rect width="44" height="35" rx="5" fill="url(#tile)" stroke="#f6faff" stroke-width="1.7"/><g transform="translate(16 11)" fill="none" stroke="#747dd4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1h10v13H2z M14 6h3v12H6"/></g></g></g><rect x="107" y="94" width="66" height="53" rx="6" fill="#576daf" opacity=".23" filter="url(#tileShadow)"/><g transform="translate(104 88)"><path d="M0 0h66v53H0z" fill="#8699dd"/><path d="M0 53h66l-13 -13h-66z" fill="#98a9df"/><path d="M66 0v53l-13 -13V-13z" fill="#7289d0"/><g transform="translate(-13 -13)"><rect width="66" height="53" rx="5" fill="url(#violet)" stroke="#f6faff" stroke-width="1.7"/><text x="31" y="36" text-anchor="middle" fill="white" font-family="Arial" font-weight="700" font-size="27">AI</text></g></g><rect x="48" y="127" width="47" height="37" rx="6" fill="#576daf" opacity=".23" filter="url(#tileShadow)"/><g transform="translate(45 121)"><path d="M0 0h47v37H0z" fill="#8699dd"/><path d="M0 37h47l-5 -5h-47z" fill="#98a9df"/><path d="M47 0v37l-5 -5V-5z" fill="#7289d0"/><g transform="translate(-5 -5)"><rect width="47" height="37" rx="5" fill="url(#blue)" stroke="#f6faff" stroke-width="1.7"/><g transform="translate(16 11)" fill="none" stroke="#f7fbff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 13q5-9 11 0 M6 1a3 3 0 100 6a3 3 0 000-6"/></g></g></g><rect x="180" y="134" width="42" height="33" rx="6" fill="#576daf" opacity=".23" filter="url(#tileShadow)"/><g transform="translate(177 128)"><path d="M0 0h42v33H0z" fill="#8699dd"/><path d="M0 33h42l-3 -3h-42z" fill="#98a9df"/><path d="M42 0v33l-3 -3V-3z" fill="#7289d0"/><g transform="translate(-3 -3)"><rect width="42" height="33" rx="5" fill="url(#tile)" stroke="#f6faff" stroke-width="1.7"/><g transform="translate(16 11)" fill="none" stroke="#747dd4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-3 7l5 5L13 1"/></g></g></g></g><g class="map-key" transform="translate(492 216)"><path d="M-35 1.5h22l6 -5" fill="none" stroke="#97a9c9"/><circle cx="-35" cy="1.5" r="2.3" fill="#94a7cf"/><text y="4">能力匹配</text></g></g>
+<g class="map-document"><g transform="matrix(.94 .30 -.78 .425 248 35)"><rect width="238" height="192" rx="9" fill="url(#face)" stroke="#c5d8f1" stroke-width="1.4"/><path d="M21 161h56 M21 169h32" stroke="#a4b5d5" stroke-width="2.2"/><g fill="#91a6d1"><circle cx="210" cy="19" r="2"/><circle cx="217" cy="19" r="2"/><circle cx="224" cy="19" r="2"/></g><rect x="54" y="50" width="134" height="94" rx="9" fill="#697eb7" opacity=".25" filter="url(#tileShadow)"/><rect x="52" y="46" width="134" height="94" rx="7" fill="#cad6f3" stroke="#a8bce4"/><rect x="48" y="39" width="134" height="94" rx="7" fill="url(#topPaper)" stroke="#b9c9eb" stroke-width="1.8"/><path d="M68 51l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#5071e2"/><path d="M85 59h47 M65 83h91 M65 94h66 M65 105h48" stroke="#b2c3e6" stroke-width="4" stroke-linecap="round"/><path d="M85 59h47" stroke="#526ba7" stroke-width="4.5" stroke-linecap="round"/><circle cx="167" cy="112" r="25" fill="#7384d9" opacity=".34" filter="url(#tileShadow)"/><circle cx="166" cy="110" r="23" fill="#6377de"/><circle cx="164" cy="106" r="23" fill="url(#violet)" stroke="#d7deff" stroke-width="1.8"/><path class="accept-check" d="m152 106 8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="map-key" transform="translate(490 103)"><path d="M-35 1.5h22l6 -5" fill="none" stroke="#97a9c9"/><circle cx="-35" cy="1.5" r="2.3" fill="#94a7cf"/><text y="4">交付验收</text></g></g>
+</svg></div>
+    <dl class="signal-stats" aria-label="需求广场统计">
+      <div class="metric"><dt><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h14v14H7z M10 5h14v14 M10 12h8 M10 16h6"/></svg>公开需求</dt><dd data-total="24">24</dd></div>
+      <div class="metric"><dt><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="10" r="3"/><path d="M5 21v-2a6 6 0 0112 0v2 M18 7a3 3 0 010 6 M20 15a6 6 0 013 5"/></svg>正在征集</dt><dd data-total="16">16</dd></div>
+      <div class="metric"><dt><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 9-5 9 5v10l-9 5-9-5z M5 10l9 5 9-5 M14 15v10 M9 7.8l9 5"/></svg>已交付</dt><dd data-total="3">3</dd></div>
+    </dl>
   </div>
 </section>
 <section class="catalog" id="projects" aria-labelledby="catalog-heading"><div class="wrap">
-<header class="section-intro"><h2 id="catalog-heading">企业需求广场</h2><p id="overview"></p></header>
+<header class="section-intro"><h2 id="catalog-heading">浏览企业需求</h2><p id="overview"></p></header>
 <div class="tools"><div class="industries" id="industries" aria-label="按行业浏览"></div>
-<div class="filter-row"><label class="search"><span aria-hidden="true">⚲</span><input id="query" type="search" placeholder="搜索需求名称、业务场景或关键词" aria-label="搜索需求"></label><label class="select">状态<select id="status"><option value="">全部状态</option><option>征集中</option><option>已接单</option><option>已关闭</option></select></label><label class="select">预算<select id="budget"><option value="">全部预算</option><option value="known">已列预算</option><option value="open">面议</option></select></label></div></div>
+<div class="filter-row"><label class="search"><span aria-hidden="true">⚲</span><input id="query" type="search" placeholder="搜索需求名称、业务场景或关键词" aria-label="搜索需求"></label><label class="select">状态<select id="status"><option value="">全部状态</option><option>征集中</option><option>已接单</option><option>已关闭</option></select></label><label class="select">预算<select id="budget"><option value="">全部预算</option><option value="known">已列预算</option><option value="open">面议</option></select></label></div><div class="scene-filters"><span>按场景查找</span><a href="#projects" data-query="门店">门店运营</a><a href="#projects" data-query="单据">单据核对</a><a href="#projects" data-query="客服">客户服务</a></div></div>
 <div class="result-line"><h3 id="total" aria-live="polite"></h3><a class="my-projects" href="https://dev.polawan.com/workbench/my-demands">我的进行中 ↗</a><select id="sort" aria-label="项目排序"><option value="latest">最新发布</option><option value="budget">预算从高到低</option></select></div>
 <div id="cards"></div><div id="empty" hidden><p>没有找到符合条件的需求</p><button type="button" id="clear">清除筛选</button></div>
 <nav id="pages" aria-label="需求列表分页"></nav>
