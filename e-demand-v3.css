@@ -30,24 +30,16 @@
   padding: clamp(28px, 3.2vw, 54px) 0 22px;
 }
 .signal-copy { position: relative; z-index: 1; padding: 12px 0 28px; }
-.plaza-name {
-  display: flex; align-items: center; gap: 10px; color: #425980; margin: 0 0 21px;
-  font-size: 15px; letter-spacing: .1em; font-weight: 600;
-}
-.plaza-name::before {
-  content: ""; width: 14px; aspect-ratio: 1; background: linear-gradient(130deg,#8ad6ff,#465be8);
-  clip-path: polygon(50% 0%,64% 34%,100% 50%,64% 65%,50% 100%,35% 65%,0 50%,35% 34%);
-}
 .signal-copy h1 {
   font-size: clamp(45px,4.55vw,73px); font-weight: 650; line-height: 1.18;
-  letter-spacing: -.065em; color: #10213e;
+  letter-spacing: -.065em; color: #1d2129;
 }
 .signal-copy h1 em {
-  font-style: normal; color: #304cb7;
-  background: linear-gradient(105deg,#2547a4 5%,#3456c7 45%,#7064d9 95%);
+  font-style: normal; color: #0d5eff;
+  background: linear-gradient(78deg,#3b91ff -3.23%,#0d5eff 51.11%,#c069ff 98.65%);
   background-clip: text; -webkit-text-fill-color: transparent;
 }
-.signal-intro { margin: 20px 0 0; font-size: clamp(15px,1.18vw,18px); color: #495a76; }
+.signal-intro { margin: 20px 0 0; font-size: clamp(15px,1.18vw,18px); color: #86909c; }
 .signal-copy .hero-actions { justify-content: flex-start; margin-top: 27px; gap: 12px; }
 .hero-actions .solid span { padding-left: 11px; }
 /* The layer order follows the project from incoming brief to signed deliverable. */
@@ -164,7 +156,6 @@
   .signal-layout, .signal-plaza .catalog .wrap { width: calc(100% - 36px); }
   .signal-layout { padding: 33px 0 12px; display: flex; flex-direction: column; align-items: stretch; }
   .signal-copy { padding: 0; }
-  .plaza-name { font-size: 13px; margin-bottom: 12px; }
   .signal-copy h1 { font-size: clamp(39px,8.8vw,52px); }
   .signal-intro { margin-top: 12px; font-size: 14px; }
   .signal-copy .hero-actions { margin-top: 17px; }

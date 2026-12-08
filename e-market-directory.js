@@ -142,11 +142,9 @@
     select('h2').scrollIntoView({block:'start'});
     grid.querySelector('button')?.focus({preventScroll:true});
   });
-  grid.addEventListener('click',e=>{
-    const button=e.target.closest('.md-details');
-    if (!button) return;
-    const item=data.items.find(entry=>entry.category===category && String(entry.id)===button.dataset.id);
-    if (!item) return;
+  function openResource(id) {
+    const item=data.items.find(entry=>String(entry.id)===id);
+    if (!item || dialog.open) return;
     const facts = [item.price&&['参考价',item.price], tags(item).length&&['资源标签',tags(item).join(' · ')]].filter(Boolean);
     const detail = select('.md-detail-content');
     detail.innerHTML=art(item)+'<div class="md-detail-body"><span class="md-role">'+escape(categoryLabel(item.category))+'</span><h3 id="md-detail-title">'+escape(item.title)+'</h3><p>'+escape(item.description)+'</p><dl>'+facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>').join('')+'</dl></div>';
@@ -161,7 +159,12 @@
     }
     dialog.showModal();
     select('.md-close').focus();
+  }
+  grid.addEventListener('click',e=>{
+    const button=e.target.closest('.md-details');
+    if (button) openResource(button.dataset.id);
   });
+  window.addEventListener('market-resource',e=>openResource(e.detail?.id));
   select('.md-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
   render();
