@@ -94,7 +94,7 @@ const communityGuides = [
   }
 ];
 const communityReading = [
-  {id:"courses", channel:"technology", tags:["AI 课程"], author:"百度千帆社区", title:"百度世界大会 AI 公开课合集", summary:"从技术原理到应用实践，按主题浏览大会公开课与课程回放。", cover:"assets/community/ai-course.jpg", href:"https://qianfan.cloud.baidu.com/qianfandev/topic/689460"},
+  {id:"digital-employees", channel:"technology", tags:["数字员工","任务规划"], author:"PolaWan · 资源广场", title:"在资源广场找到适合项目的数字员工", summary:"用需求拆解专家梳理业务目标，再用任务拆解专家明确分工、依赖和交付节点。查看每位数字员工的能力与适用场景。", cover:"workers", href:"e-market.html#market-directory"},
   {id:"agents", channel:"technology", tags:["智能体开发"], author:"千帆社区 · neo", title:"多智能体协同开发实践", summary:"查看在千帆平台上组织多个智能体、分配任务并协同执行的开发实践。", href:"https://qianfan.cloud.baidu.com/qianfandev/topic/686750"},
   {id:"notes", channel:"technology", tags:["智能体开发"], author:"千帆社区", title:"AI 视频笔记插件的技术原理与实践", summary:"了解视频内容如何转成可检索、可阅读的笔记。", href:"https://qianfan.cloud.baidu.com/qianfandev/topic/687014"}
 ];

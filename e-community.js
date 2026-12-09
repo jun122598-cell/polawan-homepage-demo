@@ -49,7 +49,7 @@
     button.setAttribute("aria-pressed","false");
     return button;
   }
-  for (const tag of ["企业需求","数字员工","交付复盘","智能体开发","AI 课程"]) $("#topic-tags").append(choice("# "+tag,"tag",tag));
+  for (const tag of ["企业需求","数字员工","交付复盘","智能体开发","任务规划"]) $("#topic-tags").append(choice("# "+tag,"tag",tag));
   for (const [value,name] of Object.entries({all:"全部",...boards})) $("#board-options").append(choice(name,"board",value));
 
   function cover(item) {
@@ -58,8 +58,19 @@
     a.setAttribute("aria-hidden","true");
     if (item.cover === "brief") {
       a.innerHTML = '<div class="brief-cover"><div class="cover-type"><small>PolaWan 实践手册</small><strong>从业务问题<br><span>到第一份需求书</span></strong></div><div class="sheet-stack"><div class="sheet-back"></div><div class="brief-paper"><small>项目需求书</small><span>业务场景</span><span>交付成果</span><span>验收方式</span></div></div></div>';
-    } else {
-      const img = node("img"); img.src = item.cover; img.alt = ""; img.loading = "lazy"; img.width=1000; img.height=420; a.append(img);
+    } else if (item.cover === "workers") {
+      a.innerHTML = `
+        <div class="workers-banner">
+          <div class="workers-intro">
+            <img class="workers-brand" src="assets/logo-white.svg" alt="">
+            <strong>为你的项目<br>找到<span>数字员工</span></strong>
+          </div>
+          <div class="workers-roles">
+            <div class="worker-role"><i data-icon="layers"></i><span>需求拆解专家</span></div>
+            <div class="worker-role"><i data-icon="grid"></i><span>任务拆解专家</span></div>
+          </div>
+        </div>`;
+      a.querySelectorAll("[data-icon]").forEach(icon => drawIcon(icon,icon.dataset.icon));
     }
     return a;
   }
@@ -70,6 +81,7 @@
   }
   function card(item) {
     const article = node("article","feed-card");
+    if (item.cover === "workers") article.id = "digital-employees";
     if (item.cover) article.append(cover(item));
     const body = node("div","feed-body"), by = node("div","feed-byline");
     const symbol = node("span","writer-symbol"+(item.sections ? " platform":""),item.sections ? "P" : item.author.slice(0,1));
