@@ -1,6 +1,6 @@
 /* Both directories use the same text-only card, including filtered results. */
 window.createPlazaListing = function createPlazaListing({
-  label, title, heading = 'h3', description, fieldLabel, fieldValue, priceLabel, price, priceNote, verified = false, onOpen
+  label, title, heading = 'h3', description, fieldLabel, fieldValue, priceLabel, price, priceNote, verified = false, href
 }) {
   const card = document.createElement('article');
   card.className = 'plaza-listing';
@@ -43,9 +43,8 @@ window.createPlazaListing = function createPlazaListing({
   }
   if (priceNote) append(amount,'small','listing-note',priceNote);
 
-  const action = append(card, 'button', 'listing-details', '查看详情');
-  action.type = 'button';
+  const action = append(card, 'a', 'listing-details', '查看详情');
+  action.href = href;
   action.setAttribute('aria-label', '查看详情：' + title);
-  action.addEventListener('click', onOpen);
   return card;
 };

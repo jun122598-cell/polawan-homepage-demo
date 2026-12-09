@@ -17,10 +17,10 @@
   let query = '';
   let currentPage = 1;
   const perPage = 20;
-  root.innerHTML = '<div class="md-wrap"><div class="md-heading"><h2 id="md-heading"></h2></div><div class="md-tools"><div class="md-categories" role="group" aria-label="筛选资源分类"></div><label class="md-search">'+icon('search')+'<input type="search" maxlength="120" placeholder="搜索资源名称、能力" aria-label="搜索当前分类的资源"></label></div><div class="md-grid"></div><div class="md-empty" hidden><h3></h3><button type="button">清除搜索</button><a class="md-details" target="_blank" rel="noopener noreferrer" hidden>浏览平台团队</a></div><div class="md-pager" aria-label="资源分页"></div><span class="md-sr" role="status" aria-live="polite"></span></div><dialog class="md-dialog" aria-labelledby="md-detail-title"><div class="md-detail-inner"><button type="button" class="md-close" aria-label="关闭详情">'+icon('close')+'</button><div class="md-detail-content"></div></div></dialog>';
+  root.innerHTML = '<div class="md-wrap"><div class="md-heading"><h2 id="md-heading"></h2></div><div class="md-tools"><div class="md-categories" role="group" aria-label="筛选资源分类"></div><label class="md-search">'+icon('search')+'<input type="search" maxlength="120" placeholder="搜索资源名称、能力" aria-label="搜索当前分类的资源"></label></div><div class="md-grid"></div><div class="md-empty" hidden><h3></h3><button type="button">清除搜索</button><a class="md-details" hidden>浏览平台团队</a></div><div class="md-pager" aria-label="资源分页"></div><span class="md-sr" role="status" aria-live="polite"></span></div>';
   const select = s=>root.querySelector(s);
   const filters=select('.md-categories'), search=select('input'), grid=select('.md-grid');
-  const dialog=select('dialog'), pager=select('.md-pager');
+  const pager=select('.md-pager');
   const categoryLabel = id => categories.find(c=>c.id===id)?.label || '';
   filters.innerHTML = categories.map(c=>'<button type="button" data-id="'+escape(c.id)+'">'+escape(c.label)+'</button>').join('');
   function tags(item) {
@@ -37,7 +37,7 @@
     const cards = visible.map(item => window.createPlazaListing({
       label: tags(item)[0] || label, title: item.title, description: item.description,
       fieldLabel: '资源类型', fieldValue: label, priceLabel: '参考价', price: item.price,
-      onOpen: () => openResource(String(item.id))
+      href: item.url
     }));
     grid.replaceChildren(...cards);
     select('.md-empty').hidden=pool.length>0;
@@ -75,26 +75,5 @@
     select('h2').scrollIntoView({block:'start'});
     grid.querySelector('.listing-details')?.focus({preventScroll:true});
   });
-  function openResource(id) {
-    const item=data.items.find(entry=>String(entry.id)===id);
-    if (!item || dialog.open) return;
-    const facts = [item.price&&['参考价',item.price], tags(item).length&&['资源标签',tags(item).join(' · ')]].filter(Boolean);
-    const detail = select('.md-detail-content');
-    detail.innerHTML='<div class="md-detail-body"><span class="md-role">'+escape(categoryLabel(item.category))+'</span><h3 id="md-detail-title">'+escape(item.title)+'</h3><p>'+escape(item.description)+'</p><dl>'+facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>').join('')+'</dl></div>';
-    if (item.url) {
-      const source=new URL(item.url,'https://dev.polawan.com/market');
-      if(source.protocol==='https:') {
-        const a=document.createElement('a');
-        a.className='md-details';a.href=source.href;a.target='_blank';a.rel='noopener noreferrer';
-        a.innerHTML='前往资源档案'+icon('link');
-        detail.querySelector('.md-detail-body').append(a);
-      }
-    }
-    dialog.showModal();
-    select('.md-close').focus();
-  }
-  window.addEventListener('market-resource',e=>openResource(e.detail?.id));
-  select('.md-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
   render();
 })();

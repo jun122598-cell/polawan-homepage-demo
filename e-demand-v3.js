@@ -43,12 +43,12 @@
       filter.querySelector('summary').focus();
     }
   });
-  window.createDemandCard = (project, showDetail) => window.createPlazaListing({
+  window.createDemandCard = project => window.createPlazaListing({
     label: project.industry, verified: project.platformVerified === true, title: project.title, heading: 'h4', description: project.summary,
     fieldLabel: '项目状态', fieldValue: project.status,
     priceLabel: project.related ? '配套资源参考价' : '项目预算',
     price: project.related?.price || project.budget, priceNote: project.related?.title,
-    onOpen: () => showDetail(project)
+    href: project.href
   });
   const hero = document.querySelector('.signal-hero');
   const values = Array.from(hero.querySelectorAll('[data-total]'));

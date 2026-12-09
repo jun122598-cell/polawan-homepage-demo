@@ -12,6 +12,8 @@
     users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3c2.4.6 3 2 3 5"/>',
     book:'<path d="M12 6C8 3 4 4 2.5 4.5v14C6 17.5 9 18 12 20c3-2 6-2.5 9.5-1.5v-14C19 4 16 3 12 6zm0 0v14"/>',
     compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>',
+    like:'<path d="M7 10l4-7c2 0 2 2 2 3l-.5 3H19c1.2 0 2 .9 1.8 2.1l-1.4 7.5c-.2 1.1-1 1.8-2.2 1.8H7zM3 10h4v10H3z"/>',
+    share:'<path d="M13 4l7 6-7 6v-4c-4.3 0-7.1 1.8-9 5 .3-6.3 3.2-9.2 9-9.5z"/>',
     chat:'<path d="M4 4h16v12H9l-5 4z"/>', eye:'<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2"/>'
   };
   const $ = selector => document.querySelector(selector);
@@ -31,150 +33,147 @@
     a.href = href;
     return a;
   }
-  function normalizePost(item) {
-    const title = String(item.title || item.summary || item.body || "").trim();
-    if (!/^[a-zA-Z0-9_-]+$/.test(item.id) || !title || /^\d+$/.test(title) || /demo|演示/i.test([title,item.summary,item.authorName].join(" "))) return null;
-    return {id:item.id, title:title.slice(0,180), summary:item.title && item.summary !== item.title ? String(item.summary || "").slice(0,240) : "", author:String(item.authorName || "社区成员"), board:item.board, date:String(item.createdAt || "").slice(0,10), comments:Number(item.comments)||0, views:Number(item.views)||0, href:platform+"/community/post/"+encodeURIComponent(item.id), tags:[boards[item.board] || "社区话题"], post:true};
-  }
-  const guides = communityGuides.map(g => ({...g, destination:g.href, author:"PolaWan · 实践指南", href:"#guide="+g.id}));
-  const featured = [guides[0],communityReading[0],guides[1],communityReading[1],guides[2],communityReading[2]];
-  const state = {channel:"all", feed:"featured", tag:"", board:"all", query:""};
-  let posts = communityOfflinePosts.map(normalizePost).filter(Boolean);
+  const feed = $("#community-feed");
+  const query = $("#community-query");
+  const boardOptions = $("#board-options");
   const pageSize = 40;
-  let displayPage = 1;
-  let page = 0, hasMore = false, loading = false, loadError = false;
-  const feed = $("#community-feed"), search = $("#community-query"), more = $("#more-posts");
-  function choice(text, key, value) {
-    const button = node("button",null,text);
-    button.type = "button";
-    button.dataset[key] = value;
-    button.setAttribute("aria-pressed","false");
-    return button;
-  }
-  for (const tag of ["企业需求","数字员工","交付复盘","智能体开发","任务规划"]) $("#topic-tags").append(choice("# "+tag,"tag",tag));
-  for (const [value,name] of Object.entries({all:"全部",...boards})) $("#board-options").append(choice(name,"board",value));
+  let posts = communityOfflinePosts;
+  let board = "all";
+  let page = 1;
 
-  function cover(item) {
-    const a = link("",item.href,"cover-link");
-    a.tabIndex = -1;
-    a.setAttribute("aria-hidden","true");
-    if (item.cover === "brief") {
-      a.innerHTML = '<div class="brief-cover"><div class="cover-type"><small>PolaWan 实践手册</small><strong>从业务问题<br><span>到第一份需求书</span></strong></div><div class="sheet-stack"><div class="sheet-back"></div><div class="brief-paper"><small>项目需求书</small><span>业务场景</span><span>交付成果</span><span>验收方式</span></div></div></div>';
-    } else {
-      const image = node("img");
-      image.src = item.cover;
-      image.alt = "PolaWan 社区：和数字员工一起工作！";
-      image.width = 1935;
-      image.height = 813;
-      a.append(image);
+  for (const [key,label] of Object.entries({all:"全部",...boards})) {
+    const button = node("button",null,label);
+    button.type = "button";
+    button.dataset.board = key;
+    boardOptions.append(button);
+  }
+  function topicLabels(post) {
+    return (post.topics || []).map(topic => typeof topic === "string" ? topic : topic.name).filter(Boolean);
+  }
+  function action(label,iconKey,count,href) {
+    const control = href ? link("",href) : node("button");
+    if (!href) control.type = "button";
+    const icon = node("i");
+    icon.dataset.icon = iconKey;
+    drawIcon(icon,iconKey);
+    control.append(icon,document.createTextNode(count == null ? label : label+" "+count));
+    return control;
+  }
+  async function copyPost(url,button) {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    } catch {
+      const input = node("textarea","copy-field");
+      input.value = url;
+      document.body.append(input);
+      input.select();
+      try { copied = document.execCommand("copy"); } catch {}
+      input.remove();
+      button.focus({preventScroll:true});
     }
-    return a;
+    if (copied) {
+      button.lastChild.textContent = "已复制";
+      $("#feed-status").textContent = "帖子链接已复制";
+      setTimeout(()=>{button.lastChild.textContent = "分享";},1800);
+    } else {
+      const field = document.createElement("input");
+      field.value = url;
+      field.readOnly = true;
+      field.setAttribute("aria-label","复制帖子链接");
+      button.replaceWith(field);
+      field.select();
+    }
   }
-  function metric(key,value,href) {
-    const el = href ? link("",href) : node("span");
-    const i = node("i"); i.dataset.icon = key; drawIcon(i,key);
-    el.append(i,document.createTextNode(value));return el;
-  }
-  function card(item) {
+  function card(post) {
+    const href = platform+"/community/post/"+encodeURIComponent(post.id);
+    const titleText = post.title || post.summary || post.body;
+    const author = post.authorName || "社区成员";
     const article = node("article","feed-card");
-    if (item.id === "digital-employees") article.id = item.id;
-    if (item.cover) article.append(cover(item));
-    const body = node("div","feed-body"), by = node("div","feed-byline");
-    const symbol = node("span","writer-symbol"+(item.sections ? " platform":""),item.sections ? "P" : item.author.slice(0,1));
-    symbol.setAttribute("aria-hidden","true"); by.append(symbol,document.createTextNode(item.author));
-    if(item.date) {const date=node("time",null,item.date);date.dateTime=item.date;by.append(date);}
-    const title = node("h3");title.append(link(item.title,item.href));body.append(by,title);
-    if (item.summary) body.append(node("p",null,item.summary));
-    const foot = node("div","feed-foot"), tags = node("div","card-topics");
-    for (const t of item.tags) tags.append(node("span",null,t));
-    foot.append(tags);
-    if (item.post) {const metrics=node("div","post-metrics");metrics.append(metric("chat",item.comments+" 评论",item.href+"#comments"),metric("eye",item.views+" 浏览"));foot.append(metrics);}
-    body.append(foot);article.append(body);return article;
+    const avatar = node("span","writer-symbol",Array.from(author)[0]);
+    avatar.setAttribute("aria-hidden","true");
+    const body = node("div","feed-body");
+    const by = node("div","feed-byline",author);
+    const date = node("time");
+    date.dateTime = String(post.createdAt || "").slice(0,10);
+    if (date.dateTime) {
+      date.textContent = date.dateTime.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,m,d)=>y+"年"+Number(m)+"月"+Number(d)+"日");
+      by.append(date);
+    }
+    const title = node("h3");
+    title.append(link(titleText,href));
+    body.append(by,title);
+    if (post.title && post.summary && post.summary !== post.title) body.append(node("p",null,post.summary));
+    const tags = node("div","card-topics");
+    if (boards[post.board]) tags.append(node("span",null,boards[post.board]));
+    for (const topic of topicLabels(post)) tags.append(node("span","topic","# "+topic));
+    const actions = node("div","post-metrics");
+    const share = action("分享","share");
+    share.addEventListener("click",()=>copyPost(href,share));
+    const views = action("查看","eye",post.views ?? 0,href);
+    views.className = "post-views";
+    views.lastChild.textContent = (post.views ?? 0)+" 看过";
+    views.setAttribute("aria-label","查看帖子，"+(post.views ?? 0)+" 次浏览");
+    actions.append(action("点赞","like",post.likes ?? 0,href+"#:~:text=点赞"),action("评论","chat",post.comments ?? 0,href+"#comments"),action("收藏","star",post.stars ?? 0,href+"#:~:text=收藏"),share,views);
+    body.append(tags,actions);
+    article.append(avatar,body);
+    return article;
   }
   function render() {
-    document.querySelectorAll("[data-channel],[data-feed],[data-tag],[data-board]").forEach(el => {
-      const key = Object.keys(el.dataset)[0];
-      el.setAttribute("aria-pressed",String(el.dataset[key] === state[key]));
+    const term = query.value.trim().toLocaleLowerCase();
+    const filtered = posts.filter(post => {
+      const text = [post.title,post.summary || post.body,post.authorName,boards[post.board],...topicLabels(post)].filter(Boolean).join(" ");
+      return post.id && (post.title || post.summary || post.body) && !/demo|演示/i.test(text) && (board === "all" || post.board === board) && text.toLocaleLowerCase().includes(term);
     });
-    const latest = state.feed === "latest", q = state.query.trim().toLocaleLowerCase();
-    $("#board-options").hidden = !latest;
-    const items = (latest ? posts : featured).filter(item => {
-      if (state.channel !== "all" && item.channel !== state.channel) return false;
-      if (state.board !== "all" && item.board !== state.board) return false;
-      if (state.tag && !item.tags.includes(state.tag)) return false;
-      return !q || [item.title,item.author,item.summary,...item.tags].join(" ").toLocaleLowerCase().includes(q);
-    });
-    const count=Math.ceil(items.length/pageSize);
-    displayPage=Math.min(displayPage,Math.max(1,count));
-    const shown=items.slice((displayPage-1)*pageSize,displayPage*pageSize);
-    feed.replaceChildren(...shown.map(card));
-    $("#feed-pager").hidden=count<=1;
-    $("#feed-prev").disabled=displayPage<=1;
-    $("#feed-next").disabled=displayPage>=count;
-    $("#feed-page").textContent=latest&&hasMore ? "第 "+displayPage+" 页" : displayPage+" / "+count;
-    if(latest && hasMore && !loading && !loadError && items.length<=displayPage*pageSize) queueMicrotask(()=>loadPage(page+1));
-    if (!items.length) {
-      const box=node("div","feed-empty");box.append(node("strong",null,"暂无符合条件的内容"));
-      const reset=node("button",null,"清除筛选");reset.type="button";reset.addEventListener("click",()=>{Object.assign(state,{query:"",tag:"",board:"all",channel:"all"});search.value="";displayPage=1;render()});box.append(reset);feed.append(box);
-    }
-    search.placeholder = latest ? "搜索社区帖子或作者" : "搜索推荐文章或话题";
-    search.setAttribute("aria-label",search.placeholder);
-    more.hidden = !latest || !loadError;more.disabled = loading;
-    $("#feed-status").textContent = "当前显示 "+shown.length+" 条内容";
-    if(latest && loadError) {
-      const note=node("p","connection-note",page ? "暂时无法加载更多帖子。 " : "当前显示最近保存的帖子。 ");
-      note.append(link("前往平台查看最新话题",platform+"/community"));feed.append(note);
-    }
+    const count = Math.ceil(filtered.length/pageSize);
+    page = Math.min(Math.max(1,count),page);
+    feed.replaceChildren(...filtered.slice((page-1)*pageSize,page*pageSize).map(card));
+    if (!count) feed.append(node("p","feed-empty","没有符合条件的帖子"));
+    for (const button of boardOptions.children) button.setAttribute("aria-pressed",String(button.dataset.board === board));
+    $("#feed-pager").hidden = count <= 1;
+    $("#feed-prev").disabled = page <= 1;
+    $("#feed-next").disabled = page >= count;
+    $("#feed-page").textContent = page+" / "+count;
+    $("#feed-status").textContent = "共 "+filtered.length+" 条帖子";
   }
-  $(".community-shell").addEventListener("click",event => {
-    const b=event.target.closest("button[data-feed],button[data-channel],button[data-tag],button[data-board]");
-    if(!b)return;
-    displayPage=1;
-    if(b.dataset.feed) Object.assign(state,{feed:b.dataset.feed,channel:"all",tag:"",board:"all"});
-    if(b.dataset.channel) Object.assign(state,{feed:"featured",channel:b.dataset.channel,tag:"",board:"all"});
-    if(b.dataset.tag) Object.assign(state,{feed:"featured",channel:"all",tag:state.tag===b.dataset.tag?"":b.dataset.tag,board:"all"});
-    if(b.dataset.board) state.board=b.dataset.board;
-    render();
+  boardOptions.addEventListener("click",event=>{
+    const button = event.target.closest("button[data-board]");
+    if (button) {board = button.dataset.board;page = 1;render();}
   });
-  search.addEventListener("input",()=>{state.query=search.value;displayPage=1;render()});
-  async function loadPage(next) {
-    if(loading || location.protocol==="file:") return;
-    loading=true;loadError=false;
-    if(state.feed==="latest") render();
-    const controller = new AbortController(), timer=setTimeout(()=>controller.abort(),8000);
+  query.addEventListener("input",()=>{page=1;render();});
+  for (const [id,step] of [["#feed-prev",-1],["#feed-next",1]]) {
+    $(id).addEventListener("click",()=>{
+      page += step;
+      render();
+      $("#community-stream").scrollIntoView({block:"start"});
+      feed.querySelector("h3 a")?.focus({preventScroll:true});
+    });
+  }
+  async function refresh() {
+    const retry = $("#more-posts");
+    retry.hidden = true;
+    const all = new Map();
     try {
-      const url = new URL("/pola/posts",platform);url.searchParams.set("page",next);url.searchParams.set("pageSize","20");
-      const res=await fetch(url,{credentials:"omit",signal:controller.signal});
-      if(!res.ok)throw new Error("posts");
-      const {data,code}=await res.json();
-      if(code!==0 || !Array.isArray(data?.items))throw new Error("posts");
-      const fresh=data.items.map(normalizePost).filter(Boolean);
-      posts=Array.from(new Map([...(next===1?[]:posts),...fresh].map(x=>[x.id,x])).values());
-      page=next;hasMore=data.items.length>0&&next*20<data.total;
-    } catch {
-      loadError=true;
-    } finally {
-      clearTimeout(timer);loading=false;if(state.feed==="latest") render();
-    }
+      let received = 0;
+      for (let next=1;;next++) {
+        const url = new URL("/pola/posts",platform);
+        url.searchParams.set("page",next);
+        url.searchParams.set("pageSize",String(pageSize));
+        const response = await fetch(url,{credentials:"omit",signal:AbortSignal.timeout(8000)});
+        if (!response.ok) throw new Error();
+        const {data,code} = await response.json();
+        if (code !== 0 || !Array.isArray(data?.items)) throw new Error();
+        const previousSize = all.size;
+        for (const post of data.items) all.set(post.id,post);
+        received += data.items.length;
+        if (!data.items.length || received >= data.total || previousSize === all.size) break;
+      }
+      posts = [...all.values()];
+      render();
+    } catch {retry.hidden = false;}
   }
-  more.addEventListener("click",()=>loadPage(page+1));
-  for(const [id,step] of [["#feed-prev",-1],["#feed-next",1]]) $(id).addEventListener("click",()=>{
-    displayPage+=step;render();$("#community-stream").scrollIntoView({block:"start"});feed.querySelector("h3 a")?.focus({preventScroll:true});
-  });
-  const dialog=$("#guide-dialog");
-  let internalClose=false, guideOpener=null;
-  function readGuide() {
-    const guide=guides.find(g=>location.hash==="#guide="+g.id);
-    if(!guide) {if(dialog.open){internalClose=true;dialog.close()}return;}
-    const article=$("#guide-article"),heading=node("h2",null,guide.title);heading.id="guide-title";
-    article.replaceChildren(node("small",null,guide.author),heading,node("p",null,guide.summary));
-    for(const [h,p] of guide.sections)article.append(node("h3",null,h),node("p",null,p));
-    article.append(link(guide.cta,guide.destination,"solid"));
-    if(!dialog.open){guideOpener=document.activeElement;dialog.showModal()}
-    dialog.scrollTop=0;
-  }
-  $(".guide-close").addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-  dialog.addEventListener("close",()=>{if(!internalClose && location.hash.startsWith("#guide=")) history.replaceState(null,"",location.pathname+location.search);internalClose=false;if(guideOpener?.isConnected)guideOpener.focus({preventScroll:true})});
-  addEventListener("hashchange",readGuide);render();readGuide();loadPage(1);
+  $("#more-posts").addEventListener("click",refresh);
+  render();
+  if (location.protocol !== "file:") refresh();
 })();

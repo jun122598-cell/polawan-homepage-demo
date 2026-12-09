@@ -46,21 +46,7 @@
     return btn;
   }
   function showDetail(item) {
-    const dialog = get('detail');
-    dialog.querySelector('.detail-meta').textContent = item.industry + '  /  ' + item.status;
-    get('detail-title').textContent = item.title;
-    dialog.querySelector('.detail-body').textContent = item.summary;
-    if (item.related) {
-      const link = element('a', '配套资源参考价 · ' + item.related.title + ' ' + item.related.price, 'related-price');
-      link.href = item.related.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      dialog.querySelector('.detail-body').append(link);
-    }
-    get('detail-budget').textContent = item.budget;
-    get('detail-link').href = item.href;
-    get('detail-link').textContent = item.detail ? '前往项目页 ↗' : '前往平台广场 ↗';
-    dialog.showModal();
+    location.assign(item.href);
   }
   function maxBudget(item) {
     const values = item.budget.replaceAll(',', '').match(/\d+/g);
@@ -117,11 +103,6 @@
     for (const id of ['query','status','budget']) get(id).value = '';
     resetPage(); get('query').focus();
   });
-  get('close').addEventListener('click',() => get('detail').close());
-  get('detail').addEventListener('click',event => {
-    const box = get('detail').getBoundingClientRect();
-    if (event.target === get('detail') && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) get('detail').close();
-  });
   const menu = document.querySelector('.menu');
   function toggle(open) {
     get('main-nav').classList.toggle('open',open);
@@ -131,7 +112,6 @@
   menu.addEventListener('click',() => toggle(menu.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus();}});
   get('total').tabIndex = -1;
-  get('detail').setAttribute('aria-labelledby','detail-title');
   paint();
 })().catch(() => {
   document.getElementById('overview').textContent = '需求列表暂时未能载入。';

@@ -7,17 +7,11 @@
   const query = byId('park-query');
   const grid = byId('park-grid');
   const chips = document.querySelector('.park-provinces');
-  const dialog = byId('park-dialog');
   const benefits = {office:'办公空间',compute:'算力资源',funding:'资金支持',housing:'安居保障',business:'商机对接'};
   const hot = ['上海市','江苏省','广东省','浙江省','湖北省','北京市','四川省'];
-  const api = 'https://dev.polawan.com/pola/parks/public/parks';
-  const online = location.protocol !== 'file:';
   const collator = new Intl.Collator('zh-CN');
   const pageSize = 20;
   let page = 1;
-  let activePark = '';
-  let opener;
-  let detailRequest;
 
   function node(tag, className, text) {
     const element = document.createElement(tag);
@@ -62,10 +56,9 @@
     const foot = node('div','park-card-foot');
     const facts = park.benefits.map(key => benefits[key]).filter(Boolean);
     foot.append(node('small','',facts.slice(0,2).join(' · ')));
-    const button = node('button','park-detail-open','查看详情');
-    button.type = 'button';
+    const button = node('a','park-detail-open','查看详情');
+    button.href = 'https://dev.polawan.com/parks/' + encodeURIComponent(park.slug);
     button.setAttribute('aria-label','查看园区详情：'+park.name);
-    button.addEventListener('click',() => showDetail(park,button));
     foot.append(button);body.append(foot);article.append(cover(park),body);
     return article;
   }
@@ -89,7 +82,7 @@
   function changeProvince() {updateCity();resetPage();}
   function turn(delta) {
     page += delta;render();
-    const first = grid.querySelector('button');
+    const first = grid.querySelector('a');
     byId('park-directory').scrollIntoView({block:'start',behavior:'instant'});
     first?.focus({preventScroll:true});
   }
@@ -111,41 +104,5 @@
   byId('park-prev').addEventListener('click',() => turn(-1));
   byId('park-next').addEventListener('click',() => turn(1));
 
-  function showDetail(park, button) {
-    opener = button;
-    activePark = park.id;
-    const title = node('h2','',park.name);title.id='park-detail-name';
-    const detail = byId('park-detail');
-    const support = node('ul','');
-    for (const key of park.benefits) if (benefits[key]) support.append(node('li','',benefits[key]));
-    detail.replaceChildren(node('p','park-location',locationText(park)),title,tags(park.tags),node('p','',park.summary));
-    if (support.childElementCount) detail.append(node('h3','','入驻支持'),support);
-    if (park.address) {
-      const map = node('a','park-map','在地图中查看');
-      map.href='https://uri.amap.com/search?keyword='+encodeURIComponent(park.name+' '+park.address);
-      map.target='_blank';map.rel='noopener noreferrer';
-      detail.append(node('h3','','园区位置'),node('p','',park.address),map);
-    }
-    const actions=node('div','');
-    const apply = node('a','solid','申请入驻');
-    apply.href='https://dev.polawan.com/parks?apply='+encodeURIComponent(park.slug);
-    actions.append(apply);detail.append(actions);
-    dialog.showModal();
-    dialog.scrollTop=0;
-    if (online) {
-      detailRequest?.abort();
-      detailRequest=new AbortController();
-      fetch(api+'/'+encodeURIComponent(park.slug),{credentials:'omit',signal:detailRequest.signal})
-        .then(r => r.ok ? r.json() : null)
-        .then(payload => {
-          if (!dialog.open || activePark!==park.id) return;
-          const rows=payload?.data?.park?.benefits?.filter(b=>b.summary);
-          if (rows?.length && support.isConnected) support.replaceChildren(...rows.map(b=>node('li','',b.summary)));
-        }).catch(()=>{});
-    }
-  }
-  dialog.querySelector('.park-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',event=>{if(event.target===dialog) {const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) dialog.close();}});
-  dialog.addEventListener('close',()=>{detailRequest?.abort();activePark='';opener?.focus({preventScroll:true});});
   render();
 })();

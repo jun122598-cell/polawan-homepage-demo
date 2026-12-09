@@ -8,9 +8,9 @@
   const el = (tag,cls,text) => { const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n };
   const join = values => values.filter(Boolean).join(" · ");
   const day = () => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  let today=day(), events=[], activeEvent="", slides=[], currentSlide=0, timer=0, onScreen=true;
+  let today=day(), events=[], slides=[], currentSlide=0, timer=0, onScreen=true;
   const still=matchMedia("(prefers-reduced-motion: reduce)");
-  const hero=$("#activities-stage"), dialog=$(".event-dialog");
+  const hero=$("#activities-stage");
   function section(e) {
     if (e.progress==="ended" || (e.endDate && e.endDate<today)) return "past";
     if (!e.startDate || e.progress==="date_tbd") return "pending";
@@ -42,31 +42,24 @@
     else return wrap;
     img.addEventListener("error",()=>img.remove(),{once:true});wrap.append(img);return wrap;
   }
-  function detail(e) {
-    activeEvent=e.eventId;const body=$("#event-detail"), title=el("h2",null,name(e));title.id="event-detail-title";
-    body.replaceChildren(el("span","event-status "+section(e),status(e)),title);
-    if(e.summary)body.append(el("p",null,e.summary));
-    const dl=el("dl");for(const [key,value] of [["活动日期",dateText(e)],["时间",join([e.startTime,e.endTime])],["地点",join([e.city,e.venue])],["活动形式",e.format],["活动类型",e.category],["主办方",e.organizers?.join("、")],["报名截止",e.signupDeadline]]) {
-      if(value)dl.append(el("dt",null,key),el("dd",null,value));
-    }
-    const a=el("a","solid","前往平台活动详情");a.href=platform+"/activities/"+encodeURIComponent(e.eventId);
-    body.append(dl,a);if(!dialog.open)dialog.showModal();
+  function eventLink(e, className) {
+    const link = el("a",className);
+    link.href = platform + "/activities/" + encodeURIComponent(e.eventId);
+    link.dataset.eventId = e.eventId;
+    return link;
   }
-  $(".event-close").addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("close",()=>{activeEvent="";schedule()});
-  dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
   function card(e,main) {
-    const b=el("button","event-card");b.type="button";b.dataset.eventId=e.eventId;
+    const b=eventLink(e,"event-card");
     const info=el("span","event-info");
     info.append(el("span","event-status "+section(e),status(e)),el("strong","event-title",name(e)));
     if(main && e.summary)info.append(el("span","event-summary",e.summary));
     info.append(el("span","event-meta",join([e.city,e.format,e.category])),el("span","event-meta",dateText(e)));
-    b.append(image(e),info);b.addEventListener("click",()=>detail(e));return b;
+    b.append(image(e),info);return b;
   }
   function pastCard(e) {
-    const b=el("button","past-card");b.type="button";b.dataset.eventId=e.eventId;
+    const b=eventLink(e,"past-card");
     const info=el("span","past-main");info.append(el("span","event-title",name(e)),el("span","event-meta",join([e.format,e.city,e.venue,e.category])));
-    b.append(el("span","past-time",e.startTime||"时间待定"),info,image(e));b.addEventListener("click",()=>detail(e));return b;
+    b.append(el("span","past-time",e.startTime||"时间待定"),info,image(e));return b;
   }
   function renderSection(group) {
     let pool=events.filter(e=>section(e)===group);
@@ -87,7 +80,7 @@
     const pager=$("#"+group+"-pager");pager.hidden=count<=1;pager.replaceChildren();
     if(count<2)return;
     const prev=el("button",null,"上一页"),next=el("button",null,"下一页");
-    for(const [b,delta] of [[prev,-1],[next,1]]){b.type="button";b.disabled=pages[group]+delta<1||pages[group]+delta>count;b.addEventListener("click",()=>{pages[group]+=delta;renderSection(group);const sec=list.closest("section");sec.scrollIntoView({block:"start"});list.querySelector("button")?.focus({preventScroll:true})})}
+    for(const [b,delta] of [[prev,-1],[next,1]]){b.type="button";b.disabled=pages[group]+delta<1||pages[group]+delta>count;b.addEventListener("click",()=>{pages[group]+=delta;renderSection(group);const sec=list.closest("section");sec.scrollIntoView({block:"start"});list.querySelector("a")?.focus({preventScroll:true})})}
     pager.append(prev,el("span",null,pages[group]+" / "+count),next);
   }
   function filterOptions(id,key,label){
@@ -103,7 +96,7 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (still.matches || !onScreen || document.hidden || dialog.open) return;
+    if (still.matches || !onScreen || document.hidden) return;
     if (slides.length > 1 && !hero.querySelector(":focus-visible")) {
       timer = setTimeout(() => showSlide(requestedSlide + 1, true), 7300);
     }
@@ -162,7 +155,6 @@
     dots.children[i].focus();
     showSlide(i,true);
   });
-  $("#hero-event-link").addEventListener("click",e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!slides.length)return;e.preventDefault();detail(slides[currentSlide])});
   hero.addEventListener("focusin",schedule);hero.addEventListener("focusout",()=>setTimeout(schedule,0));
   let touch=null;hero.addEventListener("touchstart",e=>{touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});hero.addEventListener("touchend",e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)showSlide(requestedSlide+(dx<0?1:-1),true);touch=null},{passive:true});
   new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;playback()}).observe(hero);
@@ -175,7 +167,6 @@
     if(slides.length)showSlide(Math.max(0,slides.findIndex(e=>e.eventId===previous)),false);
     else{$("#event-hero-title").textContent="市场活动";$("#event-lead").textContent="浏览课程、沙龙与企业交流活动。";$("#hero-event-link").href="#open-events"}
     $(".hero-switch").hidden=slides.length<2;
-    if(activeEvent){const selected=events.find(e=>e.eventId===activeEvent);if(selected)detail(selected)}
   }
   update(activitySnapshot);
   if(location.protocol!=="file:")fetch(api,{credentials:"omit",signal:AbortSignal.timeout(8500)}).then(r=>r.ok?r.json():null).then(j=>{if(j?.code===0&&Array.isArray(j.data?.items))update(j.data.items)}).catch(()=>{});
