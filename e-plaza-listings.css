@@ -17,10 +17,37 @@
     var(--listing-sky);
 }
 
+.signal-plaza .signal-layout,
 .signal-plaza .catalog .wrap,
 .market-page .md-wrap {
   width: min(90.4%, 1440px);
   margin-inline: auto;
+}
+
+/* Align both directories to the same content edge as the parks directory. */
+.signal-plaza .signal-hero .signal-layout {
+  padding-block: clamp(20px, 2vw, 32px) 20px;
+}
+.signal-plaza :is(.service-map, .resource-art) > svg {max-height: clamp(255px, 22vw, 325px)}
+.signal-plaza .signal-copy {padding-block: 4px}
+.signal-plaza .signal-stats {margin-top: 16px}
+.signal-plaza .metric {padding: 13px clamp(14px, 1.65vw, 23px)}
+.signal-plaza .metric dd {font-size: clamp(31px, 2.8vw, 41px); margin-top: 3px}
+.signal-plaza:not(.market-page) .catalog, .market-page #market-directory {padding-top: clamp(18px, 2vw, 30px)}
+.signal-plaza .section-intro {text-align: left; margin-bottom: 20px}
+.signal-plaza .section-intro h2, .market-page .md-heading h2 {
+  text-align: left; font-size: clamp(28px, 2.45vw, 40px); font-weight: 570;
+}
+.market-page .md-tools {margin-top: 20px}
+@media (max-width: 700px) {
+  .signal-plaza .signal-hero .signal-layout {width: calc(100% - 36px); padding-block: 22px 12px}
+  .signal-plaza :is(.service-map, .resource-art) {margin: 7px auto 0}
+  .signal-plaza :is(.service-map, .resource-art) > svg {max-height: 176px}
+  .signal-plaza .signal-stats {margin-top: 7px}
+  .signal-plaza .metric {padding: 8px}
+  .signal-plaza .metric dd {font-size: 26px}
+  .signal-plaza .section-intro {margin-bottom: 14px}
+  .market-page .md-tools {margin-top: 14px}
 }
 
 .signal-plaza #cards,
@@ -81,16 +108,16 @@
   overflow-wrap: anywhere;
 }
 
-.listing-meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.listing-context {font-size:12px;color:#697387}
-.plaza-listing .listing-facts {width:100%;margin:auto 0 18px;padding-bottom:14px;border-bottom:1px solid #e4e8f0}
-.listing-facts dt {font-size:12px;line-height:1.55;color:#687589;margin-bottom:5px}
-.listing-facts .listing-amount {margin:0;color:#47546b;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
-.listing-facts .listing-quote {color:#bf3e39;line-height:1.18;font-variant-numeric:lining-nums tabular-nums}
-.listing-quote strong {font-size:clamp(31px,2.45vw,40px);font-weight:650;letter-spacing:-.045em}
-.listing-quote .listing-range {font-size:clamp(27px,2.1vw,35px)}
-.listing-currency {font-weight:600;font-size:18px;margin-right:3px}
-.listing-unit {font-size:14px;color:#677186;margin-left:5px}
+.listing-title .listing-reviewed {display:inline-block;vertical-align:.13em;white-space:nowrap;margin-inline-start:.6em;padding:2px 7px;border-radius:1em;background:#e9eee4;color:#526544;font-size:11px;font-weight:550;letter-spacing:normal;line-height:1.45}
+.plaza-listing .listing-facts {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:12px;width:100%;margin:auto 0 19px}
+.listing-facts > div {min-width:0;padding-bottom:10px;border-bottom:1px solid #dfe4ee}
+.listing-facts dt {font-size:12px;line-height:1.55;color:#647189;margin-bottom:7px}
+.listing-facts dd {margin:0;font-size:15px;font-weight:520;line-height:1.5;color:#26324b;overflow-wrap:anywhere}
+.listing-facts .listing-quote {color:#b34239;line-height:1.35;font-variant-numeric:lining-nums tabular-nums}
+.listing-quote strong {font-size:19px;font-weight:590;letter-spacing:-.025em}
+.listing-quote .listing-range {font-size:18px}
+.listing-currency {font-size:13px;font-weight:550;margin-right:1px}
+.listing-unit {font-size:12px;color:#68768a;margin-left:3px}
 .listing-note {display:block;margin-top:5px;font-size:12px;font-weight:400;line-height:1.4;color:#626d80}
 .detail-body .related-price {display:block;margin-top:10px;color:#4859ab}
 .plaza-listing .listing-details {

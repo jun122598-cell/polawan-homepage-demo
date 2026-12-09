@@ -1,6 +1,6 @@
 /* Both directories use the same text-only card, including filtered results. */
 window.createPlazaListing = function createPlazaListing({
-  label, title, heading = 'h3', description, fieldLabel, fieldValue, priceLabel, price, priceNote, onOpen
+  label, title, heading = 'h3', description, fieldLabel, fieldValue, priceLabel, price, priceNote, verified = false, onOpen
 }) {
   const card = document.createElement('article');
   card.className = 'plaza-listing';
@@ -13,18 +13,18 @@ window.createPlazaListing = function createPlazaListing({
     return el;
   }
 
-  const meta = append(card, 'div', 'listing-meta', '');
-  append(meta, 'span', 'listing-tag', label);
-  if (fieldValue && fieldValue !== label) {
-    const secondary = append(meta, 'span', 'listing-context', fieldValue);
-    secondary.setAttribute('aria-label', fieldLabel + '：' + fieldValue);
-  }
-  append(card, heading, 'listing-title', title);
+  append(card, 'span', 'listing-tag', label);
+  const titleNode = append(card, heading, 'listing-title', title);
+  if (verified) append(titleNode, 'span', 'listing-reviewed', '平台已核');
   append(card, 'p', 'listing-description', description);
 
   const facts = append(card, 'dl', 'listing-facts', '');
-  append(facts, 'dt', '', priceLabel);
-  const amount = append(facts, 'dd', 'listing-amount', '');
+  const statusGroup = append(facts, 'div', '', '');
+  append(statusGroup, 'dt', '', fieldLabel);
+  append(statusGroup, 'dd', 'listing-value', fieldValue);
+  const priceGroup = append(facts, 'div', '', '');
+  append(priceGroup, 'dt', '', priceLabel);
+  const amount = append(priceGroup, 'dd', 'listing-amount', '');
   let display = (price || '未标价').trim().replace(/(\d)w\b/gi, '$1万');
   display = display.replace(/[¥￥]([\d,]+)/g, (original, digits) => {
     const value = Number(digits.replaceAll(',', ''));
