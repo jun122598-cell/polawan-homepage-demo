@@ -405,6 +405,3 @@
   .signal-plaza :is(.catalog .card,#market-directory .md-card) {transition:none}
   .signal-plaza :is(.catalog .card,#market-directory .md-card):active {scale:none}
 }
-
-.signal-copy .hero-actions .publish-action {background:var(--pw-blue);color:#fff;border-color:var(--pw-blue)}
-.signal-copy .hero-actions .publish-action:hover {background:#095ed4;border-color:#095ed4}
