@@ -1,13 +1,30 @@
-.parks-page {background:#fff;color:#172338}
+.parks-page {--park-join:#f5f6fc;background:#fff;color:#172338}
 .park-wrap,.park-hero-inner {width:min(90.4%,1440px);margin-inline:auto}
-.park-hero {position:relative;isolation:isolate;overflow:hidden;background:#e9eeff}
+.park-hero {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#e9eeff 32%,var(--park-join) 94%)}
 .park-art {position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+/* This mask is a child of the transition snapshot, including on its first frame. */
+.park-soft-image {
+  position:absolute;inset:0;overflow:hidden;
+  mask-image:linear-gradient(to top,transparent 4px,#0003 21px,#000b 53px,#000 84px);
+}
 .park-panorama {position:absolute;inset:-1%;background:url("assets/parks/campus-dome.jpg") no-repeat 72% 52%/cover;animation:park-atmosphere 15s ease-in-out infinite alternate}
-.park-art::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f1f4ffed 0%,#ecf1ffc7 19%,#eaf1ff60 36%,transparent 55%)}
+.park-soft-image::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f1f4ffed 0%,#ecf1ffc7 19%,#eaf1ff60 36%,transparent 55%)}
 .park-panorama::after {content:"";position:absolute;inset:0;opacity:.5;background:linear-gradient(105deg,transparent 36%,#f0fcff75 46%,transparent 56%) 0 0/200% 100%;animation:park-glint 9s ease-in-out infinite alternate}
 @keyframes park-atmosphere {to {transform:scale(1.025) translateX(-.45%)}}
 @keyframes park-glint {to {background-position:95% 0}}
-.park-hero::after {content:"";pointer-events:none;position:absolute;inset:auto 0 0;height:30px;background:linear-gradient(0deg,#f8f8fd,transparent)}
+.park-hero .plaza-transit-light {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-plaza-motion="snapshot-in"] .park-art {view-transition-name:park-arrival}
+  html[data-plaza-motion="snapshot-out"] .park-art {view-transition-name:plaza-object-out}
+  html::view-transition-group(park-arrival) {animation:none;z-index:2}
+  html::view-transition-new(park-arrival),
+  html[data-plaza-motion="arriving"] .park-art {animation:park-reveal 440ms ease-out both;mix-blend-mode:normal}
+  html[data-plaza-motion="departing"] .park-art {animation:plaza-object-out 190ms ease-in both}
+}
+@keyframes park-reveal {
+  from {opacity:.38;filter:blur(8px)}
+  to {opacity:1;filter:blur(0)}
+}
 .park-hero-inner {display:flex;align-items:center;min-height:clamp(380px,32vw,525px);padding-block:40px}
 .park-copy {width:min(44%,550px)}
 
@@ -19,7 +36,7 @@
 .park-secondary {font-size:14px;font-weight:550;color:#263f78}
 .park-secondary {padding:8px 14px;background:#f7faffca;border-radius:999px}
 .park-secondary:hover,.park-help a:hover {text-decoration:underline}
-.park-directory {padding:clamp(42px,4.3vw,68px) 0 50px;background:linear-gradient(125deg,#f9f9fd,#f1f4fc 66%,#f7f6fc);scroll-margin-top:58px}
+.park-directory {padding:clamp(42px,4.3vw,68px) 0 50px;background:linear-gradient(to bottom,var(--park-join) 4px,transparent 145px),linear-gradient(125deg,#f9f9fd,#f1f4fc 66%,#f7f6fc);scroll-margin-top:58px}
 .park-directory-head,.park-meta,.park-filters,.park-provinces,.park-search,.park-pager {display:flex;align-items:center}
 .park-directory-head {justify-content:space-between;gap:16px}
 .park-directory h2,.park-help h2 {font-size:clamp(28px,2.45vw,40px);line-height:1.27;font-weight:570;letter-spacing:-.04em}
@@ -79,7 +96,7 @@
  .park-copy {width:100%}.park-hero-inner {align-items:flex-start;min-height:455px;padding:30px 0 190px}
  .park-copy h1 {font-size:39px}.park-copy h1 br {display:none}
  .park-lede {margin:10px 0 16px;max-width:24em}.park-panorama {inset:100px -6% -1%;background-position:74% bottom}
- .park-art::after {background:linear-gradient(180deg,#edf1ff 5%,#edf1fff2 27%,#edf1ff7d 45%,transparent 64%)}
+ .park-soft-image::after {background:linear-gradient(180deg,#edf1ff 5%,#edf1fff2 27%,#edf1ff7d 45%,transparent 64%)}
  .park-directory-head {flex-wrap:wrap}.park-search {width:100%}
  .park-filters {padding-top:14px;gap:6px}.park-provinces {width:100%;overflow-x:auto;flex-wrap:nowrap}.park-provinces button{flex:none}
  .park-directory {padding-top:32px}.park-select select {max-width:135px}

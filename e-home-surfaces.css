@@ -79,3 +79,5 @@
 @media (max-width: 650px) {
   .ep-features:not(.is-stacked) .ep-ui {height: auto; min-height: 460px; grid-template-rows: auto auto 1fr}
 }
+
+#ecosystem-layer .ep-ui-bar img {width:clamp(116px,9.7vw,160px);height:auto}
