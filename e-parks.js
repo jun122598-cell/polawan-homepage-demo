@@ -55,31 +55,13 @@
     for (const label of labels) list.append(node('span','',label));
     return list;
   }
-  function highlights(park) {
-    const points = window.parkFacts?.[park.id]?.points;
-    return points?.length ? points : park.benefits.map(key => benefits[key]).filter(Boolean);
-  }
-  function metrics(park) {
-    const list = node('dl','park-metrics');
-    const stats = window.parkFacts?.[park.id]?.stats || {};
-    for (const label of ['园区工位','园区面积','入驻权益']) {
-      if (stats[label] == null) continue;
-      const group = node('div');
-      group.append(node('dt','',label), node('dd','',String(stats[label])));
-      list.append(group);
-    }
-    return list;
-  }
   function card(park) {
     const article = node('article','park-card');
     const body = node('div','park-card-body');
     body.append(node('p','park-location',locationText(park)),node('h3','',park.name),tags(park.tags || []),node('p','park-summary',park.summary));
     const foot = node('div','park-card-foot');
-    const list = node('ul','park-highlights');
-    for (const point of highlights(park).slice(0,3)) list.append(node('li','',point));
-    if (list.childElementCount) body.append(list);
-    const stats = metrics(park);
-    if (stats.childElementCount) body.append(stats);
+    const facts = park.benefits.map(key => benefits[key]).filter(Boolean);
+    foot.append(node('small','',facts.slice(0,2).join(' · ')));
     const button = node('button','park-detail-open','查看详情');
     button.type = 'button';
     button.setAttribute('aria-label','查看园区详情：'+park.name);
@@ -135,10 +117,8 @@
     const title = node('h2','',park.name);title.id='park-detail-name';
     const detail = byId('park-detail');
     const support = node('ul','');
-    for (const point of highlights(park)) support.append(node('li','',point));
+    for (const key of park.benefits) if (benefits[key]) support.append(node('li','',benefits[key]));
     detail.replaceChildren(node('p','park-location',locationText(park)),title,tags(park.tags),node('p','',park.summary));
-    const stats = metrics(park);
-    if (stats.childElementCount) detail.append(stats);
     if (support.childElementCount) detail.append(node('h3','','入驻支持'),support);
     if (park.address) {
       const map = node('a','park-map','在地图中查看');
