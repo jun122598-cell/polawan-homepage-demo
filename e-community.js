@@ -2,6 +2,7 @@
   const platform = "https://dev.polawan.com";
   const boards = {demand:"需求帖", launch:"新品发布", review:"交付复盘", policy:"政策解读", field:"现场日志"};
   const icons = {
+    imageFilled:'<path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM4.5 18l5.2-5.2 2.5 2.3 4.2-5L20 14.3V18z"/>',
     image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m4 17 5-5 3 3 4-6 5 7"/>',
     video:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/>',
     smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M8.5 9h.1m6.8 0h.1"/>',
@@ -61,6 +62,27 @@
   let localPosts = [];
   let attachments = [];
   let saving = false;
+
+  const entry = $("#composer-entry");
+  const prompt = entry.querySelector(".composer-prompt");
+  function showEditor(open) {
+    entry.hidden = open;
+    composer.hidden = !open;
+    for (const button of entry.querySelectorAll("button")) button.setAttribute("aria-expanded",String(open));
+    if (open) composeStatus.textContent = "";
+    (open ? postText : prompt).focus({preventScroll:true});
+  }
+  entry.addEventListener("click",event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    showEditor(true);
+    if (button.classList.contains("entry-image")) $("#post-image").click();
+  });
+  composer.addEventListener("keydown",event => {
+    if (event.key === "Escape" && !event.isComposing && !saving && !postText.value && !attachments.length && emojiList.hidden) {
+      showEditor(false);
+    }
+  });
 
   function readReaction(key) {
     if (sessionReactions.has(key)) return sessionReactions.get(key);
@@ -168,7 +190,8 @@
       board = "all"; page = 1; query.value = "";
       postText.value = ""; attachments = []; showAttachments(); toggleEmoji(false);
       render();
-      composeStatus.textContent = "已保存";
+      showEditor(false);
+      $("#feed-status").textContent = "帖子已保存";
     } catch {
       composeStatus.textContent = "未能保存，请重试。";
     } finally {
