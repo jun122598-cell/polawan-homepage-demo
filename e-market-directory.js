@@ -16,7 +16,7 @@
   let category = categories.some(c=>c.id==='workers')?'workers':categories[0].id;
   let query = '';
   let currentPage = 1;
-  const perPage = 8;
+  const perPage = 20;
   root.innerHTML = '<div class="md-wrap"><div class="md-heading"><h2 id="md-heading"></h2></div><div class="md-tools"><div class="md-categories" role="group" aria-label="筛选资源分类"></div><label class="md-search">'+icon('search')+'<input type="search" maxlength="120" placeholder="搜索资源名称、能力" aria-label="搜索当前分类的资源"></label></div><div class="md-grid"></div><div class="md-empty" hidden><h3></h3><button type="button">清除搜索</button><a class="md-details" target="_blank" rel="noopener noreferrer" hidden>浏览平台团队</a></div><div class="md-pager" aria-label="资源分页"></div><span class="md-sr" role="status" aria-live="polite"></span></div><dialog class="md-dialog" aria-labelledby="md-detail-title"><div class="md-detail-inner"><button type="button" class="md-close" aria-label="关闭详情">'+icon('close')+'</button><div class="md-detail-content"></div></div></dialog>';
   const select = s=>root.querySelector(s);
   const filters=select('.md-categories'), search=select('input'), grid=select('.md-grid');
@@ -48,6 +48,7 @@
     teamLink.hidden=!browseTeam;
     if (browseTeam) teamLink.href=categories.find(c=>c.id==='teams').url;
     select('.md-sr').textContent = label+'，共 '+pool.length+' 项资源';
+    pager.hidden=totalPages<=1;
     pager.innerHTML=totalPages>1?Array.from({length:totalPages},(_,i)=>'<button type="button" data-page="'+(i+1)+'" aria-label="第 '+(i+1)+' 页"'+(i+1===currentPage?' aria-current="page"':'')+'>'+(i+1)+'</button>').join(''):'';
   }
   function setCategory(id) {

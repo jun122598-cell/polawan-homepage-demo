@@ -40,6 +40,8 @@
   const featured = [guides[0],communityReading[0],guides[1],communityReading[1],guides[2],communityReading[2]];
   const state = {channel:"all", feed:"featured", tag:"", board:"all", query:""};
   let posts = communityOfflinePosts.map(normalizePost).filter(Boolean);
+  const pageSize = 40;
+  let displayPage = 1;
   let page = 0, hasMore = false, loading = false, loadError = false;
   const feed = $("#community-feed"), search = $("#community-query"), more = $("#more-posts");
   function choice(text, key, value) {
@@ -102,15 +104,23 @@
       if (state.tag && !item.tags.includes(state.tag)) return false;
       return !q || [item.title,item.author,item.summary,...item.tags].join(" ").toLocaleLowerCase().includes(q);
     });
-    feed.replaceChildren(...items.map(card));
+    const count=Math.ceil(items.length/pageSize);
+    displayPage=Math.min(displayPage,Math.max(1,count));
+    const shown=items.slice((displayPage-1)*pageSize,displayPage*pageSize);
+    feed.replaceChildren(...shown.map(card));
+    $("#feed-pager").hidden=count<=1;
+    $("#feed-prev").disabled=displayPage<=1;
+    $("#feed-next").disabled=displayPage>=count;
+    $("#feed-page").textContent=latest&&hasMore ? "第 "+displayPage+" 页" : displayPage+" / "+count;
+    if(latest && hasMore && !loading && !loadError && items.length<=displayPage*pageSize) queueMicrotask(()=>loadPage(page+1));
     if (!items.length) {
       const box=node("div","feed-empty");box.append(node("strong",null,"暂无符合条件的内容"));
-      const reset=node("button",null,"清除筛选");reset.type="button";reset.addEventListener("click",()=>{Object.assign(state,{query:"",tag:"",board:"all",channel:"all"});search.value="";render()});box.append(reset);feed.append(box);
+      const reset=node("button",null,"清除筛选");reset.type="button";reset.addEventListener("click",()=>{Object.assign(state,{query:"",tag:"",board:"all",channel:"all"});search.value="";displayPage=1;render()});box.append(reset);feed.append(box);
     }
     search.placeholder = latest ? "搜索社区帖子或作者" : "搜索推荐文章或话题";
     search.setAttribute("aria-label",search.placeholder);
-    more.hidden = !latest || !hasMore;more.disabled = loading;more.textContent = loading ? "正在加载…" : "加载更多帖子";
-    $("#feed-status").textContent = "当前显示 "+items.length+" 条内容";
+    more.hidden = !latest || !loadError;more.disabled = loading;
+    $("#feed-status").textContent = "当前显示 "+shown.length+" 条内容";
     if(latest && loadError) {
       const note=node("p","connection-note",page ? "暂时无法加载更多帖子。 " : "当前显示最近保存的帖子。 ");
       note.append(link("前往平台查看最新话题",platform+"/community"));feed.append(note);
@@ -119,13 +129,14 @@
   $(".community-shell").addEventListener("click",event => {
     const b=event.target.closest("button[data-feed],button[data-channel],button[data-tag],button[data-board]");
     if(!b)return;
+    displayPage=1;
     if(b.dataset.feed) Object.assign(state,{feed:b.dataset.feed,channel:"all",tag:"",board:"all"});
     if(b.dataset.channel) Object.assign(state,{feed:"featured",channel:b.dataset.channel,tag:"",board:"all"});
     if(b.dataset.tag) Object.assign(state,{feed:"featured",channel:"all",tag:state.tag===b.dataset.tag?"":b.dataset.tag,board:"all"});
     if(b.dataset.board) state.board=b.dataset.board;
     render();
   });
-  search.addEventListener("input",()=>{state.query=search.value;render()});
+  search.addEventListener("input",()=>{state.query=search.value;displayPage=1;render()});
   async function loadPage(next) {
     if(loading || location.protocol==="file:") return;
     loading=true;loadError=false;
@@ -139,7 +150,7 @@
       if(code!==0 || !Array.isArray(data?.items))throw new Error("posts");
       const fresh=data.items.map(normalizePost).filter(Boolean);
       posts=Array.from(new Map([...(next===1?[]:posts),...fresh].map(x=>[x.id,x])).values());
-      page=next;hasMore=next*20<data.total;
+      page=next;hasMore=data.items.length>0&&next*20<data.total;
     } catch {
       loadError=true;
     } finally {
@@ -147,6 +158,9 @@
     }
   }
   more.addEventListener("click",()=>loadPage(page+1));
+  for(const [id,step] of [["#feed-prev",-1],["#feed-next",1]]) $(id).addEventListener("click",()=>{
+    displayPage+=step;render();$("#community-stream").scrollIntoView({block:"start"});feed.querySelector("h3 a")?.focus({preventScroll:true});
+  });
   const dialog=$("#guide-dialog");
   let internalClose=false, guideOpener=null;
   function readGuide() {

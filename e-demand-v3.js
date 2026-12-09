@@ -48,7 +48,6 @@
     fieldLabel: '项目状态', fieldValue: project.status, priceLabel: '项目预算', price: project.budget,
     onOpen: () => showDetail(project)
   });
-  window.demandListPresentation = {limit: 6, render: cards => cards};
   const hero = document.querySelector('.signal-hero');
   const values = Array.from(hero.querySelectorAll('[data-total]'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

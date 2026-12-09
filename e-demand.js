@@ -25,7 +25,7 @@
     }
   }
   const get = id => document.getElementById(id);
-  const perPage = 9;
+  const perPage = document.body.classList.contains('signal-plaza') ? 12 : 9;
   let selectedIndustry = '全部分类';
   let page = 1;
 
@@ -68,15 +68,11 @@
         query.every(word => text.includes(word));
     });
     if (get('sort').value === 'budget') list.sort((a,b) => maxBudget(b)-maxBudget(a));
-    const layout = window.demandListPresentation;
-    const featured = layout && !query[0] && !status && !budget && !get('region')?.value
-      && get('sort').value === 'latest' && selectedIndustry === options[0];
-    const results = featured ? list.slice(0, layout.limit) : list;
-    const count = Math.ceil(results.length / perPage);
+    const count = Math.ceil(list.length / perPage);
     page = Math.max(1,Math.min(page,count));
-    get('total').textContent = featured ? '精选需求 · ' + results.length + ' 条' : '找到 ' + results.length + ' 条需求';
-    const cards = results.slice((page - 1) * perPage, page * perPage).map(item => window.createDemandCard(item, showDetail));
-    get('cards').replaceChildren(...(layout ? layout.render(cards, featured) : cards));
+    get('total').textContent = '找到 ' + list.length + ' 条需求';
+    const cards = list.slice((page - 1) * perPage, page * perPage).map(item => window.createDemandCard(item, showDetail));
+    get('cards').replaceChildren(...cards);
     get('empty').hidden = list.length !== 0;
     const pages = get('pages');
     pages.hidden = count <= 1;

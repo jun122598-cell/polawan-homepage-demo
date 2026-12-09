@@ -3,12 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f2f6fc">
 <title>社区交流 · PolaWan</title><meta name="description" content="阅读企业 AI 项目实践、浏览社区话题，与需求方和交付团队交流。">
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="e-demand.css?v=plaza-pair-3">
-<link rel="stylesheet" href="e-footer.css?v=shared-plaza"><link rel="stylesheet" href="e-community.css?v=community-sky">
-<script defer src="e-community-content.js?v=community-sky"></script><script defer src="e-community.js?v=community-sky"></script><script defer src="e-footer.js?v=shared-plaza"></script>
+<link rel="stylesheet" href="e-footer.css?v=shared-plaza"><link rel="stylesheet" href="e-community.css?v=events-paging">
+<script defer src="e-community-content.js?v=community-sky"></script><script defer src="e-community.js?v=events-paging"></script><script defer src="e-footer.js?v=shared-plaza"></script>
 </head><body class="community-page"><a class="skip" href="#community-stream">跳到社区内容</a>
 <header class="top"><div class="nav-inner">
 <a class="brand" href="e.html?plaza=3" aria-label="PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan"></a>
-<nav id="main-nav" aria-label="产品导航"><a href="e-demand-v3.html">需求广场</a><a href="e-market.html?v=9da34fce">资源广场</a><a href="e-parks.html">OPC园区</a><a href="https://dev.polawan.com/activities">市场活动</a><a href="e-community.html" aria-current="page">社区交流</a></nav>
+<nav id="main-nav" aria-label="产品导航"><a href="e-demand-v3.html">需求广场</a><a href="e-market.html?v=9da34fce">资源广场</a><a href="e-parks.html">OPC园区</a><a href="e-activities.html">市场活动</a><a href="e-community.html" aria-current="page">社区交流</a></nav>
 <div class="account"><a href="e-workbench.html">工作台</a><a class="solid small" href="e-workbench.html">需求诊断</a><a class="plaza-login" href="https://dev.polawan.com/workbench">登录</a><button class="menu" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="main-nav">☰</button></div></div></header>
 <main class="community-shell" id="community">
   <div class="community-heading">
@@ -33,7 +33,8 @@
       <div class="feed-switch" role="group" aria-label="切换内容流"><button data-feed="featured" type="button" aria-pressed="true">为你推荐</button><button data-feed="latest" type="button" aria-pressed="false">最新话题</button></div>
       <div class="board-options" id="board-options" aria-label="帖子分类" hidden></div>
       <p class="sr-only" id="feed-status" role="status"></p><div id="community-feed"></div>
-      <button class="more-posts" id="more-posts" type="button" hidden>加载更多帖子</button>
+      <nav id="feed-pager" aria-label="社区内容分页" hidden><button type="button" id="feed-prev">上一页</button><span id="feed-page"></span><button type="button" id="feed-next">下一页</button></nav>
+      <button class="more-posts" id="more-posts" type="button" hidden>重新加载帖子</button>
       <noscript><p>前往 <a href="https://dev.polawan.com/community">PolaWan 社区</a> 阅读和发布帖子。</p></noscript>
     </section>
     <aside class="community-aside" aria-label="社区资源">
@@ -46,7 +47,7 @@
       <section class="side-card"><h2><i data-icon="compass"></i>社区入口</h2><div class="resource-links">
         <a href="e-market.html"><span><strong>资源广场</strong><small>工具、专家与交付团队</small></span><b aria-hidden="true">›</b></a>
         <a href="e-parks.html"><span><strong>OPC 园区</strong><small>办公空间与入驻支持</small></span><b aria-hidden="true">›</b></a>
-        <a href="https://dev.polawan.com/activities"><span><strong>市场活动</strong><small>线下交流与线上课程</small></span><b aria-hidden="true">›</b></a>
+        <a href="e-activities.html"><span><strong>市场活动</strong><small>线下交流与线上课程</small></span><b aria-hidden="true">›</b></a>
       </div></section>
     </aside>
   </div>

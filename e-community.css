@@ -89,3 +89,8 @@
 .community-page .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .connection-note {font-size:13px;color:#526178;text-align:center;padding:10px}
 .connection-note a {color:#314fbb;text-decoration:underline}
+
+#community-stream{scroll-margin-top:78px}
+#feed-pager{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px;font-size:14px}
+#feed-pager button{padding:6px 15px;border:1px solid #cbd8ed;background:#fff;border-radius:20px;color:#365890}
+#feed-pager button:disabled{opacity:.45;cursor:default}

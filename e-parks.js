@@ -13,7 +13,7 @@
   const api = 'https://dev.polawan.com/pola/parks/public/parks';
   const online = location.protocol !== 'file:';
   const collator = new Intl.Collator('zh-CN');
-  const pageSize = 9;
+  const pageSize = 20;
   let page = 1;
   let activePark = '';
   let opener;

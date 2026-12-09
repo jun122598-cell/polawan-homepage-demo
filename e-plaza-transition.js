@@ -20,6 +20,7 @@
   }
 
   function plaza(url) {
+    if (url.pathname.endsWith('/e-activities.html')) return 'activities';
     if (url.pathname.endsWith('/e-parks.html')) return 'parks';
     if (url.pathname.endsWith('/e-market.html')) return 'market';
     if (/\/e-demand(?:-v3|-network)?\.html$/.test(url.pathname)) return 'demand';
@@ -29,13 +30,14 @@
     return new URL('.',url).href === new URL('.',current).href;
   }
   function currentPlaza() {
+    if (document.getElementById('activities-stage')) return 'activities';
     if (document.getElementById('park-stage')) return 'parks';
     if (document.getElementById('market-stage')) return 'market';
     if (document.getElementById('projects') && document.getElementById('hero-title')) return 'demand';
     return plaza(current);
   }
   function direction(destination, source) {
-    const order = ['demand','market','parks'];
+    const order = ['demand','market','parks','activities'];
     html.dataset.plazaDirection = source ? (order.indexOf(destination) > order.indexOf(source) ? 'forward' : 'back') :
       (destination === 'demand' ? 'back' : 'forward');
   }
