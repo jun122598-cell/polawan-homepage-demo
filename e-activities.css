@@ -8,7 +8,8 @@
 }
 .event-hero::before,.event-hero::after{content:none}
 .event-hero-inner{position:relative;width:min(90%,1220px);min-height:clamp(405px,31vw,500px);display:flex;align-items:center;z-index:1;pointer-events:none}
-.event-copy{width:49%;pointer-events:auto}
+.event-copy{width:52%;pointer-events:auto;container-type:inline-size}
+.event-copy h1{font-size:min(clamp(45px,4.55vw,73px),11cqi)}
 #event-slide-copy{--plaza-copy-distance:clamp(110px,14vw,220px)}
 @media(prefers-reduced-motion:no-preference){
   #event-slide-copy[data-slide-motion="out"]{animation:plaza-copy-leave 240ms cubic-bezier(.4,0,.78,.43) both}
@@ -56,6 +57,7 @@
 @media(max-width:700px){
   .event-hero-inner{align-items:flex-start;width:calc(100% - 36px);min-height:420px;padding:28px 0 174px}
   .event-copy{width:100%}
+  .event-copy h1{font-size:min(clamp(39px,8.8vw,52px),11cqi)}
   .event-jumps .act-wrap{gap:0;justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){.event-card,.past-card,.event-img img,#slide-dots button::after{transition:none}}
