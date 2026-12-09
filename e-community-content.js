@@ -10,7 +10,14 @@ const communityOfflinePosts = [
     "likes": 1,
     "stars": 1,
     "comments": 1,
-    "views": 35
+    "views": 35,
+    "commentList": [
+      {
+        "id": "71809066-fb16-4c02-8a67-684a5ad9d242",
+        "authorName": "统一登录有限公司",
+        "body": "怎么了，所有的花开~"
+      }
+    ]
   },
   {
     "id": "03019297-d954-4c90-8c10-65ba8d189799",
@@ -23,7 +30,14 @@ const communityOfflinePosts = [
     "likes": 2,
     "stars": 1,
     "comments": 1,
-    "views": 18
+    "views": 18,
+    "commentList": [
+      {
+        "id": "878a7c25-5a65-4bbe-b442-9c3c07e24c03",
+        "authorName": "北京智极教育咨询有限公司1",
+        "body": "你姓黄么"
+      }
+    ]
   },
   {
     "id": "ee36d12b-007e-4296-b99e-84632f1b4f13",
@@ -127,6 +141,13 @@ const communityOfflinePosts = [
     "likes": 0,
     "stars": 0,
     "comments": 1,
-    "views": 4
+    "views": 4,
+    "commentList": [
+      {
+        "id": "876e1f6f-c4c5-4164-a1a8-22fbc04402b3",
+        "authorName": "lyn",
+        "body": "11"
+      }
+    ]
   }
 ];

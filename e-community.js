@@ -79,7 +79,7 @@
     button.addEventListener("click", () => {
       const selected = button.getAttribute("aria-pressed") !== "true";
       try { if (selected) localStorage.setItem(key,"1"); else localStorage.removeItem(key); }
-      catch { $("#feed-status").textContent = "本次操作仅在当前页保存"; }
+      catch { $("#feed-status").textContent = "未能保存此操作"; }
       sessionReactions.set(key, selected);
       paint(selected);
     });
@@ -168,9 +168,9 @@
       board = "all"; page = 1; query.value = "";
       postText.value = ""; attachments = []; showAttachments(); toggleEmoji(false);
       render();
-      composeStatus.textContent = "已发布，仅在当前浏览器可见";
+      composeStatus.textContent = "已保存";
     } catch {
-      composeStatus.textContent = "未能保存。请检查浏览器存储空间后重试。";
+      composeStatus.textContent = "未能保存，请重试。";
     } finally {
       controls.forEach(control => { control.disabled = false; });
       saving = false;
@@ -225,6 +225,135 @@
       field.select();
     }
   }
+  const replyPrefix = "polawan.community.reply.";
+  const threads = new Map();
+  const drafts = new Map();
+  const openThreads = new Set();
+  const ownReplies = new Map();
+  const offlineReplies = new Map(communityOfflinePosts.map(post => [post.id,post.commentList || []]));
+
+  function rememberReply(reply) {
+    if (!reply || typeof reply.body !== "string" || !reply.id || !reply.postId) return;
+    if (!ownReplies.has(reply.postId)) ownReplies.set(reply.postId,new Map());
+    ownReplies.get(reply.postId).set(reply.id,reply);
+  }
+  try {
+    for (let i=0;i<localStorage.length;i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(replyPrefix)) {
+        try { rememberReply(JSON.parse(localStorage.getItem(key))); } catch {}
+      }
+    }
+  } catch {}
+  function replyCount(post) {
+    return (Number(post.comments) || 0) + (ownReplies.get(post.id)?.size || 0);
+  }
+  function paintThread(post, panel, button) {
+    button.lastChild.textContent = "评论 " + replyCount(post);
+    if (panel.hidden) return;
+    const state = threads.get(post.id);
+    const existing = state?.items ?? offlineReplies.get(post.id) ?? [];
+    const own = [...(ownReplies.get(post.id)?.values() || [])];
+    const list = panel.querySelector(".thread-list");
+    list.replaceChildren(...[...existing,...own].map(reply => {
+      const li = node("li");
+      li.append(node("strong",null,reply.authorName || "社区成员"),node("p",null,
+        (reply.replyToName ? "回复 "+reply.replyToName+"：" : "")+reply.body));
+      return li;
+    }));
+    panel.querySelector(".thread-load").textContent = !existing.length && Number(post.comments) > 0
+      ? (state?.pending ? "正在加载评论…" : state?.failed ? "已有评论暂时无法加载" : "") : "";
+  }
+  function redrawThread(post) {
+    const button = document.getElementById("reply-toggle-"+post.id);
+    const panel = document.getElementById("replies-"+post.id);
+    if (button && panel) paintThread(post,panel,button);
+  }
+  async function loadThread(post) {
+    if (post.isLocal || location.protocol === "file:" || !Number(post.comments)) return;
+    const state = threads.get(post.id) || {};
+    if (state.pending || state.items) return;
+    state.pending = true;
+    state.failed = false;
+    threads.set(post.id,state);
+    redrawThread(post);
+    try {
+      const response = await fetch(platform+"/pola/posts/"+encodeURIComponent(post.id),{credentials:"omit",signal:AbortSignal.timeout(8000)});
+      if (!response.ok) throw new Error();
+      const result = await response.json();
+      if (result.code !== 0 || !Array.isArray(result.data?.commentList)) throw new Error();
+      state.items = result.data.commentList.filter(reply => !reply.hidden && typeof reply.body === "string");
+    } catch { state.failed = true; }
+    finally { state.pending = false; redrawThread(post); }
+  }
+  function makeThread(post) {
+    const button = action("评论","chat",replyCount(post));
+    button.id = "reply-toggle-"+post.id;
+    const panel = node("section","post-thread");
+    panel.id = "replies-"+post.id;
+    panel.setAttribute("aria-label","帖子评论");
+    panel.hidden = !openThreads.has(post.id);
+    button.setAttribute("aria-controls",panel.id);
+    button.setAttribute("aria-expanded",String(!panel.hidden));
+    const list = node("ul","thread-list");
+    const loadMessage = node("p","thread-load");
+    const form = node("form","thread-form");
+    const field = node("textarea");
+    field.id = "reply-input-"+post.id;
+    field.setAttribute("aria-label","写评论");
+    field.placeholder = "写下你的评论…";
+    field.maxLength = 2000;
+    field.rows = 2;
+    field.value = drafts.get(post.id) || "";
+    const send = node("button","thread-send","发表评论");
+    send.type = "submit";
+    send.disabled = !field.value.trim();
+    const notice = node("small","thread-notice");
+    notice.setAttribute("role","status");
+    field.oninput = () => {
+      drafts.set(post.id,field.value);
+      send.disabled = !field.value.trim();
+      notice.textContent = "";
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const text = field.value.trim();
+      if (!text) return;
+      const id = Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+      const reply = {id,postId:post.id,authorName:"我",body:text};
+      try { localStorage.setItem(replyPrefix+id,JSON.stringify(reply)); }
+      catch { notice.textContent = "未能保存，请重试。"; return; }
+      rememberReply(reply);
+      drafts.delete(post.id);
+      field.value = "";
+      send.disabled = true;
+      notice.textContent = "评论已保存";
+      paintThread(post,panel,button);
+      field.focus({preventScroll:true});
+    };
+    form.append(field,notice,send);
+    panel.append(list,loadMessage,form);
+    button.onclick = () => {
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded",String(!panel.hidden));
+      if (panel.hidden) { openThreads.delete(post.id); return; }
+      openThreads.add(post.id);
+      paintThread(post,panel,button);
+      field.focus({preventScroll:true});
+      loadThread(post);
+    };
+    paintThread(post,panel,button);
+    return {button,panel};
+  }
+  window.addEventListener("storage",event=>{
+    if (!event.key?.startsWith(replyPrefix) || !event.newValue) return;
+    try {
+      const reply = JSON.parse(event.newValue);
+      rememberReply(reply);
+      const post = [...posts,...localPosts].find(p=>p.id===reply.postId);
+      if (post) redrawThread(post);
+    } catch {}
+  });
   function card(post) {
     const href = platform+"/community/post/"+encodeURIComponent(post.id);
     const titleText = post.title || post.summary || post.body;
@@ -242,7 +371,6 @@
     }
     const title = node("h3");
     if (post.isLocal) {
-      by.append(node("small","local-visibility","仅此浏览器可见"));
       title.className = "local-post-text";
       title.textContent = titleText;
     } else title.append(link(titleText,href));
@@ -272,7 +400,8 @@
     drawIcon(eye,"eye");
     views.append(eye,document.createTextNode((post.views ?? 0)+" 看过"));
     actions.append(reaction(post,"like","点赞","likes"));
-    if (!post.isLocal) actions.append(action("评论","chat",post.comments ?? 0,href+"#comments"));
+    const thread = makeThread(post);
+    actions.append(thread.button);
     actions.append(reaction(post,"star","收藏","stars"));
     if (!post.isLocal) {
       const share = action("分享","share");
@@ -280,7 +409,7 @@
       actions.append(share);
     }
     actions.append(views);
-    body.append(tags,actions);
+    body.append(tags,actions,thread.panel);
     article.append(avatar,body);
     return article;
   }
@@ -292,7 +421,13 @@
     });
     const count = Math.ceil(filtered.length/pageSize);
     page = Math.min(Math.max(1,count),page);
+    const editor = document.activeElement;
+    const caret = editor?.matches(".thread-form textarea") ? [editor.id,editor.selectionStart,editor.selectionEnd] : null;
     feed.replaceChildren(...filtered.slice((page-1)*pageSize,page*pageSize).map(card));
+    if (caret) {
+      const field = document.getElementById(caret[0]);
+      if (field) { field.focus({preventScroll:true}); field.setSelectionRange(caret[1],caret[2]); }
+    }
     if (!count) feed.append(node("p","feed-empty","没有符合条件的帖子"));
     for (const button of boardOptions.children) button.setAttribute("aria-pressed",String(button.dataset.board === board));
     $("#feed-pager").hidden = count <= 1;
