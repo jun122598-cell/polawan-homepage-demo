@@ -186,6 +186,112 @@
     if (event.key === null) { sessionReactions.clear(); render(); }
     else if (event.key.startsWith(reactionPrefix)) { sessionReactions.delete(event.key); render(); }
   });
+  const followPrefix = "polawan.community.follow.";
+  const followChanges = new Map();
+  const savedCreators = new Map(communityOfflineCreators.map(creator => [creator.id,creator]));
+  let creators = communityOfflineCreators;
+
+  function follows(id) {
+    if (followChanges.has(id)) return followChanges.get(id);
+    try {
+      const saved = localStorage.getItem(followPrefix+id);
+      if (saved !== null) return saved === "1";
+    } catch {}
+    return savedCreators.has(id);
+  }
+  function paintFollow(button,creator) {
+    const following = follows(creator.id);
+    button.textContent = following ? "已关注 ✓" : "关注";
+    button.setAttribute("aria-label",(following ? "已关注 " : "关注 ")+creator.name);
+    button.setAttribute("aria-pressed",String(following));
+  }
+  function showCreators() {
+    const list = $("#rail-creators");
+    const rows = creators.slice(0,3).map(creator => {
+      const row = node("li","rail-creator");
+      const avatar = node("span","rail-avatar",Array.from(creator.name)[0]);
+      avatar.setAttribute("aria-hidden","true");
+      if (creator.asset || creator.avatarPath) {
+        const img = document.createElement("img");
+        img.alt = "";
+        img.onerror = () => { avatar.textContent = Array.from(creator.name)[0]; };
+        const address = new URL(creator.avatarPath || "/",platform);
+        if (creator.asset || ["https:","http:"].includes(address.protocol)) {
+          img.src = creator.asset || address.href;
+          avatar.replaceChildren(img);
+        }
+      }
+      const info = node("div");
+      info.append(node("strong",null,creator.name),node("small",null,creator.count+" 个工具作品"));
+      const button = node("button","rail-follow");
+      button.type = "button";
+      paintFollow(button,creator);
+      button.onclick = () => {
+        const selected = !follows(creator.id);
+        followChanges.set(creator.id,selected);
+        try { localStorage.setItem(followPrefix+creator.id,selected ? "1" : "0"); } catch {}
+        paintFollow(button,creator);
+      };
+      row.append(avatar,info,button);
+      return row;
+    });
+    list.replaceChildren(...rows);
+    if (!rows.length) list.append(node("li","rail-empty","暂无推荐创作者"));
+    $("#rail-creator-count").textContent = String(creators.length);
+  }
+  function showTopics(topics) {
+    const container = $("#rail-topics");
+    container.replaceChildren(...topics.slice(0,3).map(topic => {
+      const button = node("button","rail-topic");
+      button.type = "button";
+      button.append(node("span",null,"# "+topic.name),node("small",null,(topic.postCount ?? 0)+" 条帖子"));
+      button.onclick = () => {
+        query.value = topic.name; board = "all"; page = 1;
+        render();
+        feed.scrollIntoView({block:"start"});
+      };
+      return button;
+    }));
+    if (!topics.length) container.append(node("p","rail-empty","暂无热门话题"));
+    $("#rail-topic-count").textContent = String(topics.length);
+  }
+  async function railData(path) {
+    const response = await fetch(new URL(path,platform),{credentials:"omit",signal:AbortSignal.timeout(8000)});
+    if (!response.ok) throw new Error();
+    const result = await response.json();
+    if (result.code !== 0) throw new Error();
+    return result.data;
+  }
+  async function refreshCreators() {
+    const works = new Map();
+    for (let next=1;;next++) {
+      const data = await railData("/pola/market/works?category=tool&pageSize=100&page="+next);
+      if (!Array.isArray(data?.items)) return;
+      const previous = works.size;
+      for (const work of data.items) works.set(work.id,work);
+      if (!data.items.length || works.size === previous || works.size >= data.total) break;
+    }
+    const byAuthor = new Map();
+    for (const work of works.values()) {
+      if (work.category !== "tool") continue;
+      const name = work.author || work.providerName;
+      if (!name) continue;
+      const id = String(work.providerUserId ?? name);
+      if (byAuthor.has(id)) { byAuthor.get(id).count++; continue; }
+      const cached = savedCreators.get(id);
+      byAuthor.set(id,{id,name,count:1,avatarPath:work.providerAvatar,
+        asset:cached && cached.avatarPath === work.providerAvatar ? cached.asset : null});
+    }
+    creators = [...byAuthor.values()].sort((a,b) => b.count-a.count);
+    showCreators();
+  }
+  window.addEventListener("storage",event=>{
+    if (event.key === null) { followChanges.clear(); showCreators(); }
+    else if (event.key.startsWith(followPrefix)) {
+      followChanges.delete(event.key.slice(followPrefix.length));
+      showCreators();
+    }
+  });
   function topicLabels(post) {
     return (post.topics || []).map(topic => typeof topic === "string" ? topic : topic.name).filter(Boolean);
   }
@@ -414,6 +520,7 @@
     return article;
   }
   function render() {
+    $("#rail-post-count").textContent = String(posts.length+localPosts.length);
     const term = query.value.trim().toLocaleLowerCase();
     const filtered = [...localPosts,...posts].filter(post => {
       const text = [post.title,post.summary || post.body,post.authorName,boards[post.board],...topicLabels(post)].filter(Boolean).join(" ");
@@ -474,5 +581,13 @@
   }
   $("#more-posts").addEventListener("click",refresh);
   render();
-  if (location.protocol !== "file:") refresh();
+  showCreators();
+  showTopics([]);
+  if (location.protocol !== "file:") {
+    refresh();
+    refreshCreators().catch(()=>{});
+    railData("/pola/community/topics?limit=8").then(topics=>{
+      if (Array.isArray(topics)) showTopics(topics.filter(topic=>topic?.name));
+    }).catch(()=>{});
+  }
 })();

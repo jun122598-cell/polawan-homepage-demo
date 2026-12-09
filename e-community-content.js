@@ -151,3 +151,20 @@ const communityOfflinePosts = [
     ]
   }
 ];
+
+const communityOfflineCreators = [
+  {
+    "id": "8",
+    "name": "lyn",
+    "count": 1,
+    "avatarPath": "/pola/auth/users/8/avatar/f0d0f8b7-f830-4780-90ed-c84841697414",
+    "asset": "assets/community/creator-lyn.webp"
+  },
+  {
+    "id": "1",
+    "name": "PolaWan 平台",
+    "count": 1,
+    "avatarPath": "/api/v1/static/image/polawan-icon-gradient.png",
+    "asset": "assets/community/creator-polawan.png"
+  }
+];
