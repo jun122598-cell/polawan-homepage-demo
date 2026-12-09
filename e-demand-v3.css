@@ -164,6 +164,11 @@
   .signal-plaza .result-line { gap:4px; }
   .signal-plaza .result-line h3,.signal-plaza .my-projects,.signal-plaza #sort { font-size:12px; }
 }
+.signal-plaza #cards > .demand-result { background:#fafbfe; border-color:#e0e6ee; }
+.demand-result .state { position:static; padding:2px 7px; margin-left:8px; border:0; box-shadow:none; background:#edf2f8; font-size:12px; font-weight:450; }
+.demand-result .card-copy { padding:18px 18px 14px; }
+.signal-plaza .demand-result h4 { margin:10px 0 7px; font-size:17px; line-height:1.5; font-weight:530; }
+.demand-result .card-foot { margin:0 18px; }
 .signal-plaza #cards { gap: 16px; }
 .signal-plaza .card {
   --card-top: #e8f0ff; --card-bottom: #f3f6ff;
@@ -368,3 +373,38 @@
 }
 
 .signal-plaza #total {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+/* Let the statistic cards' shadows finish over the catalogue's white paper. */
+.signal-plaza:not(.market-page) .signal-hero::after {
+  inset:48% 0 0;
+  background:linear-gradient(180deg,#ffffff00 0%,#ffffff45 31%,#ffffffbf 68%,#fff 94%);
+}
+.signal-plaza:not(.market-page) .signal-layout {padding-bottom:46px}
+.signal-plaza:not(.market-page) .catalog {padding-top:clamp(30px,calc(5.5vw - 24px),60px)}
+@media(max-width:700px) {
+  .signal-plaza:not(.market-page) .signal-layout {padding-bottom:38px}
+  .signal-plaza:not(.market-page) .catalog {padding-top:2px}
+}
+
+/* Both plazas use the same pressed treatment, without changing grid geometry. */
+.signal-plaza :is(.catalog .card,#market-directory .md-card) {
+  cursor:pointer;
+  transition:border-color .16s ease,box-shadow .16s ease,scale .14s ease-out;
+}
+.signal-plaza :is(.catalog .card,#market-directory .md-card):active {
+  z-index:1;
+  scale:1.025;
+  border-color:#6678e6;
+  box-shadow:0 0 0 2px #7788e9a8,0 8px 24px #30499d26;
+  transition-duration:.08s;
+}
+.signal-plaza :is(.catalog .card,#market-directory .md-card):has(:focus-visible) {
+  outline:2px solid #5369ce;outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .signal-plaza :is(.catalog .card,#market-directory .md-card) {transition:none}
+  .signal-plaza :is(.catalog .card,#market-directory .md-card):active {scale:none}
+}
+
+.signal-copy .hero-actions .publish-action {background:var(--pw-blue);color:#fff;border-color:var(--pw-blue)}
+.signal-copy .hero-actions .publish-action:hover {background:#095ed4;border-color:#095ed4}

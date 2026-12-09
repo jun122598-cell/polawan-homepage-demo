@@ -97,7 +97,7 @@
     departureTimer = setTimeout(() => {
       departureTimer = 0;
       location.assign(url.href);
-    }, 190);
+    }, Number.parseFloat(getComputedStyle(html).getPropertyValue('--plaza-copy-exit-time')) || 240);
   });
 
   function skipSnapshot(transition) {

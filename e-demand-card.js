@@ -28,7 +28,7 @@ window.createDemandCard = (() => {
       <div class="card-cover"><img alt="" loading="lazy" decoding="async" width="840" height="384"><span class="state"></span></div>
       <div class="card-copy"><span class="card-industry"></span><h4></h4><p></p></div>
       <div class="card-foot"><div><small>项目预算</small><strong></strong></div>
-        <button type="button" class="card-detail">查看详情 <span aria-hidden="true">↗</span></button>
+        <button type="button" class="card-detail">查看详情</button>
       </div>
     </article>`;
 

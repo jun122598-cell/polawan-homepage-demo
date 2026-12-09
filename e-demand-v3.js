@@ -91,15 +91,24 @@
       + sampleBody[sample.key] + '</div></div><div class="ui-result"><i>' + icon(sample.key)
       + '</i><b>' + sample.result + '</b></div></div>';
   }
-  // Only the first six items of the unfiltered first page use the editorial grid.
-  window.groupPlazaHighlights = cards => {
-    if (cards.length < 6) return cards;
-    const featured = document.createElement('div');
-    featured.className = 'feature-six';
-    const highlights = cards.slice(0, 6);
-    highlights.forEach(illustrate);
-    featured.append(...highlights);
-    return [featured, ...cards.slice(6)];
+  window.demandListPresentation = {
+    limit: 6,
+    render(cards, featured) {
+      if (featured && cards.length) {
+        const group = document.createElement('div');
+        group.className = 'feature-six';
+        cards.forEach(illustrate);
+        group.append(...cards);
+        return [group];
+      }
+      for (const card of cards) {
+        const cover = card.querySelector('.card-cover');
+        card.querySelector('.card-industry').after(cover.querySelector('.state'));
+        cover.remove();
+        card.classList.add('demand-result');
+      }
+      return cards;
+    }
   };
   const hero = document.querySelector('.signal-hero');
   const values = Array.from(hero.querySelectorAll('[data-total]'));

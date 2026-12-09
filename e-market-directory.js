@@ -107,7 +107,7 @@
     const pool=data.items.filter(item=>item.category===category && [item.title,item.description,...tags(item)].join(' ').toLocaleLowerCase().includes(term));
     const totalPages = Math.ceil(pool.length/perPage);
     const visible = pool.slice((currentPage-1)*perPage,currentPage*perPage);
-    grid.innerHTML=visible.map(item=>'<article class="md-card"><div class="md-card-copy"><span class="md-role">'+escape(tags(item)[0]||label)+'</span><h3>'+escape(item.title)+'</h3><p>'+escape(item.description)+'</p><button class="md-details" type="button" data-id="'+escape(item.id)+'" aria-label="'+escape('查看'+item.title+'详情')+'">查看详情'+icon('arrow')+'</button></div>'+art(item)+'</article>').join('');
+    grid.innerHTML=visible.map(item=>'<article class="md-card"><div class="md-card-copy"><span class="md-role">'+escape(tags(item)[0]||label)+'</span><h3>'+escape(item.title)+'</h3><p>'+escape(item.description)+'</p><button class="md-details" type="button" data-id="'+escape(item.id)+'" aria-label="'+escape('查看'+item.title+'详情')+'">查看详情</button></div>'+art(item)+'</article>').join('');
     select('.md-empty').hidden=pool.length>0;
     const browseTeam = category==='teams' && !term && !pool.length;
     select('.md-empty h3').textContent = browseTeam?'到平台查看团队成员与服务方向':'未找到相关资源';
@@ -161,8 +161,12 @@
     select('.md-close').focus();
   }
   grid.addEventListener('click',e=>{
-    const button=e.target.closest('.md-details');
-    if (button) openResource(button.dataset.id);
+    if (e.target.closest('a') || !window.getSelection().isCollapsed) return;
+    const button = e.target.closest('.md-card')?.querySelector('.md-details');
+    if (button) {
+      button.focus({preventScroll:true});
+      openResource(button.dataset.id);
+    }
   });
   window.addEventListener('market-resource',e=>openResource(e.detail?.id));
   select('.md-close').addEventListener('click',()=>dialog.close());

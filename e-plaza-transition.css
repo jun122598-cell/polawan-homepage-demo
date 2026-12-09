@@ -1,9 +1,12 @@
-/* Text and navigation switch in a single frame. Only the hero artwork and its light move. */
+/* Give each hero copy block its own time on screen while the navigation stays anchored. */
 @media (prefers-reduced-motion: no-preference) {
   html[data-plaza-motion] {
     --plaza-exit-x: -23%;
     --plaza-enter-x: 30%;
     --plaza-angle: 2deg;
+    --plaza-copy-distance: clamp(110px, 14vw, 220px);
+    --plaza-copy-exit-time: 240ms;
+    --plaza-copy-enter-time: 460ms;
   }
   html[data-plaza-direction="back"] {
     --plaza-exit-x: 23%;
@@ -16,6 +19,12 @@
   }
   html[data-plaza-motion="snapshot-in"] :is(.hero .art,.network-art,.service-map,.resource-art) {
     view-transition-name: plaza-object-in;
+  }
+  html[data-plaza-motion="snapshot-out"] :is(.signal-copy,.hero-copy,.network-copy) {
+    view-transition-name: plaza-copy-out;
+  }
+  html[data-plaza-motion="snapshot-in"] :is(.signal-copy,.hero-copy,.network-copy) {
+    view-transition-name: plaza-copy-in;
   }
   html[data-plaza-motion^="snapshot-"] .top { view-transition-name: plaza-navigation; }
 
@@ -35,6 +44,24 @@
     animation-duration: 0s;
   }
   html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-navigation) { z-index: 5; }
+  html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-copy-out),
+  html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-copy-in) {
+    overflow: clip;
+    z-index: 4;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-old(plaza-copy-out),
+  html[data-plaza-motion="departing"] :is(.signal-copy,.hero-copy,.network-copy) {
+    mix-blend-mode: normal;
+    animation: plaza-copy-leave var(--plaza-copy-exit-time) cubic-bezier(.4,0,.78,.43) both;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-new(plaza-copy-in),
+  html[data-plaza-motion="arriving"] :is(.signal-copy,.hero-copy,.network-copy) {
+    mix-blend-mode: normal;
+    animation: plaza-copy-enter var(--plaza-copy-enter-time) cubic-bezier(.16,.68,.22,1) both;
+  }
+  html[data-plaza-motion^="snapshot-"]::view-transition-new(plaza-copy-in) {
+    animation-delay: var(--plaza-copy-exit-time);
+  }
   html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-object-out),
   html[data-plaza-motion^="snapshot-"]::view-transition-group(plaza-object-in) {
     overflow: clip;
@@ -97,4 +124,17 @@
   0% { opacity: 0; translate: var(--plaza-enter-x) 0; }
   32% { opacity: .68; }
   100% { opacity: 0; translate: 0; }
+}
+
+/* Both navigation directions read from right to left. A new title only starts
+   painting when the previous title has finished leaving. */
+@keyframes plaza-copy-leave {
+  0% { opacity: 1; translate: 0; }
+  45% { opacity: .95; }
+  100% { opacity: 0; translate: calc(-1 * var(--plaza-copy-distance)) 0; }
+}
+@keyframes plaza-copy-enter {
+  0% { opacity: 0; translate: var(--plaza-copy-distance) 0; }
+  28% { opacity: .93; }
+  100% { opacity: 1; translate: 0; }
 }
