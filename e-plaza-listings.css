@@ -1,0 +1,156 @@
+.signal-plaza {
+  --listing-sky: linear-gradient(90deg, #f9f8ff, #eef0fc);
+}
+
+/* Use the same color field on both sides of the hero/catalog boundary. */
+.signal-plaza:not(.market-page) .signal-hero::after,
+.market-page .signal-hero::after {
+  inset: 48% 0 0;
+  background: var(--listing-sky);
+  mask-image: linear-gradient(180deg, transparent, #000 96%);
+}
+
+.signal-plaza .catalog,
+.market-page #market-directory {
+  background:
+    linear-gradient(180deg, transparent 0%, #e8eaf54d 45%, #f6f5fd 100%),
+    var(--listing-sky);
+}
+
+.signal-plaza .catalog .wrap,
+.market-page .md-wrap {
+  width: min(90.4%, 1440px);
+  margin-inline: auto;
+}
+
+.signal-plaza #cards,
+.market-page .md-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.4vw, 24px);
+}
+
+.plaza-listing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(22px, 1.75vw, 32px);
+  border: 1px solid #fff;
+  border-radius: 17px;
+  background:
+    linear-gradient(to bottom, transparent, #fff 105px),
+    linear-gradient(110deg, #fef5f2, #fcfbfc 45%, #f0f9ff);
+  color: #151b30;
+  box-shadow: 0 6px 24px #4857810c;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.plaza-listing .listing-tag {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f1efff;
+  color: #6650ab;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.plaza-listing .listing-title {
+  margin: 13px 0 9px;
+  font-size: clamp(20px, 1.45vw, 25px);
+  font-weight: 560;
+  letter-spacing: -.025em;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+
+.plaza-listing .listing-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin: 0 0 26px;
+  color: #586478;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.plaza-listing .listing-facts {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  gap: 12px;
+  width: 100%;
+  margin: auto 0 20px;
+}
+
+.listing-facts > div {
+  min-width: 0;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #e1e5ee;
+}
+.listing-facts dt {
+  margin-bottom: 6px;
+  color: #647087;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.listing-facts dd {
+  margin: 0;
+  color: #202a40;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.listing-facts .listing-price {color: #bc493d;}
+
+.plaza-listing .listing-details {
+  min-height: 38px;
+  padding: 8px 19px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(108deg, #6657dc, #426cdd);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.listing-details::after {content: ""; position: absolute; inset: 0; border-radius: 17px;}
+.plaza-listing:focus-within {outline: 2px solid #6b72de; outline-offset: 3px;}
+@media (hover: hover) {
+  .plaza-listing:hover {
+    transform: translateY(-4px);
+    border-color: #d8d9f2;
+    box-shadow: 0 12px 27px #4857811a;
+  }
+}
+.plaza-listing:active {
+  transform: scale(.97);
+  box-shadow: 0 2px 8px #48578118;
+}
+@media (max-width: 1179px) {
+  .signal-plaza #cards, .market-page .md-grid {grid-template-columns: repeat(3, minmax(0, 1fr));}
+}
+@media (max-width: 900px) {
+  .signal-plaza #cards, .market-page .md-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+@media (max-width: 700px) {
+  .signal-plaza .catalog .wrap, .market-page .md-wrap {width: calc(100% - 36px);}
+}
+@media (max-width: 580px) {
+  .signal-plaza #cards, .market-page .md-grid {grid-template-columns: minmax(0, 1fr);}
+  .plaza-listing .listing-details {min-height: 44px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .plaza-listing {transition: none;}
+  .plaza-listing:hover, .plaza-listing:active {transform: none;}
+}
