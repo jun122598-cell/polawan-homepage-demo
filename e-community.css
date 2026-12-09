@@ -99,14 +99,30 @@
 .community-search {grid-column:2}
 .community-banner {display:block;overflow:hidden;border-radius:12px}
 .community-banner img {display:block;width:100%;height:auto}
-.post-composer {display:flex;align-items:center;gap:12px;padding:13px 18px;background:#fff;border:1px solid #dce5f2;border-radius:12px;color:#65768d;margin-bottom:12px}
-.post-composer > i {color:#4e6bc1}
-.post-composer span {flex:1;line-height:1.5}
-.post-composer strong {font-size:14px;color:white;background:#455fc8;border-radius:8px;padding:8px 19px;white-space:nowrap}
+.post-composer {display:grid;gap:10px;padding:16px 18px;background:#fff;border:1px solid #dce5f2;border-radius:12px;color:#43516a}
+.post-composer label {font-size:14px;font-weight:600}
+.post-composer textarea {display:block;width:100%;min-height:64px;resize:vertical;border:1px solid transparent;border-radius:9px;padding:12px 14px;background:#f4f6f9;color:#1d2a42;font:inherit;line-height:1.5}
+.post-composer textarea:focus {outline:2px solid #a5b9f6;outline-offset:1px;background:#f9faff}
+.composer-tools {display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.composer-tools select {font:inherit;font-size:13px;max-width:100%;padding:6px 8px;color:#26354d;background:#fff;border:1px solid #dae1ec;border-radius:18px}
+.media-tool {width:30px;height:32px;display:grid;place-items:center;color:#596981;border-radius:6px}
+.media-tool:hover,.media-tool[aria-expanded=true] {background:#edf2fd;color:#334fb8}
+.composer-count {margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;color:#697789}
+.publish-post {background:#202d46;color:white;border-radius:18px;padding:7px 17px;font-size:14px;font-weight:600}
+.publish-post:disabled {background:#e9edf3;color:#67748a;cursor:default}
+.composer-note,.local-visibility {font-size:12px;color:#65748a;font-weight:400}
+.local-visibility {display:block}
+#emoji-list:not([hidden]),#post-attachments:not([hidden]) {display:flex;flex-wrap:wrap;gap:5px}
+#emoji-list button,#post-attachments button {background:#f1f4fa;border-radius:7px;padding:4px 8px;overflow-wrap:anywhere}
+.stream-boards {margin:12px 0}
+.post-gallery {display:grid;gap:8px;margin-bottom:10px}
+.post-gallery img,.post-gallery video {max-width:100%;max-height:320px;border-radius:8px}
+.feed-body .local-post-text {white-space:pre-wrap}
 .channel-nav [aria-current] {color:#354fb0;font-weight:620}
 .personal-links {border-block:1px solid #dde5ef;margin:12px 0;padding:10px 0}
 .tag-box {border:0;padding:6px;margin:0}
-#board-options {display:flex;flex-wrap:wrap;gap:7px}
+#board-options {display:flex;align-items:center;flex-wrap:nowrap;gap:7px;overflow-x:auto;padding:4px 2px;scrollbar-width:thin}
+#board-options button {flex:none;white-space:nowrap}
 #board-options button,.card-topics span {background:#f3f5fb;color:#515d77;border:1px solid #dce4f0;border-radius:5px;padding:3px 8px;font-size:13px}
 #board-options button[aria-pressed=true] {color:#3d4fb0;background:#e8edff;border-color:#c1ccf6}
 #community-feed {display:grid;gap:12px}
@@ -135,14 +151,14 @@
   .channel-nav{display:flex;gap:12px}.channel-nav :is(button,a){padding-inline:5px}
   .community-aside{order:3}
   .post-composer{padding:10px 12px;font-size:14px}
-  .post-composer strong{padding:7px 13px}
+  .composer-tools{gap:3px}.media-tool{width:26px}.publish-post{padding:7px 12px}
   .feed-card{padding:15px 13px 11px;grid-template-columns:29px minmax(0,1fr);column-gap:8px}
   .feed-card .writer-symbol{height:29px;width:29px}
   .post-metrics{column-gap:10px;margin-left:-37px;margin-top:12px}
   .post-metrics a,.post-metrics button{min-height:34px;font-size:12px}
 }
 
-.feed-card {position:relative}
-.feed-body h3 a::after {content:"";position:absolute;inset:0;border-radius:12px}
-.feed-card .post-metrics :is(a,button,input) {position:relative;z-index:1}
-.feed-card h3 a:focus-visible::after {outline:2px solid #496bd4;outline-offset:2px}
+.post-metrics button[aria-pressed=true] {color:#345acc;font-weight:620}
+.post-metrics button[aria-pressed=true] svg {fill:#d8e4ff}
+.post-metrics button[aria-pressed=true] [data-icon=star] svg {color:#9a6400;fill:#ffdf89}
+.post-metrics .post-views {cursor:default}

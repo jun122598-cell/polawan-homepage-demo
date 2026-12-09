@@ -2,6 +2,9 @@
   const platform = "https://dev.polawan.com";
   const boards = {demand:"需求帖", launch:"新品发布", review:"交付复盘", policy:"政策解读", field:"现场日志"};
   const icons = {
+    image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m4 17 5-5 3 3 4-6 5 7"/>',
+    video:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/>',
+    smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M8.5 9h.1m6.8 0h.1"/>',
     home:'<path d="m3 10 9-7 9 7v10H5V10m5 10v-6h4v6"/>',
     layers:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
     search:'<circle cx="10" cy="10" r="6.4"/><path d="m15 15 5 5"/>',
@@ -47,6 +50,142 @@
     button.dataset.board = key;
     boardOptions.append(button);
   }
+  const composer = $("#post-composer");
+  const postText = $("#post-text");
+  const postBoard = $("#post-board");
+  const publish = composer.querySelector('[type="submit"]');
+  const composeStatus = $("#compose-status");
+  const mediaUrls = new Map();
+  const reactionPrefix = "polawan.community.reaction.";
+  const sessionReactions = new Map();
+  let localPosts = [];
+  let attachments = [];
+  let saving = false;
+
+  function readReaction(key) {
+    if (sessionReactions.has(key)) return sessionReactions.get(key);
+    try { return localStorage.getItem(key) === "1"; }
+    catch { return sessionReactions.get(key) || false; }
+  }
+  function reactionKey(id, kind) { return reactionPrefix + id + "." + kind; }
+  function reaction(post, kind, label, field) {
+    const key = reactionKey(post.id, kind);
+    const button = action(label, kind);
+    function paint(selected) {
+      button.setAttribute("aria-pressed", String(selected));
+      button.lastChild.textContent = (selected ? "已" : "") + label + " " + ((Number(post[field]) || 0) + Number(selected));
+    }
+    paint(readReaction(key));
+    button.addEventListener("click", () => {
+      const selected = button.getAttribute("aria-pressed") !== "true";
+      try { if (selected) localStorage.setItem(key,"1"); else localStorage.removeItem(key); }
+      catch { $("#feed-status").textContent = "本次操作仅在当前页保存"; }
+      sessionReactions.set(key, selected);
+      paint(selected);
+    });
+    return button;
+  }
+  function openLocalStore() {
+    return new Promise((resolve,reject) => {
+      const request = indexedDB.open("polawan-community-posts",1);
+      request.onupgradeneeded = () => request.result.createObjectStore("posts",{keyPath:"id"});
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+  async function storedPosts(post) {
+    const db = await openLocalStore();
+    try {
+      return await new Promise((resolve,reject) => {
+        const tx = db.transaction("posts", post ? "readwrite" : "readonly");
+        const store = tx.objectStore("posts");
+        const request = post ? store.add(post) : store.getAll();
+        tx.oncomplete = () => resolve(request.result);
+        tx.onabort = () => reject(tx.error);
+      });
+    } finally { db.close(); }
+  }
+  function updateComposer() {
+    $("#post-count").textContent = postText.value.length + " / 2000";
+    publish.disabled = saving || !postText.value.trim();
+  }
+  for (const [key,label] of Object.entries(boards)) postBoard.add(new Option(label,key));
+  postText.addEventListener("input",updateComposer);
+  function showAttachments() {
+    const list = $("#post-attachments");
+    list.hidden = !attachments.length;
+    list.replaceChildren(...attachments.map((file,index) => {
+      const remove = node("button",null,file.name+" ×");
+      remove.type = "button";
+      remove.setAttribute("aria-label","移除"+file.name);
+      remove.onclick = () => { attachments.splice(index,1); showAttachments(); };
+      return remove;
+    }));
+  }
+  for (const button of composer.querySelectorAll("[data-pick]")) {
+    const type = button.dataset.pick;
+    const input = $("#post-"+type);
+    button.onclick = () => input.click();
+    input.onchange = () => {
+      attachments.push(...Array.from(input.files).filter(file => file.type.startsWith(type+"/")));
+      input.value = "";
+      showAttachments();
+    };
+  }
+  const emojiList = $("#emoji-list");
+  const emojiToggle = $("#emoji-toggle");
+  function toggleEmoji(open) {
+    emojiList.hidden = !open;
+    emojiToggle.setAttribute("aria-expanded",String(open));
+  }
+  emojiToggle.onclick = () => toggleEmoji(emojiList.hidden);
+  for (const emoji of ["🙂","👍","🎉","💡","❤️","🚀"]) {
+    const button = node("button",null,emoji);
+    button.type = "button";
+    button.onclick = () => {
+      const {selectionStart:start,selectionEnd:end} = postText;
+      if (postText.value.length - end + start + emoji.length <= postText.maxLength) postText.setRangeText(emoji,start,end,"end");
+      toggleEmoji(false);
+      postText.focus();
+      updateComposer();
+    };
+    emojiList.append(button);
+  }
+  composer.addEventListener("submit",async event => {
+    event.preventDefault();
+    const body = postText.value.trim();
+    if (!body || saving) return;
+    saving = true;
+    updateComposer();
+    const controls = [...composer.elements].filter(control => control !== publish);
+    controls.forEach(control => { control.disabled = true; });
+    const time = new Date();
+    const post = {id:"local-"+time.getTime()+"-"+Math.random().toString(36).slice(2),isLocal:true,
+      body,board:postBoard.value,createdAt:time.toISOString(),authorName:"我",media:attachments.slice()};
+    try {
+      await storedPosts(post);
+      localPosts.unshift(post);
+      board = "all"; page = 1; query.value = "";
+      postText.value = ""; attachments = []; showAttachments(); toggleEmoji(false);
+      render();
+      composeStatus.textContent = "已发布，仅在当前浏览器可见";
+    } catch {
+      composeStatus.textContent = "未能保存。请检查浏览器存储空间后重试。";
+    } finally {
+      controls.forEach(control => { control.disabled = false; });
+      saving = false;
+      updateComposer();
+    }
+  });
+  storedPosts().then(items => {
+    const merged = new Map([...items,...localPosts].map(post=>[post.id,post]));
+    localPosts = [...merged.values()].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+    render();
+  }).catch(()=>{});
+  window.addEventListener("storage",event=>{
+    if (event.key === null) { sessionReactions.clear(); render(); }
+    else if (event.key.startsWith(reactionPrefix)) { sessionReactions.delete(event.key); render(); }
+  });
   function topicLabels(post) {
     return (post.topics || []).map(topic => typeof topic === "string" ? topic : topic.name).filter(Boolean);
   }
@@ -102,29 +241,54 @@
       by.append(date);
     }
     const title = node("h3");
-    title.append(link(titleText,href));
+    if (post.isLocal) {
+      by.append(node("small","local-visibility","仅此浏览器可见"));
+      title.className = "local-post-text";
+      title.textContent = titleText;
+    } else title.append(link(titleText,href));
     body.append(by,title);
     if (post.title && post.summary && post.summary !== post.title) body.append(node("p",null,post.summary));
+    if (post.isLocal && post.media?.length) {
+      const gallery = node("div","post-gallery");
+      post.media.forEach((file,index) => {
+        const key = post.id + "/" + index;
+        if (!mediaUrls.has(key)) mediaUrls.set(key,URL.createObjectURL(file));
+        const isVideo = file.type.startsWith("video/");
+        const item = node(isVideo ? "video" : "img");
+        if (isVideo) { item.controls = true; item.preload = "metadata"; }
+        else { item.alt = file.name; item.loading = "lazy"; }
+        item.src = mediaUrls.get(key);
+        gallery.append(item);
+      });
+      body.append(gallery);
+    }
     const tags = node("div","card-topics");
     if (boards[post.board]) tags.append(node("span",null,boards[post.board]));
     for (const topic of topicLabels(post)) tags.append(node("span","topic","# "+topic));
     const actions = node("div","post-metrics");
-    const share = action("分享","share");
-    share.addEventListener("click",()=>copyPost(href,share));
-    const views = action("查看","eye",post.views ?? 0,href);
-    views.className = "post-views";
-    views.lastChild.textContent = (post.views ?? 0)+" 看过";
-    views.setAttribute("aria-label","查看帖子，"+(post.views ?? 0)+" 次浏览");
-    actions.append(action("点赞","like",post.likes ?? 0,href+"#:~:text=点赞"),action("评论","chat",post.comments ?? 0,href+"#comments"),action("收藏","star",post.stars ?? 0,href+"#:~:text=收藏"),share,views);
+    const views = node("span","post-views");
+    const eye = node("i");
+    eye.dataset.icon = "eye";
+    drawIcon(eye,"eye");
+    views.append(eye,document.createTextNode((post.views ?? 0)+" 看过"));
+    actions.append(reaction(post,"like","点赞","likes"));
+    if (!post.isLocal) actions.append(action("评论","chat",post.comments ?? 0,href+"#comments"));
+    actions.append(reaction(post,"star","收藏","stars"));
+    if (!post.isLocal) {
+      const share = action("分享","share");
+      share.addEventListener("click",()=>copyPost(href,share));
+      actions.append(share);
+    }
+    actions.append(views);
     body.append(tags,actions);
     article.append(avatar,body);
     return article;
   }
   function render() {
     const term = query.value.trim().toLocaleLowerCase();
-    const filtered = posts.filter(post => {
+    const filtered = [...localPosts,...posts].filter(post => {
       const text = [post.title,post.summary || post.body,post.authorName,boards[post.board],...topicLabels(post)].filter(Boolean).join(" ");
-      return post.id && (post.title || post.summary || post.body) && !/demo|演示/i.test(text) && (board === "all" || post.board === board) && text.toLocaleLowerCase().includes(term);
+      return post.id && (post.title || post.summary || post.body) && (post.isLocal || !/demo|演示/i.test(text)) && (board === "all" || post.board === board) && text.toLocaleLowerCase().includes(term);
     });
     const count = Math.ceil(filtered.length/pageSize);
     page = Math.min(Math.max(1,count),page);
