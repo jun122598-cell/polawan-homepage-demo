@@ -58,19 +58,13 @@
     a.setAttribute("aria-hidden","true");
     if (item.cover === "brief") {
       a.innerHTML = '<div class="brief-cover"><div class="cover-type"><small>PolaWan 实践手册</small><strong>从业务问题<br><span>到第一份需求书</span></strong></div><div class="sheet-stack"><div class="sheet-back"></div><div class="brief-paper"><small>项目需求书</small><span>业务场景</span><span>交付成果</span><span>验收方式</span></div></div></div>';
-    } else if (item.cover === "workers") {
-      a.innerHTML = `
-        <div class="workers-banner">
-          <div class="workers-intro">
-            <img class="workers-brand" src="assets/logo-white.svg" alt="">
-            <strong>为你的项目<br>找到<span>数字员工</span></strong>
-          </div>
-          <div class="workers-roles">
-            <div class="worker-role"><i data-icon="layers"></i><span>需求拆解专家</span></div>
-            <div class="worker-role"><i data-icon="grid"></i><span>任务拆解专家</span></div>
-          </div>
-        </div>`;
-      a.querySelectorAll("[data-icon]").forEach(icon => drawIcon(icon,icon.dataset.icon));
+    } else {
+      const image = node("img");
+      image.src = item.cover;
+      image.alt = "PolaWan 社区：和数字员工一起工作！";
+      image.width = 1935;
+      image.height = 813;
+      a.append(image);
     }
     return a;
   }
@@ -81,7 +75,7 @@
   }
   function card(item) {
     const article = node("article","feed-card");
-    if (item.cover === "workers") article.id = "digital-employees";
+    if (item.id === "digital-employees") article.id = item.id;
     if (item.cover) article.append(cover(item));
     const body = node("div","feed-body"), by = node("div","feed-byline");
     const symbol = node("span","writer-symbol"+(item.sections ? " platform":""),item.sections ? "P" : item.author.slice(0,1));
