@@ -2,8 +2,8 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>市场活动 · PolaWan</title><meta name="description" content="在 PolaWan 发现 AI 课程、技术沙龙与 OPC 交流活动，按时间和城市查找活动。">
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="e-demand.css?v=plaza-pair-3"><link rel="stylesheet" href="e-footer.css?v=shared-plaza">
-<link rel="stylesheet" href="e-activities.css?v=ai-stage"><link rel="stylesheet" href="e-plaza-transition.css?v=events">
-<script src="e-plaza-transition.js?v=events-paging"></script><script defer src="e-activities-data.js"></script><script defer src="e-activities.js?v=ai-stage"></script><script defer src="e-footer.js?v=shared-plaza"></script>
+<link rel="stylesheet" href="e-demand-v3.css?v=plaza-text-1"><link rel="stylesheet" href="e-activities.css?v=event-current"><link rel="stylesheet" href="e-plaza-transition.css?v=events">
+<script src="e-plaza-transition.js?v=events-paging"></script><script defer src="e-activities-data.js"></script><script defer src="e-activities.js?v=event-current"></script><script defer src="e-footer.js?v=shared-plaza"></script>
 </head><body class="activities-page"><a class="skip" href="#open-events">跳到活动列表</a>
 <header class="top"><div class="nav-inner">
 <a class="brand" href="e.html?plaza=3" aria-label="PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan"></a>
@@ -13,18 +13,19 @@
 <main>
 <section class="signal-hero event-hero" id="activities-stage" aria-labelledby="event-hero-title" aria-roledescription="轮播">
   <div class="event-hero-inner"><div class="signal-copy event-copy"><div id="event-slide-copy">
-    <p class="event-kicker">市场活动</p><h1 id="event-hero-title">身边的 AI 课</h1>
-    <p id="event-lead">走进海淀 AI 原点社区，了解 AI 工具与漫剧创作。</p>
-    <a class="solid" id="hero-event-link" href="#open-events">查看活动</a>
+    <h1 id="event-hero-title"><em>市民技能课堂，</em><br>身边的 AI 课。</h1>
+    <p class="signal-intro" id="event-lead">走进海淀 AI 原点社区，了解 AI 工具与漫剧创作。</p>
+    <div class="hero-actions"><a class="solid" id="hero-event-link" href="#open-events">查看活动</a></div>
   </div></div>
   </div>
   <div class="resource-art event-scene" aria-hidden="true">
-    <div class="event-artwork"><picture>
-      <source media="(max-width: 640px)" srcset="assets/activities/ai-stage-mobile.webp">
-      <img src="assets/activities/ai-stage.webp" alt="" fetchpriority="high">
-    </picture><span class="stage-sheen"></span></div>
+    <div class="event-artwork">
+      <video id="event-film" muted loop playsinline preload="none" poster="assets/activities/ai-current.webp">
+        <source src="assets/activities/ai-current.mp4" type="video/mp4">
+      </video>
+    </div>
   </div>
-  <div class="hero-switch" aria-label="轮播控制"><button class="slide-arrow" id="slide-prev" type="button" aria-label="上一个推荐">‹</button><div id="slide-dots"></div><button class="slide-arrow" id="slide-next" type="button" aria-label="下一个推荐">›</button><button class="slide-play" id="slide-play" type="button" aria-label="暂停自动切换">Ⅱ</button></div>
+  <div class="hero-switch" role="group" aria-label="选择推荐活动"><div id="slide-dots"></div></div>
 </section>
 <nav class="event-jumps" aria-label="活动分区"><div class="act-wrap"><a href="#open-events">可参加的活动</a><a href="#pending-events">日期待定</a><a href="#past-events">往期活动</a><a href="https://dev.polawan.com/activities">平台活动日历</a></div></nav>
 <div class="act-wrap">

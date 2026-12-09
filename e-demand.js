@@ -1,28 +1,32 @@
 (async () => {
   'use strict';
-  // The public plaza uses only the listings already displayed on the public homepage.
-  const response = await fetch('e.html', {credentials:'omit'});
-  if (!response.ok) throw new Error('Homepage unavailable');
-  const home = new DOMParser().parseFromString(await response.text(),'text/html');
-  const projects = Array.from(home.querySelectorAll('#square .es-project'), row => {
-    const href = row.getAttribute('href');
-    const detail = href && href.startsWith('https://dev.polawan.com/demand/');
-    return {
-      title:row.querySelector('h3').textContent,
-      summary:row.querySelector('p').textContent,
-      industry:row.dataset.direction,
-      budget:row.dataset.budget === 'discuss' ? '面议' : row.querySelector('footer span').textContent,
-      status:row.querySelector('.es-status')?.textContent || '公开需求',
-      href:detail ? href : 'https://dev.polawan.com/demand',
-      detail
-    };
-  });
-  // Additional anonymized briefs from the plaza reference supplied for this layout.
-  const briefs = document.getElementById('public-plaza-briefs');
-  if (briefs) {
-    for (const [title, summary, industry, budget] of JSON.parse(briefs.textContent)) {
-      projects.push({title, summary, industry, budget, status:'征集中', detail:false, href:'https://dev.polawan.com/demand'});
+  const projects = window.polaDemandDirectory || await loadHomepageProjects();
+  async function loadHomepageProjects() {
+    // The public plaza uses only the listings already displayed on the public homepage.
+    const response = await fetch('e.html', {credentials:'omit'});
+    if (!response.ok) throw new Error('Homepage unavailable');
+    const home = new DOMParser().parseFromString(await response.text(),'text/html');
+    const projects = Array.from(home.querySelectorAll('#square .es-project'), row => {
+      const href = row.getAttribute('href');
+      const detail = href && href.startsWith('https://dev.polawan.com/demand/');
+      return {
+        title:row.querySelector('h3').textContent,
+        summary:row.querySelector('p').textContent,
+        industry:row.dataset.direction,
+        budget:row.dataset.budget === 'discuss' ? '面议' : row.querySelector('footer span').textContent,
+        status:row.querySelector('.es-status')?.textContent || '公开需求',
+        href:detail ? href : 'https://dev.polawan.com/demand',
+        detail
+      };
+    });
+    // Additional anonymized briefs from the plaza reference supplied for this layout.
+    const briefs = document.getElementById('public-plaza-briefs');
+    if (briefs) {
+      for (const [title, summary, industry, budget] of JSON.parse(briefs.textContent)) {
+        projects.push({title, summary, industry, budget, status:'征集中', detail:false, href:'https://dev.polawan.com/demand'});
+      }
     }
+    return projects;
   }
   const get = id => document.getElementById(id);
   const perPage = document.body.classList.contains('signal-plaza') ? 12 : 9;
@@ -46,6 +50,13 @@
     dialog.querySelector('.detail-meta').textContent = item.industry + '  /  ' + item.status;
     get('detail-title').textContent = item.title;
     dialog.querySelector('.detail-body').textContent = item.summary;
+    if (item.related) {
+      const link = element('a', '配套资源参考价 · ' + item.related.title + ' ' + item.related.price, 'related-price');
+      link.href = item.related.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      dialog.querySelector('.detail-body').append(link);
+    }
     get('detail-budget').textContent = item.budget;
     get('detail-link').href = item.href;
     get('detail-link').textContent = item.detail ? '前往项目页 ↗' : '前往平台广场 ↗';
@@ -68,6 +79,10 @@
         query.every(word => text.includes(word));
     });
     if (get('sort').value === 'budget') list.sort((a,b) => maxBudget(b)-maxBudget(a));
+    if (get('sort').value === 'priced') {
+      const rank = item => item.budget !== '面议' ? 0 : item.related ? 1 : 2;
+      list.sort((a,b) => rank(a)-rank(b));
+    }
     const count = Math.ceil(list.length / perPage);
     page = Math.max(1,Math.min(page,count));
     get('total').textContent = '找到 ' + list.length + ' 条需求';

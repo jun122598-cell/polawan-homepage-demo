@@ -10,7 +10,7 @@
 .park-hero::after {content:"";pointer-events:none;position:absolute;inset:auto 0 0;height:30px;background:linear-gradient(0deg,#f8f8fd,transparent)}
 .park-hero-inner {display:flex;align-items:center;min-height:clamp(380px,32vw,525px);padding-block:40px}
 .park-copy {width:min(44%,550px)}
-.park-eyebrow {font-size:14px;color:#415778;font-weight:550;margin-bottom:12px}
+
 .park-copy h1 {margin:0;font-size:clamp(42px,4.1vw,70px);line-height:1.14;letter-spacing:-.045em;font-weight:615;color:#172744}
 .park-copy h1 span {background:linear-gradient(95deg,#256de5,#645acd);background-clip:text;color:transparent}
 .park-lede {max-width:29em;margin:16px 0 24px;font-size:clamp(15px,1.1vw,18px);line-height:1.8;color:#475875}
@@ -49,7 +49,14 @@
 .park-tags span {padding:2px 7px;font-size:12px;line-height:1.55;border-radius:4px;color:#605497;background:#f0effb}
 .park-summary {color:#56657a;font-size:14px;line-height:1.7;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .park-card-foot {margin-top:auto;padding-top:13px;border-top:1px solid #e9ecf3;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.park-card-foot small {color:#5c6b80;font-size:12px}
+.park-highlights {margin:0 0 20px;padding-inline-start:1.2em;font-size:14px;line-height:1.65;color:#46556e}
+.park-highlights li + li {margin-top:4px}
+.park-metrics {display:flex;flex-wrap:wrap;gap:12px 22px;margin:auto 0 18px}
+.park-metrics > div {display:flex;flex-direction:column;min-width:0}
+.park-metrics dt {font-size:12px;color:#647186;margin-top:3px}
+.park-metrics dd {order:-1;margin:0;font:550 clamp(22px,1.65vw,28px)/1.18 system-ui,sans-serif;color:#33425d;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.park-card-body .park-metrics + .park-card-foot {margin-top:0}
+#park-detail .park-metrics {margin-block:18px}
 .park-detail-open {font-size:13px;color:#4057b0;font-weight:550;padding:4px 0}
 .park-detail-open::after {content:"";position:absolute;inset:0}
 .park-pager {justify-content:center;gap:16px;margin-top:25px;font-size:14px;color:#5c6878}
@@ -77,7 +84,7 @@
 @media(max-width:700px){
  .park-wrap,.park-hero-inner {width:calc(100% - 36px)}
  .park-copy {width:100%}.park-hero-inner {align-items:flex-start;min-height:455px;padding:30px 0 190px}
- .park-copy h1 {font-size:39px}.park-copy h1 br {display:none}.park-eyebrow {margin-bottom:9px}
+ .park-copy h1 {font-size:39px}.park-copy h1 br {display:none}
  .park-lede {margin:10px 0 16px;max-width:24em}.park-panorama {inset:100px -6% -1%;background-position:74% bottom}
  .park-art::after {background:linear-gradient(180deg,#edf1ff 5%,#edf1fff2 27%,#edf1ff7d 45%,transparent 64%)}
  .park-directory-head {flex-wrap:wrap}.park-search {width:100%}
