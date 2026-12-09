@@ -1,0 +1,90 @@
+.parks-page {background:#fff;color:#172338}
+.park-wrap,.park-hero-inner {width:min(90.4%,1440px);margin-inline:auto}
+.park-hero {position:relative;isolation:isolate;overflow:hidden;background:#e9eeff}
+.park-art {position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.park-panorama {position:absolute;inset:-1%;background:url("assets/parks/campus-dome.jpg") no-repeat 72% 52%/cover;animation:park-atmosphere 15s ease-in-out infinite alternate}
+.park-art::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f1f4ffed 0%,#ecf1ffc7 19%,#eaf1ff60 36%,transparent 55%)}
+.park-panorama::after {content:"";position:absolute;inset:0;opacity:.5;background:linear-gradient(105deg,transparent 36%,#f0fcff75 46%,transparent 56%) 0 0/200% 100%;animation:park-glint 9s ease-in-out infinite alternate}
+@keyframes park-atmosphere {to {transform:scale(1.025) translateX(-.45%)}}
+@keyframes park-glint {to {background-position:95% 0}}
+.park-hero::after {content:"";pointer-events:none;position:absolute;inset:auto 0 0;height:30px;background:linear-gradient(0deg,#f8f8fd,transparent)}
+.park-hero-inner {display:flex;align-items:center;min-height:clamp(380px,32vw,525px);padding-block:40px}
+.park-copy {width:min(44%,550px)}
+.park-eyebrow {font-size:14px;color:#415778;font-weight:550;margin-bottom:12px}
+.park-copy h1 {margin:0;font-size:clamp(42px,4.1vw,70px);line-height:1.14;letter-spacing:-.045em;font-weight:615;color:#172744}
+.park-copy h1 span {background:linear-gradient(95deg,#256de5,#645acd);background-clip:text;color:transparent}
+.park-lede {max-width:29em;margin:16px 0 24px;font-size:clamp(15px,1.1vw,18px);line-height:1.8;color:#475875}
+.park-actions {display:flex;align-items:center;gap:20px}
+.park-actions .solid {padding-inline:24px}
+.park-secondary {font-size:14px;font-weight:550;color:#263f78}
+.park-secondary {padding:8px 14px;background:#f7faffca;border-radius:999px}
+.park-secondary:hover,.park-help a:hover {text-decoration:underline}
+.park-directory {padding:clamp(42px,4.3vw,68px) 0 50px;background:linear-gradient(125deg,#f9f9fd,#f1f4fc 66%,#f7f6fc);scroll-margin-top:58px}
+.park-directory-head,.park-meta,.park-filters,.park-provinces,.park-search,.park-pager {display:flex;align-items:center}
+.park-directory-head {justify-content:space-between;gap:16px}
+.park-directory h2,.park-help h2 {font-size:clamp(28px,2.45vw,40px);line-height:1.27;font-weight:570;letter-spacing:-.04em}
+.park-search {gap:9px;min-height:40px;width:280px;padding:0 13px;background:#fff;border:1px solid #d4dcee;border-radius:9px}
+.park-search svg {width:17px;color:#647086}
+.park-search input {background:none;border:0;width:100%;min-width:0;font-size:14px;color:#182844;outline:0}
+.park-search:focus-within {outline:2px solid #7394f3}
+.park-filters {flex-wrap:wrap;gap:8px;padding:23px 0 15px;border-bottom:1px solid #dde3ee}
+.park-provinces {gap:4px;flex-wrap:wrap}
+.park-provinces button,.park-select select,.park-pager button {min-height:36px;padding:5px 12px;border:1px solid transparent;border-radius:8px;background:none;color:#546173;font-size:14px}
+.park-provinces button[aria-pressed=true] {color:#414ab0;background:#e6eaff;border-color:#d9dffa;font-weight:550}
+.park-provinces button:hover,.park-pager button:hover {background:#e9edfa}
+.park-select select {border-color:#dce2ed;background:#ffffffba;padding-right:4px}
+.park-meta {justify-content:space-between;min-height:43px;color:#58677d;font-size:13px}
+.park-meta button,.park-help a {color:#4058ad}
+.park-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.5vw,25px)}
+.park-card {display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden;border:1px solid #e0e6f0;background:white;border-radius:15px;transition:transform .2s,box-shadow .2s}
+.park-card:focus-within {outline:2px solid #647cec;outline-offset:2px}
+@media (hover:hover) {.park-card:hover {transform:translateY(-3px);box-shadow:0 12px 32px #3a52751c}}
+.park-cover {position:relative;aspect-ratio:2.3;background:linear-gradient(125deg,#e1eafa,#efedf9);overflow:hidden}
+.park-cover img {width:100%;height:100%;object-fit:cover;display:block}
+.park-cover .region-art {display:grid;align-items:center;height:100%;padding:8%;color:#677d9d;font-size:clamp(22px,2.1vw,35px);letter-spacing:.08em;background:repeating-radial-gradient(ellipse at 100% 0%,transparent 0 25px,#acbfe641 26px,transparent 28px 41px)}
+.park-card-body {padding:18px 21px 21px;display:flex;flex-direction:column;flex:1}
+.park-location {margin:0 0 7px;font-size:13px;color:#556a87}
+.park-card h3 {margin:0;color:#18253c;font-size:clamp(18px,1.4vw,24px);font-weight:560;line-height:1.45;letter-spacing:-.022em}
+.park-tags {display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.park-tags span {padding:2px 7px;font-size:12px;line-height:1.55;border-radius:4px;color:#605497;background:#f0effb}
+.park-summary {color:#56657a;font-size:14px;line-height:1.7;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.park-card-foot {margin-top:auto;padding-top:13px;border-top:1px solid #e9ecf3;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.park-card-foot small {color:#5c6b80;font-size:12px}
+.park-detail-open {font-size:13px;color:#4057b0;font-weight:550;padding:4px 0}
+.park-detail-open::after {content:"";position:absolute;inset:0}
+.park-pager {justify-content:center;gap:16px;margin-top:25px;font-size:14px;color:#5c6878}
+.park-pager button {background:white;border-color:#dbe2ed}
+.park-pager button:disabled {opacity:.45;cursor:default}
+.park-empty {padding:40px 0;text-align:center;color:#58677d}
+.park-help {padding-block:50px 68px}
+.park-help h2 {margin-bottom:18px}
+.park-help details {border-bottom:1px solid #e2e6ed}
+.park-help summary {cursor:pointer;padding:15px 0;font-weight:500;color:#29384f}
+.park-help p,.park-help a {font-size:14px;line-height:1.8;margin:0 0 16px}
+.park-help a {display:inline-block}
+.park-dialog {position:fixed;inset:0;width:min(560px,calc(100% - 32px));max-height:85dvh;border:1px solid #d7e0f1;border-radius:18px;padding:0;margin:auto;color:#1a2941;box-shadow:0 20px 75px #10234137}
+.park-dialog::backdrop {background:#10213d70;backdrop-filter:blur(4px)}
+.park-close {position:absolute;top:12px;right:12px;width:36px;height:36px;line-height:32px;font-size:25px;border-radius:100%;border:1px solid #dce2f0;background:#fff;z-index:1}
+.park-detail-body {padding:32px}
+.park-detail-body h2 {font-size:25px;line-height:1.4;margin:7px 20px 8px 0}
+.park-detail-body p,.park-detail-body ul {line-height:1.8;color:#53617a;font-size:14px}
+.park-detail-body h3 {font-size:16px;margin:18px 0 5px}
+.park-detail-body ul {margin:0;padding-left:20px}
+.park-detail-body a.solid {margin-top:17px;display:inline-flex}
+.park-detail-body .park-map {color:#3b58b3;display:inline-block;font-size:14px;margin-top:5px}
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:960px){.park-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .park-wrap,.park-hero-inner {width:calc(100% - 36px)}
+ .park-copy {width:100%}.park-hero-inner {align-items:flex-start;min-height:455px;padding:30px 0 190px}
+ .park-copy h1 {font-size:39px}.park-copy h1 br {display:none}.park-eyebrow {margin-bottom:9px}
+ .park-lede {margin:10px 0 16px;max-width:24em}.park-panorama {inset:100px -6% -1%;background-position:74% bottom}
+ .park-art::after {background:linear-gradient(180deg,#edf1ff 5%,#edf1fff2 27%,#edf1ff7d 45%,transparent 64%)}
+ .park-directory-head {flex-wrap:wrap}.park-search {width:100%}
+ .park-filters {padding-top:14px;gap:6px}.park-provinces {width:100%;overflow-x:auto;flex-wrap:nowrap}.park-provinces button{flex:none}
+ .park-directory {padding-top:32px}.park-select select {max-width:135px}
+ .park-detail-body {padding:25px 20px}
+}
+@media(max-width:570px){.park-grid {grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.park-panorama,.park-panorama::after {animation:none}.park-card {transition:none}.park-card:hover {transform:none}}
+.park-image-credit {margin:17px 0 0;text-align:center;font-size:12px;color:#637087}.park-image-credit a {margin-left:3px;text-decoration:underline;text-underline-offset:3px}

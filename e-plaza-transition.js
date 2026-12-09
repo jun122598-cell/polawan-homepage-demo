@@ -20,6 +20,7 @@
   }
 
   function plaza(url) {
+    if (url.pathname.endsWith('/e-parks.html')) return 'parks';
     if (url.pathname.endsWith('/e-market.html')) return 'market';
     if (/\/e-demand(?:-v3|-network)?\.html$/.test(url.pathname)) return 'demand';
     return '';
@@ -27,8 +28,16 @@
   function sibling(url) {
     return new URL('.',url).href === new URL('.',current).href;
   }
-  function direction(destination) {
-    html.dataset.plazaDirection = destination === 'market' ? 'forward' : 'back';
+  function currentPlaza() {
+    if (document.getElementById('park-stage')) return 'parks';
+    if (document.getElementById('market-stage')) return 'market';
+    if (document.getElementById('projects') && document.getElementById('hero-title')) return 'demand';
+    return plaza(current);
+  }
+  function direction(destination, source) {
+    const order = ['demand','market','parks'];
+    html.dataset.plazaDirection = source ? (order.indexOf(destination) > order.indexOf(source) ? 'forward' : 'back') :
+      (destination === 'demand' ? 'back' : 'forward');
   }
   function addLight() {
     const hero = document.querySelector('.signal-hero,.network-hero,.hero');
@@ -55,10 +64,11 @@
   if (plaza(current) && entered !== null) {
     current.searchParams.delete(marker);
     try { history.replaceState(history.state, '', current.href); } catch { /* restricted file origins */ }
-    const age = Date.now() - Number(entered);
+    const [stamp, source] = entered.split(':');
+    const age = Date.now() - Number(stamp);
     const type = performance.getEntriesByType('navigation')[0]?.type;
     if (!motion.matches && age >= 0 && age < 15000 && type === 'navigate') {
-      direction(plaza(current));
+      direction(plaza(current), source);
       html.dataset.plazaMotion = 'arriving';
       addEventListener('DOMContentLoaded', () => {
         addLight();
@@ -75,15 +85,14 @@
     const destination = plaza(url);
     if (!destination || !sibling(url)) return;
     // Offline bundles may use index.html as an alias for either plaza.
-    const source = document.getElementById('market-stage') ? 'market' :
-      document.getElementById('projects') && document.getElementById('hero-title') ? 'demand' : '';
+    const source = currentPlaza();
     if (source && source !== destination) return url;
   }
 
   document.addEventListener('click', event => {
     const url = targetOf(event);
     if (!url || motion.matches) return;
-    direction(plaza(url));
+    direction(plaza(url), currentPlaza());
     if (native) {
       pending = url.href;
       clearTimeout(settleTimer);
@@ -93,7 +102,7 @@
     event.preventDefault();
     if (departureTimer) return;
     html.dataset.plazaMotion = 'departing';
-    url.searchParams.set(marker, String(Date.now()));
+    url.searchParams.set(marker, Date.now() + ':' + currentPlaza());
     departureTimer = setTimeout(() => {
       departureTimer = 0;
       location.assign(url.href);
@@ -122,7 +131,7 @@
     const dest = plaza(current);
     if (!motion.matches && activation?.navigationType === 'push' && source && sibling(source) &&
         dest && (plaza(source) || source.pathname.endsWith('/index.html')) && plaza(source) !== dest) {
-      direction(dest);
+      direction(dest, plaza(source));
       html.dataset.plazaMotion = 'snapshot-in';
       addLight();
       transition.ready.catch(() => {});
