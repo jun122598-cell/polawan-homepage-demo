@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f2f6fc">
+<title>社区交流 · PolaWan</title><meta name="description" content="阅读企业 AI 项目实践、浏览社区话题，与需求方和交付团队交流。">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="e-demand.css?v=plaza-pair-3">
+<link rel="stylesheet" href="e-footer.css?v=shared-plaza"><link rel="stylesheet" href="e-community.css">
+<script defer src="e-community-content.js"></script><script defer src="e-community.js"></script><script defer src="e-footer.js?v=shared-plaza"></script>
+</head><body class="community-page"><a class="skip" href="#community-stream">跳到社区内容</a>
+<header class="top"><div class="nav-inner">
+<a class="brand" href="e.html?plaza=3" aria-label="PolaWan 首页"><img src="assets/logo-dark.png" alt="PolaWan"></a>
+<nav id="main-nav" aria-label="产品导航"><a href="e-demand-v3.html">需求广场</a><a href="e-market.html?v=9da34fce">资源广场</a><a href="e-parks.html">OPC园区</a><a href="https://dev.polawan.com/activities">市场活动</a><a href="e-community.html" aria-current="page">社区交流</a></nav>
+<div class="account"><a href="e-workbench.html">工作台</a><a class="solid small" href="e-workbench.html">需求诊断</a><a class="plaza-login" href="https://dev.polawan.com/workbench">登录</a><button class="menu" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="main-nav">☰</button></div></div></header>
+<main class="community-shell" id="community">
+  <div class="community-heading">
+    <h1>社区交流</h1>
+    <label class="community-search"><i data-icon="search"></i><input type="search" id="community-query" aria-label="搜索帖子、作者或话题" placeholder="搜索帖子、作者或话题"></label>
+    <a class="solid write-topic" href="https://dev.polawan.com/community" aria-label="前往 PolaWan 平台发帖"><i data-icon="edit"></i>去平台发帖</a>
+  </div>
+  <div class="community-columns">
+    <aside class="channel-rail" aria-label="社区频道">
+      <nav class="channel-nav" aria-label="内容频道">
+        <button type="button" data-channel="all" aria-pressed="true"><i data-icon="home"></i>社区首页</button>
+        <button type="button" data-channel="project" aria-pressed="false"><i data-icon="layers"></i>项目实践</button>
+        <button type="button" data-channel="technology" aria-pressed="false"><i data-icon="code"></i>技术交流</button>
+        <a href="https://dev.polawan.com/community?view=works"><i data-icon="grid"></i>社区作品</a>
+      </nav>
+      <section class="tag-box"><h2>话题标签</h2><div id="topic-tags"></div></section>
+      <nav class="personal-links" aria-label="我的社区">
+        <a href="https://dev.polawan.com/community?view=mine"><i data-icon="edit"></i>我的帖子</a><a href="https://dev.polawan.com/community?view=starred"><i data-icon="star"></i>我的收藏</a><a href="https://dev.polawan.com/community?view=following"><i data-icon="users"></i>我的关注</a>
+      </nav>
+    </aside>
+    <section class="community-stream" id="community-stream" aria-label="社区内容">
+      <div class="feed-switch" role="group" aria-label="切换内容流"><button data-feed="featured" type="button" aria-pressed="true">为你推荐</button><button data-feed="latest" type="button" aria-pressed="false">最新话题</button></div>
+      <div class="board-options" id="board-options" aria-label="帖子分类" hidden></div>
+      <p class="sr-only" id="feed-status" role="status"></p><div id="community-feed"></div>
+      <button class="more-posts" id="more-posts" type="button" hidden>加载更多帖子</button>
+      <noscript><p>前往 <a href="https://dev.polawan.com/community">PolaWan 社区</a> 阅读和发布帖子。</p></noscript>
+    </section>
+    <aside class="community-aside" aria-label="社区资源">
+      <a class="opportunity" href="e-demand-v3.html#projects"><span>需求广场</span><strong>发现企业合作机会</strong><em>浏览企业需求 <b aria-hidden="true">›</b></em></a>
+      <section class="side-card"><h2><i data-icon="book"></i>项目实践指南</h2><div class="side-rows">
+        <a href="#guide=brief"><strong>怎样写一份清晰的企业需求？</strong><span>需求梳理</span></a>
+        <a href="#guide=acceptance"><strong>如何约定项目的验收标准？</strong><span>交付复盘</span></a>
+        <a href="#guide=employee"><strong>发布数字员工前要准备什么？</strong><span>数字员工</span></a>
+      </div></section>
+      <section class="side-card"><h2><i data-icon="compass"></i>社区入口</h2><div class="resource-links">
+        <a href="e-market.html"><span><strong>资源广场</strong><small>工具、专家与交付团队</small></span><b aria-hidden="true">›</b></a>
+        <a href="e-parks.html"><span><strong>OPC 园区</strong><small>办公空间与入驻支持</small></span><b aria-hidden="true">›</b></a>
+        <a href="https://dev.polawan.com/activities"><span><strong>市场活动</strong><small>线下交流与线上课程</small></span><b aria-hidden="true">›</b></a>
+      </div></section>
+    </aside>
+  </div>
+</main>
+<dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title"><button class="guide-close" type="button" aria-label="关闭指南">×</button><article id="guide-article"></article></dialog>
+<footer class="ef-closing" id="guide">
+  <div class="ef-wrap">
+    <div class="ef-contact-band">
+      <div>
+        <h2>让 AI 解决具体的业务问题。</h2>
+        <p>企业需求、交付合作与区域共建，欢迎联系平台团队。</p>
+      </div>
+      <div class="ef-actions">
+        <button class="ef-btn ef-primary ef-contact-open" type="button" aria-haspopup="dialog" aria-controls="contact-dialog">联系平台团队</button>
+      </div>
+    </div>
+    <div class="ef-columns">
+      <div class="ef-brand">
+        <a href="e.html?plaza=3#home" aria-label="PolaWan 首页"><img src="assets/logo-white.svg" alt="PolaWan" width="136" height="32"></a>
+        <strong>企业 AI 服务网络</strong>
+        <p>企业发布需求，AI 拆解任务，OPC 精准匹配，里程碑节点验收，交付结算保证。</p>
+      </div>
+      <nav aria-label="合作指南">
+        <h3>合作指南</h3>
+        <a href="e.html?plaza=3#publish">发起企业需求</a>
+        <a href="e.html?plaza=3#capabilities">了解平台能力</a>
+        <a href="https://dev.polawan.com/trust" target="_blank" rel="noopener">保障与费用</a>
+      </nav>
+      <nav aria-label="产品服务">
+        <h3>产品服务</h3>
+        <a href="e-demand-v3.html#projects">需求广场</a>
+        <a href="e-market.html?v=9da34fce">资源广场</a>
+        <a href="e-parks.html">OPC 园区</a>
+        <a href="https://dev.polawan.com/agent" target="_blank" rel="noopener">需求经纪人</a>
+        <a href="e-workbench.html">工作台</a>
+      </nav>
+      <div class="ef-questions">
+        <h3>常见问题</h3>
+        <details><summary>发布前要准备什么？</summary><p>写下业务目标、希望交付的成果、预算范围和完成时间。已有的流程或资料可以一起补充。</p></details>
+        <details><summary>看到合适的项目后怎么参与？</summary><p>在需求广场查看项目要求，向需求方说明你的相关经验、可投入的时间和合作建议。</p></details>
+        <details><summary>如何验收和结算？</summary><p>合作前约定每个节点的交付物、验收标准和结算条件。服务方提交成果后，企业逐项确认，再按约定结算。</p></details>
+      </div>
+      <nav aria-label="联系平台">
+        <h3>联系平台</h3>
+        <button class="ef-contact-open" type="button">联系平台团队</button>
+        <a href="e-community.html">社区交流</a>
+        <a href="e.html?plaza=3#home">回到首页</a>
+      </nav>
+    </div>
+    <div class="ef-bottom"><span>© 2026 PolaWan · 万联易达</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026015288号-11</a></div>
+  </div>
+</footer>
+<dialog class="ef-dialog" id="contact-dialog" aria-labelledby="contact-title"><button class="dialog-close" aria-label="关闭联系窗口" type="button">×</button><span class="v3-eyebrow">与平台一起，让 AI 落地</span><h2 id="contact-title">联系平台团队</h2><p>请留下联系方式与具体事项。</p><form method="post" id="contact-form"><label for="contact-phone">手机号</label><input id="contact-phone" name="phone" type="tel" required autocomplete="tel" placeholder="请输入手机号"><div class="contact-form-grid"><div><label for="contact-name">联系人</label><input id="contact-name" name="name" required autocomplete="name" placeholder="如何称呼你"></div><div><label for="contact-company">企业／团队名称</label><input id="contact-company" name="company" required autocomplete="organization" placeholder="请输入名称"></div></div><label for="contact-matter">需求或合作事项</label><textarea id="contact-matter" name="matter" rows="3" required placeholder="请简单描述你的具体事项"></textarea><label for="contact-budget">预计预算（选填）</label><select id="contact-budget" name="budget"><option value="">请选择预算范围</option><option>10万以下</option><option>10–50万</option><option>50–100万</option><option>100万以上</option><option>暂不确定</option><option>自定义</option></select><input id="contact-custom-budget" name="customBudget" hidden placeholder="请输入预算范围" aria-label="自定义预算"><p class="ef-note">先核对联系信息，确认后前往平台发送。</p><div class="contact-form-actions"><button type="button" class="contact-cancel ef-btn">取消</button><button type="submit" class="ef-btn ef-primary" disabled>预览联系信息</button></div></form><div id="contact-preview" hidden><h3>联系信息已整理，待你发送。</h3><p id="contact-preview-text"></p><p>复制联系信息后，前往平台首页的“联系平台团队”完成提交。</p><div class="ef-preview-actions"><button class="contact-copy ef-btn" type="button">复制联系信息</button><a class="ef-btn ef-primary" href="https://dev.polawan.com/" target="_blank" rel="noopener">前往平台联系</a><button type="button" class="contact-edit text-link">返回修改</button></div><p class="ef-copy-status" role="status"></p></div></dialog>
+<script>
+  const menuButton = document.querySelector('.menu');
+  const productNav = document.getElementById('main-nav');
+  function setMenu(open) {
+    productNav.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+  }
+  menuButton.addEventListener('click', () => setMenu(!productNav.classList.contains('open')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && productNav.classList.contains('open')) {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+</script>
+</body>
+</html>
