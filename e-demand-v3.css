@@ -200,3 +200,20 @@
   .signal-plaza:not(.market-page) .signal-layout {padding-bottom:38px}
   .signal-plaza:not(.market-page) .catalog {padding-top:2px}
 }
+
+/* The homepage tablet displays just the plaza masthead and its live hero. */
+html.tablet-view, .tablet-view body {
+  height:100%; overflow:clip;
+}
+.tablet-view body {
+  display:grid; grid-template-rows:auto minmax(0,1fr);
+}
+.tablet-view body > :not(.top,main), .tablet-view main > :not(.signal-hero) {display:none}
+.tablet-view main {min-height:0}
+.tablet-view .signal-hero {height:100%}
+.tablet-view .signal-hero .signal-layout {
+  height:100%; box-sizing:border-box; grid-template-rows:minmax(0,1fr) auto;
+  padding-block:5vh 7vh;
+}
+.tablet-view .signal-hero .signal-copy h1 {font-size:clamp(44px,5.5vw,66px)}
+.tablet-view .signal-hero .service-map > svg {max-height:min(53vh,380px)}

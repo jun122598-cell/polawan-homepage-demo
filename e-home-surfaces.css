@@ -11,8 +11,8 @@
   content:"";position:absolute;inset:2px auto auto 50%;width:4px;height:4px;
   border-radius:50%;background:#35485c;box-shadow:0 0 0 1px #151a21;
 }
-.ep-tablet-glass {position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(12px,1.15vw,18px);aspect-ratio:1.47;background:#f6f8fc}
-.ep-tablet-glass iframe {display:block;border:0;position:absolute;inset:0 auto auto 0;transform-origin:top left}
+.ep-tablet-glass {position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(12px,1.15vw,18px);--tablet-aspect:1.47;aspect-ratio:var(--tablet-aspect);contain:strict;background:#f6f8fc}
+.ep-tablet-glass iframe {width:960px;height:calc(960px / var(--tablet-aspect));display:block;border:0;position:absolute;inset:0 auto auto 0;transform-origin:top left}
 .ep-square .ep-computer::before {inset:19% 8% 3%;background:#101d45;opacity:.19;filter:blur(18px);transform:translate3d(0,5%,-18px)}
 
 /* PolaWan workspace panels share one frame; their scroll tracks are on the enclosing sheets. */

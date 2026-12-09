@@ -5,9 +5,7 @@
     function fit() {
       const width = glass.clientWidth;
       if (!width) return;
-      const scale = width / (width < 480 ? Math.max(480,width*1.32) : Math.max(960,width));
-      frame.style.width = width/scale + 'px';
-      frame.style.height = glass.clientHeight/scale + 'px';
+      const scale = width / frame.offsetWidth;
       frame.style.transform = 'scale('+scale+')';
     }
     new ResizeObserver(fit).observe(glass);
