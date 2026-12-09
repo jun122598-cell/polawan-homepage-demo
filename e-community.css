@@ -108,8 +108,6 @@
 .media-tool {width:30px;height:32px;display:grid;place-items:center;color:#596981;border-radius:6px}
 .media-tool:hover,.media-tool[aria-expanded=true] {background:#edf2fd;color:#334fb8}
 .composer-count {margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;color:#697789}
-.publish-post {background:#202d46;color:white;border-radius:18px;padding:7px 17px;font-size:14px;font-weight:600}
-.publish-post:disabled {background:#e9edf3;color:#67748a;cursor:default}
 .composer-note {font-size:12px;color:#65748a;font-weight:400}
 .composer-note:empty {display:none}
 #emoji-list:not([hidden]),#post-attachments:not([hidden]) {display:flex;flex-wrap:wrap;gap:5px}
@@ -151,7 +149,7 @@
   .channel-nav{display:flex;gap:12px}.channel-nav :is(button,a){padding-inline:5px}
   .community-aside{order:3}
   .post-composer{padding:10px 12px;font-size:14px}
-  .composer-tools{gap:3px}.media-tool{width:26px}.publish-post{padding:7px 12px}
+  .composer-tools{gap:3px}.media-tool{width:26px}
   .feed-card{padding:15px 13px 11px;grid-template-columns:29px minmax(0,1fr);column-gap:8px}
   .feed-card .writer-symbol{height:29px;width:29px}
   .post-metrics{column-gap:10px;margin-left:-37px;margin-top:12px}
@@ -171,20 +169,7 @@
 .thread-form textarea:focus-visible {outline:2px solid #779bfa;outline-offset:1px}
 .thread-notice {font-size:12px;color:#617089}
 .thread-send {justify-self:end}
-#community-stream :is(.publish-post,.thread-send,.post-metrics button,.media-tool,#emoji-list button,#post-attachments button,#board-options button,#feed-pager button,.more-posts) {
-  display:inline-flex;justify-content:center;align-items:center;gap:4px;border:1px solid var(--pw-primary-border);
-  border-radius:var(--pw-pill);background:var(--pw-primary-fill);color:white;box-shadow:var(--pw-primary-shadow);
-  min-height:32px;padding:5px 12px;line-height:1.4;font-weight:600
-}
-#community-stream :is(.publish-post,.thread-send) {min-height:38px;padding:7px 19px;font-size:14px}
-#community-stream .media-tool {width:32px;padding:5px}
-#community-stream :is(.media-tool,#emoji-list button,#post-attachments button,#board-options button,.post-metrics button) {font-size:12px;box-shadow:inset 0 1px 5px #bacfff70,0 2px 5px #142e671a}
-#community-stream :is(.post-metrics button,#board-options button,.media-tool):is([aria-pressed=true],[aria-expanded=true]) {border-color:#3956c4;box-shadow:0 0 0 2px white,0 0 0 3px #657cde}
-.post-metrics button[aria-pressed=true] svg {fill:#ffffff8c}
-#community-stream button:disabled {opacity:.62;cursor:default}
-#community-stream .post-metrics {gap:8px}
-@media(max-width:660px) {
-  #community-stream .post-metrics {gap:6px}
-  #community-stream .post-metrics button {padding:4px 8px}
-  #community-stream .media-tool {width:28px;min-height:28px;padding:4px}
-}
+.post-metrics button[aria-pressed=true] {color:#345acc;font-weight:620}
+.post-metrics button[aria-pressed=true] svg {fill:#d8e4ff}
+.post-metrics button[aria-pressed=true] [data-icon=star] svg {color:#9a6400;fill:#ffdf89}
+.post-composer .solid:disabled,.thread-form .solid:disabled {opacity:.62;cursor:default}

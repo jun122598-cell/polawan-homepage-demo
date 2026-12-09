@@ -305,7 +305,7 @@
     field.maxLength = 2000;
     field.rows = 2;
     field.value = drafts.get(post.id) || "";
-    const send = node("button","thread-send","发表评论");
+    const send = node("button","thread-send solid small","发表评论");
     send.type = "submit";
     send.disabled = !field.value.trim();
     const notice = node("small","thread-notice");
