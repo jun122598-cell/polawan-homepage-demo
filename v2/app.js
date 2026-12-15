@@ -432,7 +432,7 @@
       video.setAttribute('aria-hidden','true');
       video.preload='none';
       video.muted=video.defaultMuted=video.playsInline=video.loop=true;
-      video.poster=poster;
+      video.dataset.previewPoster=poster;
       video.src=src;
       video.addEventListener('error',refresh);
       previews.set(trigger,video);
@@ -449,6 +449,7 @@
       if(!target)return;
       target.classList.add('previewing');
       const clip=previews.get(target);
+      if(!clip.hasAttribute('poster'))clip.poster=clip.dataset.previewPoster;
       clip.classList.add('is-playing');
       // Return to the point where the poster was interrupted. Each feature starts fresh.
       if(target!==frame && clip.readyState>=1)clip.currentTime=0;
@@ -600,12 +601,21 @@
   one('.ep-film',ecosystem).prepend(ambient);
   function frameFilm(){
     const t=epHero.currentTime;
-    const ui=t>=9.83&&t<29.7;
+    const ui=t<20.04;
     panorama.classList.toggle('framed',ui);
     if(ui&&wideHero.matches&&paint&&epHero.readyState>=2){
       paint.drawImage(epHero,0,0,ambient.width,ambient.height);
     }
   }
+  // Match the soft background to the cover while the video buffers.
+  const epPoster=one('.ep-scene img',ecosystem);
+  function paintCover(){
+    if(paint && epPoster.naturalWidth && epHero.readyState<2)
+      paint.drawImage(epPoster,0,0,ambient.width,ambient.height);
+  }
+  if(epPoster.complete)paintCover();
+  else epPoster.addEventListener('load',paintCover,{once:true});
+  epHero.addEventListener('loadeddata',frameFilm);
   epHero.addEventListener('timeupdate',frameFilm);
   epHero.addEventListener('seeked',frameFilm);
   wideHero.addEventListener('change',frameFilm);
