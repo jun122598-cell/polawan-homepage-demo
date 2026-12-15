@@ -434,7 +434,7 @@
   // In a two-column view the workbench and the four feature films share one screen.
   function installPreviews() {
     const rows=all('[data-studio-item]');
-    const inline=matchMedia('(max-width:1055px)');
+    const inline=matchMedia('(max-width:1000px)');
     const previews=new Map(), ratios=new Map();
     let current=null, hovered=null, focused=null;
 
