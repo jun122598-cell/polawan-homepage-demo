@@ -278,10 +278,10 @@
   function renderRoute(id) {
     switch(id) {
       case 'diagnosis': case 'trial': return heading(id==='trial'?'试用 AI 产品':'业务需求诊断','填写一个具体业务目标，生成可以继续完善的项目简报。')+'<form id="brief" class="panel"><label>项目名称<input name="name" required maxlength="80"></label><label>业务方向<select name="kind"><option>内容营销与获客</option><option>模型接入与开发</option><option>行业定制</option></select></label><label>希望解决什么问题？<textarea name="goal" required maxlength="1500"></textarea></label><button class="action black">生成项目简报</button></form>';
-      case 'workbench':return heading('工作台','管理本机保存的项目简报。')+link('#diagnosis','新建项目简报')+(briefList()||panel('默认项目','<p>还没有项目简报。可以从一个近期想解决的业务问题开始。</p>'));
+      case 'workbench':return heading('工作台','管理本机保存的项目简报。') +link('#diagnosis','新建项目简报')+link('#workbench/upload','提交能力包')+(briefList()||panel('默认项目','<p>还没有项目简报。可以从一个近期想解决的业务问题开始。</p>'));
       case 'download':return heading('下载 CallWan','在 CallWan 官方下载页选择适合操作系统的客户端。')+link('https://www.callwan.cn/download','打开官方下载页 ↗');
       case 'model-access':return heading('接入 MaaSWan','在模型平台创建 API Key，通过兼容 OpenAI 的接口调用模型。')+panel('支持的模型','<div>'+one('.hero-logos').innerHTML+'</div>')+panel('接入步骤',list(['在模型平台创建 API Key，并设置额度。','在开发工具中配置平台提供的 base_url 与模型标识。','发起首次请求，在用量明细中核对 Token 和费用。'])+link('https://www.maaswan.cn/','进入 MaaSWan ↗'));
-      case 'ecosystem':return heading('开发者生态','为模型接入、业务开发和项目交付寻找合适的入口。')+panel('模型与开发工具','<p>统一模型接口可接入 SDK、LangChain、Dify 与 Cursor。</p>'+link('#model-access','查看模型接入'))+panel('业务合作','<p>梳理业务流程、现有系统和技术要求，形成可讨论的实施范围。</p>'+link('#diagnosis','创建需求简报'));
+      case 'workbench/upload':return uploadKit();
       case 'community':return heading('社区','分享企业 AI 的使用经验与业务问题。')+'<form id="post" class="panel"><label>写下你的想法<textarea name="message" maxlength="2000" required></textarea></label><button class="action black">保存帖子草稿</button></form>'+get('posts',[]).map(msg=>panel('我的草稿','<p>'+escape(msg)+'</p>')).join('');
       case 'account':return heading('登录 / 注册','选择你要使用的产品账户。')+panel('CallWan','<p>使用营销工作台、管理客户和内容项目。</p>'+link('https://www.callwan.cn/','打开 CallWan ↗'))+panel('MaaSWan','<p>使用模型账户管理 API Key、额度与费用。</p>'+link('https://www.maaswan.cn/','打开 MaaSWan ↗'));
       case 'feedback':return heading('问题反馈','记录问题和复现步骤，可将内容复制给产品支持。')+'<form id="feedback-form" class="panel"><label>问题描述<textarea name="note" required maxlength="3000">'+escape(get('feedback',''))+'</textarea></label><button class="action black">保存反馈草稿</button><p role="status"></p></form>';
@@ -302,9 +302,9 @@
     ]
   };
   const activeEntries=new Set();
-  function enter(el,kind,delay=0) {
+  function enter(el,kind,delay=0,duration=kind==='zoom'?700:300) {
     if (reduce.matches || !el.animate) return;
-    const animation=el.animate(effects[kind],{duration:kind==='zoom'?700:300,delay,fill:'backwards',easing:'linear'});
+    const animation=el.animate(effects[kind],{duration,delay,fill:'backwards',easing:'linear'});
     activeEntries.add(animation);
     const clear=()=>activeEntries.delete(animation);
     animation.onfinish=animation.oncancel=clear;
@@ -317,6 +317,10 @@
     const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
     const parts=[];
     while (walker.nextNode()) parts.push(walker.currentNode);
+    const [duration,stagger] = ({
+      'cw-title':[89,56.25], 'industry-title':[89,56.25],
+      'pw-cloud-title':[72,52], 'pw-app-title':[85,55.4]
+    })[heading.id] || (heading.closest('.closing-copy') ? [98,58.4] : [300,40]);
     let order=0;
     for (const original of parts) {
       if (!original.data) continue;
@@ -330,7 +334,7 @@
       });
       original.replaceWith(run);
       let last;
-      for (const letter of chars) last=enter(letter,'focus',40*order++);
+      for (const letter of chars) last=enter(letter,'focus',stagger*order++,duration);
       const finish=()=>run.replaceWith(original);
       last.finished.then(finish,finish);
     }
@@ -361,45 +365,29 @@
     all(selector).forEach(el=>once(el,()=>titleIn(el)));
   }
   // A slow scroll reveals each row as it arrives. A fast scroll preserves the sequence.
-  function sequence(selector,kind,interval) {
+  function sequence(selector,kind,interval,delay=0) {
     let next=0;
     all(selector).forEach(el=>once(el,()=>{
       const now=performance.now();
-      const start=Math.max(now,next);
+      const start=Math.max(now+delay,next);
       next=start+interval;
       enter(el,kind,start-now);
     }));
   }
-  function zoomCards(parent,selector) {
-    const cards=all(selector,parent);
-    cards.forEach((card,index)=>once(card,()=>{
-      // Read the current track count on entry so a resize never mixes rows.
-      const cols=getComputedStyle(parent).gridTemplateColumns.trim().split(/\s+/).length;
-      const start=index-index%cols;
-      const row=cards.slice(start,start+cols);
-      const middle=(row.length-1)/2;
-      const order=row.map((_,i)=>i).sort((a,b)=>Math.abs(a-middle)-Math.abs(b-middle));
-      order.forEach((i,rank)=>{
-        const el=row[i];
-        if(el!==card && !entries.has(el))return;
-        expose(el,true);
-        enter(el,'zoom',rank*100);
-      });
-    }));
-  }
+  // Start each section’s timeline on entry. A direct link never waits for earlier sections.
   function prepareHome() {
     revealTitle('#cw-title, #industry-title, #pw-cloud-title, #pw-app-title, .closing-copy h2');
-    reveal('.cw-lead>p','focus',400);
+    reveal('.cw-lead>p','focus',360);
     reveal('.cw-lead>.cw-actions','focus',700);
-    reveal('.cw-cover');
-    sequence('[data-studio-item]','up',180);
-    zoomCards(one('.industry-grid'),'.industry-card');
-    reveal('.pw-cloud-cta','focus',200);
-    sequence('.pw-cloud-grid>.pw-cloud-panel, .pw-cloud-features>a','up',100);
-    zoomCards(one('.pw-app-grid'),'.appcard');
+    reveal('.cw-cover','up',560);
+    sequence('[data-studio-item]','up',400,400);
+    sequence('.industry-grid>.industry-card','zoom',100,400);
+    reveal('.pw-cloud-cta','focus',600);
+    reveal('.pw-cloud-grid>.pw-cloud-panel, .pw-cloud-features>a','up',400);
+    sequence('.pw-app-grid>.appcard','zoom',100,350);
     reveal('.closing-copy p','focus',400);
-    reveal('.closing-copy .cw-actions','focus',600);
-    reveal('.closing-sky>img','up',800);
+    reveal('.closing-copy .cw-actions','focus',700);
+    reveal('.closing-sky>.valley','up',600);
     reveal('.footgrid');
     revealTitle('#call-details h2, #faq h2');
     reveal('#call-details .showcase, #model-platform, #faq details');
@@ -423,7 +411,7 @@
 
   document.addEventListener('pointermove',event=>{
     if(!pointer.matches||reduce.matches)return;
-    const button=event.target.closest('.cw-actions a:first-child,.pw-cloud-cta,.inside-wrap .action');
+    const button=event.target.closest('.cw-actions a:first-child,.pw-cloud-cta,.inside-wrap .action,.ep-primary');
     if(!button)return;
     const rect=button.getBoundingClientRect();
     button.style.setProperty('--mx',event.clientX-rect.left+'px');
@@ -583,24 +571,272 @@
   }
 
 
+  // Developer ecosystem. Hash aliases keep prototype links and browser history usable.
+  const ecosystem=one('#ecosystem');
+  const epHero=one('.ep-film video',ecosystem);
+  let heroVisible=false;
+  function epMotion(){
+    if(!ecosystem.hidden && !document.hidden && !reduce.matches && heroVisible){
+      if(!epHero.hasAttribute('src'))epHero.src=epHero.dataset.epFilm;
+      play(epHero);
+    }else if(!epHero.paused)epHero.pause();
+  }
+  epHero.addEventListener('playing',()=>epHero.classList.add('ep-playing'));
+  epHero.addEventListener('error',()=>epHero.classList.remove('ep-playing'));
+  const epObserver=new IntersectionObserver(entries=>{
+    heroVisible=entries[entries.length-1].isIntersecting;
+    epMotion();
+  },{threshold:.01});
+  epObserver.observe(one('.ep-film',ecosystem));
+  document.addEventListener('visibilitychange',epMotion);
+  reduce.addEventListener('change',epMotion);
+  const panorama=one('.ep-hero',ecosystem);
+  panorama.classList.toggle('cinema',new URLSearchParams(location.search).get('style')==='cinema'||location.pathname.endsWith('/cinema.html'));
+  // Echo only the colours behind the product sequence, so its own type can stay legible.
+  const ambient=document.createElement('canvas');
+  ambient.width=72;ambient.height=30;
+  const paint=ambient.getContext('2d');
+  const wideHero=matchMedia('(min-width:731px)');
+  one('.ep-film',ecosystem).prepend(ambient);
+  function frameFilm(){
+    const t=epHero.currentTime;
+    const ui=t>=9.83&&t<29.7;
+    panorama.classList.toggle('framed',ui);
+    if(ui&&wideHero.matches&&paint&&epHero.readyState>=2){
+      paint.drawImage(epHero,0,0,ambient.width,ambient.height);
+    }
+  }
+  epHero.addEventListener('timeupdate',frameFilm);
+  epHero.addEventListener('seeked',frameFilm);
+  wideHero.addEventListener('change',frameFilm);
+  // One continuous film, with the four cue points just above the feature strip.
+  const epChapters=all('.ep-chapters button',ecosystem);
+  const epCuts=epChapters.map(button=>Number(button.dataset.start));
+  let currentCut=0;
+  function markChapter(index){
+    if(currentCut===index)return;
+    currentCut=index;
+    epChapters.forEach((btn,i)=>{
+      if(i===index)btn.setAttribute('aria-current','true');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+  epHero.addEventListener('timeupdate',()=>{
+    const next=epCuts.reduce((active,when,i)=>epHero.currentTime+.03>=when?i:active,0);
+    markChapter(next);
+  });
+  epChapters.forEach((btn,i)=>btn.addEventListener('click',()=>{
+    if(reduce.matches)return;
+    if(!epHero.hasAttribute('src'))epHero.src=epHero.dataset.epFilm;
+    markChapter(i);
+    epHero.currentTime=epCuts[i];
+    epMotion();
+  }));
+  epHero.addEventListener('error',()=>{one('.ep-chapters',ecosystem).hidden=true});
+
+  let inviteCode='';
+  all('[data-ep-invite]').forEach(button=>button.onclick=()=>{
+    if(!inviteCode)inviteCode='CW-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+    const box=one('.ep-code',button.closest('article'));
+    box.hidden=false;one('output',box).textContent=inviteCode;
+    box.scrollIntoView({block:'nearest'});
+  });
+  all('[data-ep-copy]').forEach(btn=>btn.onclick=async()=>{
+    const range=document.createRange(),sel=getSelection();
+    range.selectNodeContents(one('output',btn.parentElement));
+    sel.removeAllRanges();sel.addRange(range);
+    try{
+      if(navigator.clipboard)await navigator.clipboard.writeText(inviteCode);
+      else if(!document.execCommand('copy'))throw Error('manual copy');
+      btn.textContent='已复制';sel.removeAllRanges();
+    }catch{btn.textContent='已选中，请复制'}
+    setTimeout(()=>{btn.textContent='复制'},2500);
+  });
+  revealTitle('.ep-center h2');
+  reveal('.ep-intro h1','focus');
+  reveal('.ep-intro p','up',100);
+  reveal('.ep-intro .ep-actions','up',200);
+  sequence('.ep-shot','up',100);
+  reveal('[data-ep-row]','up');
+  reveal('.ep-plans, .ep-road, .ep-help','up');
+  let clearRule;
+  {
+    const cards=all('.ep-rule',ecosystem);
+    let selected=null;
+    const show=active=>cards.forEach(card=>{
+      card.classList.toggle('on',card===active);
+      one('.ep-activate',card).setAttribute('aria-pressed', String(card===selected));
+    });
+    const reset=()=>{selected=null;show(null)};
+    clearRule=reset;
+    cards.forEach(card=>{
+      const trigger=one('.ep-activate',card);
+      card.addEventListener('pointerenter',e=>{
+        if(e.pointerType!=='mouse')return;
+        if(selected!==card)selected=null;
+        show(card);
+      });
+      card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')reset()});
+      trigger.addEventListener('focus',()=>{if(trigger.matches(':focus-visible'))show(card)});
+      trigger.addEventListener('blur',()=>{if(!card.matches(':hover'))reset()});
+      card.addEventListener('click',()=>{
+        selected=selected===card?null:card;
+        show(selected);
+      });
+    });
+    document.addEventListener('pointerdown',e=>{if(selected&&!e.target.closest('.ep-rule'))reset()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')reset()});
+    window.addEventListener('hashchange',reset);
+  }
+
+  // Let the two rule links open the correct group, including direct bookmarks.
+  const partnerTabs=one('.ep-partner-tabs',ecosystem);
+  const partnerChoices=all('[role="tab"]',partnerTabs);
+  const partnerPanels=partnerChoices.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+  const billing=one('#ep-rights',ecosystem);
+  function selectPartner(role,fromTab=false){
+    if(partnerTabs.dataset.active===role)return;
+    clearRule();
+    partnerTabs.dataset.active=role;
+    partnerChoices.forEach((tab,i)=>{
+      const active=tab.dataset.partner===role;
+      tab.setAttribute('aria-selected',String(active));
+      tab.tabIndex=active?0:-1;
+      const panel=partnerPanels[i];
+      panel.setAttribute('aria-hidden',String(!active));
+      panel.toggleAttribute('inert',!active);
+    });
+    if(fromTab&&/^#ep-(dev|dis|rights)$/.test(location.hash)){
+      history.replaceState(history.state,'','#ep-'+role);
+    }
+  }
+  partnerChoices.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>selectPartner(tab.dataset.partner,true));
+    tab.addEventListener('keydown',e=>{
+      if(e.altKey||e.metaKey||e.ctrlKey)return;
+      const j={ArrowLeft:(i+partnerChoices.length-1)%partnerChoices.length,ArrowRight:(i+1)%partnerChoices.length,Home:0,End:partnerChoices.length-1}[e.key];
+      if(j===undefined)return;
+      e.preventDefault();
+      selectPartner(partnerChoices[j].dataset.partner,true);
+      partnerChoices[j].focus({preventScroll:true});
+    });
+  });
+  function scrollToBilling(id){
+    selectPartner(id==='ep-dis'?'dis':'dev');
+    billing.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'});
+  }
+  all('[data-ep-rule],.ep-shot[href="#ep-rights"]',ecosystem).forEach(link=>{
+    link.addEventListener('click',e=>{
+      if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.defaultPrevented)return;
+      if(link.hash===location.hash){
+        e.preventDefault();
+        scrollToBilling(link.hash.slice(1));
+      }
+    });
+  });
+
+  function uploadKit(){
+    const draft=get('capability',{}),options=['Skill','Agent','连接器','API','代码包'];
+    return '<div class="ep-upload"><a class="back" href="#ep-types">← 开发者生态</a><h1>提交能力包</h1><p>填写能力说明，选择需要接入的文件。提交审核前，请先完成身份认证。</p>'+
+      '<form id="ep-upload"><label>能力名称<input name="name" required maxlength="60" value="'+escape(draft.name||'')+'" placeholder="例如，门店智能客服"></label>'+
+      '<label>能力类型<select name="type">'+options.map(t=>'<option'+(draft.type===t?' selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
+      '<label>使用场景<textarea name="description" required maxlength="1000" rows="4" placeholder="说明解决的问题、输入条件和预期结果">'+escape(draft.description||'')+'</textarea></label>'+
+      '<label>能力包文件<input type="file" name="kit" accept=".zip,.json,.yaml,.yml,.md"></label>'+
+      '<button class="ep-primary" type="submit">保存草稿</button><output role="status"></output></form></div>';
+  }
+  content.addEventListener('submit',e=>{
+    if(e.target.id!=='ep-upload')return;
+    e.preventDefault();
+    const d=new FormData(e.target);
+    set('capability',{name:d.get('name'),type:d.get('type'),description:d.get('description')});
+    one('output',e.target).textContent='已保存能力说明。文件尚未上传，重新打开时需再次选择。';
+  });
+
+;(() => {
+  const help = document.querySelector('#ecosystem #ep-help');
+  if (!help) return;
+  const field = help.querySelector('#epQ');
+  const output = help.querySelector('#epQOut');
+  const directory = [
+    ['@知行智能', '开发者伙伴', '智能客服', '私有化部署 AI 接待 Agent AI 互动游戏工坊 园区企业服务台'],
+    ['@声智', '开发者伙伴', '语音转写 · 会议纪要', '方言 AI 漫剧工场 门店营销工作台'],
+    ['@法务精灵', '开发者伙伴', '合同审查', '合同风险审查 园区企业服务台 AI 漫剧工场'],
+    ['林一', '开发者伙伴', '独立开发者 · 文案生成', '卖点提炼 海报文案 门店营销工作台'],
+    ['周衡', '开发者伙伴', '软件服务商 · 门店接待', '门店预约接待 AI 接待 Agent'],
+    ['阿哲', '开发者伙伴', 'AI 产品团队 · 票据识别', '发票识别 报销录入 企业直连 API 调用'],
+    ['林蔚', '开发者伙伴', '行业顾问 · 资质初审', '企业资质初审 园区企业服务台'],
+    ['某产业园区运营方', '分销伙伴', '园区服务商', '园区服务台 CallWan 服务入口 推荐企业客户'],
+    ['李雯', '分销伙伴', '营销顾问', 'CallWan AI 营销需求 企业'],
+    ['某企业服务渠道商', '分销伙伴', '渠道商', '企业客户 CallWan 新购 续费']
+  ];
+  const normalize = str => str.normalize('NFKC').toLowerCase().replace(/[@\s·]/g, '');
+  function lookup() {
+    const query = normalize(field.value);
+    if (!query) {
+      output.textContent = '请输入伙伴名称或服务内容。';
+      field.focus();
+      return;
+    }
+    const matches = directory.filter(row => row.some(value => normalize(value).includes(query)));
+    output.textContent = matches.length ? '找到 ' + matches.length + ' 位合作伙伴' : '未找到匹配的伙伴，请换个关键词再试。';
+    if (matches.length) {
+      const list = document.createElement('ul');
+      for (const [name, type, service] of matches) {
+        const item = document.createElement('li');
+        const title = document.createElement('strong');
+        title.textContent = name;
+        item.append(title, type + ' · ' + service);
+        list.append(item);
+      }
+      output.append(list);
+    }
+    const note = document.createElement('small');
+    note.textContent = '伙伴信息及在售服务以平台正式发布为准。';
+    output.append(note);
+  }
+  help.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    lookup();
+  });
+  field.addEventListener('input', () => output.replaceChildren());
+  help.querySelectorAll('[data-ep-q]').forEach(button => {
+    button.addEventListener('click', () => {
+      field.value = button.dataset.epQ;
+      lookup();
+    });
+  });
+})();
+
   const refreshPreviews=installPreviews();
   prepareHome();
 
   function showRoute() {
     ++switchId;
-    const id=location.hash.slice(1)||'top',html=renderRoute(id);
+    const route=location.hash.slice(1).replace(/^[/]/,'')||'top';
+    const id=route==='developers'?'ecosystem':route;
+    const epPage=id==='ecosystem'||(id.startsWith('ep-')&&ecosystem.contains(document.getElementById(id)));
+    const html=renderRoute(id);
     const internal=html!==null;
-    home.hidden=internal;inside.hidden=!internal;
+    home.hidden=internal||epPage;inside.hidden=!internal;ecosystem.hidden=!epPage;
+    one('#inside>.inside-wrap>.back').hidden=id==='workbench/upload';
+    if(!epPage)epMotion();
     for (const section of moreSections) section.hidden = id !== section.id;
     all('[data-studio-item]').forEach((b,i) => b.setAttribute('aria-expanded',String(id==='call-details' && one('[data-step="'+i+'"]')?.getAttribute('aria-pressed')==='true')));
-    const mainRoute=internal ? '#'+id : '#top';
+    const mainRoute=epPage||id==='workbench/upload'?'#ecosystem':internal ? '#'+id : '#top';
     all('.navin nav a').forEach(a=>{
       if(a.hash===mainRoute)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
     if(internal){content.innerHTML=html;window.scrollTo(0,0);showInside();}
+    else if(epPage){
+      document.title='开发者生态 · PolaWan';
+      if(id==='ecosystem')window.scrollTo(0,0);
+      else if(id==='ep-dev'||id==='ep-dis'||id==='ep-rights')scrollToBilling(id);
+      else document.getElementById(id).scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+      epMotion();
+    }
     else{const target=document.getElementById(id);if(id==='top'||!target)window.scrollTo(0,0);else requestAnimationFrame(()=>target.scrollIntoView());}
-    refreshCuts();document.title=internal?one('h1',content).textContent+' · PolaWan':'PolaWan 官网 2.0';syncMotion();updateReels();
+    refreshCuts();if(!epPage)document.title=internal?one('h1',content).textContent+' · PolaWan':'PolaWan 官网 2.0';syncMotion();updateReels();
   }
   content.addEventListener('submit',e=>{
     e.preventDefault();const form=e.target,d=new FormData(form);
