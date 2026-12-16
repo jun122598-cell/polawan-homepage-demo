@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PolaWan 社区</title>
-<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./community.css">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./community.css?v=1216-r2">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
-<script defer src="./icons.js"></script><script defer src="./community.js"></script></head>
+<script defer src="./icons.js"></script><script defer src="./community.js?v=1216-r2"></script></head>
 <body>
 <header class="nav"><div class="navin"><a class="brand" href="../index.html#top" aria-label="PolaWan 首页"><img src="../assets/fig-imgPolaWan.svg" alt="PolaWan"></a><nav aria-label="主导航"><a href="../index.html#top">首页</a><a href="../index.html#ecosystem">开发者生态</a><a href="./index.html" aria-current="page">社区</a></nav><div class="userlinks"><div class="search" role="search"><i data-icon="search"></i><input type="search" placeholder="搜索帖子、产品、用户" aria-label="搜索帖子、产品、用户" id="query" autocomplete="off" maxlength="50"></div><a href="../index.html#workbench">工作台</a><a class="account" href="../index.html#account">登录 / 注册</a></div></div></header>
 
@@ -30,7 +30,7 @@
 <label class="addimg" aria-label="添加图片" title="添加图片" tabindex="0" role="button"><i data-icon="image-plus"></i><input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
 <small id="counter">0 / 2000</small><button class="primary" type="submit">发布</button></div></form></div>
 <section class="products" id="products">
-<div class="row hd"><h2>热门产品</h2><button class="more" data-act="rank" data-id="1">查看口碑榜<i data-icon="arrow-right"></i></button></div>
+<div class="row hd"><h2>热门产品</h2><button class="more" data-act="rank" data-id="reputation">查看口碑榜<i data-icon="arrow-right"></i></button></div>
 <div class="pair" id="pair"></div></section>
 <section class="discussions" id="discussions">
 <div class="row hd"><h2 id="listTitle">热门讨论</h2><div class="filters" id="filters"></div></div>
@@ -38,10 +38,10 @@
 </section>
 </div>
 <aside class="side" aria-label="社区风向">
-<section id="rankings" class="paper ranking"><div class="row"><h3>社区榜单</h3><span class="light">近 7 天</span></div>
-<div id="tabs"></div><div id="leaders"></div><button class="wide" data-act="expandRank"></button></section>
+<section id="rankings" class="paper ranking"><div class="row"><h3>热议榜</h3><span class="light">近 7 天</span></div>
+<div id="leaders"></div><button class="wide" data-act="expandRank" aria-controls="leaders" aria-expanded="false"></button></section>
+<section id="reputation" class="paper reputation"><h3>口碑榜</h3><div id="reviews"></div></section>
 <section class="paper creators"><div class="row"><h3>推荐创作者</h3><button class="more" data-act="rotate">换一批</button></div><div id="people"></div></section>
-<section class="paper counts"><h3>社区数据</h3><div id="numbers"></div></section>
 </aside>
 </main>
 <div class="floating"><button data-act="top" id="topper" hidden aria-label="回到顶部"><i data-icon="arrow-up"></i></button><button class="assistant" aria-label="社区助手" title="社区助手" data-act="help"><i data-icon="polar"></i></button></div>

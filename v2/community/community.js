@@ -33,7 +33,7 @@ const count=p=>p.likes+Number(state.liked.includes(p.id));
 const replies=p=>p.replies.concat(state.replies[p.id]||[]);
 const views=p=>p.views+Number(state.viewed.includes(p.id));
 const dialog=$('#dialog');
-let tab=0,expanded=false,mode=0,filter='全部',term='',topic='',user=null,rotate=0,openComments=new Set(),commentDrafts={},attachment='',timeId;
+let expanded=false,mode=0,filter='全部',term='',topic='',user=null,rotate=0,openComments=new Set(),commentDrafts={},attachment='',timeId;
 function notice(s){$('#toast').textContent=s;$('#toast').hidden=false;clearTimeout(timeId);timeId=setTimeout(()=>$('#toast').hidden=true,2100)}
 function modal(title,html){$('#dialog h3').textContent=title;$('#details').innerHTML=html;if(!dialog.open)dialog.showModal()}
 function btn(a,id,content,cls='',attr=''){return '<button type="button" class="'+cls+'" data-act="'+a+'" data-id="'+txt(id)+'" '+attr+'>'+content+'</button>'}
@@ -52,21 +52,23 @@ function sideNav(){
 function drawProducts(){
  $('#pair').innerHTML=products.map((p,i)=>'<a class="product '+(i?'violet':'sky')+'" href="../index.html#'+p.link+'" aria-label="了解 '+p.name+'"><img alt="" src="./'+p.name.toLowerCase()+'.webp"><div><div class="productName">'+p.name+icon('arrow-up-right',19)+'</div><p>'+p.title+'</p><div class="rating">'+icon('star',16)+'<strong>'+p.score+'</strong><span>'+p.reviews+' 条评价</span></div></div></a>').join('')
 }
+function drawReviews(){
+ const top=[...products].sort((a,b)=>Number(b.score)-Number(a.score));
+ $('#reviews').innerHTML=top.map((p,i)=>'<a class="review" href="../index.html#'+p.link+'"><span class="rankno">0'+(i+1)+'</span><img src="./'+p.name.toLowerCase()+'.webp" alt=""><span class="reviewName"><strong>'+p.name+'</strong><small>'+p.reviews+' 条评价</small></span><span class="reviewScore">'+icon('star',15)+p.score+'</span></a>').join('')
+}
 function userLine(i,meta=users[i][1]){return '<div class="person">'+btn('person',i,avatar(i)+'<span>'+author(i)+'<small>'+meta+'</small></span>','personName')+follow(i)+'</div>'}
 const heads=['CallWan 海报技能更新','节日海报，先把文案拿掉','门店要货单如何自动汇总？','MaaSWan 四款模型实测','如何区分测试和正式用量？','转交线索时，请保留客户原话','半日游路线的实地复盘','海外评论里，哪些值得先回？','把评论里的采购线索整理成表','表格识别别漏掉空白行'];
 function ranking(){
- $('#tabs').innerHTML=['热议榜','口碑榜','活跃用户榜'].map((s,i)=>btn('tab',i,s,'tab','aria-pressed="'+(tab===i)+'"')).join('');
+
  const num=i=>'<span class="rankno">'+('0'+(i+1)).slice(-2)+'</span>';
  const rankPosts=posts().sort((a,b)=>(count(b)+replies(b).length*3)-(count(a)+replies(a).length*3));
- const active=users.map((u,i)=>[i,posts().filter(p=>p.user===i).length,posts().reduce((sum,p)=>sum+replies(p).filter(([id])=>id===i).length,0)]).filter(v=>v[1]+v[2]).sort((a,b)=>b[1]+b[2]-a[1]-a[2]);
- let list=tab===0?rankPosts.map((p,i)=>btn('open',p.id,num(i)+'<span><span class="headline">'+txt(heads[discussions.indexOf(p)]||p.title)+'</span><small>'+count(p)+' 赞　'+replies(p).length+' 评论</small></span>','rankItem')):
- tab===1?products.map((p,i)=>'<a href="../index.html#'+p.link+'" class="rankItem">'+num(i)+'<span><strong>'+p.name+'</strong><small>'+p.score+' 分 · '+p.reviews+' 条评价</small></span>'+icon('arrow-up-right',18)+'</a>'):
- active.map(([id,n,r],i)=>btn('person',id,num(i)+avatar(id)+'<span>'+author(id)+'<small>'+n+' 篇帖子 · '+r+' 条评论</small></span>','rankItem'));
+ const list=rankPosts.map((p,i)=>btn('open',p.id,num(i)+'<span><span class="headline">'+txt(heads[discussions.indexOf(p)]||p.title)+'</span><small>'+count(p)+' 赞　'+replies(p).length+' 评论</small></span>','rankItem'));
  $('#leaders').innerHTML=list.slice(0,expanded?list.length:6).join('');
  $('.wide').hidden=list.length<=6;
+ $('.wide').setAttribute('aria-expanded',String(expanded));
  $('.wide').innerHTML=(expanded?'收起榜单':'查看更多')+icon(expanded?'chevron-left':'chevron-right',15);
  $('#people').innerHTML=[1,2,3,4,5,6].slice(rotate,rotate+3).map(i=>userLine(i)).join('');
- $('#numbers').innerHTML=[['帖子',posts().length],['创作者',new Set(posts().map(p=>p.user)).size],['话题',topics.length]].map(([k,v])=>'<span><small>'+k+'</small><b>'+v+'</b></span>').join('')
+
 }
 function photos(p){
  if(p.media==='winter')return '<div class="triptych">'+['镜片反光','雪道腾跃','雪镜特写'].map((cap,i)=>btn('photo',i,'<img src="./winter.webp" alt="'+cap+'">','pos'+i)).join('')+'</div>';
@@ -127,7 +129,7 @@ function search(){let raw=query.value;reset();query.value=raw;term=raw.trim();if
 query.oninput=e=>{clearTimeout(timer);if(!e.isComposing)timer=setTimeout(search,320)};
 query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(timer);search()}};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-function rank(tabIndex){mode=1;tab=tabIndex;expanded=true;sideNav();ranking();go('#rankings')}
+function rank(dest='rankings'){mode=1;sideNav();go('#'+dest)}
 function shop(){
  const gifts=['雪季海报素材包','北极星桌面壁纸'];
  modal('积分商城','<p>我的积分　<strong>'+state.points+'</strong>　·　Lv.1</p>'+gifts.map((g,i)=>'<div class="gift"><img alt="" src="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'"><span>'+g+'</span>'+(state.gifts.includes(i)?'<a download href="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'">下载</a>':btn('confirm',i,'5 积分兑换','more'))+'</div>').join(''))
@@ -138,21 +140,20 @@ document.addEventListener('click',async e=>{
  if(dialog.open&&a!=='copy')dialog.close();
  switch(a){
  case 'menu':
-   if(i===4)return shop();if(i===1)return rank(0);
+   if(i===4)return shop();if(i===1)return rank();
    reset();mode=i;if(i===3)filter='需求发布';update();if(!i)window.scrollTo({top:0,behavior:'smooth'});else go('#discussions');break;
  case 'points':shop();break;
  case 'confirm':modal('确认兑换','<p>兑换后将扣除 5 积分，可在积分商城下载素材。</p>'+btn('redeem',i,'确认兑换','primary'));break;
  case 'redeem':if(state.points>=5&&!state.gifts.includes(i)){state.gifts.push(i);state.points-=5;persist();sideNav()}shop();break;
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break;
- case 'help':modal('社区助手','<div class="help">'+btn('compose','','分享作品或经验 '+icon('pen-line'))+btn('ask','','发布合作需求 '+icon('clipboard-list'))+btn('rank',1,'了解产品口碑 '+icon('star'))+btn('find','','搜索社区内容 '+icon('search'))+'</div>');break;
+ case 'help':modal('社区助手','<div class="help">'+btn('compose','','分享作品或经验 '+icon('pen-line'))+btn('ask','','发布合作需求 '+icon('clipboard-list'))+btn('rank','reputation','了解产品口碑 '+icon('star'))+btn('find','','搜索社区内容 '+icon('search'))+'</div>');break;
  case 'find':query.focus();break;
  case 'compose':compose(mode===3?'需求发布':'');break;
  case 'ask':compose('需求发布');break;
  case 'remove':attachment='';showAttach();break;
  case 'closeEditor':$('#composer').hidden=true;break;
  case 'rotate':rotate=rotate?0:3;ranking();break;
- case 'rank':rank(i);break;
- case 'tab':tab=i;expanded=false;ranking();break;
+ case 'rank':rank(id);break;
  case 'expandRank':expanded=!expanded;ranking();if(!expanded)go('#rankings');break;
  case 'open':jump(id);break;
  case 'detail':if(!state.viewed.includes(id)){state.viewed.push(id);persist();refresh(p)}go('#'+id);break;
@@ -178,7 +179,7 @@ document.addEventListener('click',async e=>{
  }
 });
 window.addEventListener('scroll',()=>{$('#topper').hidden=scrollY<640},{passive:true});
-drawProducts();update();
+drawProducts();drawReviews();update();
 function fromHash(){const id=location.hash.slice(1);if(post(id))requestAnimationFrame(()=>jump(id))}
 window.addEventListener('hashchange',fromHash);fromHash();
 
