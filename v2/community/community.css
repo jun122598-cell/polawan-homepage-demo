@@ -98,7 +98,12 @@ dialog::backdrop{background:#0e183854;backdrop-filter:blur(4px)}dialog:has(.zoom
 @media(max-width:395px){.sectionBtn{padding:0 5px;font-size:12px}.actions{gap:9px}.post{padding:14px}.navin nav{gap:18px;font-size:13px}.search{width:calc(100% - 199px)}.actions{font-size:11px}.product{padding-left:10px;height:140px}.product p{font-size:11px}.product h3{font-size:17px}.hero p{max-width:155px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-.moreFeed{display:flex;margin:20px auto 0;padding:10px 20px;font-size:14px;color:#535d74;gap:8px}
+.moreFeed,.moreFeed:hover{display:flex;margin:24px auto 0;padding:0 14px;min-width:80px;height:28px;background:var(--brand);color:white;font-size:13px;line-height:20px;font-weight:500;border-radius:99px}
+.moreFeed:hover{box-shadow:0 4px 14px #315bff36;transform:translateY(-1px)}
+.moreFeed:active{transform:scale(.97)}
+.myPic.examplePic{display:block;max-width:100%;width:400px;margin-top:18px}
+.examplePic img{display:block;aspect-ratio:16/9;width:100%;object-fit:cover;margin:0}
+@media(pointer:coarse){.moreFeed,.moreFeed:hover{height:40px;padding:0 24px;font-size:14px}}
 dialog textarea{width:100%;background:#f3f6fc;padding:12px;margin-bottom:12px;border-radius:8px;resize:vertical}
 .userlinks .assistant{height:30px;width:30px;border-radius:50%;background:linear-gradient(145deg,#30baff,#3458ff 55%,#7947ff);color:white}
 .userlinks .assistant svg{width:19px;height:19px}

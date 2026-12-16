@@ -19,9 +19,48 @@ const discussions=[
  [4,'经验分享','2 天前','客服把对话转给销售时，最该带上哪句话？','我们把客户的原话放到了摘要前面。比起“有采购意向”，销售更想看到“先寄两件试试，月底再定”。你们还保留哪些字段？',86,1260,'','AI 获客',[[1,'还有上次答应客户的跟进时间，漏掉这个很容易错过机会。']]],
  [5,'经验分享','3 天前','景区半日游的路线，实地走一遍就改了','原先按距离排了三个点，到了现场才发现第二站下午才开放。现在先给 CallWan 写清楚开放时间、换乘和步行距离，再让它排半日游。',47,689,'','流程自动化',[]],
  [6,'问题求助','3 天前','在海外评论里找客户，哪些提问值得先回？','除了价格和运费，我们还发现询问本地插头规格的人更容易继续聊。想问问做海外市场的朋友，你们会优先回复哪类问题？',45,588,'','AI 获客',[[4,'先回有明确时间和数量的，也别漏了售后问题。']]],
- [0,'官方动态','4 天前','CallWan 实用技巧｜把评论里的采购线索整理成表','把询价、规格、到货时间分成三列，额外保留一列原始评论。这样下一次联系对方时，就知道该从哪里接着聊。',39,465,'','AI 获客',[]],
- [2,'经验分享','6 天前','复盘一次表格识别，最容易被忽略的是空白行','采购单中间经常夹着小计和空行，直接求和容易重复。我们先给每一行标注类型，只汇总明细，再拿小计做校验。',29,370,'','流程自动化',[]]
-].map(([user,kind,time,title,body,likes,views,media,topic,replies],i)=>({id:'p'+(i+1),user,kind,time,title,body,likes,views,media,topic,replies}));
+ [0,'官方动态','4 天前','CallWan 实用技巧｜把评论里的采购线索整理成表','把询价、规格、到货时间分成三列，额外保留一列原始评论。这样下一次联系对方时，就知道该从哪里接着聊。',39,465,'leads','AI 获客',[]],
+ [2,'经验分享','6 天前','复盘一次表格识别，最容易被忽略的是空白行','采购单中间经常夹着小计和空行，直接求和容易重复。我们先给每一行标注类型，只汇总明细，再拿小计做校验。',29,370,'','流程自动化',[]],
+ [1,"作品展示","6 天前","把一张春季上新海报拆成了三种尺寸","先在正方形画幅里定下主体，再分别向上和向左留白。这样竖屏能放日期，横屏也有空间写店名。",27,369,"","海报设计",[[5,"刚好也要给景区大屏做横版，打算试试。"]]],
+ [4,"需求发布","6 天前","需要把客户问过的规格带进打样单","同一位客户可能问过三种尺寸，最后只选了一种。希望生成打样单时能附上确认规格的原话，方便业务员核对。",25,340,"","流程自动化",[[2,"规格变更后，上一版打样单还需要保留吗？"]]],
+ [3,"经验分享","7 天前","给模型做了一套只有八道题的小测验","我挑了四条顺利解决的工单和四条最后转给同事的工单。换模型之前，先看它在哪些时候会主动追问。",26,328,"","模型接入",[]],
+ [0,"官方动态","7 天前","CallWan 客服技巧｜客户问能不能团购，先问什么？","先问数量，再看是否要分批发货。把这两个问题写进客服知识库，销售接手时就能直接准备报价。",23,310,"consult","AI 获客",[[6,"我们还要确认是不是同一个收货地址。"]]],
+ [5,"问题求助","7 天前","给亲子游做海报，怎么让人一眼看出适合几岁？","主图是孩子在林间散步，年龄范围放在角落总被忽略。放进主标题又显得太长，你们会怎么排？",24,353,"","海报设计",[[1,"可以把适合年龄和步行时长排在一起，放到标题下面。"]]],
+ [6,"经验分享","8 天前","第一封回信里，我把产品目录换成了两张对比图","客户问的是两种灯罩的透光效果。我用相同灯泡拍了两张图，列出色温和尺寸，第二天就收到了寄样地址。",22,346,"","AI 获客",[]],
+ [2,"问题求助","8 天前","同一个产品有三个叫法，表格去重怎么处理？","门店写简称，仓库用旧名，供应商只发货号。我准备让模型先匹配别名，低把握的留给采购确认。有人做过吗？",20,287,"","流程自动化",[[4,"货号相同也要看包装单位，整箱和单件容易合到一起。"]]],
+ [0,"官方动态","8 天前","MaaSWan 接入笔记｜试一试只换模型，不换问题","把同一段客户访谈交给不同模型，各提炼出三条需求，并附上原句。对照原文，很快就能看出哪些细节被漏掉了。",22,341,"","模型接入",[]],
+ [1,"经验分享","8 天前","拍玻璃杯，最难的是让杯沿看得见","用 CallWan 做浅色背景时，我在描述里加了一句“杯沿有一圈细窄的深色反光”。白底上终于能看清玻璃的厚度。",19,288,"","海报设计",[[3,"这招也适合透明包装。"]]],
+ [3,"需求发布","9 天前","想找做过多语言产品资料检索的开发者","我们有中英两版说明书，版本号有时不同。希望先按型号和版本定位，再把回答对应到文档页码。",18,275,"","模型接入",[]],
+ [4,"经验分享","9 天前","跟进客户时，我把提醒时间改成了客户约定的日期","之前每天都翻一遍客户表。现在把“周四确认样品”和“下月再联系”分开记，早上先看今天答应过谁。",17,246,"retain","AI 获客",[[6,"涉及海外客户的话，还得记下对方当地时间。"]]],
+ [5,"作品展示","9 天前","一条雨天路线，换了三个不同的开场","我用 CallWan 给同一条路线写了三个开头。最后留下的是“下雨的上午，先去老茶馆听一场评书”，读起来更像当地朋友的建议。",15,233,"","AI 获客",[]],
+ [2,"经验分享","9 天前","工单周报多加了一列，复盘会快了不少","原来的表里只有问题和处理结论。补上“上次出现时间”之后，大家很快就能从本周工单里挑出反复出现的老问题。",14,208,"","流程自动化",[]],
+ [6,"问题求助","9 天前","海外客户发来一张手绘草图，怎么把需求问清楚？","草图只有正面，没有标厚度和材质。我想把每次都要问的细节整理成一份简短的问题清单，大家通常还会确认什么？",13,202,"","AI 获客",[[2,"先确认比例和尺寸单位，再问用途。"]]],
+ [1,"经验分享","10 天前","面包店的橱窗海报，我把拍摄时间写进了描述里","想要刚开门那会儿的光，写“温暖”总会得到一片橙黄。我换成“早上七点，阳光斜穿过百叶窗，切面上有一条亮边”，连面包上的小气孔都看得清了。",24,405,"","海报设计",[[5,"想借这个法子试试民宿早餐，窗外正好有一排竹子。"]]],
+ [3,"问题求助","10 天前","模型回复到一半断了，继续写会重复上一段吗？","我做了一个访谈整理工具。长访谈偶尔只生成前几节，点继续后会把上一节的开头再写一遍。大家是按小节分别请求，还是拿最后几行去重？",19,321,"","模型接入",[[2,"我先让它列小标题，给每节编个号，哪节没写完就单独重跑那一节。"]]],
+ [6,"经验分享","11 天前","询盘里一句“能印我的名字吗”，可能有两种意思","有人只想买一只刻字水杯，也有人在给整支球队订礼物。我给 CallWan 的回复要求里加了一句，先问对方想印几个不同的名字。接下来该发哪本样册就清楚了。",22,369,"","AI 获客",[]],
+ [4,"需求发布","12 天前","找伙伴一起做展会样品的借还登记","同一台样机一天会借给好几个展位，撤展时很难找。希望扫码能看到最后一次交接的展位、时间和经手人，现场网络差的时候也能先记下来。",15,283,"","流程自动化",[]],
+ [0,"官方动态","12 天前","CallWan 创作技巧｜让反光材质在白底上也有轮廓","试试把“银色耳机，纯白背景”补成“耳机左侧映出一条窄黑边，右侧有柔和的长条高光，底部保留接触阴影”。先看缩略图，能认出轮廓再做大图。",26,482,"","海报设计",[]],
+ [5,"问题求助","13 天前","客人问“老人能走吗”，你们会怎么写路线介绍？","我们整理了最近的咨询，发现“轻松徒步”对每个人的意思都不一样。现在准备把最长连续步行时间和台阶数放到行程开头，还缺什么信息？",18,316,"","AI 获客",[[1,"姥姥出门最关心中间有没有能坐下来歇脚的地方。"],[5,"收到，把沿路能休息的点标到地图上。"]]],
+ [2,"经验分享","14 天前","一串有前导零的货号，帮我发现了导出问题","模型返回的货号是 00127，到了业务表里只剩 127。查到最后是导出时把整列当成了数字。现在回归测试里固定有三种货号，带零、带横杠和纯字母。",23,388,"","模型接入",[]],
+ [1,"作品展示","14 天前","一张只露出半个杯把的咖啡节预告","第一张让杯把从右侧探进画面，第二张露出杯沿和拉花，最后一张才放完整杯子和地址。三张并排时，杯子的影子刚好连成一条线。",21,395,"","海报设计",[]],
+ [6,"需求发布","15 天前","想给外贸样册做一轮英文搜索词整理","我们内部按产品系列命名，客户来信却常写“能塞进飞机座椅下的包”。手头有一批去掉客户信息的英文问句，想找熟悉箱包的伙伴一起归类，保留买家原本的说法。",14,231,"","AI 获客",[]],
+ [3,"经验分享","16 天前","给自动生成的周报加了一个“上周没做完”","以前每到周五都要翻聊天记录找遗留项。现在我先取上周还没勾掉的任务，跟这周的完成记录对一遍，剩下的放到周报第一行，开会方便多了。",24,446,"","流程自动化",[]],
+ [0,"官方动态","16 天前","MaaSWan 调试笔记｜把第一行和最后一行的时间分开记","比较长文生成速度时，可以在应用里记三个时间点，发出请求、看到第一段内容、收到完整结果。用同一篇原文重复几次，就能分清读者等的是开头还是全文。",20,359,"","模型接入",[[3,"我还会记一下输出字数，不然短回复看起来总是更快。"]]],
+ [4,"问题求助","17 天前","客户中途改了收货日期，旧提醒怎么处理？","我们现在按出货计划给仓库发提醒，销售改期后偶尔会收到新旧两条消息。想听听大家的做法，直接覆盖原任务还是给每次变更留个版本？",12,210,"","流程自动化",[[2,"变更记录留着，真正发消息前再按订单号读一次最新日期。"]]],
+ [5,"作品展示","18 天前","把一条老街的三段声音做成了海报","清早的车铃、午后的茶壶、入夜的木门，各选一个细节做主角。三张画面都从行人的视线高度出发，最后一句文案写的是“这条街，几点来都不一样”。",25,453,"","海报设计",[]],
+ [6,"经验分享","19 天前","把“适合谁”换成客户常用的问法，留言变具体了","一款折叠桌，原来的标题写“适合户外爱好者”。我挑了几条高频评论，让 CallWan 按原话改，最后用了“两个人坐下，还能摆下一只炉子吗？”现在大家会直接问桌面尺寸。",16,302,"","AI 获客",[]],
+ [3,"需求发布","20 天前","想找有方言访谈整理经验的开发者","手里有一批已经转成文字的访谈，同一条街在不同人口中有三个叫法。希望整理时能把别名归到同一地点，又能点回原句核对。有做过地名词表的朋友吗？",13,241,"","模型接入",[]],
+ [2,"问题求助","20 天前","跨月的夜班记录，大家算在哪一天？","车间晚上八点交班，第二天早八点结束。现在看板按零点切开，一个班的产量被拆到两个月。财务和现场看的是两种报表，想听听类似项目怎么处理。",17,327,"","流程自动化",[[4,"我们保留实际发生时间，另加一列班次日期，两张报表各取一列。"]]],
+ [1,"经验分享","21 天前","一套海报放上手机看，我删掉了第三行字","电脑上看字够大，放进群聊预览就只剩色块了。现在交稿前我会把三张图发给自己，先不点开，能读清产品名和活动日期才算过。",22,409,"","海报设计",[]],
+ [0,"官方动态","22 天前","CallWan 使用技巧｜从售前提问里挑下一条视频选题","把最近一周的常见问题按使用场景分组，再挑一个能拍出来的问题。比如“收起来占多大地方”，可以直接从收纳包放进后备箱的镜头开始。",21,371,"","AI 获客",[]],
+ [4,"经验分享","23 天前","给维修工单分派人员，先把设备别名收齐了","师傅口中的“小蓝机”、采购单上的型号和系统里的资产编号，指的是同一台设备。第一次试运行分错了组，后来给每台机器加上现场叫法，老师傅也不用改习惯。",20,345,"","流程自动化",[]],
+ [5,"需求发布","24 天前","想做一套雨天也能用的城市漫步路线图","同一条街晴天走河岸，雨天走骑楼。希望两张图的起点和方向完全一致，切换时一眼就能看出哪几段改道。站点和手绘草图都有了，想找位擅长信息排版的设计师。",11,212,"","海报设计",[]],
+ [3,"经验分享","25 天前","模型换了，导出的表头也跟着变了","我在 MaaSWan 上对比几种模型整理读书笔记的效果。“原文摘录”有时会变成“引用”，导入时就空了一列。现在字段名由程序固定，模型只负责填写内容。",19,314,"","模型接入",[]],
+ [6,"问题求助","26 天前","同一个采购项目来了两封邮件，要合并跟进吗？","一家公司的设计师在问色卡，采购在问包装箱尺寸。两个名字、同一款产品，我怕各自跟进会重复寄样，也怕合在一起漏掉细节。大家怎么记这类线索？",13,247,"","AI 获客",[[4,"可以共用一张项目卡，下面分别留两个人的跟进记录和待办。"]]],
+ [2,"经验分享","27 天前","月底对账慢，卡在一列看不见的空格上","供应商发来的表里，有的订单号尾部多了一个全角空格。现在导入时先复制一列做清理，匹配结果和原始编号并排放，核对起来省心很多。",16,294,"","流程自动化",[]],
+ [1,"问题求助","28 天前","海报从屏幕搬到灯箱，深蓝色怎么保住层次？","给夜跑活动做了张深蓝底的主视觉，手机上能看见远处的楼群，灯箱打样后几乎和天空融在一起。下次打样前，想先做几块不同亮度的小样，有人试过吗？",12,223,"","海报设计",[]],
+ [0,"官方动态","29 天前","MaaSWan 实践笔记｜给摘要留一道原文核对题","准备一段同时提到计划日期和实际日期的会议记录，请模型写一行摘要，再单独摘出支持结论的原句。核对时留意“准备”“已经”“推迟”这几个词，时间线上的偏差很容易看出来。",18,336,"","模型接入",[]]
+].map(([user,kind,time,title,body,likes,views,media,topic,replies],i)=>({id:'p'+(i+1),user,kind,time,title,body,likes,views,media,topic,replies,image:['leads','consult','retain'].includes(media)?'../assets/cw-'+media+'.png':''}));
 const types=['全部','官方动态','作品展示','经验分享','问题求助','需求发布'];
 const sections=[['house','社区首页'],['chart-no-axes-column','排行榜'],['messages-square','交流论坛'],['clipboard-list','需求广场'],['shopping-bag','积分商城']];
 const topics=['海报设计','模型接入','AI 获客','流程自动化'];
@@ -61,7 +100,7 @@ const heads=['CallWan 海报技能更新','节日海报，先把文案拿掉','�
 function ranking(){
 
  const num=i=>'<span class="rankno">'+('0'+(i+1)).slice(-2)+'</span>';
- const rankPosts=posts().sort((a,b)=>(count(b)+replies(b).length*3)-(count(a)+replies(a).length*3));
+ const rankPosts=posts().filter(p=>p.user===7||!p.time.endsWith('天前')||parseInt(p.time,10)<=7).sort((a,b)=>(count(b)+replies(b).length*3)-(count(a)+replies(a).length*3));
  const list=rankPosts.map((p,i)=>btn('open',p.id,num(i)+'<span><span class="headline">'+txt(heads[discussions.indexOf(p)]||p.title)+'</span><small>'+count(p)+' 赞　'+replies(p).length+' 评论</small></span>','rankItem'));
  $('#leaders').innerHTML=list.slice(0,expanded?list.length:6).join('');
  $('.wide').hidden=list.length<=6;
@@ -73,7 +112,7 @@ function ranking(){
 function photos(p){
  if(p.media==='winter')return '<div class="triptych">'+['镜片反光','雪道腾跃','雪镜特写'].map((cap,i)=>btn('photo',i,'<img src="./winter.webp" alt="'+cap+'">','pos'+i)).join('')+'</div>';
  if(p.media==='models')return '<div class="models">'+['DeepSeek','Qwen','GLM','Kimi'].map(s=>'<span><img alt="" src="../assets/model-'+s.toLowerCase()+'.svg">'+s+'</span>').join('')+'</div>';
- return p.image?btn('photo',p.id,'<img src="'+txt(p.image)+'" alt="帖子图片">','myPic'):''
+ return p.image?btn('photo',p.id,'<img loading="lazy" src="'+txt(p.image)+'" alt="帖子图片">',p.media?'myPic examplePic':'myPic'):''
 }
 function comments(p){
  return '<div class="comments" '+(openComments.has(p.id)?'':'hidden')+'><form data-parent="'+p.id+'"><textarea aria-label="评论内容" placeholder="分享你的看法…" rows="2" maxlength="500" required>'+txt(commentDrafts[p.id]||'')+'</textarea><button class="primary">发表评论</button></form>'+replies(p).map(([i,s])=>'<div class="reply">'+avatar(i)+'<span>'+author(i)+'<p>'+txt(s)+'</p></span></div>').join('')+'</div>'
@@ -86,9 +125,17 @@ function article(p){
  const label=p.kind+'<span>·</span>'+p.time;
  return '<article id="'+p.id+'" class="paper post">'+userLine(p.user,label)+'<div class="postBody"><h3>'+btn('detail',p.id,txt(p.title))+'</h3><p>'+txt(p.body)+'</p>'+photos(p)+'<div class="actions">'+actions(p)+'</div>'+comments(p)+'</div></article>'
 }
-let limit=6;
+const pageSize=24;
+let limit=pageSize,listing=[];
+function loadMore(){
+ if(limit>=listing.length)return;
+ const batch=listing.slice(limit,limit+pageSize);
+ $('#feed').insertAdjacentHTML('beforeend',batch.map(article).join(''));
+ limit+=batch.length;
+ $('#load').hidden=limit>=listing.length;
+}
 function feed(){
- const listing=posts().filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user)&&(!term||[p.title,p.body,p.topic,p.kind,users[p.user][0],p.media==='models'?'Qwen DeepSeek Kimi GLM':''].join(' ').toLowerCase().includes(term.toLowerCase())));
+ listing=posts().filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user)&&(!term||[p.title,p.body,p.topic,p.kind,users[p.user][0],p.media==='models'?'Qwen DeepSeek Kimi GLM':''].join(' ').toLowerCase().includes(term.toLowerCase())));
  $('#listTitle').textContent=term?'搜索结果':topic?'# '+topic:user!==null?users[user][0]+'的帖子':mode===3?'需求广场':mode===2?'交流论坛':'热门讨论';
  $('#filters').innerHTML=(term||topic||user!==null||mode===3)?btn('clear','',icon('corner-up-left',15)+'返回全部','more'):types.map(k=>btn('filter',k,k,'chip','aria-pressed="'+(k===filter)+'"')).join('');
  const matches=term?products.filter(p=>[p.name,p.title,p.desc].join(' ').toLowerCase().includes(term.toLowerCase())):[];
@@ -97,9 +144,9 @@ function feed(){
 }
 
 function go(el){(typeof el==='string'?$(el):el)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-function reset(){filter='全部';mode=0;user=null;term=topic=$('#query').value='';limit=6}
+function reset(){filter='全部';mode=0;user=null;term=topic=$('#query').value='';limit=pageSize}
 function update(){sideNav();feed();ranking()}
-function jump(id){const p=post(id);if(!p)return;reset();limit=posts().length;if(!state.viewed.includes(id)){state.viewed.push(id);persist()}update();const el=document.getElementById(id);go(el);el.classList.add('focus');setTimeout(()=>el.classList.remove('focus'),2200)}
+function jump(id){const p=post(id);if(!p)return;reset();limit=(Math.floor(posts().indexOf(p)/pageSize)+1)*pageSize;if(!state.viewed.includes(id)){state.viewed.push(id);persist()}update();const el=document.getElementById(id);go(el);el.classList.add('focus');setTimeout(()=>el.classList.remove('focus'),2200)}
 function toggle(arr,val){const a=state[arr];if(a.includes(val))a.splice(a.indexOf(val),1);else a.push(val);persist()}
 function refresh(p){const el=document.getElementById(p.id);el.querySelector('.actions').innerHTML=actions(p);ranking()}
 const editor=$('#editor'), field=editor.elements, query=$('#query');
@@ -125,7 +172,7 @@ $('#feed').onsubmit=e=>{
  delete commentDrafts[id];const p=post(id);f.parentElement.outerHTML=comments(p);refresh(p)
 };
 let timer;
-function search(){let raw=query.value;reset();query.value=raw;term=raw.trim();if(term)limit=posts().length;update();go(term?'#discussions':'#home')}
+function search(){let raw=query.value;reset();query.value=raw;term=raw.trim();update();go(term?'#discussions':'#home')}
 query.oninput=e=>{clearTimeout(timer);if(!e.isComposing)timer=setTimeout(search,320)};
 query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(timer);search()}};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
@@ -159,9 +206,9 @@ document.addEventListener('click',async e=>{
  case 'detail':if(!state.viewed.includes(id)){state.viewed.push(id);persist();refresh(p)}go('#'+id);break;
  case 'person':reset();user=i;update();go('#discussions');break;
  case 'topic':{let on=topic===id;reset();if(!on)topic=id;update();go('#discussions');break}
- case 'filter':filter=id;limit=6;feed();break;
+ case 'filter':filter=id;limit=pageSize;feed();break;
  case 'clear':reset();update();go('#discussions');break;
- case 'more':limit+=6;feed();break;
+ case 'more':loadMore();break;
  case 'follow':toggle('following',i);all('[data-act="follow"][data-id="'+id+'"]').forEach(el=>el.outerHTML=follow(i));break;
  case 'like':case 'save':toggle(a==='like'?'liked':'saved',id);refresh(p);break;
  case 'comment':{
