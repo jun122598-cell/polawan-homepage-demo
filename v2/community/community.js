@@ -89,7 +89,7 @@ function sideNav(){
  $('.score b').textContent=state.points
 }
 function drawProducts(){
- $('#pair').innerHTML=products.map((p,i)=>'<a class="product '+(i?'violet':'sky')+'" href="../index.html#'+p.link+'" aria-label="了解 '+p.name+'"><img alt="" src="./'+p.name.toLowerCase()+'.webp"><div><div class="productName">'+p.name+icon('arrow-up-right',19)+'</div><p>'+p.title+'</p><div class="rating">'+icon('star',16)+'<strong>'+p.score+'</strong><span>'+p.reviews+' 条评价</span></div></div></a>').join('')
+ $('#pair').innerHTML=products.map((p,i)=>'<a class="product '+(i?'violet':'sky')+'" href="../index.html#'+p.link+'" aria-label="了解 '+p.name+'"><img alt="" src="./'+p.name.toLowerCase()+'-scene.webp"><div><div class="productName">'+p.name+icon('arrow-up-right',19)+'</div><p>'+p.title+'</p><div class="rating">'+icon('star',16)+'<strong>'+p.score+'</strong><span>'+p.reviews+' 条评价</span></div></div></a>').join('')
 }
 function drawReviews(){
  const top=[...products].sort((a,b)=>Number(b.score)-Number(a.score));
