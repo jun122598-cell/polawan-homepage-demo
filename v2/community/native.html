@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolaWan 社区</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./community.css?v=1216-r10">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<script defer src="./icons.js"></script><script defer src="./community.js?v=1216-r10"></script>
+<link rel="stylesheet" href="./native.css"><script defer src="./native.js"></script></head>
+<body>
+<header class="nav"><div class="navin"><a class="brand" href="../index.html#top" aria-label="PolaWan 首页"><img src="../assets/fig-imgPolaWan.svg" alt="PolaWan"></a><nav aria-label="主导航"><a href="../index.html#top">首页</a><a href="../index.html#ecosystem">开发者生态</a><a href="./native.html" aria-current="page">社区</a></nav><div class="userlinks"><div class="search" role="search"><i data-icon="search"></i><input type="search" placeholder="搜索帖子、产品、用户" aria-label="搜索帖子、产品、用户" id="query" autocomplete="off" maxlength="50"></div><a href="../index.html#workbench">工作台</a><a class="account" href="../index.html#account">登录 / 注册</a></div></div></header>
+
+<main class="page">
+<aside class="rail" aria-label="社区导航">
+<section class="paper sidebar">
+<nav id="sections" aria-label="社区栏目"></nav>
+<button class="score" data-act="points"><span class="inline"><i data-icon="coins"></i>我的积分</span><b>10</b><span class="level">Lv.1</span><i data-icon="chevron-right"></i></button>
+</section>
+<section class="paper topics" hidden><h3>热门话题</h3><div id="topics"></div></section>
+</aside>
+<div class="content">
+<section class="hero" id="home"><img src="./banner.webp" alt="" fetchpriority="high"><div class="intro">
+<h1><img class="heroWord" src="./polawan-wordmark.svg" width="202" height="37" alt="PolaWan"> 社区<img class="heroMark" src="./inspiration.png" width="84" height="75" alt=""></h1>
+<p>发现 AI 产品，<span>交流实战经验，</span><span>分享你的作品</span></p>
+<button class="primary" data-act="compose"><i data-icon="pen-line"></i>发布帖子</button></div></section>
+<section id="forumHead" class="row" hidden>
+<div class="forumTitle"><span class="forumSymbol"><i data-icon="messages-square"></i></span>
+<div><h1>交流论坛</h1><p>分享案例、作品与真实经验，与同好交流互动</p></div></div>
+<button type="button" class="primary" data-act="compose"><i data-icon="pen-line"></i>发个帖子</button>
+</section>
+<div id="composer" hidden>
+<form class="paper editor" id="editor"><div class="row"><h3>发布帖子</h3><button data-act="closeEditor" type="button" aria-label="收起编辑器"><i data-icon="x"></i></button></div>
+<input name="title" placeholder="输入帖子标题" aria-label="帖子标题" maxlength="70" required>
+<textarea placeholder="有什么经验或需求想分享？" name="content" rows="4" maxlength="2000" aria-label="帖子内容" required></textarea><input name="budget" hidden aria-label="需求预算" placeholder="预算（选填），如 3,000 – 8,000 元" maxlength="36" autocomplete="off"><div id="attachments"></div>
+<div class="row foot"><select name="kind" aria-label="帖子分类"><option>经验分享</option><option>作品展示</option><option>问题求助</option><option>需求发布</option></select>
+<label class="addimg" aria-label="添加图片" title="添加图片" tabindex="0" role="button"><i data-icon="image-plus"></i><input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+<small id="counter">0 / 2000</small><button class="primary" type="submit">发布</button></div></form></div>
+<section class="products" id="products">
+<div class="row hd"><h2>热门产品</h2><button class="more" data-act="rank" data-id="reputation">查看口碑榜<i data-icon="arrow-right"></i></button></div>
+<div class="pair" id="pair"></div></section>
+<section class="discussions" id="discussions">
+<div class="paper" role="group" aria-label="论坛帖子分类" id="forumTabs" hidden></div>
+<div class="row hd" id="feedHeading"><h2 id="listTitle">热门讨论</h2><div class="filters" id="filters"></div></div>
+<div id="feed"></div><button id="load" data-act="more" class="moreFeed" aria-controls="feed" hidden>加载更多</button>
+</section>
+</div>
+<aside class="side" aria-label="社区风向">
+<section id="suggestions" class="paper" hidden><h3>推荐好友</h3><div id="friends"></div></section>
+<section id="rankings" class="paper ranking"><div class="row"><h3>热议榜</h3><span class="light">近 7 天</span></div>
+<div id="leaders"></div><button class="wide" data-act="expandRank" aria-controls="leaders" aria-expanded="false"></button></section>
+<section id="reputation" class="paper reputation"><h3>口碑榜</h3><div id="reviews"></div></section>
+<section class="paper creators"><h3>推荐创作者</h3><div id="people"></div></section>
+</aside>
+</main>
+<div class="floating"><button data-act="top" id="topper" hidden aria-label="回到顶部"><i data-icon="arrow-up"></i></button><button class="assistant" aria-label="社区助手" title="社区助手" data-act="help"><i data-icon="polar"></i></button></div>
+<dialog id="dialog"><div class="row"><h3></h3><button aria-label="关闭" data-act="close"><i data-icon="x"></i></button></div><div id="details"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
