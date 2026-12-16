@@ -1,6 +1,6 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#191c22;--muted:#656d80;--light:#80889b;--blue:#2554ff;--brand:linear-gradient(228.59deg,#7f49ff,#2450ff);--line:#e9edf5;--radius:16px;--gap:24px;--pad:28px;--bar:64px}
-html{scroll-padding-top:calc(var(--bar) + 22px);background:#f5f7fb}
+html{scroll-padding-top:calc(var(--bar) + 22px);background:#fff}
 body{margin:0;font:400 15px/1.55 "PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;color:var(--ink);font-synthesis:none}
 input,button,textarea,select{border:0;color:inherit;font:inherit;min-width:0}button,a,label{cursor:pointer}button{display:inline-flex;gap:6px;align-items:center;justify-content:center;background:none;padding:0;text-align:inherit;transition:color .15s,background-color .15s,box-shadow .2s,transform .2s}
 a{color:inherit;text-decoration:none}svg{flex:none;display:block}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4,b,strong{font-weight:500}
