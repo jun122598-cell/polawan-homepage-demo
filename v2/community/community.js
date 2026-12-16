@@ -62,7 +62,7 @@ const discussions=[
  [0,"官方动态","29 天前","MaaSWan 实践笔记｜给摘要留一道原文核对题","准备一段同时提到计划日期和实际日期的会议记录，请模型写一行摘要，再单独摘出支持结论的原句。核对时留意“准备”“已经”“推迟”这几个词，时间线上的偏差很容易看出来。",18,336,"","模型接入",[]]
 ].map(([user,kind,time,title,body,likes,views,media,topic,replies],i)=>({id:'p'+(i+1),user,kind,time,title,body,likes,views,media,topic,replies,image:['leads','consult','retain'].includes(media)?'../assets/cw-'+media+'.png':''}));
 const types=['全部','官方动态','作品展示','经验分享','问题求助','需求发布'];
-const sections=[['house','社区首页'],['chart-no-axes-column','排行榜'],['messages-square','交流论坛'],['clipboard-list','需求广场'],['shopping-bag','积分商城']];
+const sections=[[0,'house','社区首页'],[2,'messages-square','交流论坛'],[1,'chart-no-axes-column','产品排行'],[3,'clipboard-list','需求广场'],[4,'shopping-bag','积分商城']];
 const topics=['海报设计','模型接入','AI 获客','流程自动化'];
 const key='polawan-community-20261216',state={custom:[],liked:[],saved:[],following:[],replies:{},viewed:[],points:10,gifts:[],draft:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
@@ -84,7 +84,7 @@ function avatar(i){
 function author(i){return '<span class="author">'+users[i][0]+(i===0?icon('badge-check',17):'')+'</span>'}
 function follow(i){const on=state.following.includes(i);return i===7?'':btn('follow',i,(on?icon('check',14):icon('plus',14))+(on?'已关注':'关注'),'follow','aria-pressed="'+on+'" aria-label="'+(on?'取消关注':'关注')+users[i][0]+'"')}
 function sideNav(){
- $('#sections').innerHTML=sections.map(([g,label],i)=>btn('menu',i,icon(g,21)+label,'sectionBtn',mode===i?'aria-current="page"':'')).join('');
+ $('#sections').innerHTML=sections.map(([i,g,label])=>btn('menu',i,icon(g,21)+label,'sectionBtn',mode===i?'aria-current="page"':'')).join('');
  $('#topics').innerHTML=topics.map(s=>btn('topic',s,icon('hash',16)+s,'topic','aria-pressed="'+(topic===s)+'"')).join('');
  $('.score b').textContent=state.points
 }
@@ -176,7 +176,7 @@ function search(){let raw=query.value;reset();query.value=raw;term=raw.trim();up
 query.oninput=e=>{clearTimeout(timer);if(!e.isComposing)timer=setTimeout(search,320)};
 query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(timer);search()}};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-function rank(dest='rankings'){mode=1;sideNav();go('#'+dest)}
+function rank(dest='reputation'){mode=1;sideNav();go('#'+dest)}
 function shop(){
  const gifts=['雪季海报素材包','北极星桌面壁纸'];
  modal('积分商城','<p>我的积分　<strong>'+state.points+'</strong>　·　Lv.1</p>'+gifts.map((g,i)=>'<div class="gift"><img alt="" src="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'"><span>'+g+'</span>'+(state.gifts.includes(i)?'<a download href="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'">下载</a>':btn('confirm',i,'5 积分兑换','more'))+'</div>').join(''))
