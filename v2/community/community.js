@@ -61,13 +61,23 @@ const discussions=[
  [1,"问题求助","28 天前","海报从屏幕搬到灯箱，深蓝色怎么保住层次？","给夜跑活动做了张深蓝底的主视觉，手机上能看见远处的楼群，灯箱打样后几乎和天空融在一起。下次打样前，想先做几块不同亮度的小样，有人试过吗？",12,223,"","海报设计",[]],
  [0,"官方动态","29 天前","MaaSWan 实践笔记｜给摘要留一道原文核对题","准备一段同时提到计划日期和实际日期的会议记录，请模型写一行摘要，再单独摘出支持结论的原句。核对时留意“准备”“已经”“推迟”这几个词，时间线上的偏差很容易看出来。",18,336,"","模型接入",[]]
 ].map(([user,kind,time,title,body,likes,views,media,topic,replies],i)=>({id:'p'+(i+1),user,kind,time,title,body,likes,views,media,topic,replies,image:['leads','consult','retain'].includes(media)?'../assets/cw-'+media+'.png':''}));
+// Preserve the IDs used by existing shared links and saved reactions.
+const videos=[
+ {"id":"v1","before":"p2","user":4,"kind":"作品展示","time":"2 小时前","title":"红色收音机的 8 秒花絮，从布景到海报","body":"先拍实物，再用 CallWan 做海报。把背景换成暖黄，只留一句「随身收听，旋钮调频」。你会选哪一帧做封面？","likes":48,"views":729,"topic":"海报设计","replies":[[1,"我选旋钮的近景，金属反光很漂亮。"],[4,"我们也试了近景，最后给首页留了带提手的全景。"]],"clip":"cut-create","duration":"00:08"},
+ {"id":"v2","before":"p12","user":0,"kind":"官方动态","time":"6 天前","title":"MaaSWan 的开场动画，哪一帧是起点？","body":"一束光从交汇处穿过，绕成一个「∞」。这次把首页的文字和按钮都拿掉了，给大家看看完整的 12 秒。","likes":29,"views":602,"topic":"模型接入","replies":[[3,"看到中间那束光绕回来，才发现两边的速度不一样。"]],"clip":"maas","duration":"00:12"},
+ {"id":"v3","before":"p15","user":6,"kind":"经验分享","time":"8 天前","title":"客户只问了一句「能寄样吗」，下一步怎么跟？","body":"我把这封英文询盘放进 CallWan，先看它提取了什么，再检查待办里有没有漏掉收件地址。","likes":18,"views":276,"topic":"AI 获客","replies":[[2,"寄样前会先确认型号吗？"],[6,"会，我把型号和收件地址放在同一封邮件里确认。"]],"clip":"cut-abroad","duration":"00:08"}
+];
+const timeline=discussions.flatMap(p=>{
+ const entry=p.id==='p7'?{...p,clip:'cut-travel',duration:'00:08'}:p;
+ return [...videos.filter(v=>v.before===p.id),entry];
+});
 const types=['全部','官方动态','作品展示','经验分享','问题求助','需求发布'];
 const sections=[[0,'house','社区首页'],[2,'messages-square','交流论坛'],[1,'chart-no-axes-column','产品排行'],[3,'clipboard-list','需求广场'],[4,'shopping-bag','积分商城']];
 const topics=['海报设计','模型接入','AI 获客','流程自动化'];
 const key='polawan-community-20261216',state={custom:[],liked:[],saved:[],following:[],replies:{},viewed:[],points:10,gifts:[],draft:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch(e){notice('存储空间不足，请减少图片后再试');return false}}
-const posts=()=>[...state.custom,...discussions], post=id=>posts().find(p=>p.id===id);
+const posts=()=>[...state.custom,...timeline], post=id=>posts().find(p=>p.id===id);
 const count=p=>p.likes+Number(state.liked.includes(p.id));
 const replies=p=>p.replies.concat(state.replies[p.id]||[]);
 const views=p=>p.views+Number(state.viewed.includes(p.id));
@@ -101,7 +111,7 @@ function ranking(){
 
  const num=i=>'<span class="rankno">'+('0'+(i+1)).slice(-2)+'</span>';
  const rankPosts=posts().filter(p=>p.user===7||!p.time.endsWith('天前')||parseInt(p.time,10)<=7).sort((a,b)=>(count(b)+replies(b).length*3)-(count(a)+replies(a).length*3));
- const list=rankPosts.map((p,i)=>btn('open',p.id,num(i)+'<span><span class="headline">'+txt(heads[discussions.indexOf(p)]||p.title)+'</span><small>'+count(p)+' 赞　'+replies(p).length+' 评论</small></span>','rankItem'));
+ const list=rankPosts.map((p,i)=>btn('open',p.id,num(i)+'<span><span class="headline">'+txt(heads[discussions.findIndex(d=>d.id===p.id)]||p.title)+'</span><small>'+count(p)+' 赞　'+replies(p).length+' 评论</small></span>','rankItem'));
  $('#leaders').innerHTML=list.slice(0,expanded?list.length:6).join('');
  $('.wide').hidden=list.length<=6;
  $('.wide').setAttribute('aria-expanded',String(expanded));
@@ -109,7 +119,37 @@ function ranking(){
  $('#people').innerHTML=[1,2,3,4,5,6].slice(rotate,rotate+3).map(i=>userLine(i)).join('');
 
 }
+function clipPlayer(p){
+ const src='../assets/'+p.clip+'.mp4',poster='./video-'+p.clip+'.jpg';
+ const label=txt(p.title);
+ return '<div class="postClip'+(p.clip==='maas'?' cinema':'')+'">'+
+  '<video playsinline preload="none" poster="'+poster+'" data-src="'+src+'" aria-label="'+label+'"></video>'+
+  '<button type="button" class="clipCover" aria-label="播放视频，'+label+'，'+p.duration+'"><span class="playIcon"><svg width="36" height="36" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 16.7135V7.17501C8.5 6.94818 8.572 6.77126 8.716 6.64426C8.86 6.51743 9.02908 6.45401 9.22325 6.45401C9.28208 6.45401 9.34525 6.46068 9.41275 6.47401C9.48025 6.48751 9.5465 6.51093 9.6115 6.54426L17.1152 11.348C17.2256 11.425 17.3099 11.5119 17.3682 11.6088C17.4266 11.7054 17.4557 11.8173 17.4557 11.9443C17.4557 12.0711 17.4266 12.1829 17.3682 12.2798C17.3099 12.3766 17.2256 12.4635 17.1152 12.5405L9.6115 17.3443C9.54633 17.3776 9.47983 17.4009 9.412 17.4143C9.34433 17.4278 9.28108 17.4345 9.22225 17.4345C9.02792 17.4345 8.859 17.3711 8.7155 17.2443C8.57183 17.1173 8.5 16.9403 8.5 16.7135Z" fill="#F8F9FC"/></svg></span><span class="clipTime">'+p.duration+'</span></button></div>'
+}
+const postFeed=$('#feed');
+function resetClip(v){
+ v.controls=false;v.nextElementSibling.hidden=false;
+ v.removeAttribute('src');v.load()
+}
+postFeed.addEventListener('click',async e=>{
+ const button=e.target.closest('.clipCover');if(!button)return;
+ const v=button.previousElementSibling;
+ button.hidden=true;v.controls=true;v.src=v.dataset.src;
+ if(e.detail===0)v.focus({preventScroll:true});
+ try{await v.play()}catch(error){
+  if(!v.isConnected||error.name==='AbortError')return;
+  resetClip(v);notice('视频未能播放，请点击封面重试')
+ }
+});
+postFeed.addEventListener('play',e=>{
+ if(e.target.tagName!=='VIDEO')return;
+ postFeed.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})
+},true);
+postFeed.addEventListener('ended',e=>{
+ if(e.target.tagName==='VIDEO')resetClip(e.target)
+},true);
 function photos(p){
+ if(p.clip)return clipPlayer(p);
  if(p.media==='winter')return '<div class="triptych">'+['镜片反光','雪道腾跃','雪镜特写'].map((cap,i)=>btn('photo',i,'<img src="./winter.webp" alt="'+cap+'">','pos'+i)).join('')+'</div>';
  if(p.media==='models')return '<div class="models">'+['DeepSeek','Qwen','GLM','Kimi'].map(s=>'<span><img alt="" src="../assets/model-'+s.toLowerCase()+'.svg">'+s+'</span>').join('')+'</div>';
  return p.image?btn('photo',p.id,'<img loading="lazy" src="'+txt(p.image)+'" alt="帖子图片">',p.media?'myPic examplePic':'myPic'):''
@@ -135,7 +175,7 @@ function loadMore(){
  $('#load').hidden=limit>=listing.length;
 }
 function feed(){
- listing=posts().filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user)&&(!term||[p.title,p.body,p.topic,p.kind,users[p.user][0],p.media==='models'?'Qwen DeepSeek Kimi GLM':''].join(' ').toLowerCase().includes(term.toLowerCase())));
+ listing=posts().filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user)&&(!term||[p.title,p.body,p.topic,p.kind,p.clip?"视频":"",users[p.user][0],p.media==='models'?'Qwen DeepSeek Kimi GLM':''].join(' ').toLowerCase().includes(term.toLowerCase())));
  $('#listTitle').textContent=term?'搜索结果':topic?'# '+topic:user!==null?users[user][0]+'的帖子':mode===3?'需求广场':mode===2?'交流论坛':'热门讨论';
  $('#filters').innerHTML=(term||topic||user!==null||mode===3)?btn('clear','',icon('corner-up-left',15)+'返回全部','more'):types.map(k=>btn('filter',k,k,'chip','aria-pressed="'+(k===filter)+'"')).join('');
  const matches=term?products.filter(p=>[p.name,p.title,p.desc].join(' ').toLowerCase().includes(term.toLowerCase())):[];
