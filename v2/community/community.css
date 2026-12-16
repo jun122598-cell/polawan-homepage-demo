@@ -153,3 +153,104 @@ dialog textarea{width:100%;background:#f3f6fc;padding:12px;margin-bottom:12px;bo
 @media(max-width:560px){.hero p{max-width:173px;text-wrap:wrap}.post h3{text-wrap:balance}}
 @media(max-width:369px){.hero p{font-size:12px;max-width:155px}.hero .intro{padding-left:4%}.hero>img{object-position:31% center}}
 @media(max-width:349px){.hero p{max-width:135px}}
+
+/* 交流论坛 */
+#forumHead{margin:0 0 20px;gap:18px}
+.forumTitle{display:flex;align-items:center;gap:16px}
+.forumSymbol{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#e7eeff;color:var(--blue);flex-shrink:0}
+.forumSymbol svg{width:30px;height:30px}
+.forumTitle h1{font-size:27px;font-weight:600;line-height:36px}
+.forumTitle p{font-size:15px;line-height:23px;margin-top:3px;color:var(--muted)}
+#forumHead .primary{flex:none;padding:0 21px}
+.forum .editor{margin:0;padding:20px var(--pad)}
+.forum .editor>.row:first-child{display:none}
+.forum .editor input[name=title],.forum .editor textarea{padding:0;background:white;outline:none;border-radius:0;display:block}
+.forum .editor input[name=title]{margin:0 0 14px;height:36px;font-size:19px;line-height:30px}
+.forum .editor textarea{min-height:72px;height:78px;line-height:25px;font-size:16px;resize:vertical}
+.forum .editor input::placeholder,.forum .editor textarea::placeholder,.proposal textarea::placeholder{color:#8992a5}
+.forum .editor input[name=title]::placeholder{color:#667085}
+.forum .editor:focus-within{box-shadow:0 0 0 1px #a9bfff,0 2px 14px #2554ff09}
+.editor input[name=budget]{margin-top:10px}
+.forum .foot{padding-top:16px;border-top:1px solid var(--line);gap:18px}
+.forum .foot select{height:38px;border-color:#dce3ef;font-size:14px;padding:0 10px}
+.forum .foot .primary{min-width:88px;font-size:15px}
+.addimg:hover{color:var(--blue)}
+#forumTabs{margin:20px 0 16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 10px}
+.forumTab{position:relative;height:60px;font-size:16px;color:#505b70;white-space:nowrap}
+.forumTab:is([aria-pressed=true],:hover){color:var(--blue)}
+.forumTab[aria-pressed=true]{font-weight:500}
+.forumTab::after{content:"";position:absolute;bottom:0;width:3em;height:3px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .2s}
+.forumTab[aria-pressed=true]::after{transform:scaleX(1)}
+#suggestions{padding:var(--pad)}
+#friends{display:grid;gap:22px;margin-top:24px}
+#friends .avatar{width:44px;height:44px}
+#friends .author{font-size:16px}
+#friends .follow{min-width:84px}
+#friends .follow[aria-pressed=true]{background:#f4f6fa;color:#626d80}
+.av8{color:#5743c6;background:#e8e3ff}.av9{color:#107c89;background:#d8f6f7}
+.av10{color:#2e61c3;background:#dcecff}.av11{color:#a06026;background:#fff0d7}
+.av12{color:#138266;background:#dbf4e9}.av13{color:#8654c7;background:#f0e5fc}
+.av14{color:#3267b5;background:#dfedff}.av15{color:#4b51b5;background:#e5e5ff}
+.devBadge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:5px;margin-left:5px;color:#925815;background:#fff4df;font-size:12px;line-height:18px;font-weight:400}
+.author .devBadge svg{fill:none;color:inherit;stroke-width:1.7}
+.terms{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font-size:14px}
+.amount{border-radius:6px;padding:5px 10px;color:#214fca;background:#edf3ff;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.terms button,.terms button:hover,.proposal .primary,.proposal .primary:hover{height:34px;padding:0 16px;gap:5px;font-size:14px}
+.submitted{color:var(--blue);border:1px solid #cddafe;border-radius:8px}
+.proposal,.myOffer{margin-top:16px}
+.proposal textarea{display:block;width:100%;padding:12px 14px;background:#f6f8fc;border-radius:8px;resize:vertical}
+.proposal .inline{justify-content:flex-end;gap:20px;margin-top:12px}
+.myOffer{background:#f6f8fc;border-radius:8px;padding:14px 18px}
+.myOffer p{margin:3px 0 0;font-size:15px}
+.forum #feedHeading{margin:0 0 16px}
+.forum .empty{margin:0;text-align:center;padding:60px 16px;color:var(--muted)}
+@media(min-width:915px) and (min-height:650px){.forum .side{position:sticky;top:calc(var(--bar) + 22px)}}
+@media(max-width:1250px){
+ #friends .avatar{width:37px;height:37px}#friends .follow{min-width:72px}#friends .author{font-size:15px}
+ #friends{gap:17px;margin-top:18px}.forumTitle{gap:12px}.forumSymbol{width:48px;height:48px}
+ .forumTitle h1{font-size:24px}.forumTitle p{font-size:14px}
+}
+@media(max-width:914px){
+ .forum .content{display:contents}
+ #forumHead,#composer,.forum .discussions{width:100%}
+ #forumHead{margin:6px 0 0}.forum .discussions{order:2}
+ #friends{display:flex;align-items:center;gap:14px;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0;padding:3px}
+ #friends .person{flex:none;scroll-snap-align:start;gap:12px;border-right:1px solid var(--line);padding-right:15px}
+ #friends .person:last-child{border:0}
+ #suggestions{display:flex;align-items:center;gap:18px;padding:13px 18px}
+ #suggestions h3{font-size:16px;flex:none}#forumTabs{margin:0 0 14px}
+}
+@media(max-width:760px){
+ .forumSymbol{display:none}.forumTitle h1{font-size:22px;line-height:31px}
+ .forumTitle p{font-size:13px;line-height:20px;margin-top:2px}
+ #forumHead .primary{height:38px;gap:6px;padding:0 13px}
+ .forumTab{height:50px;font-size:14px}#forumTabs{padding:0 3px}
+ .forum .foot{gap:12px}.forum .editor{padding-block:14px}
+ .terms{gap:10px}.terms,.amount,.terms button,.terms button:hover{font-size:13px}
+}
+@media(max-width:560px){
+ #forumHead{position:relative;display:block;margin:4px 2px;width:calc(100% - 4px)}
+ #forumHead .primary{position:absolute;right:0;top:0;height:33px;font-size:13px}
+ .forumTitle p{margin-top:5px}.forum .editor textarea{height:72px;font-size:14px}
+ .forum .editor input[name=title]{font-size:17px;margin-bottom:6px}
+ .forum .foot{margin-top:8px;padding-top:12px;gap:9px}
+ .forum .foot select{height:33px;font-size:13px;padding:0 5px}.forum .foot small{font-size:12px}
+ .forum .foot .primary{min-width:64px;height:34px;font-size:14px}
+ #suggestions{padding:12px;gap:8px}#suggestions h3{font-size:14px}
+ #friends{gap:10px}#friends .person{padding-right:10px}#friends .author{font-size:14px;line-height:19px}
+ #friends .personName small{font-size:11px;line-height:16px}#friends .avatar{width:34px;height:34px}
+ #friends .follow{min-width:65px;height:28px;font-size:12px;gap:2px}
+ .forumTab{font-size:clamp(12px,3.35vw,14px);height:46px}
+ .terms{gap:8px}.amount{padding:5px 7px}.terms,.amount{font-size:12px}
+ .terms button,.terms button:hover{height:30px;padding:0 10px;font-size:12px}
+ .devBadge{font-size:11px;gap:2px;margin-left:0;padding:0 4px}
+}
+@media(max-width:374px){
+ .terms{display:grid;grid-template-columns:1fr auto}.terms .amount{grid-column:1/-1;justify-self:start}
+ .forum .foot small{font-size:11px}.devBadge svg{display:none}.forum .foot{gap:6px}
+}
+@media(max-width:914px){
+ #friends{mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);padding-right:18px}
+ #friends .personName{flex:none}
+}
+@media(max-width:560px){.forum .post h3{text-wrap:pretty}}

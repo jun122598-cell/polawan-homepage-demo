@@ -71,13 +71,75 @@ const timeline=discussions.flatMap(p=>{
  const entry=p.id==='p7'?{...p,clip:'cut-travel',duration:'00:08'}:p;
  return [...videos.filter(v=>v.before===p.id),entry];
 });
+// Forum posts share the same account and reaction IDs as the community home.
+const friends=[8,9,10,11,12,13];
+users.push(['溪河','@xihe','溪'],['liz','@10005234','L'],['localhost','@localhost','lo'],['落叶','@luoye','落'],['Y4tacker','@y4tacker','Y'],['缱绻怡然','@10000000','缱'],['某连锁餐饮','餐饮门店运营','餐'],['科创园 A 区','园区服务','园']);
+const forumOnly=[
+ ['f1',1,'作品展示','1 天前','用 CallWan 做了一组节日海报，12 张只花了 3.6 元','给门店做节日海报，我把商品图和品牌色固定下来，只换节日背景。12 张里，店长最喜欢留白最多的那一张。',132,1986,[[8,'想看看不同节日的配色怎么选。']]],
+ ['f2',4,'经验分享','1 天前','园区企业想做的 10 个 AI 小场景，哪个先做？','我们走访了 36 家企业，呼声最高的是合同初审，其次是门店海报和客服。你会从哪一项开始？',86,1240,[[2,'先做海报，拿现有素材就可以试。'],[3,'合同初审可以先核对日期、金额和附件是否齐全。']]],
+ ['d1',14,'需求发布','1 天前','求助：好生意销售数据自动同步到飞书多维表','希望每天把各门店前一天的销售数据从好生意同步到飞书多维表，同一笔订单重复同步时只更新一次。',24,513,[],'¥3,000 – 8,000',2],
+ ['f3',2,'问题求助','1 天前','需求诊断出的说明书，还缺什么？','这次生成的说明书列出了业务流程和交付物。我还想加上预算区间和验收标准，你们会补哪些内容？',41,782,[[6,'希望能列出我要提前准备的资料，尤其是数据权限。']]],
+ ['d2',15,'需求发布','2 天前','园区访客登记想做一个智能前台','访客到前台后，希望系统能识别预约、自动通知被访人。临时到访和多人同行也需要能登记。',18,420,[],'¥10,000 – 20,000',4],
+ ['f4',8,'经验分享','1 小时前','产品主图想留白，先告诉 CallWan 标题放在哪儿','我把“简洁一点”换成“商品放右下角，左边留出半张图排两行字”，再做横版时就不用来回移动商品了。',39,576,[[1,'我也会提前留好价格的位置。']]],
+ ['f5',9,'作品展示','4 小时前','一张菜单，给堂食和外卖各排了一版','堂食版放了食材和产地，外卖版只留下菜名、照片和分量。两版共用同一组菜品图，后面上新也好改。',33,457,[]],
+ ['f6',10,'问题求助','6 小时前','MaaSWan 长文提取，怎么把页码带回结果里？','我在整理几份产品手册。希望每条参数旁边都能看到原文页码，方便销售回查，大家是怎么处理跨页表格的？',28,321,[[3,'切分前保留每页编号，表格跨页时把两个页码都传进去。']]],
+ ['f7',11,'经验分享','2 天前','给民宿拍短片，开头留给推窗的那几秒','同一组素材，我剪了客房和窗外两个开头。朋友看完窗外那版，第一句就问山里的雾几点散，后来我把拍摄时间也标上了。',37,614,[]],
+ ['f8',12,'经验分享','3 天前','对比两个模型时，我先把品牌名藏起来','拿十封旧工单做盲测，客服只看答复有没有漏掉客户的最后一个问题。长对话里，这一点比回复长短更有区分度。',26,336,[]],
+ ['f9',13,'问题求助','5 天前','同一款杯子有六个颜色，怎么保证场景图不偏色？','想把白底图换成窗边的自然光，米白和浅灰总会混在一起。有没有适合这类商品的布光描述？',22,304,[[1,'保留原始商品图层，只换背景试试。']]]
+].map(([id,user,kind,time,title,body,likes,views,replies,budget,respondents=0])=>({id,user,kind,time,title,body,likes,views,replies,budget,respondents}));
+const forumTabs=['热门帖子','仅看关注','最新发布','近期回复','我的收藏'];
+const curated=['f1','f2','d1','v1','f3','d2','p1','f4','p4','f5','p3','p5','p7','f6','p6','p8','f7','p9','p10','v2','f8','p12','f9','v3'];
+const catalog=new Map([...timeline,...forumOnly].map(p=>[p.id,p]));
+const forumFeed=[...curated.map(id=>catalog.get(id)),...timeline.filter(p=>!curated.includes(p.id))];
+let forumTab=0;
+const proposalsOpen=new Set(),proposalDrafts={};
+function age(p){
+ if(p.user===7)return -Number(p.id.slice(1));
+ if(p.time.startsWith('昨天'))return 48-parseInt(p.time.slice(3))-Number(p.time.slice(-2))/60;
+ return parseInt(p.time)*(p.time.includes('天')?24:1)
+}
+function forumResults(){
+ const list=[...state.custom,...forumFeed];
+ switch(forumTab){
+ case 1:return list.filter(p=>state.following.includes(p.user));
+ case 2:return list.sort((a,b)=>age(a)-age(b));
+ case 3:return list.filter(p=>replies(p).length).sort((a,b)=>(state.lastReply[b.id]||0)-(state.lastReply[a.id]||0)||age(a)-age(b));
+ case 4:return state.saved.slice().reverse().map(post).filter(Boolean);
+ default:return list;
+ }
+}
+function forumControls(){
+ $('#forumTabs').innerHTML=forumTabs.map((s,i)=>btn('tab',i,s,'forumTab','aria-pressed="'+(i===forumTab)+'" aria-controls="feed"')).join('');
+ $('#friends').innerHTML=friends.map(i=>userLine(i)).join('');
+}
+function demand(p){
+ const own=p.user===7,answered=state.proposals[p.id],total=(p.respondents||0)+Number(!!answered);
+ const label=total?'已有 '+total+' 位开发者应答':'等待开发者应答';
+ const budget=p.budget||'面议',currency=/^\d/.test(budget)?'¥':'';
+ const open=proposalsOpen.has(p.id);
+ return '<div class="demand"><div class="terms"><span class="amount">预算 '+currency+txt(budget)+'</span><span>'+label+'</span>'+
+  (own?'':btn('respond',p.id,answered?icon('check',15)+'已应答':'我来应答',answered?'submitted':'primary','aria-expanded="'+open+'" aria-controls="offer-'+p.id+'"'))+
+  '</div><div id="offer-'+p.id+'" '+(open?'':'hidden')+'>'+
+  (answered?'<div class="myOffer"><b>我的应答</b><p>'+txt(answered)+'</p></div>':own?'':'<form class="proposal" data-proposal="'+p.id+'"><textarea rows="3" maxlength="1000" required aria-label="应答内容" placeholder="介绍你的方案、预计交付时间和报价…">'+txt(proposalDrafts[p.id]||'')+'</textarea><div class="inline">'+btn('cancelProposal',p.id,'取消')+'<button class="primary" type="submit">提交应答</button></div></form>')+'</div></div>'
+}
+function sendProposal(form){
+ const id=form.dataset.proposal,value=form.querySelector('textarea').value.trim();
+ if(!value)return notice('请填写应答内容');
+ if(state.proposals[id])return;
+ state.proposals[id]=value;
+ if(!persist()){delete state.proposals[id];return}
+ proposalsOpen.delete(id);delete proposalDrafts[id];
+ form.closest('.demand').outerHTML=demand(post(id));notice('应答已提交')
+}
+
+
 const types=['全部','官方动态','作品展示','经验分享','问题求助','需求发布'];
 const sections=[[0,'house','社区首页'],[2,'messages-square','交流论坛'],[1,'chart-no-axes-column','产品排行'],[3,'clipboard-list','需求广场'],[4,'shopping-bag','积分商城']];
 const topics=['海报设计','模型接入','AI 获客','流程自动化'];
-const key='polawan-community-20261216',state={custom:[],liked:[],saved:[],following:[],replies:{},viewed:[],points:10,gifts:[],draft:{}};
+const key='polawan-community-20261216',state={custom:[],liked:[],saved:[],following:[],replies:{},lastReply:{},proposals:{},viewed:[],points:10,gifts:[],draft:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch(e){notice('存储空间不足，请减少图片后再试');return false}}
-const posts=()=>[...state.custom,...timeline], post=id=>posts().find(p=>p.id===id);
+const posts=()=>[...state.custom,...timeline], post=id=>catalog.get(id)||state.custom.find(p=>p.id===id);
 const count=p=>p.likes+Number(state.liked.includes(p.id));
 const replies=p=>p.replies.concat(state.replies[p.id]||[]);
 const views=p=>p.views+Number(state.viewed.includes(p.id));
@@ -91,8 +153,8 @@ function avatar(i){
  if(typeof photo==='number')return '<span class="avatar pic pos'+photo+'"><img src="./faces.webp" alt=""></span>';
  return '<span class="avatar av'+i+'">'+(photo==='star'?icon('polar',26):i===7?icon('user-round',22):photo)+'</span>'
 }
-function author(i){return '<span class="author">'+users[i][0]+(i===0?icon('badge-check',17):'')+'</span>'}
-function follow(i){const on=state.following.includes(i);return i===7?'':btn('follow',i,(on?icon('check',14):icon('plus',14))+(on?'已关注':'关注'),'follow','aria-pressed="'+on+'" aria-label="'+(on?'取消关注':'关注')+users[i][0]+'"')}
+function author(i,badge=false){return '<span class="author">'+users[i][0]+(i===0?icon('badge-check',17):'')+(badge?'<span class="devBadge">'+icon('medal',14)+'金牌开发者</span>':'')+'</span>'}
+function follow(i){const on=state.following.includes(i);return i===7?'':btn('follow',i,(on?icon('check',14):icon('plus',14))+(on?'已关注':mode===2&&friends.includes(i)?'关注 TA':'关注'),'follow','aria-pressed="'+on+'" aria-label="'+(on?'取消关注':'关注')+users[i][0]+'"')}
 function sideNav(){
  $('#sections').innerHTML=sections.map(([i,g,label])=>btn('menu',i,icon(g,21)+label,'sectionBtn',mode===i?'aria-current="page"':'')).join('');
  $('#topics').innerHTML=topics.map(s=>btn('topic',s,icon('hash',16)+s,'topic','aria-pressed="'+(topic===s)+'"')).join('');
@@ -105,13 +167,13 @@ function drawReviews(){
  const top=[...products].sort((a,b)=>Number(b.score)-Number(a.score));
  $('#reviews').innerHTML=top.map((p,i)=>'<a class="review" href="../index.html#'+p.link+'"><span class="rankno">0'+(i+1)+'</span><img src="./'+p.name.toLowerCase()+'.webp" alt=""><span class="reviewName"><strong>'+p.name+'</strong><small>'+p.reviews+' 条评价</small></span><span class="reviewScore">'+icon('star',15)+p.score+'</span></a>').join('')
 }
-function userLine(i,meta=users[i][1]){return '<div class="person">'+btn('person',i,avatar(i)+'<span>'+author(i)+'<small>'+meta+'</small></span>','personName')+follow(i)+'</div>'}
+function userLine(i,meta=users[i][1]){return '<div class="person">'+btn('person',i,avatar(i)+'<span>'+author(i,mode===2&&(i===1||i===4))+'<small>'+meta+'</small></span>','personName')+follow(i)+'</div>'}
 const heads=['CallWan 海报技能更新','节日海报，先把文案拿掉','门店要货单如何自动汇总？','MaaSWan 四款模型实测','如何区分测试和正式用量？','转交线索时，请保留客户原话','半日游路线的实地复盘','海外评论里，哪些值得先回？','把评论里的采购线索整理成表','表格识别别漏掉空白行'];
 function ranking(){
 
  const num=i=>'<span class="rankno">'+('0'+(i+1)).slice(-2)+'</span>';
  const rankPosts=posts().filter(p=>p.user===7||!p.time.endsWith('天前')||parseInt(p.time,10)<=7).sort((a,b)=>(count(b)+replies(b).length*3)-(count(a)+replies(a).length*3));
- const list=rankPosts.map((p,i)=>btn('open',p.id,num(i)+'<span><span class="headline">'+txt(heads[discussions.findIndex(d=>d.id===p.id)]||p.title)+'</span><small>'+count(p)+' 赞　'+replies(p).length+' 评论</small></span>','rankItem'));
+ const list=rankPosts.map((p,i)=>btn('open',p.id,num(i)+'<span><span class="headline">'+txt(heads[discussions.findIndex(d=>d.id===p.id)]||p.title||p.body.slice(0,32))+'</span><small>'+count(p)+' 赞　'+replies(p).length+' 评论</small></span>','rankItem'));
  $('#leaders').innerHTML=list.slice(0,expanded?list.length:6).join('');
  $('.wide').hidden=list.length<=6;
  $('.wide').setAttribute('aria-expanded',String(expanded));
@@ -163,7 +225,7 @@ function actions(p){
 }
 function article(p){
  const label=p.kind+'<span>·</span>'+p.time;
- return '<article id="'+p.id+'" class="paper post">'+userLine(p.user,label)+'<div class="postBody"><h3>'+btn('detail',p.id,txt(p.title))+'</h3><p>'+txt(p.body)+'</p>'+photos(p)+'<div class="actions">'+actions(p)+'</div>'+comments(p)+'</div></article>'
+ return '<article id="'+p.id+'" class="paper post">'+userLine(p.user,label)+'<div class="postBody">'+(p.title?'<h3>'+btn('detail',p.id,txt(p.title))+'</h3>':'')+'<p>'+txt(p.body)+'</p>'+photos(p)+(p.kind==='需求发布'&&(mode===2||mode===3)?demand(p):'')+'<div class="actions">'+actions(p)+'</div>'+comments(p)+'</div></article>'
 }
 const pageSize=24;
 let limit=pageSize,listing=[];
@@ -175,25 +237,32 @@ function loadMore(){
  $('#load').hidden=limit>=listing.length;
 }
 function feed(){
- listing=posts().filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user)&&(!term||[p.title,p.body,p.topic,p.kind,p.clip?"视频":"",users[p.user][0],p.media==='models'?'Qwen DeepSeek Kimi GLM':''].join(' ').toLowerCase().includes(term.toLowerCase())));
+ const forum=mode===2, scoped=term||topic||user!==null;
+ if(forum)forumControls();
+ $('#feedHeading').hidden=forum&&!scoped;
+ const sources=forum?forumResults():mode===3?[...forumOnly,...posts()]:posts();
+ listing=sources.filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user)&&(!term||[p.title,p.body,p.topic,p.kind,p.clip?"视频":"",users[p.user][0],forum?users[p.user][1]:'',p.media==='models'?'Qwen DeepSeek Kimi GLM':''].join(' ').toLowerCase().includes(term.toLowerCase())));
  $('#listTitle').textContent=term?'搜索结果':topic?'# '+topic:user!==null?users[user][0]+'的帖子':mode===3?'需求广场':mode===2?'交流论坛':'热门讨论';
  $('#filters').innerHTML=(term||topic||user!==null||mode===3)?btn('clear','',icon('corner-up-left',15)+'返回全部','more'):types.map(k=>btn('filter',k,k,'chip','aria-pressed="'+(k===filter)+'"')).join('');
- const matches=term?products.filter(p=>[p.name,p.title,p.desc].join(' ').toLowerCase().includes(term.toLowerCase())):[];
- $('#feed').innerHTML=matches.map(p=>'<a class="paper result" href="../index.html#'+p.link+'">'+p.name+' · '+p.title+icon('arrow-up-right')+'</a>').join('')+listing.slice(0,limit).map(article).join('')+(!listing.length&&!matches.length?'<div class="paper empty">没有找到相关帖子，换个关键词试试。</div>':'');
+ const empty=forum&&!scoped?['还没有帖子。','关注感兴趣的作者后，就能在这里看到他们的帖子。','还没有新帖子。','还没有回复。','点击帖子下方的收藏，就能在这里找到它。'][forumTab]:'没有找到相关帖子，换个关键词试试。';
+ const matches=term&&!forum?products.filter(p=>[p.name,p.title,p.desc].join(' ').toLowerCase().includes(term.toLowerCase())):[];
+ $('#feed').innerHTML=matches.map(p=>'<a class="paper result" href="../index.html#'+p.link+'">'+p.name+' · '+p.title+icon('arrow-up-right')+'</a>').join('')+listing.slice(0,limit).map(article).join('')+(!listing.length&&!matches.length?'<div class="paper empty">'+empty+'</div>':'');
  $('#load').hidden=listing.length<=limit
 }
 
 function go(el){(typeof el==='string'?$(el):el)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-function reset(){filter='全部';mode=0;user=null;term=topic=$('#query').value='';limit=pageSize}
-function update(){sideNav();feed();ranking()}
-function jump(id){const p=post(id);if(!p)return;reset();limit=(Math.floor(posts().indexOf(p)/pageSize)+1)*pageSize;if(!state.viewed.includes(id)){state.viewed.push(id);persist()}update();const el=document.getElementById(id);go(el);el.classList.add('focus');setTimeout(()=>el.classList.remove('focus'),2200)}
+function reset(){filter=mode===3?'需求发布':'全部';forumTab=0;user=null;term=topic=$('#query').value='';limit=pageSize}
+function update(){sideNav();feed();if(mode!==2)ranking()}
+function jump(id){const p=post(id);if(!p)return;reset();limit=(Math.floor((mode===2?forumResults():posts()).indexOf(p)/pageSize)+1)*pageSize;if(!state.viewed.includes(id)){state.viewed.push(id);persist()}update();const el=document.getElementById(id);go(el);el.classList.add('focus');setTimeout(()=>el.classList.remove('focus'),2200)}
 function toggle(arr,val){const a=state[arr];if(a.includes(val))a.splice(a.indexOf(val),1);else a.push(val);persist()}
-function refresh(p){const el=document.getElementById(p.id);el.querySelector('.actions').innerHTML=actions(p);ranking()}
+function refresh(p){const el=document.getElementById(p.id);el.querySelector('.actions').innerHTML=actions(p);if(mode!==2)ranking()}
 const editor=$('#editor'), field=editor.elements, query=$('#query');
 field.title.value=state.draft.title||'';field.content.value=state.draft.body||'';field.kind.value=state.draft.kind||'经验分享';
-function draft(){state.draft={title:field.title.value,body:field.content.value,kind:field.kind.value};$('#counter').textContent=field.content.value.length+' / 2000';persist()}
+field.budget.value=state.draft.budget||'';
+function showBudget(){field.budget.hidden=field.kind.value!=='需求发布'}
+function draft(){showBudget();state.draft={budget:field.budget.value,title:field.title.value,body:field.content.value,kind:field.kind.value};$('#counter').textContent=field.content.value.length+' / 2000';persist()}
 editor.oninput=draft;draft();
-function compose(kind){$('#composer').hidden=false;if(kind)field.kind.value=kind;field.title.focus({preventScroll:true});go('#composer')}
+function compose(kind){$('#composer').hidden=false;if(kind){field.kind.value=kind;draft()}field.title.focus({preventScroll:true});if($('#composer').getBoundingClientRect().top<86||$('#composer').getBoundingClientRect().bottom>innerHeight)go('#composer')}
 function showAttach(){$('#attachments').innerHTML=attachment?'<img alt="已选图片" src="'+attachment+'">'+btn('remove','',icon('x'),'','aria-label="移除图片"'):''}
 $('.addimg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('.addimg input').click()}};
 $('.addimg input').onchange=async e=>{
@@ -201,22 +270,26 @@ $('.addimg input').onchange=async e=>{
  try{const bmp=await createImageBitmap(file),c=document.createElement('canvas'),ratio=Math.min(1,1280/Math.max(bmp.width,bmp.height));c.width=bmp.width*ratio;c.height=bmp.height*ratio;c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);attachment=c.toDataURL('image/jpeg',.84);bmp.close();showAttach()}catch(e){notice('请选择有效的图片文件')}e.target.value=''
 };
 editor.onsubmit=e=>{
- e.preventDefault();const title=field.title.value.trim(),body=field.content.value.trim();if(!title||!body)return notice('请填写标题和正文');
- const p={id:'u'+Date.now(),user:7,title,body,time:new Date().toLocaleDateString('zh-CN'),kind:field.kind.value,topic:topics.find(t=>(title+body).includes(t))||'',image:attachment,likes:0,views:0,replies:[]};
- state.custom.unshift(p);if(!persist()){state.custom.shift();return}editor.reset();attachment='';showAttach();draft();$('#composer').hidden=true;reset();update();go('#discussions')
+ e.preventDefault();const title=field.title.value.trim(),body=field.content.value.trim();if(!body||(!title&&mode!==2))return notice(mode===2?'请填写正文':'请填写标题和正文');
+ const p={id:'u'+Date.now(),user:7,title,body,budget:field.kind.value==='需求发布'?field.budget.value.trim():'',time:new Date().toLocaleDateString('zh-CN'),kind:field.kind.value,topic:topics.find(t=>(title+body).includes(t))||'',image:attachment,likes:0,views:0,replies:[]};
+ state.custom.unshift(p);if(!persist()){state.custom.shift();return}editor.reset();attachment='';showAttach();draft();$('#composer').hidden=mode!==2;reset();
+ if(mode===3&&p.kind!=='需求发布')return navigate(2);
+ if(mode===3)filter='需求发布';
+ update();go('#discussions');notice('帖子已发布')
 };
-$('#feed').oninput=e=>{if(e.target.matches('.comments textarea'))commentDrafts[e.target.form.dataset.parent]=e.target.value};
+$('#feed').oninput=e=>{if(e.target.matches('.proposal textarea'))proposalDrafts[e.target.form.dataset.proposal]=e.target.value;else if(e.target.matches('.comments textarea'))commentDrafts[e.target.form.dataset.parent]=e.target.value};
 $('#feed').onsubmit=e=>{
- e.preventDefault();const f=e.target,id=f.dataset.parent,s=f.querySelector('textarea').value.trim();if(!s)return notice('请填写评论');
- (state.replies[id]??=[]).push([7,s]);if(!persist()){state.replies[id].pop();return}
+ e.preventDefault();const f=e.target;if(f.dataset.proposal)return sendProposal(f);const id=f.dataset.parent,s=f.querySelector('textarea').value.trim();if(!s)return notice('请填写评论');
+ const prev=state.lastReply[id];state.lastReply[id]=Date.now();
+ (state.replies[id]??=[]).push([7,s]);if(!persist()){state.replies[id].pop();state.lastReply[id]=prev;return}
  delete commentDrafts[id];const p=post(id);f.parentElement.outerHTML=comments(p);refresh(p)
 };
 let timer;
-function search(){let raw=query.value;reset();query.value=raw;term=raw.trim();update();go(term?'#discussions':'#home')}
+function search(){let raw=query.value;reset();query.value=raw;term=raw.trim();update();go(term?'#discussions':mode===2?'#forumHead':'#home')}
 query.oninput=e=>{clearTimeout(timer);if(!e.isComposing)timer=setTimeout(search,320)};
 query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(timer);search()}};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-function rank(dest='reputation'){mode=1;sideNav();go('#'+dest)}
+function rank(){navigate(1)}
 function shop(){
  const gifts=['雪季海报素材包','北极星桌面壁纸'];
  modal('积分商城','<p>我的积分　<strong>'+state.points+'</strong>　·　Lv.1</p>'+gifts.map((g,i)=>'<div class="gift"><img alt="" src="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'"><span>'+g+'</span>'+(state.gifts.includes(i)?'<a download href="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'">下载</a>':btn('confirm',i,'5 积分兑换','more'))+'</div>').join(''))
@@ -227,8 +300,17 @@ document.addEventListener('click',async e=>{
  if(dialog.open&&a!=='copy')dialog.close();
  switch(a){
  case 'menu':
-   if(i===4)return shop();if(i===1)return rank();
-   reset();mode=i;if(i===3)filter='需求发布';update();if(!i)window.scrollTo({top:0,behavior:'smooth'});else go('#discussions');break;
+   if(i===4)return shop();navigate(i);break;
+ case 'tab':{
+   clearTimeout(timer);reset();forumTab=i;feed();
+   $('#forumTabs').children[i].focus({preventScroll:true});break}
+ case 'cancelProposal':case 'respond':{
+   const open=!proposalsOpen.has(id);
+   if(open)proposalsOpen.add(id);else proposalsOpen.delete(id);
+   const block=b.closest('.demand'),offer=block.querySelector('#offer-'+id);
+   block.querySelector('.terms button').setAttribute('aria-expanded',open);offer.hidden=!open;
+   if(open){offer.querySelector('textarea')?.focus({preventScroll:true});offer.scrollIntoView({block:'nearest'})}
+   else block.querySelector('.terms button').focus({preventScroll:true});break}
  case 'points':shop();break;
  case 'confirm':modal('确认兑换','<p>兑换后将扣除 5 积分，可在积分商城下载素材。</p>'+btn('redeem',i,'确认兑换','primary'));break;
  case 'redeem':if(state.points>=5&&!state.gifts.includes(i)){state.gifts.push(i);state.points-=5;persist();sideNav()}shop();break;
@@ -249,14 +331,14 @@ document.addEventListener('click',async e=>{
  case 'filter':filter=id;limit=pageSize;feed();break;
  case 'clear':reset();update();go('#discussions');break;
  case 'more':loadMore();break;
- case 'follow':toggle('following',i);all('[data-act="follow"][data-id="'+id+'"]').forEach(el=>el.outerHTML=follow(i));break;
- case 'like':case 'save':toggle(a==='like'?'liked':'saved',id);refresh(p);break;
+ case 'follow':toggle('following',i);if(mode===2&&forumTab===1){feed();break}all('[data-act="follow"][data-id="'+id+'"]').forEach(el=>el.outerHTML=follow(i));break;
+ case 'like':case 'save':toggle(a==='like'?'liked':'saved',id);if(mode===2&&forumTab===4&&a==='save'){feed();break}refresh(p);break;
  case 'comment':{
    let on=!openComments.has(id);if(on)openComments.add(id);else openComments.delete(id);
    let box=b.closest('article').querySelector('.comments');box.hidden=!on;b.setAttribute('aria-expanded',on);
    if(on){box.querySelector('textarea').focus({preventScroll:true});box.querySelector('form').scrollIntoView({block:'nearest'})}break}
  case 'share':{
-   let url={href:location.href.split("#")[0]+"#"+id};
+   let url={href:location.href.split("#")[0]+(mode===2||forumOnly.includes(p)?"#forum/":"#")+id};
    const direct=location.protocol!=='file:'&&p.user!==7;
    const shareText=direct?url.href:p.title+'\n'+p.body,label=direct?'帖子链接':'帖子内容';
    try{await navigator.clipboard.writeText(shareText);notice(label+'已复制')}
@@ -266,11 +348,39 @@ document.addEventListener('click',async e=>{
  }
 });
 window.addEventListener('scroll',()=>{$('#topper').hidden=scrollY<640},{passive:true});
-drawProducts();drawReviews();update();
-function fromHash(){const id=location.hash.slice(1);if(post(id))requestAnimationFrame(()=>jump(id))}
+drawProducts();drawReviews();
+// Only explicit page navigation changes the route. Filters and replies stay in place.
+function navigate(id){
+ const hash=id===2?'#forum':id===3?'#requests':id===1?'#products':'';
+ if(location.hash===hash)fromHash();
+ else location.hash=hash;
+}
+function fromHash(){
+ clearTimeout(timer);
+ const [section,anchor]=location.hash.slice(1).split('/');
+ const forum=section==='forum';
+ mode=forum?2:section==='requests'?3:section==='products'?1:0;
+ document.body.classList.toggle('forum',forum);
+ document.title=forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
+ $('#forumHead').hidden=$('#forumTabs').hidden=$('#suggestions').hidden=!forum;
+ $('#home').hidden=$('#products').hidden=$('#rankings').hidden=$('#reputation').hidden=$('.creators').hidden=forum;
+ $('.side').setAttribute('aria-label',forum?'推荐好友':'社区风向');
+ $('#composer').hidden=!forum;
+ query.placeholder=forum?'搜索帖子、用户':'搜索帖子、产品、用户';
+ query.setAttribute('aria-label',query.placeholder);
+ field.title.required=!forum;
+ field.title.placeholder=forum?'标题（选填）':'输入帖子标题';
+ field.content.placeholder=forum?'分享 AI 产品的使用心得、作品，或发布一个需求…':'有什么经验或需求想分享？';
+ reset();if(mode===3)filter='需求发布';
+ showBudget();
+ const id=forum?anchor:section;
+ if(id&&post(id)){jump(id);return}
+ update();
+ if(mode===1)go('#reputation');
+ else if(mode===3)go('#discussions');
+ else window.scrollTo(0,0);
+}
 window.addEventListener('hashchange',fromHash);fromHash();
-
-
 const dock=matchMedia('(max-width:1449px)');
 function positionHelp(){const el=$('.assistant');if(dock.matches)$('.userlinks').insertBefore(el,$('.userlinks a'));else $('.floating').append(el)}
 positionHelp();dock.addEventListener('change',positionHelp);
