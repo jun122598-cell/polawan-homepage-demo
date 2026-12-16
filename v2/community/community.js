@@ -144,7 +144,7 @@ const count=p=>p.likes+Number(state.liked.includes(p.id));
 const replies=p=>p.replies.concat(state.replies[p.id]||[]);
 const views=p=>p.views+Number(state.viewed.includes(p.id));
 const dialog=$('#dialog');
-let expanded=false,mode=0,filter='全部',term='',topic='',user=null,rotate=0,openComments=new Set(),commentDrafts={},attachment='',timeId;
+let expanded=false,mode=0,filter='全部',term='',topic='',user=null,openComments=new Set(),commentDrafts={},attachment='',timeId;
 function notice(s){$('#toast').textContent=s;$('#toast').hidden=false;clearTimeout(timeId);timeId=setTimeout(()=>$('#toast').hidden=true,2100)}
 function modal(title,html){$('#dialog h3').textContent=title;$('#details').innerHTML=html;if(!dialog.open)dialog.showModal()}
 function btn(a,id,content,cls='',attr=''){return '<button type="button" class="'+cls+'" data-act="'+a+'" data-id="'+txt(id)+'" '+attr+'>'+content+'</button>'}
@@ -178,7 +178,7 @@ function ranking(){
  $('.wide').hidden=list.length<=6;
  $('.wide').setAttribute('aria-expanded',String(expanded));
  $('.wide').innerHTML=(expanded?'收起榜单':'查看更多')+icon(expanded?'chevron-left':'chevron-right',15);
- $('#people').innerHTML=[1,2,3,4,5,6].slice(rotate,rotate+3).map(i=>userLine(i)).join('');
+ $('#people').innerHTML=[1,2,3,4,5,6].map(i=>userLine(i)).join('');
 
 }
 function clipPlayer(p){
@@ -321,7 +321,6 @@ document.addEventListener('click',async e=>{
  case 'ask':compose('需求发布');break;
  case 'remove':attachment='';showAttach();break;
  case 'closeEditor':$('#composer').hidden=true;break;
- case 'rotate':rotate=rotate?0:3;ranking();break;
  case 'rank':rank(id);break;
  case 'expandRank':expanded=!expanded;ranking();if(!expanded)go('#rankings');break;
  case 'open':jump(id);break;
