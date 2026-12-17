@@ -178,7 +178,18 @@ dialog{background:#fbfcfffa}dialog::backdrop{background:#2130583d;backdrop-filte
 .canvas #issues,.canvas #dist{grid-auto-rows:1fr}
 .canvas #online{grid-template-rows:auto 1fr 1fr}
 .canvas #dist{flex:1.02 0 auto}
-.canvas .source{height:auto;min-height:51px}
+.canvas .source{height:auto;min-height:51px;border:0;padding-bottom:6px}
+.canvas .source i{background:var(--tone)}
+.canvas .source::before,.canvas .source::after{
+ content:"";position:absolute;left:0;bottom:2px;height:4px;border-radius:4px;pointer-events:none
+}
+.canvas .source::before{right:0;background:#e9eff8}
+.canvas .source::after{width:var(--share);background:var(--tone)}
+.canvas .source.hot::after{height:6px}
+@media(prefers-reduced-motion:no-preference){
+ .canvas .source::after{transition:height .15s ease;transform-origin:left;animation:share-in .3s ease-out}
+ @keyframes share-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
 .canvas .dial{height:auto;min-height:250px;flex:1 0 auto}
 .canvas .dial svg{width:clamp(218px,22.6svh,286px);height:auto;max-width:85%;aspect-ratio:1}
 .canvas .dial:before{width:clamp(152px,16svh,198px);height:auto;aspect-ratio:1}

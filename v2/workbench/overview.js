@@ -9,7 +9,7 @@ host.style.visibility='hidden';
 const ready=()=>host.style.removeProperty('visibility');
 tree.addEventListener('load', e=>{if(e.target.localName==='link')ready()},true);
 tree.addEventListener('error', e=>{if(e.target.localName==='link')ready()},true);
-tree.innerHTML=`<link rel="stylesheet" href="./workbench/overview.css?v=snow-1719">
+tree.innerHTML=`<link rel="stylesheet" href="./workbench/overview.css?v=snow-bars-1720">
 <div class="canvas" data-theme="c"><div class="backdrop" aria-hidden="true"></div>
 <div class="scenery" aria-hidden="true"><div class="sky"></div></div>
 <aside><h2>开发者工作台</h2><nav id="side" aria-label="工作台栏目"></nav><div class="level"><b>认证开发者 <span id="cert"></span></b><p>收益分成 80%</p></div></aside>
@@ -70,7 +70,8 @@ function changePeriod(days){
  $('#arcs').setAttribute('aria-label',`近 ${days} 天成功调用 ${nf(total)} 次`);
  $('#dist').innerHTML=counts.map((n,i)=>{
   const len=L*n/total,c=$('#arcs').children[i];c.style.strokeDasharray=`${len-3} ${L-(len-3)}`;c.style.strokeDashoffset=String(-offset-1.5);offset+=len;
-  return `<button class="source" data-i="${i}"><span><i style="background:${colors[i]}"></i>${sources[i]}</span><b>${nf(n)}</b><span>${(100*n/total).toFixed(1)}%</span></button>`
+  const share=100*n/total;
+  return `<button class="source" data-i="${i}" style="--share:${share}%;--tone:${colors[i]}"><span><i></i>${sources[i]}</span><b>${nf(n)}</b><span>${share.toFixed(1)}%</span></button>`
  }).join('');
  tree.querySelectorAll('[data-i]').forEach(node=>{for(const ev of ['pointerenter','focus','click'])node.addEventListener(ev,()=>highlight(+node.dataset.i));for(const ev of ['pointerleave','blur'])node.addEventListener(ev,()=>highlight())});highlight();
 }
