@@ -87,7 +87,8 @@ const forumOnly=[
  ['f8',12,'经验分享','3 天前','对比两个模型时，我先把品牌名藏起来','拿十封旧工单做盲测，客服只看答复有没有漏掉客户的最后一个问题。长对话里，这一点比回复长短更有区分度。',26,336,[]],
  ['f9',13,'问题求助','5 天前','同一款杯子有六个颜色，怎么保证场景图不偏色？','想把白底图换成窗边的自然光，米白和浅灰总会混在一起。有没有适合这类商品的布光描述？',22,304,[[1,'保留原始商品图层，只换背景试试。']]]
 ].map(([id,user,kind,time,title,body,likes,views,replies,budget,respondents=0])=>({id,user,kind,time,title,body,likes,views,replies,budget,respondents}));
-const forumTabs=['热门帖子','仅看关注','最新发布','近期回复','我的收藏'];
+const forumTabs=['热门帖子','仅看关注','最新发布','近期回复','我的帖子','我的收藏'];
+const mineTab=forumTabs.indexOf('我的帖子'),savedTab=forumTabs.indexOf('我的收藏');
 const curated=['f1','f2','d1','v1','f3','d2','p1','f4','p4','f5','p3','p5','p7','f6','p6','p8','f7','p9','p10','v2','f8','p12','f9','v3'];
 const catalog=new Map([...timeline,...forumOnly].map(p=>[p.id,p]));
 const forumFeed=[...curated.map(id=>catalog.get(id)),...timeline.filter(p=>!curated.includes(p.id))];
@@ -104,12 +105,16 @@ function forumResults(){
  case 1:return list.filter(p=>state.following.includes(p.user));
  case 2:return list.sort((a,b)=>age(a)-age(b));
  case 3:return list.filter(p=>replies(p).length).sort((a,b)=>(state.lastReply[b.id]||0)-(state.lastReply[a.id]||0)||age(a)-age(b));
- case 4:return state.saved.slice().reverse().map(post).filter(Boolean);
+ case mineTab:return state.custom.filter(p=>p.user===7);
+ case savedTab:return state.saved.slice().reverse().map(post).filter(Boolean);
  default:return list;
  }
 }
 function forumControls(){
- $('#forumTabs').innerHTML=forumTabs.map((s,i)=>btn('tab',i,s,'forumTab','aria-pressed="'+(i===forumTab)+'" aria-controls="feed"')).join('');
+ const bar=$('#forumTabs');
+ if(forumTab===mineTab&&location.hash!=='#forum/mine')history.replaceState(history.state,'','#forum/mine');
+ else if(forumTab!==mineTab&&location.hash==='#forum/mine')history.replaceState(history.state,'','#forum');
+ bar.innerHTML=forumTabs.map((s,i)=>btn('tab',i,s,'forumTab','aria-pressed="'+(i===forumTab)+'" aria-controls="feed"')).join('');
 }
 function demand(p){
  const own=p.user===7,answered=state.proposals[p.id],total=(p.respondents||0)+Number(!!answered);
@@ -204,23 +209,40 @@ function ranking(){
 
 }
 function clipPlayer(p){
- const src='../assets/'+p.clip+'.mp4',poster='./video-'+p.clip+'.jpg';
- const label=txt(p.title);
- return '<div class="postClip'+(p.clip==='maas'?' cinema':'')+'">'+
+ const local=p.clip==='upload';
+ const src=local?'':('../assets/'+p.clip+'.mp4'),poster=local?txt(p.poster):'./video-'+p.clip+'.jpg';
+ const label=txt(p.title||p.body.slice(0,32));
+ return '<div class="postClip'+((p.clip==='maas'||local)?' cinema':'')+'">'+
   '<video playsinline preload="none" poster="'+poster+'" data-src="'+src+'" aria-label="'+label+'"></video>'+
   '<button type="button" class="clipCover" aria-label="播放视频，'+label+'，'+p.duration+'"><span class="playIcon"><svg width="36" height="36" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 16.7135V7.17501C8.5 6.94818 8.572 6.77126 8.716 6.64426C8.86 6.51743 9.02908 6.45401 9.22325 6.45401C9.28208 6.45401 9.34525 6.46068 9.41275 6.47401C9.48025 6.48751 9.5465 6.51093 9.6115 6.54426L17.1152 11.348C17.2256 11.425 17.3099 11.5119 17.3682 11.6088C17.4266 11.7054 17.4557 11.8173 17.4557 11.9443C17.4557 12.0711 17.4266 12.1829 17.3682 12.2798C17.3099 12.3766 17.2256 12.4635 17.1152 12.5405L9.6115 17.3443C9.54633 17.3776 9.47983 17.4009 9.412 17.4143C9.34433 17.4278 9.28108 17.4345 9.22225 17.4345C9.02792 17.4345 8.859 17.3711 8.7155 17.2443C8.57183 17.1173 8.5 16.9403 8.5 16.7135Z" fill="#F8F9FC"/></svg></span><span class="clipTime">'+p.duration+'</span></button></div>'
 }
 const postFeed=$('#feed');
+new MutationObserver(changes=>{
+ for(const change of changes)for(const node of change.removedNodes){
+  if(node.nodeType===1)node.querySelectorAll('video[src^="blob:"]').forEach(v=>URL.revokeObjectURL(v.src))
+ }
+}).observe(postFeed,{childList:true});
 function resetClip(v){
+ if(v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);
  v.controls=false;v.nextElementSibling.hidden=false;
  v.removeAttribute('src');v.load()
 }
 postFeed.addEventListener('click',async e=>{
  const button=e.target.closest('.clipCover');if(!button)return;
  const v=button.previousElementSibling;
- button.hidden=true;v.controls=true;v.src=v.dataset.src;
- if(e.detail===0)v.focus({preventScroll:true});
- try{await v.play()}catch(error){
+ button.hidden=true;
+ try{
+  if(v.dataset.src)v.src=v.dataset.src;
+  else{
+   const file=await videoFile(v.closest('article').id);
+   if(!v.isConnected)return;
+   if(!file){button.hidden=false;notice('找不到视频文件');return}
+   v.src=URL.createObjectURL(file);
+  }
+  v.controls=true;
+  if(e.detail===0)v.focus({preventScroll:true});
+  await v.play()
+ }catch(error){
   if(!v.isConnected||error.name==='AbortError')return;
   resetClip(v);notice('视频未能播放，请点击封面重试')
  }
@@ -266,7 +288,7 @@ function feed(){
  listing=sources.filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user)&&(!term||[p.title,p.body,p.topic,p.kind,p.clip?"视频":"",users[p.user][0],forum?users[p.user][1]:'',p.media==='models'?'Qwen DeepSeek Kimi GLM':''].join(' ').toLowerCase().includes(term.toLowerCase())));
  $('#listTitle').textContent=term?'搜索结果':topic?'# '+topic:user!==null?users[user][0]+'的帖子':mode===3?'需求广场':mode===2?'交流论坛':'热门讨论';
  $('#filters').innerHTML=(term||topic||user!==null||mode===3)?btn('clear','',icon('corner-up-left',15)+'返回全部','more'):types.map(k=>btn('filter',k,k,'chip','aria-pressed="'+(k===filter)+'"')).join('');
- const empty=forum&&!scoped?['还没有帖子。','关注感兴趣的作者后，就能在这里看到他们的帖子。','还没有新帖子。','还没有回复。','点击帖子下方的收藏，就能在这里找到它。'][forumTab]:'没有找到相关帖子，换个关键词试试。';
+ const empty=forum&&!scoped?['还没有帖子。','关注感兴趣的作者后，就能在这里看到他们的帖子。','还没有新帖子。','还没有回复。','你还没有发布过帖子。','点击帖子下方的收藏，就能在这里找到它。'][forumTab]:'没有找到相关帖子，换个关键词试试。';
  const matches=term&&!forum?products.filter(p=>[p.name,p.title,p.desc].join(' ').toLowerCase().includes(term.toLowerCase())):[];
  $('#feed').innerHTML=matches.map(p=>'<a class="paper result" href="../index.html#'+p.link+'">'+p.name+' · '+p.title+icon('arrow-up-right')+'</a>').join('')+listing.slice(0,limit).map(article).join('')+(!listing.length&&!matches.length?'<div class="paper empty">'+empty+'</div>':'');
  $('#load').hidden=listing.length<=limit
@@ -288,16 +310,90 @@ function compose(kind){
  if(mode===3&&kind==='需求发布'){window.hub?.compose();return}
  if(mode===1||mode>=3){history.pushState(null,'',location.pathname+location.search+'#forum');fromHash()}
  $('#composer').hidden=false;if(kind){field.kind.value=kind;draft()}field.title.focus({preventScroll:true});if($('#composer').getBoundingClientRect().top<86||$('#composer').getBoundingClientRect().bottom>innerHeight)go('#composer')}
-function showAttach(){$('#attachments').innerHTML=attachment?'<img alt="已选图片" src="'+attachment+'">'+btn('remove','',icon('x'),'','aria-label="移除图片"'):''}
-$('.addimg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('.addimg input').click()}};
-$('.addimg input').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
- try{const bmp=await createImageBitmap(file),c=document.createElement('canvas'),ratio=Math.min(1,1280/Math.max(bmp.width,bmp.height));c.width=bmp.width*ratio;c.height=bmp.height*ratio;c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);attachment=c.toDataURL('image/jpeg',.84);bmp.close();showAttach()}catch(e){notice('请选择有效的图片文件')}e.target.value=''
-};
-editor.onsubmit=e=>{
- e.preventDefault();const title=field.title.value.trim(),body=field.content.value.trim();if(!body||(!title&&mode!==2))return notice(mode===2?'请填写正文':'请填写标题和正文');
+// Video files stay in IndexedDB. The feed only needs a thumbnail until play.
+function videoFile(id,action='get',file){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('polawan-community-video',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('clips');
+  open.onerror=()=>reject(open.error);
+  open.onsuccess=()=>{
+   const db=open.result;
+   const tx=db.transaction('clips',action==='get'?'readonly':'readwrite');
+   const store=tx.objectStore('clips');
+   const request=action==='put'?store.put(file,id):store[action](id);
+   tx.oncomplete=()=>resolve(request.result);
+   tx.onabort=()=>reject(tx.error);
+   db.close()
+  }
+ })
+}
+let attachmentVersion=0,selectedVideo=null;
+const uploadButton=editor.querySelector('[type="submit"]');
+function clearMedia(){
+ attachmentVersion++;
+ if(selectedVideo)URL.revokeObjectURL(selectedVideo.url);
+ selectedVideo=null;attachment='';$('#attachments').replaceChildren();
+ uploadButton.disabled=false
+}
+function addRemove(label){
+ $('#attachments').insertAdjacentHTML('beforeend',btn('remove','',icon('x'),'','aria-label="移除'+label+'"'))
+}
+all('#editor label.addimg').forEach(label=>{
+ const input=label.querySelector('input');
+ label.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};
+ input.onchange=async()=>{
+  const file=input.files[0];input.value='';if(!file)return;
+  clearMedia();
+  const version=attachmentVersion;
+  uploadButton.disabled=true;
+  if(input.accept.startsWith('video')){
+   const v=document.createElement('video');
+   const url=URL.createObjectURL(file);
+   selectedVideo={file,url};
+   v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-label','已选视频');
+   const invalid=()=>{if(version===attachmentVersion){clearMedia();notice('无法读取视频，请选择浏览器支持的视频格式')}};
+   v.onerror=invalid;
+   v.onloadeddata=()=>{
+    if(version!==attachmentVersion)return;
+    if(!v.videoWidth||!Number.isFinite(v.duration))return invalid();
+    const c=document.createElement('canvas'),seconds=Math.max(1,Math.round(v.duration));
+    const scale=Math.min(1,560/Math.max(v.videoWidth,v.videoHeight));
+    c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);
+    c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    selectedVideo.poster=c.toDataURL('image/jpeg',.8);
+    selectedVideo.duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    uploadButton.disabled=false;
+   };
+   v.src=url;$('#attachments').append(v);addRemove('视频');return
+  }
+  try{
+   const bmp=await createImageBitmap(file);
+   if(version!==attachmentVersion){bmp.close();return}
+   const c=document.createElement('canvas'),ratio=Math.min(1,1280/Math.max(bmp.width,bmp.height));
+   c.width=bmp.width*ratio;c.height=bmp.height*ratio;
+   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();
+   attachment=c.toDataURL('image/jpeg',.84);
+   $('#attachments').innerHTML='<img alt="已选图片" src="'+attachment+'">';addRemove('图片')
+  }catch(e){notice('请选择有效的图片文件')}
+  finally{if(version===attachmentVersion)uploadButton.disabled=false}
+ }
+});
+
+editor.onsubmit=async e=>{
+ e.preventDefault();if(uploadButton.disabled)return;const title=field.title.value.trim(),body=field.content.value.trim();if(!body||(!title&&mode!==2))return notice(mode===2?'请填写正文':'请填写标题和正文');
  const p={id:'u'+Date.now(),user:7,title,body,budget:field.kind.value==='需求发布'?field.budget.value.trim():'',time:new Date().toLocaleDateString('zh-CN'),kind:field.kind.value,topic:topics.find(t=>(title+body).includes(t))||'',image:attachment,likes:0,views:0,replies:[]};
- state.custom.unshift(p);if(!persist()){state.custom.shift();return}editor.reset();attachment='';showAttach();draft();$('#composer').hidden=mode!==2;reset();
+ if(selectedVideo){
+  const {file,duration,poster}=selectedVideo;
+  Object.assign(p,{clip:'upload',duration,poster});
+  editor.inert=true;uploadButton.disabled=true;
+  try{await videoFile(p.id,'put',file.slice(0,file.size,file.type))}
+  catch(e){notice('视频未保存，请检查浏览器存储空间后重试');return}
+  finally{editor.inert=false;uploadButton.disabled=false}
+ }
+ state.custom.unshift(p);
+ if(!persist()){state.custom.shift();if(p.clip)videoFile(p.id,'delete').catch(()=>{});return}
+ editor.reset();clearMedia();draft();$('#composer').hidden=mode!==2;
+ const stayInMine=mode===2&&forumTab===mineTab;reset();if(stayInMine)forumTab=mineTab;
  if(mode===3&&p.kind!=='需求发布')return navigate(2);
  if(mode===3)filter='需求发布';
  window.hub?.posted(p);update();go('#discussions');notice('帖子已发布')
@@ -341,7 +437,7 @@ document.addEventListener('click',async e=>{
  case 'find':query.focus();break;
  case 'compose':compose(mode===3?'需求发布':'');break;
  case 'ask':compose('需求发布');break;
- case 'remove':attachment='';showAttach();break;
+ case 'remove':clearMedia();break;
  case 'closeEditor':$('#composer').hidden=true;break;
  case 'rank':rank(id);break;
  case 'expandRank':expanded=!expanded;ranking();if(!expanded)go('#rankings');break;
@@ -353,7 +449,7 @@ document.addEventListener('click',async e=>{
  case 'clear':reset();update();go('#discussions');break;
  case 'more':loadMore();break;
  case 'follow':toggle('following',i);if(mode===2&&forumTab===1)feed();all('[data-act="follow"][data-id="'+id+'"]').forEach(el=>el.outerHTML=follow(i));break;
- case 'like':case 'save':toggle(a==='like'?'liked':'saved',id);if(mode===2&&forumTab===4&&a==='save'){feed();break}refresh(p);break;
+ case 'like':case 'save':toggle(a==='like'?'liked':'saved',id);if(mode===2&&forumTab===savedTab&&a==='save'){feed();break}refresh(p);break;
  case 'comment':{
    let on=!openComments.has(id);if(on)openComments.add(id);else openComments.delete(id);
    let box=b.closest('article').querySelector('.comments');box.hidden=!on;b.setAttribute('aria-expanded',on);
@@ -399,6 +495,7 @@ function fromHash(){
  field.title.placeholder=forum?'标题（选填）':'输入帖子标题';
  field.content.placeholder=forum?'分享 AI 产品的使用心得、作品，或发布一个需求…':'有什么经验或需求想分享？';
  reset();if(mode===3)filter='需求发布';
+ if(forum&&anchor==='mine')forumTab=mineTab;
  showBudget();
  const id=forum?anchor:section;
  if(id&&post(id)){jump(id);return}
