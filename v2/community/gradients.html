@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>热门产品 · 浅色渐变 | PolaWan 社区</title>
+<link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./community.css?v=1217g1">
+<link rel="stylesheet" href="./native.css?v=1217s2"><link rel="stylesheet" href="./square.css?v=1217s2">
+<style>
+    main{margin:0 auto;padding:30px 0 46px}
+    header,header a,.topline,h2{display:flex;align-items:center}
+    header{justify-content:space-between;margin:22px 0 13px;gap:8px}
+    main h2{font-size:19px;line-height:28px;font-weight:500;gap:14px}
+    h2 span{font:500 14px/1.5 Menlo,monospace;color:#4960ba}
+    header a{font-size:14px;color:#53617b;gap:6px}
+    header a span{font:400 17px/1 Arial,sans-serif}
+    .topline{gap:18px;border-bottom:1px solid #dce2eb;padding-bottom:20px}
+    .topline img{width:108px}
+    .topline h1{font:500 16px/20px "PingFang SC",sans-serif;padding-left:18px;border-left:1px solid #c9d1df;color:#43526f}
+    section+section{margin-top:28px}
+    @media(max-width:560px){main{padding-top:20px}main h2{font-size:15px;gap:6px}h2 span,header a{font-size:12px}.topline h1{font-size:14px}.topline img{width:95px}.topline{gap:12px}.topline h1{padding-left:12px}}
+    </style><link rel="stylesheet" href="../assets/layout.css?v=1217g1">
+<style>main.wrap{max-width:1120px}</style><link rel="stylesheet" href="./gradient.css?v=1217ice"></head>
+<body><main class="wrap"><div class="topline"><img src="../assets/fig-imgPolaWan.svg" alt="PolaWan"><h1>社区热门产品</h1></div>
+<div id="pair" hidden></div>
+<section><header><h2><span>01</span>原生产品 · 浅色渐变</h2><a href="./light-native.html?v=1217ice">查看完整页面 <span>↗</span></a></header><div class="pair" id="nativePair"></div></section>
+<section><header><h2><span>02</span>体验广场 · 浅色渐变</h2><a href="./light-square.html?v=1217ice">查看完整页面 <span>↗</span></a></header><div class="pair" id="squarePair"></div></section>
+</main>
+<script src="./icons.js"></script><script>const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const icon=(n,size=18)=>'<svg data-glyph="'+n+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[n]+'</svg>';
+const products=[
+ {name:'CallWan',title:'AI 营销大师',desc:'海报创作、营销视频、智能获客',score:'9.6',reviews:128,link:'studio'},
+ {name:'MaaSWan',title:'一站式大模型服务平台',desc:'多模型接入、调用与用量管理',score:'9.5',reviews:96,link:'models'}
+];
+
+function drawProducts(){
+ $('#pair').innerHTML=products.map((p,i)=>'<a class="product '+(i?'violet':'sky')+'" href="../index.html#'+p.link+'" aria-label="了解 '+p.name+'"><img alt="" src="./'+p.name.toLowerCase()+'-scene.webp"><div><div class="productName">'+p.name+icon('arrow-up-right',19)+'</div><p>'+p.title+'</p><div class="rating">'+icon('star',16)+'<strong>'+p.score+'</strong><span>'+p.reviews+' 条评价</span></div></div></a>').join('')
+}
+
+drawProducts();
+for(const section of ['nativePair','squarePair'])document.getElementById(section).innerHTML=$('#pair').innerHTML;
+</script>
+<script src="./native.js?v=1217s2" data-pair="#nativePair"></script>
+<script src="./square.js?v=1217s2" data-pair="#squarePair"></script>
+</body></html>
