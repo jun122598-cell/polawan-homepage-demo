@@ -2,27 +2,19 @@
 (() => {
 'use strict';
 const host=document.getElementById('pw-board');
-const picks=document.querySelectorAll('#work-styles [data-theme-pick]');
-picks.forEach(b=>b.addEventListener('click',()=>{
- const v=b.dataset.themePick;
- const target='#workbench'+(v==='base'?'':'-'+v);
- if(location.hash!==target){
-   history.pushState(null,'',target);
-   window.dispatchEvent(new Event('pw-stylechange'));
- }
-}));
-let active=false, setView;
+let setView;
 function mount(){
 const tree=host.attachShadow({mode:'open'});
 host.style.visibility='hidden';
 const ready=()=>host.style.removeProperty('visibility');
 tree.addEventListener('load', e=>{if(e.target.localName==='link')ready()},true);
 tree.addEventListener('error', e=>{if(e.target.localName==='link')ready()},true);
-tree.innerHTML=`<link rel="stylesheet" href="./workbench/overview.css?v=wb1718">
-<div class="canvas"><div class="backdrop" aria-hidden="true"></div>
+tree.innerHTML=`<link rel="stylesheet" href="./workbench/overview.css?v=snow-1719">
+<div class="canvas" data-theme="c"><div class="backdrop" aria-hidden="true"></div>
+<div class="scenery" aria-hidden="true"><div class="sky"></div></div>
 <aside><h2>开发者工作台</h2><nav id="side" aria-label="工作台栏目"></nav><div class="level"><b>认证开发者 <span id="cert"></span></b><p>收益分成 80%</p></div></aside>
 <main id="overview">
-<section class="hero"><div class="scenery" aria-hidden="true"><div class="orbit"></div><div class="sky"></div></div><div class="top"><h1>工作概览</h1><button class="primary" data-act="new">提交能力包</button></div>
+<section class="hero"><div class="top"><h1>工作概览</h1><button class="primary" data-act="new">提交能力包</button></div>
 <div class="kpis" id="kpis"></div></section>
 <div class="columns">
 <div class="left"><section class="card tasks"><div class="heading"><h2>需要你处理 <em>4</em></h2><p>3 个能力包待修改　·　1 份账单待确认</p></div><div id="issues"></div></section>
@@ -122,47 +114,8 @@ tree.addEventListener('click',e=>{
 });
 
 
-"use strict";
-const root=$(".canvas");
-const themes={base:"原版",a:"琉璃光环",b:"雾面矩阵",c:"极光雪境"};
-const hero=$(".hero");
-
-$("#kpis").insertAdjacentHTML("beforeend",'<div class="kpi"><div class="cap">'+ico("grid")+'待处理事项</div><div class="amount"><b>4</b><span>项</span></div><p>3 个能力包 · 1 份账单</p></div>');
-tree.querySelectorAll('.kpi').forEach((tile,i)=>{
- const m=tile.querySelector('.cap svg').cloneNode(true);
- m.setAttribute('width','34');m.setAttribute('height','34');
- tile.insertAdjacentHTML('beforeend','<div aria-hidden="true" class="prism"><i></i><span>'+m.outerHTML+'</span></div>');
- if(i===0)return;
- const pct=[0,12060/33480,11880/23970,3/4][i];
- tile.insertAdjacentHTML('beforeend','<div class="mini-ratio" aria-hidden="true" style="--percent:'+pct*100+'%"></div>');
-});
 const periods=()=>tree.querySelector('[data-days][aria-pressed="true"]').dataset.days;
-const themeNames=picks;
-const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-const sync=(v,animate=false)=>{
-  if(!themes[v])return;
-  if(drawer.open)drawer.close();
-  root.dataset.theme=v;
-  const scenery=$('.scenery');
-  (v==='c'?root:hero).prepend(scenery);
-  document.title=themes[v]+" · 工作概览 · PolaWan";
-  themeNames.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themePick===v)));
-  if(animate){window.scrollTo(0,0);if(!reduceMotion.matches){
-   tree.querySelectorAll(".hero, .tasks, .live, .analytics").forEach((el,i)=>el.animate([{opacity:.3,transform:"translateY(9px)"},{opacity:1,transform:"none"}],{duration:320,delay:i*35,easing:"cubic-bezier(.2,.8,.25,1)",fill:"backwards"}));
-  }}
-};
-const floating=$('.orbit');
-hero.addEventListener("pointermove",e=>{
- if(reduceMotion.matches||root.dataset.theme!=="a"||e.pointerType!=="mouse")return;
- const r=hero.getBoundingClientRect();
- floating.style.transform="translate3d("+((e.clientX-r.x)/r.width-.5)*22+"px,"+((e.clientY-r.y)/r.height-.5)*12+"px,0)";
-});
-hero.addEventListener("pointerleave",()=>{floating.style.transform=""});
-function updateBars(){
- tree.querySelectorAll('#dist .source').forEach((row,i)=>{row.style.setProperty('--width',counts[i]/total*100+'%');row.style.setProperty('--tone',colors[i]);});
-}
-updateBars();
-new MutationObserver(updateBars).observe($('#dist'),{childList:true});
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 tree.querySelectorAll('#issues .issue').forEach(el=>el.addEventListener('click',e=>{
  const trigger=e.target.closest('[data-act]');if(!trigger)return;
  tree.querySelectorAll('#issues .selected').forEach(x=>x.classList.remove('selected'));
@@ -178,7 +131,7 @@ tree.querySelectorAll('.kpi').forEach((tile,i)=>{
  panel('近 30 天预估收益','<div class="note"><p>预估收益</p><div class="amount"><b>¥19,176</b></div><p>调用流水 ¥23,970 × 收益分成 80%</p></div><div class="estimate">'+table+'</div>'+note('结算口径','此处按最近 30 天预估。收益账单按自然月结算，实际金额以对应月份的账单为准。')+'<small>演示数据，不产生真实交易。</small>');
  return
  }
- const target=$(['.live','.analytics','.live','.tasks'][i]);
+ const target=$(i===0?'.live':'.analytics');
  if(i===1&&periods()!=='30')changePeriod(30);
  target.scrollIntoView({block:"center",behavior:reduceMotion.matches?'instant':'smooth'});
  if(!reduceMotion.matches)target.animate([{outlineColor:"#4567ff"},{outlineColor:"#4567ff00"}],{duration:1250});
@@ -188,18 +141,14 @@ tree.querySelectorAll('.kpi').forEach((tile,i)=>{
 
 if(tree.querySelector("link").sheet)ready();
 drawer.addEventListener("close",()=>{if(!drawer.open)document.documentElement.classList.remove('pw-modal')});
-return (v)=>{
-  if(!v){
-    if(drawer.open)drawer.close();
-    document.documentElement.classList.remove('pw-modal');
-    return;
-  }
-  sync(v,active);
+return visible=>{
+  if(drawer.open)drawer.close();
+  document.documentElement.classList.remove('pw-modal');
+  if(visible)document.title='工作概览 · PolaWan 开发者工作台';
 };
 }
-window.pwOverview={route(theme){
-  if(theme&&!setView)setView=mount();
-  if(setView)setView(theme);
-  active=!!theme;
+window.pwOverview={route(visible){
+  if(visible&&!setView)setView=mount();
+  if(setView)setView(visible);
 }};
 })();
