@@ -7,27 +7,25 @@
  const models=['DeepSeek','Qwen','GLM','Kimi'];
  const lines=[
   '<i>from</i> openai <i>import</i> <em>OpenAI</em>',
-  '',
-  'client = <em>OpenAI</em>()',
-  'reply = client.chat.completions.<b>create</b>(',
+  'ask = {<s>"role"</s>:<s>"user"</s>,<s>"content"</s>:<s>"你好"</s>}',
+  'reply = <em>OpenAI</em>().chat.completions.<b>create</b>(',
   '    model=<s>"qwen3.7-plus"</s>,',
-  '    messages=[{<s>"role"</s>: <s>"user"</s>, <s>"content"</s>: <s>"你好"</s>}]',
-  ')',
-  '<b>print</b>(reply.choices[<strong>0</strong>].message.content)'
+  '    messages=[ask]',
+  ')'
  ];
  const creative=`<span class="np-view np-creative">
   <span class="np-sheet">
    <span class="np-bar"><span class="np-mini">${marks[0]}</span><b>海报视觉</b><span class="np-menu"></span></span>
    <span class="np-art"><img src="${new URL('winter.webp',previewRoot)}" alt=""><span class="np-art-copy"><small>SNOW SERIES</small><b>逐雪而行</b></span></span>
   </span>
-  <span class="np-prompt"><span>为这款雪镜设计一张冬季新品海报</span><span class="np-prompt-bottom">${icon('image',16)}<span>16:9</span><span>写实</span><i>${icon('arrow-up',16)}</i></span></span>
+  <span class="np-prompt"><span><span class="np-subject">为这款雪镜</span>设计一张冬季新品海报</span><span class="np-prompt-bottom">${icon('image',16)}<span>16:9</span><span>写实</span><i>${icon('arrow-up',16)}</i></span></span>
  </span>`;
  const gateway=`<span class="np-view np-console">
   <span class="np-bar"><span class="np-leds"><i></i><i></i><i></i></span><b>模型调用</b><span class="np-python">Python ${icon('chevron-down',12)}</span></span>
   <span class="np-models">${models.map(name=>'<span><img src="'+shared+'model-'+name.toLowerCase()+'.svg" alt="">'+name+'</span>').join('')}</span>
   <span class="np-code">${lines.map((l,i)=>'<span><u>'+(i+1)+'</u>'+l+'</span>').join('')}</span>
  </span>`;
- const pair=document.querySelector('#pair');
+ const pair=document.querySelector(document.currentScript.dataset.pair || '#pair');
  pair.classList.add('native-pair');
  pair.querySelectorAll('a').forEach((a,i)=>{
   const p=products[i];
@@ -36,9 +34,9 @@
   a.innerHTML=`<span class="np-cover" aria-hidden="true">
    <span class="np-field"></span>
    <span class="np-mark">${marks[i]}</span>
-   <span class="np-title">${p.name}</span><span class="np-desc">${p.title}</span>
+   <span class="np-title">${p.name}${icon('arrow-up-right',16)}</span><span class="np-desc">${p.title.replace("服务平台","<span>服务平台</span>")}</span>
+   <span class="rating">${icon('star',15)}<strong>${p.score}</strong><span>${p.reviews} 条评价</span></span>
    ${i?gateway:creative}
-  </span>
-  <span class="np-meta"><span class="np-name">${p.name}${icon('arrow-up-right',17)}</span><span class="rating">${icon('star',15)}<strong>${p.score}</strong><span>${p.reviews} 条评价</span></span></span>`;
+  </span>`;
  });
 })();
