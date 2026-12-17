@@ -3,6 +3,8 @@
  const area=$('#productRanking'), board=$('#pr-list'), ed=$('#pr-editor');
  const seed=[[1,0,10,"2 小时前","同一副雪镜要出竖版海报和店铺横幅。我固定了产品图和标题，只改画面比例，两版的雪道背景还能接得上。"],[2,1,9,"4 小时前","把同一批工单分别交给 DeepSeek 和 Qwen 做分类，换模型只改了一处参数。希望以后能把两次调用的用量放在一起看。"],[3,1,10,"昨天","之前每接一个模型都要重新写请求。现在用同一套接口跑摘要和校对，调试时能直接查到哪次调用出了问题。"],[6,0,9,"昨天","我用同一份产品资料做了中英文两版图文，型号和规格都保留了。英文标题有点长，发布前又删了几个词。"],[5,0,9,"2 天前","拍完一条半日游线路，把沿途照片和时间表交给 CallWan，就能先排好视频顺序。换个开头还能再剪一版。"],[4,1,9,"3 天前","给客服和销售分别建了密钥，月底核对模型用量方便了很多。按项目筛选以后，测试时的调用也能单独看。"]];
  const labels=products.map(p=>p.name.toLowerCase());
+ const registration='https://www.callwan.cn/api/v3/referrals/web/login?next=%2F';
+ const canInvite=i=>labels[i]==='callwan';
  const base=products.map(p=>({sum:Number(p.score)*p.reviews,count:p.reviews}));
  const mine=state.productReviews||={};
  const covers=all('#pair .native-card');
@@ -36,7 +38,7 @@
     scene.querySelectorAll('[id]').forEach(node=>{const id=node.id;node.id='pr-'+id;scene.querySelectorAll('[fill="url(#'+id+')"]').forEach(z=>z.setAttribute('fill','url(#pr-'+id+')'))});
     item.append(scene);
     item.insertAdjacentHTML('beforeend','<div class="pr-bottom"><div class="pr-score">'+star+'<strong>'+p.score+'</strong><span>'+p.reviews+' 条评价</span></div>'+
-     '<button data-rank="invite" class="pr-invite" aria-controls="pr-editor">'+icon('share-2',16)+'邀请点评</button>'+
+     (canInvite(i)?'<button data-rank="invite" class="pr-invite" aria-controls="pr-editor">'+icon('share-2',16)+'邀请注册</button>':'')+
      '<button data-rank="write" class="primary" aria-controls="pr-editor">'+icon('pen-line',16)+(mine[labels[i]]?'修改点评':'写点评')+'</button></div>');
     board.append(item)
   });
@@ -56,12 +58,12 @@
  }
  function panel(i,action,el){
    const code=labels[i],name=products[i].name, write=action==='write';
+   if(!write&&!canInvite(i))return;
    target=i;returnTo=el||board.querySelector('[data-index="'+i+'"] [data-rank="'+action+'"]');
    ed.hidden=false;
-   ed.innerHTML='<div class="row"><h3>'+(write?'点评 '+name:'邀请好友点评 '+name)+'</h3><button data-rank="close" aria-label="关闭">'+icon('x',19)+'</button></div>';
+   ed.innerHTML='<div class="row"><h3>'+(write?'点评 '+name:'邀请好友注册 '+name)+'</h3><button data-rank="close" aria-label="关闭">'+icon('x',19)+'</button></div>';
    if(!write){
-    const url=(location.protocol==='file:'?'https://jun122598-cell.github.io/polawan-homepage-demo/v2/community/':location.origin+location.pathname)+'#products/review/'+code;
-    ed.insertAdjacentHTML('beforeend','<div class="pr-link"><input readonly aria-label="邀请链接" value="'+txt(url)+'"><button class="primary" data-rank="copy">'+icon('copy',16)+'复制链接</button></div>');
+    ed.insertAdjacentHTML('beforeend','<div class="pr-link"><p>将注册链接发给好友，好友可用手机号注册 CallWan。</p><button class="primary" data-rank="copy">'+icon('copy',16)+'复制注册链接</button></div>');
    }else{
     const prev=draft[code]||mine[code]||{};
     const scores=Array.from({length:10},(_,k)=>'<label><input type="radio" name="rate" aria-label="'+(k+1)+' 分" value="'+(k+1)+'" '+(prev.score===k+1?'checked':'')+'><span>'+(k+1)+'</span></label>').join('');
@@ -83,7 +85,7 @@
     }
    }
    ed.scrollIntoView({block:'nearest'});
-   ed.querySelector('input').focus({preventScroll:true})
+   ed.querySelector(write?'input':'[data-rank="copy"]').focus({preventScroll:true})
  }
  area.addEventListener('click',async e=>{
    const k=e.target.closest('[data-rank]');if(!k)return;
@@ -91,9 +93,17 @@
    if(action==='filter'){scoped=+k.dataset.product;comments();return}
    if(action==='close'){close();return}
    if(action==='copy'){
-     const input=ed.querySelector('input');
-     try{await navigator.clipboard.writeText(input.value);notice('邀请链接已复制')}catch{
-      input.select();notice(document.execCommand('copy')?'邀请链接已复制':'已选中链接，请复制')
+     if(!canInvite(target))return;
+     try{await navigator.clipboard.writeText(registration);notice('注册链接已复制')}catch{
+      const area=ed.querySelector('.pr-link');
+      let input=area.querySelector('input');
+      if(!input){
+        input=document.createElement('input');input.readOnly=true;input.value=registration;
+        input.setAttribute('aria-label','CallWan 注册链接');area.prepend(input);
+      }
+      input.select();
+      if(document.execCommand('copy')){input.remove();k.focus({preventScroll:true});notice('注册链接已复制')}
+      else{area.querySelector('p').hidden=true;notice('已选中注册链接，请复制')}
      }return
    }
    if(action==='invite'||action==='write'){
@@ -106,7 +116,14 @@
  function open(anchor,slug){
   ed.hidden=true;ed.replaceChildren();target=-1;returnTo=null;needle='';scoped=-1;comments();
   const i=labels.indexOf(slug);
-  if(i>=0&&['review','invite'].includes(anchor))panel(i,anchor==='review'?'write':'invite')
+  if(i>=0&&anchor==='review')panel(i,'write');
+  if(anchor==='invite'){
+    if(canInvite(i))panel(i,'invite');
+    else resetLink()
+  }
+  if(anchor==='comments'){
+    scoped=i;comments();go('#pr-heading')
+  }
  }
  window.productRank={open,search(value){needle=value.toLowerCase();scoped=-1;comments();if(needle)go('#pr-heading');else go('#productRanking')}};
  sync();renderRanking();
