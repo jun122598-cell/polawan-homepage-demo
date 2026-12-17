@@ -17,7 +17,9 @@
 .pr-score strong{font:600 26px/1.25 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}
 .pr-score span{margin-left:4px;font-size:14px;color:#68738a}
 .pr-invite{font-size:14px;gap:6px;color:#45526a;height:38px}
-.pr-invite:hover{color:var(--blue)}
+.pr-bottom button:disabled{opacity:1;cursor:default;transform:none}
+.pr-bottom .pr-invite:disabled{color:#45526a}
+.pr-bottom .primary:disabled{box-shadow:0 4px 12px #315bff24}
 #productRanking .primary{height:38px;padding:0 16px;gap:6px;font-size:14px;flex-shrink:0}
 #pr-heading{scroll-margin-top:86px}
 #pr-comments{display:grid;gap:16px}
@@ -26,26 +28,6 @@
 .pr-value span{font-size:13px;color:#375bcd;background:#eff4ff;padding:4px 10px;border-radius:6px;margin-right:8px}
 .pr-value b{font-weight:600}
 .pr-comment p{margin:12px 0 0 56px;color:#495368;font-size:16px;line-height:28px;white-space:pre-wrap;overflow-wrap:anywhere}
-#pr-editor{margin-top:18px;padding:22px var(--pad);scroll-margin:86px 0 20px}
-#pr-editor h3{font-size:19px}
-#pr-editor [data-rank=close]{width:30px;height:30px;border-radius:50%;color:#66718a}
-#pr-editor [data-rank=close]:hover{background:#edf2fe;color:var(--blue)}
-#pr-form fieldset{border:0;padding:0;margin:12px 0 18px;min-inline-size:0}
-#pr-form legend{font-size:14px;margin-bottom:10px;color:#535f72;padding:0}
-#pr-form fieldset div{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,1.2cqw,12px);max-width:570px}
-#pr-form label{position:relative;cursor:pointer}
-#pr-form input{position:absolute;opacity:0;width:1px;height:1px}
-#pr-form label span{display:grid;place-items:center;height:38px;background:#f2f5fa;border-radius:7px;font-size:15px}
-#pr-form label:hover span{background:#e1ebff;color:var(--blue)}
-#pr-form input:checked+span{background:var(--blue);color:white}
-#pr-form input:focus-visible+span{outline:2px solid #7594fc;outline-offset:2px}
-#pr-form textarea,.pr-link input{width:100%;min-width:0;background:#f6f8fc;border:1px solid var(--line);border-radius:9px;font-size:15px;line-height:1.65;padding:12px 14px}
-#pr-form textarea{resize:vertical;min-height:92px;margin-bottom:10px}
-#pr-counter{font-size:14px;color:var(--muted)}
-.pr-link{gap:12px;margin-top:14px;justify-content:space-between}
-.pr-link p{font-size:15px;color:#57647b;line-height:1.65}
-.pr-link:has(input) p{display:none}
-.pr-link input{height:40px;padding:6px 12px;color:#53607b}
 @container product (max-width:475px){
  .pr-bottom{min-height:68px;padding:14px 16px;gap:12px}
  .pr-score{gap:4px}.pr-score span{margin-left:0;font-size:12px}
@@ -69,8 +51,6 @@
  .pr-comment .personName{gap:8px}.pr-comment .avatar{width:36px;height:36px}
  .pr-value{font-size:13px;gap:3px}.pr-value span{padding:3px 6px;font-size:12px;margin-right:4px}
  .pr-value svg{width:15px}#pr-comments{gap:12px}
- #pr-editor{padding:16px}.pr-link{flex-wrap:wrap}
- #pr-form label span{font-size:13px;height:34px}
 }
 @container ranking (max-width:365px){
  #pr-heading{gap:6px}#pr-heading h2{font-size:18px}
@@ -79,7 +59,7 @@
  .pr-comment .row{gap:4px}
 }
 @media(prefers-reduced-motion:no-preference){
- .pr-comment,#pr-editor:not([hidden]){animation:pr-in .24s ease-out both}
+ .pr-comment{animation:pr-in .24s ease-out both}
  .pr-comment:nth-child(2){animation-delay:.04s}.pr-comment:nth-child(3){animation-delay:.08s}
  @keyframes pr-in{from{opacity:0;transform:translateY(5px)}}
 }

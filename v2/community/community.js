@@ -157,7 +157,7 @@ function follow(i){const on=state.following.includes(i);return i===7?'':btn('fol
 function sideNav(){
  $('#sections').innerHTML=sections.map(([i,g,label])=>btn('menu',i,icon(g,21)+label,'sectionBtn',mode===i?'aria-current="page"':'')).join('');
  $('#topics').innerHTML=topics.map(s=>btn('topic',s,icon('hash',16)+s,'topic','aria-pressed="'+(topic===s)+'"')).join('');
- $('.score b').textContent=state.points
+ $('.score b').textContent=state.points;$('.score .level').textContent='Lv.'+(1+Math.floor(Math.sqrt((state.earned??state.points)/20)))
 }
 function drawProducts(){
  $('#pair').innerHTML=products.map((p,i)=>'<a class="product '+(i?'violet':'sky')+'" href="../index.html#'+p.link+'" aria-label="了解 '+p.name+'"><img alt="" src="./'+p.name.toLowerCase()+'-scene.webp"><div><div class="productName">'+p.name+icon('arrow-up-right',19)+'</div><p>'+p.title+'</p><div class="rating">'+icon('star',16)+'<strong>'+p.score+'</strong><span>'+p.reviews+' 条评价</span></div></div></a>').join('')
@@ -251,7 +251,7 @@ function feed(){
 
 function go(el){(typeof el==='string'?$(el):el)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function reset(){filter=mode===3?'需求发布':'全部';forumTab=0;user=null;term=topic=$('#query').value='';limit=pageSize}
-function update(){sideNav();feed();ranking()}
+function update(){sideNav();if(mode<3)feed();else $('#feed').replaceChildren();ranking()}
 function jump(id){const p=post(id);if(!p)return;reset();limit=(Math.floor((mode===2?forumResults():posts()).indexOf(p)/pageSize)+1)*pageSize;if(!state.viewed.includes(id)){state.viewed.push(id);persist()}update();const el=document.getElementById(id);go(el);el.classList.add('focus');setTimeout(()=>el.classList.remove('focus'),2200)}
 function toggle(arr,val){const a=state[arr];if(a.includes(val))a.splice(a.indexOf(val),1);else a.push(val);persist()}
 function refresh(p){const el=document.getElementById(p.id);el.querySelector('.actions').innerHTML=actions(p);ranking()}
@@ -262,7 +262,8 @@ function showBudget(){field.budget.hidden=field.kind.value!=='需求发布'}
 function draft(){showBudget();state.draft={budget:field.budget.value,title:field.title.value,body:field.content.value,kind:field.kind.value};$('#counter').textContent=field.content.value.length+' / 2000';persist()}
 editor.oninput=draft;draft();
 function compose(kind){
- if(mode===1){history.pushState(null,'',location.pathname+location.search+'#forum');fromHash()}
+ if(mode===3&&kind==='需求发布'){window.hub?.compose();return}
+ if(mode===1||mode>=3){history.pushState(null,'',location.pathname+location.search+'#forum');fromHash()}
  $('#composer').hidden=false;if(kind){field.kind.value=kind;draft()}field.title.focus({preventScroll:true});if($('#composer').getBoundingClientRect().top<86||$('#composer').getBoundingClientRect().bottom>innerHeight)go('#composer')}
 function showAttach(){$('#attachments').innerHTML=attachment?'<img alt="已选图片" src="'+attachment+'">'+btn('remove','',icon('x'),'','aria-label="移除图片"'):''}
 $('.addimg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('.addimg input').click()}};
@@ -276,7 +277,7 @@ editor.onsubmit=e=>{
  state.custom.unshift(p);if(!persist()){state.custom.shift();return}editor.reset();attachment='';showAttach();draft();$('#composer').hidden=mode!==2;reset();
  if(mode===3&&p.kind!=='需求发布')return navigate(2);
  if(mode===3)filter='需求发布';
- update();go('#discussions');notice('帖子已发布')
+ window.hub?.posted(p);update();go('#discussions');notice('帖子已发布')
 };
 $('#feed').oninput=e=>{if(e.target.matches('.proposal textarea'))proposalDrafts[e.target.form.dataset.proposal]=e.target.value;else if(e.target.matches('.comments textarea'))commentDrafts[e.target.form.dataset.parent]=e.target.value};
 $('#feed').onsubmit=e=>{
@@ -287,23 +288,20 @@ $('#feed').onsubmit=e=>{
 };
 let timer;
 function search(){
+ if(mode>=3){window.hub?.search(query.value.trim());return}
  if(mode===1){window.productRank?.search(query.value.trim());return}
  let raw=query.value;reset();query.value=raw;term=raw.trim();update();go(term?'#discussions':mode===2?'#forumHead':'#home')}
 query.oninput=e=>{clearTimeout(timer);if(!e.isComposing)timer=setTimeout(search,320)};
 query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(timer);search()}};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 function rank(){navigate(1)}
-function shop(){
- const gifts=['雪季海报素材包','北极星桌面壁纸'];
- modal('积分商城','<p>我的积分　<strong>'+state.points+'</strong>　·　Lv.1</p>'+gifts.map((g,i)=>'<div class="gift"><img alt="" src="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'"><span>'+g+'</span>'+(state.gifts.includes(i)?'<a download href="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'">下载</a>':btn('confirm',i,'5 积分兑换','more'))+'</div>').join(''))
-}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const {act:a,id}=b.dataset,i=+id,p=post(id);
  if(dialog.open&&a!=='copy')dialog.close();
  switch(a){
  case 'menu':
-   if(i===4)return shop();navigate(i);break;
+   navigate(i);break;
  case 'tab':{
    clearTimeout(timer);reset();forumTab=i;feed();
    $('#forumTabs').children[i].focus({preventScroll:true});break}
@@ -314,9 +312,7 @@ document.addEventListener('click',async e=>{
    block.querySelector('.terms button').setAttribute('aria-expanded',open);offer.hidden=!open;
    if(open){offer.querySelector('textarea')?.focus({preventScroll:true});offer.scrollIntoView({block:'nearest'})}
    else block.querySelector('.terms button').focus({preventScroll:true});break}
- case 'points':shop();break;
- case 'confirm':modal('确认兑换','<p>兑换后将扣除 5 积分，可在积分商城下载素材。</p>'+btn('redeem',i,'确认兑换','primary'));break;
- case 'redeem':if(state.points>=5&&!state.gifts.includes(i)){state.gifts.push(i);state.points-=5;persist();sideNav()}shop();break;
+ case 'points':if($('#mall'))location.hash='shop/points';else navigate(4);break;
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break;
  case 'help':modal('社区助手','<div class="help">'+btn('compose','','分享作品或经验 '+icon('pen-line'))+btn('ask','','发布合作需求 '+icon('clipboard-list'))+btn('rank','reputation','了解产品口碑 '+icon('star'))+btn('find','','搜索社区内容 '+icon('search'))+'</div>');break;
  case 'find':query.focus();break;
@@ -326,9 +322,9 @@ document.addEventListener('click',async e=>{
  case 'closeEditor':$('#composer').hidden=true;break;
  case 'rank':rank(id);break;
  case 'expandRank':expanded=!expanded;ranking();if(!expanded)go('#rankings');break;
- case 'open':if(mode===1){location.hash=id;break}jump(id);break;
+ case 'open':if(mode===1||mode>=3){location.hash=id;break}jump(id);break;
  case 'detail':if(!state.viewed.includes(id)){state.viewed.push(id);persist();refresh(p)}go('#'+id);break;
- case 'person':if(mode===1){history.pushState(null,'',location.pathname+location.search);fromHash()}reset();user=i;update();go('#discussions');break;
+ case 'person':if(mode===1||mode>=3){history.pushState(null,'',location.pathname+location.search);fromHash()}reset();user=i;update();go('#discussions');break;
  case 'topic':{let on=topic===id;reset();if(!on)topic=id;update();go('#discussions');break}
  case 'filter':filter=id;limit=pageSize;feed();break;
  case 'clear':reset();update();go('#discussions');break;
@@ -353,8 +349,9 @@ window.addEventListener('scroll',()=>{$('#topper').hidden=scrollY<640},{passive:
 drawProducts();drawReviews();
 // Only explicit page navigation changes the route. Filters and replies stay in place.
 function navigate(id){
- if(id===1&&!$('#productRanking')){location.href='./index.html#products';return}
- const hash=id===2?'#forum':id===3?'#requests':id===1?'#products':'';
+ 
+ const hash=id===2?'#forum':id===4?'#shop':id===3?'#requests':id===1?'#products':'';
+ if((id===1||id>=3)&&!$('#market')){location.href='./index.html'+hash;return}
  if(location.hash===hash)fromHash();
  else location.hash=hash;
 }
@@ -362,17 +359,18 @@ function fromHash(){
  clearTimeout(timer);
  const [section,anchor,product]=location.hash.slice(1).split('/');
  const forum=section==='forum';
- mode=forum?2:section==='requests'?3:section==='products'?1:0;
+ mode=forum?2:section==='shop'?4:section==='requests'?3:section==='products'?1:0;
  document.body.classList.toggle('forum',forum);
  const ranks=mode===1;
- if(ranks&&!$('#productRanking')){location.replace('./index.html'+location.hash);return}
- document.title=ranks?'产品排行 · PolaWan 社区':forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
+ if((ranks||mode>=3)&&!$('#market')){location.replace('./index.html'+location.hash);return}
+ if($('#market')){$('#market').hidden=mode!==3;$('#mall').hidden=mode!==4}
+ document.title=mode>=3?(mode===3?'需求广场':'积分商城')+' · PolaWan 社区':ranks?'产品排行 · PolaWan 社区':forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
  if($('#productRanking'))$('#productRanking').hidden=!ranks;
- $('#discussions').hidden=ranks;
+ $('#discussions').hidden=ranks||mode>=3;
  $('#forumHead').hidden=$('#forumTabs').hidden=!forum;
- $('#home').hidden=$('#products').hidden=forum||ranks;
+ $('#home').hidden=$('#products').hidden=forum||ranks||mode>=3;
  $('#composer').hidden=!forum;
- query.placeholder=ranks?'搜索产品、点评、用户':forum?'搜索帖子、用户':'搜索帖子、产品、用户';
+ query.placeholder=mode===3?'搜索需求标题、关键词':mode===4?'搜索商品、任务':ranks?'搜索产品、点评、用户':forum?'搜索帖子、用户':'搜索帖子、产品、用户';
  query.setAttribute('aria-label',query.placeholder);
  field.title.required=!forum;
  field.title.placeholder=forum?'标题（选填）':'输入帖子标题';
@@ -386,7 +384,7 @@ function fromHash(){
    window.scrollTo(0,0);
    window.productRank?.open(anchor,product)
  }
- else if(mode===3)go('#discussions');
+ else if(mode>=3){window.scrollTo(0,0);window.hub?.open(anchor,product)}
  else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',fromHash);fromHash();
