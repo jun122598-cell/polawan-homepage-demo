@@ -168,9 +168,32 @@ function drawReviews(){
 }
 function userLine(i,meta=users[i][1],badge=false){return '<div class="person">'+btn('person',i,avatar(i)+'<span>'+author(i,badge)+'<small>'+meta+'</small></span>','personName')+follow(i)+'</div>'}
 const heads=['CallWan 海报技能更新','节日海报，先把文案拿掉','门店要货单如何自动汇总？','MaaSWan 四款模型实测','如何区分测试和正式用量？','转交线索时，请保留客户原话','半日游路线的实地复盘','海外评论里，哪些值得先回？','把评论里的采购线索整理成表','表格识别别漏掉空白行'];
+// 热议榜前三名。沿用原有 24 × 23 的名次栏，不影响标题对齐。
+function hotCrown(i){
+ const [top,base,light,fold,ink]=[
+   ['#fff6bf','#ffc836','#ffe477','#e59b11','#9c6200'],
+   ['#f4f6fa','#bcc5d2','#dbe2ed','#99a4b4','#536073'],
+   ['#ffe2b4','#f19846','#ffca82','#d2762c','#974612']
+ ][i];
+ const digit=[
+   'M10.55 12.1 12.35 10.75V16.6',
+   'M10.15 12.45C10.19 10.18 13.9 10.04 13.86 12.22C13.86 13.57 11.69 14.68 10.12 16.45H14.05',
+   'M10.25 11.43C11.08 10.32 13.75 10.42 13.75 11.92C13.75 12.97 12.83 13.43 11.76 13.43C12.86 13.43 14 13.9 14 15.04C14 16.83 11.09 17.12 10.1 15.76'
+ ][i];
+ const id='hot-crown-'+(i+1);
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="23" viewBox="0 0 24 23" role="img" aria-label="第 ${i+1} 名">
+ <defs><linearGradient id="${id}" x1="0%" y1="0%" x2="20%" y2="100%"><stop stop-color="${top}"/><stop offset="1" stop-color="${base}"/></linearGradient></defs>
+ <path fill="${fold}" d="m4.8 6.15 5.7 5.7-5.05 3.9ZM19.2 6.15l-5.7 5.7 5.05 3.9Z"/>
+ <path fill="url(#${id})" d="M.45 7.5 7.1 10.7 12 4.4l4.9 6.3 6.65-3.2-4 11.45H4.45Z"/>
+ <path fill="${light}" d="m.45 7.5 6.65 3.2 1.22 8.25H4.45Z"/>
+ <path fill="${fold}" fill-opacity=".7" d="m23.55 7.5-6.65 3.2-1.22 8.25h3.87Z"/>
+ <path fill="#fff" fill-opacity=".45" d="m.45 7.5 6.65 3.2 1.22 8.25ZM12 4.4l4.9 6.3-1.34-.45-3.74-4.59Z"/>
+ <path fill="none" stroke="${ink}" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" d="${digit}"/>
+ </svg>`;
+}
 function ranking(){
 
- const num=i=>'<span class="rankno">'+('0'+(i+1)).slice(-2)+'</span>';
+ const num=i=>i<3?hotCrown(i):'<span class="rankno">'+('0'+(i+1)).slice(-2)+'</span>';
  const rankPosts=posts().filter(p=>p.user===7||!p.time.endsWith('天前')||parseInt(p.time,10)<=7).sort((a,b)=>(count(b)+replies(b).length*3)-(count(a)+replies(a).length*3));
  const list=rankPosts.map((p,i)=>btn('open',p.id,num(i)+'<span><span class="headline">'+txt(heads[discussions.findIndex(d=>d.id===p.id)]||p.title||p.body.slice(0,32))+'</span><small>'+count(p)+' 赞　'+replies(p).length+' 评论</small></span>','rankItem'));
  $('#leaders').innerHTML=list.slice(0,expanded?list.length:6).join('');
