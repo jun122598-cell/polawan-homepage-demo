@@ -205,7 +205,7 @@ document.addEventListener('click',e=>{
    if(storeChange(()=>{n.status=op==='pick'?1:op==='deal'?2:3;if(op==='pick')n.selected=Number(btn.dataset.index)})){dialog.close();refreshMarket()}break
   }
   case 'task':{
-   if(key==='forum'){location.hash='forum';return}
+   if(key==='forum'){location.hash='forum/new';return}
    if(key==='request'){location.hash='requests/new';return}
    const item=taskList().find(x=>x[4]===key);
    if(item&&storeChange(()=>award(key,item[1],item[3],item[2]))){showMall();notice('已领取 '+item[3]+' 积分')}break

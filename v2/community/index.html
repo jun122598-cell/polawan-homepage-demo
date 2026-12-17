@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PolaWan 社区</title>
-<link rel="stylesheet" href="./style.css?v=1217g1"><link rel="stylesheet" href="./community.css?v=forum17m">
+<link rel="stylesheet" href="./style.css?v=1217g1"><link rel="stylesheet" href="./community.css?v=fold17p">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
-<script defer src="./icons.js"></script><script defer src="./community.js?v=forum17m"></script><link rel="stylesheet" href="../assets/layout.css?v=1217g1">
+<script defer src="./icons.js"></script><script defer src="./community.js?v=fold17p"></script><link rel="stylesheet" href="../assets/layout.css?v=1217g1">
 <link rel="stylesheet" href="./sky.css?v=sky1"><script defer src="./sky.js?v=sky1"></script>
 <link rel="stylesheet" href="./native.css?v=1217s2"><script defer src="./native.js?v=1217s2"></script>
 <link rel="stylesheet" href="./gradient.css?v=1217ice">
 <link rel="stylesheet" href="./ranking.css?v=pw17h"><script defer src="./ranking.js?v=pw17h"></script>
-<link rel="stylesheet" href="./exchange.css?v=pw17h"><script defer src="./exchange.js?v=hot17k"></script>
+<link rel="stylesheet" href="./exchange.css?v=pw17h"><script defer src="./exchange.js?v=fold17p"></script>
 </head>
 <body>
 <header class="nav"><div class="navin"><a class="brand" href="../index.html#top" aria-label="PolaWan 首页"><img src="../assets/fig-imgPolaWan.svg" alt="PolaWan"></a><nav aria-label="主导航"><a href="../index.html#top">首页</a><a href="../index.html#ecosystem">开发者生态</a><a href="./index.html" aria-current="page">社区</a></nav><div class="userlinks"><div class="search" role="search"><i data-icon="search"></i><input type="search" placeholder="搜索帖子、产品、用户" aria-label="搜索帖子、产品、用户" id="query" autocomplete="off" maxlength="50"></div><a href="../index.html#workbench">工作台</a><a class="account" href="../index.html#account">登录 / 注册</a></div></div></header>
@@ -42,7 +42,7 @@
 <section id="forumHead" class="row" hidden>
 <div class="forumTitle"><span class="forumSymbol"><i data-icon="messages-square"></i></span>
 <div><h1>交流论坛</h1><p>分享案例、作品与真实经验，与同好交流互动</p></div></div>
-<button type="button" class="primary" data-act="compose"><i data-icon="pen-line"></i>发个帖子</button>
+<button type="button" class="primary" data-act="compose" aria-controls="composer" aria-expanded="false"><i data-icon="pen-line"></i>发个帖子</button>
 </section>
 <div id="composer" hidden>
 <form class="paper editor" id="editor"><div class="row"><h3>发布帖子</h3><button data-act="closeEditor" type="button" aria-label="收起编辑器"><i data-icon="x"></i></button></div>
@@ -51,7 +51,7 @@
 <div class="row foot"><select name="kind" aria-label="帖子分类"><option>经验分享</option><option>作品展示</option><option>问题求助</option><option>需求发布</option></select>
 <label class="addimg" aria-label="添加图片" title="添加图片" tabindex="0" role="button"><i data-icon="image-plus"></i><input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
 <label class="addimg addvideo" aria-label="添加视频" title="添加视频" tabindex="0" role="button"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2.5"/><path d="m16 10 5.1-3.2c.4-.25.9.02.9.5v9.4c0 .48-.5.75-.9.5L16 14"/></svg><input type="file" accept="video/*" hidden></label>
-<small id="counter">0 / 2000</small><button class="primary" type="submit">发布</button></div></form></div>
+<small id="counter">0 / 2000</small><button type="button" class="cancelPost" data-act="closeEditor">取消</button><button class="primary" type="submit">发布</button></div></form></div>
 <section class="products" id="products">
 <div class="row hd"><h2>热门产品</h2><button class="more" data-act="rank" data-id="reputation">查看口碑榜<i data-icon="arrow-right"></i></button></div>
 <div class="pair" id="pair"></div></section>
