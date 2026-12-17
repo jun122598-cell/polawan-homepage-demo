@@ -261,7 +261,9 @@ field.budget.value=state.draft.budget||'';
 function showBudget(){field.budget.hidden=field.kind.value!=='需求发布'}
 function draft(){showBudget();state.draft={budget:field.budget.value,title:field.title.value,body:field.content.value,kind:field.kind.value};$('#counter').textContent=field.content.value.length+' / 2000';persist()}
 editor.oninput=draft;draft();
-function compose(kind){$('#composer').hidden=false;if(kind){field.kind.value=kind;draft()}field.title.focus({preventScroll:true});if($('#composer').getBoundingClientRect().top<86||$('#composer').getBoundingClientRect().bottom>innerHeight)go('#composer')}
+function compose(kind){
+ if(mode===1){history.pushState(null,'',location.pathname+location.search+'#forum');fromHash()}
+ $('#composer').hidden=false;if(kind){field.kind.value=kind;draft()}field.title.focus({preventScroll:true});if($('#composer').getBoundingClientRect().top<86||$('#composer').getBoundingClientRect().bottom>innerHeight)go('#composer')}
 function showAttach(){$('#attachments').innerHTML=attachment?'<img alt="已选图片" src="'+attachment+'">'+btn('remove','',icon('x'),'','aria-label="移除图片"'):''}
 $('.addimg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('.addimg input').click()}};
 $('.addimg input').onchange=async e=>{
@@ -284,7 +286,9 @@ $('#feed').onsubmit=e=>{
  delete commentDrafts[id];const p=post(id);f.parentElement.outerHTML=comments(p);refresh(p)
 };
 let timer;
-function search(){let raw=query.value;reset();query.value=raw;term=raw.trim();update();go(term?'#discussions':mode===2?'#forumHead':'#home')}
+function search(){
+ if(mode===1){window.productRank?.search(query.value.trim());return}
+ let raw=query.value;reset();query.value=raw;term=raw.trim();update();go(term?'#discussions':mode===2?'#forumHead':'#home')}
 query.oninput=e=>{clearTimeout(timer);if(!e.isComposing)timer=setTimeout(search,320)};
 query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(timer);search()}};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
@@ -322,9 +326,9 @@ document.addEventListener('click',async e=>{
  case 'closeEditor':$('#composer').hidden=true;break;
  case 'rank':rank(id);break;
  case 'expandRank':expanded=!expanded;ranking();if(!expanded)go('#rankings');break;
- case 'open':jump(id);break;
+ case 'open':if(mode===1){location.hash=id;break}jump(id);break;
  case 'detail':if(!state.viewed.includes(id)){state.viewed.push(id);persist();refresh(p)}go('#'+id);break;
- case 'person':reset();user=i;update();go('#discussions');break;
+ case 'person':if(mode===1){history.pushState(null,'',location.pathname+location.search);fromHash()}reset();user=i;update();go('#discussions');break;
  case 'topic':{let on=topic===id;reset();if(!on)topic=id;update();go('#discussions');break}
  case 'filter':filter=id;limit=pageSize;feed();break;
  case 'clear':reset();update();go('#discussions');break;
@@ -349,21 +353,26 @@ window.addEventListener('scroll',()=>{$('#topper').hidden=scrollY<640},{passive:
 drawProducts();drawReviews();
 // Only explicit page navigation changes the route. Filters and replies stay in place.
 function navigate(id){
+ if(id===1&&!$('#productRanking')){location.href='./index.html#products';return}
  const hash=id===2?'#forum':id===3?'#requests':id===1?'#products':'';
  if(location.hash===hash)fromHash();
  else location.hash=hash;
 }
 function fromHash(){
  clearTimeout(timer);
- const [section,anchor]=location.hash.slice(1).split('/');
+ const [section,anchor,product]=location.hash.slice(1).split('/');
  const forum=section==='forum';
  mode=forum?2:section==='requests'?3:section==='products'?1:0;
  document.body.classList.toggle('forum',forum);
- document.title=forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
+ const ranks=mode===1;
+ if(ranks&&!$('#productRanking')){location.replace('./index.html'+location.hash);return}
+ document.title=ranks?'产品排行 · PolaWan 社区':forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
+ if($('#productRanking'))$('#productRanking').hidden=!ranks;
+ $('#discussions').hidden=ranks;
  $('#forumHead').hidden=$('#forumTabs').hidden=!forum;
- $('#home').hidden=$('#products').hidden=forum;
+ $('#home').hidden=$('#products').hidden=forum||ranks;
  $('#composer').hidden=!forum;
- query.placeholder=forum?'搜索帖子、用户':'搜索帖子、产品、用户';
+ query.placeholder=ranks?'搜索产品、点评、用户':forum?'搜索帖子、用户':'搜索帖子、产品、用户';
  query.setAttribute('aria-label',query.placeholder);
  field.title.required=!forum;
  field.title.placeholder=forum?'标题（选填）':'输入帖子标题';
@@ -373,7 +382,10 @@ function fromHash(){
  const id=forum?anchor:section;
  if(id&&post(id)){jump(id);return}
  update();
- if(mode===1)go('#reputation');
+ if(mode===1){
+   window.scrollTo(0,0);
+   window.productRank?.open(anchor,product)
+ }
  else if(mode===3)go('#discussions');
  else window.scrollTo(0,0);
 }

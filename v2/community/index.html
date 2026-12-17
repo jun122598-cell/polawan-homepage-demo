@@ -5,10 +5,11 @@
 <title>PolaWan 社区</title>
 <link rel="stylesheet" href="./style.css?v=1217g1"><link rel="stylesheet" href="./community.css?v=1217g1">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
-<script defer src="./icons.js"></script><script defer src="./community.js?v=1217-rail"></script><link rel="stylesheet" href="../assets/layout.css?v=1217g1">
+<script defer src="./icons.js"></script><script defer src="./community.js?v=rank17f"></script><link rel="stylesheet" href="../assets/layout.css?v=1217g1">
 <link rel="stylesheet" href="./sky.css?v=sky1"><script defer src="./sky.js?v=sky1"></script>
 <link rel="stylesheet" href="./native.css?v=1217s2"><script defer src="./native.js?v=1217s2"></script>
 <link rel="stylesheet" href="./gradient.css?v=1217ice">
+<link rel="stylesheet" href="./ranking.css?v=rank17f"><script defer src="./ranking.js?v=rank17f"></script>
 </head>
 <body>
 <header class="nav"><div class="navin"><a class="brand" href="../index.html#top" aria-label="PolaWan 首页"><img src="../assets/fig-imgPolaWan.svg" alt="PolaWan"></a><nav aria-label="主导航"><a href="../index.html#top">首页</a><a href="../index.html#ecosystem">开发者生态</a><a href="./index.html" aria-current="page">社区</a></nav><div class="userlinks"><div class="search" role="search"><i data-icon="search"></i><input type="search" placeholder="搜索帖子、产品、用户" aria-label="搜索帖子、产品、用户" id="query" autocomplete="off" maxlength="50"></div><a href="../index.html#workbench">工作台</a><a class="account" href="../index.html#account">登录 / 注册</a></div></div></header>
@@ -26,6 +27,15 @@
 <h1><img class="heroWord" src="./polawan-wordmark.svg" width="202" height="37" alt="PolaWan"> 社区<img class="heroMark" src="./inspiration.png" width="84" height="75" alt=""></h1>
 <p>发现 AI 产品，<span>交流实战经验，</span><span>分享你的作品</span></p>
 <button type="button" class="sky-compose" data-act="compose" aria-label="发布帖子"><i data-icon="pen-line"></i><span class="sky-cues" aria-hidden="true"><span>最近用 AI 做了什么？</span><span>分享一个好用的提示词</span><span>聊聊你遇到的难题</span></span><span class="sky-action">发布帖子<i data-icon="arrow-up-right"></i></span></button></div></section>
+<section id="productRanking" aria-labelledby="pr-title" hidden>
+  <div class="forumTitle"><span class="forumSymbol"><i data-icon="chart-no-axes-column"></i></span>
+    <div><h1 id="pr-title">产品排行</h1><p>按社区用户的综合评分排序，满分 10 分</p></div>
+  </div>
+  <div class="pr-board native-pair" id="pr-list"></div>
+  <div id="pr-editor" class="paper" hidden></div>
+  <div class="row hd" id="pr-heading"><h2>最新点评</h2><div class="filters" id="pr-filters" aria-label="按产品筛选点评" role="group"></div></div>
+  <div id="pr-comments"></div>
+</section>
 <section id="forumHead" class="row" hidden>
 <div class="forumTitle"><span class="forumSymbol"><i data-icon="messages-square"></i></span>
 <div><h1>交流论坛</h1><p>分享案例、作品与真实经验，与同好交流互动</p></div></div>
