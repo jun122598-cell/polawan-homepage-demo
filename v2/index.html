@@ -1550,7 +1550,25 @@ body:has(#ecosystem:not([hidden])) .nav{background:#fff;border-bottom:1px solid 
 }
 
 </style><link rel="icon" href="data:,"><link rel="stylesheet" href="./assets/layout.css?v=1217g1">
-</head><body><header class="nav"><div class="navin"><a class="brand" href="#top" aria-label="PolaWan 首页"><img data-pw-local-src="fig-imgPolaWan.svg" alt="PolaWan"></a><nav aria-label="主导航"><a href="#top" aria-current="page">首页</a><a href="#ecosystem">开发者生态</a><a href="./community/">社区</a></nav><div class="userlinks"><a href="#workbench">工作台</a><a class="account" href="#account">登录 / 注册</a></div></div></header><main id="home"><script>if(/^#\/?(?:ecosystem|developers|ep-)/.test(location.hash))document.currentScript.parentElement.hidden=true</script>
+<style>
+#work-styles{display:flex;position:absolute;left:50%;transform:translateX(-50%);align-items:center;gap:2px;background:#f0f3fa;padding:4px;border-radius:22px;font:500 13px/1 var(--face);white-space:nowrap}
+#work-styles button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:42px;height:32px;padding:0 14px;color:#4b5870;border-radius:18px}
+#work-styles button:hover{color:#2455ea;background:#ffffff80}
+#work-styles [aria-pressed=true]{color:#214ed7;background:white;box-shadow:0 2px 8px #2638841c}
+.navin .userlinks [aria-current="page"]{color:#195abf;font-weight:500}
+#pw-stage{isolation:isolate;position:relative;overflow:clip}
+#pw-board{display:block}
+html.pw-modal{overflow:hidden}
+@media(max-width:1440px){#work-styles{position:static;margin-left:auto;transform:none}#work-styles button{padding:0 10px}}
+@media(max-width:1260px){#work-styles button span{display:none}#work-styles button{padding:0 8px;min-width:36px}}
+@media(max-width:920px){#work-styles{width:max-content;margin:10px auto 0}#work-styles button span{display:inline}#work-styles button{font-size:12px;gap:4px;padding:0 10px}#pw-stage{padding-top:.1px}}
+@media(max-width:412px){#work-styles button{padding:0 6px;font-size:11px;gap:3px}}
+@media(max-width:350px){#work-styles button span{display:none}}
+</style></head><body><header class="nav"><div class="navin"><a class="brand" href="#top" aria-label="PolaWan 首页"><img data-pw-local-src="fig-imgPolaWan.svg" alt="PolaWan"></a><nav aria-label="主导航"><a href="#top" aria-current="page">首页</a><a href="#ecosystem">开发者生态</a><a href="./community/">社区</a></nav><div id="work-styles" role="group" aria-label="工作概览设计方案" hidden>
+<button type="button" data-theme-pick="base">原版</button>
+<button type="button" data-theme-pick="a" aria-label="A 琉璃光环">A<span>琉璃光环</span></button>
+<button type="button" data-theme-pick="b" aria-label="B 雾面矩阵">B<span>雾面矩阵</span></button>
+<button type="button" data-theme-pick="c" aria-label="C 极光雪境">C<span>极光雪境</span></button></div><div class="userlinks"><a href="#workbench">工作台</a><a class="account" href="#account">登录 / 注册</a></div></div></header><main id="home"><script>if(/^#\/?(?:ecosystem|developers|ep-|workbench)/.test(location.hash))document.currentScript.parentElement.hidden=true</script>
 <section id="top" class="hero" aria-label="产品全景"><article class="hero-scene active" data-scene="call" aria-hidden="false">
   <picture><source media="(max-width: 680px)" data-pw-local-srcset="northstar-mobile-poster.jpg"><img class="sky" loading="lazy" data-pw-local-src="northstar-poster.jpg" alt=""></picture>
   <video class="sky motion" muted playsinline loop preload="none" aria-hidden="true"><source media="(max-width: 680px)" data-pw-local-src="northstar-mobile.mp4" type="video/mp4"><source data-pw-local-src="northstar.mp4" type="video/mp4"></video>
@@ -1621,7 +1639,7 @@ body:has(#ecosystem:not([hidden])) .nav{background:#fff;border-bottom:1px solid 
 <section class="studio section wrap" id="call-details" hidden><div class="product-heading"><span class="byline">CallWan</span><h2>从产品资料，到客户跟进。</h2><p>创作、获客、接待和经营，都在同一个营销工作台。</p></div><div class="tabs" aria-label="营销工作场景"><button type="button" data-step="0" aria-pressed="true">内容创作</button><button type="button" data-step="1" aria-pressed="false">寻找客户</button><button type="button" data-step="2" aria-pressed="false">接待咨询</button><button type="button" data-step="3" aria-pressed="false">持续经营</button></div><div class="showcase">
 <div class="stage-photo cut-player" data-cut="create"><img loading="lazy" id="stage-img" data-pw-local-src="cw-publish.png" alt="为滑雪服上新生成多平台内容并排期"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="cut-toggle" type="button" aria-label="播放内容创作短片">▷</button></div>
 <div class="stage-copy"><span id="s-meta">智能选题 · 内容创作 · 多账号排期</span><h3 id="s-title">为新品备齐发布素材</h3><p id="s-desc">从一份产品资料生成图文、海报与短视频脚本，统一安排多账号发布时间。</p><div class="schedule"><strong id="s-caption">素材与排期</strong><div id="s-items"><span>图文笔记</span><span>品牌海报</span><span>短视频脚本</span></div></div><a class="textlink" href="#trial">试用 CallWan <span>↗</span></a></div></div>
-<div class="studio-foot"><div><a href="#download">下载客户端 ↓</a><a href="#workbench">默认项目 ↗</a><a href="#diagnosis">新建对话 ↗</a></div><div><a href="#feedback">问题反馈</a><a href="#account">账号</a></div></div><a class="back-section" href="#studio">收起详情 ↑</a></section>
+<div class="studio-foot"><div><a href="#download">下载客户端 ↓</a><a href="#workbench/briefs">默认项目 ↗</a><a href="#diagnosis">新建对话 ↗</a></div><div><a href="#feedback">问题反馈</a><a href="#account">账号</a></div></div><a class="back-section" href="#studio">收起详情 ↑</a></section>
 <section class="industry" id="solutions" aria-labelledby="industry-title">
   <h2 id="industry-title">各行业的 AI 营销获客方案</h2>
   <div class="industry-grid">
@@ -2048,7 +2066,7 @@ body:has(#ecosystem:not([hidden])) .nav{background:#fff;border-bottom:1px solid 
 
 </main>
 
-<main id="inside" hidden><div class="inside-wrap wrap"><a class="back" href="#top">← 返回首页</a><div id="inside-content"></div></div></main><footer><div class="footgrid wrap"><div class="footbrand"><a class="brand" href="#top"><img data-pw-local-src="fig-imgPolaWan.svg" alt="PolaWan"></a><p>加速每一家企业的 AI 进化</p></div><div><h3>产品</h3><a href="#studio">CallWan</a><a href="#models">MaaSWan</a><a href="#applications">更多企业应用</a></div><div><h3>生态与支持</h3><a href="#ecosystem">开发者生态</a><a href="./community/">社区</a><a href="#faq">常见问题</a></div><div><h3>关于</h3><a href="#about">公司介绍</a><a href="#diagnosis">需求诊断</a></div></div><div class="legal wrap">© PolaWan</div></footer>
+<div id="pw-stage" hidden><div class="wrap" id="pw-board"></div></div><script src="./workbench/overview.js?v=wb1718"></script><main id="inside" hidden><div class="inside-wrap wrap"><a class="back" href="#top">← 返回首页</a><div id="inside-content"></div></div></main><footer><div class="footgrid wrap"><div class="footbrand"><a class="brand" href="#top"><img data-pw-local-src="fig-imgPolaWan.svg" alt="PolaWan"></a><p>加速每一家企业的 AI 进化</p></div><div><h3>产品</h3><a href="#studio">CallWan</a><a href="#models">MaaSWan</a><a href="#applications">更多企业应用</a></div><div><h3>生态与支持</h3><a href="#ecosystem">开发者生态</a><a href="./community/">社区</a><a href="#faq">常见问题</a></div><div><h3>关于</h3><a href="#about">公司介绍</a><a href="#diagnosis">需求诊断</a><a href="#workbench/briefs">项目简报</a></div></div><div class="legal wrap">© PolaWan</div></footer>
 <dialog id="film"><button id="close" aria-label="关闭品牌片">×</button><video data-pw-local-src="callwan.mp4" controls playsinline preload="none" aria-label="CallWan 官方品牌片"></video></dialog><template id="case-covers"><img data-pw-local-src="tourism.webp" alt=""><img data-pw-local-src="export.webp" alt=""></template><template id="scene-assets"><span data-cut="create" data-pw-local-data-movie="cut-create.mp4" data-pw-local-data-cover="cut-create.jpg">一张产品照变成上新海报</span><span data-cut="prospect" data-pw-local-data-movie="cut-prospect.mp4" data-pw-local-data-cover="cut-prospect.jpg">从公开评论识别寄样需求</span><span data-cut="reply" data-pw-local-data-movie="cut-reply.mp4" data-pw-local-data-cover="cut-reply.jpg">从产品资料回答买家问题</span><span data-cut="follow" data-pw-local-data-movie="cut-follow.mp4" data-pw-local-data-cover="cut-follow.jpg">按签收时间安排回访</span><span data-cut="travel" data-pw-local-data-movie="cut-travel.mp4" data-pw-local-data-cover="cut-travel.jpg">根据三个停靠点生成半日行程</span><span data-cut="abroad" data-pw-local-data-movie="cut-abroad.mp4" data-pw-local-data-cover="cut-abroad.jpg">从英语询盘提取寄样事项</span><span data-cut="workflow" data-pw-local-data-movie="cut-workflow.mp4" data-pw-local-data-cover="cut-workflow.jpg">将门店要货清单拆为三个步骤</span><span data-cut="meter" data-pw-local-data-movie="cut-meter.mp4" data-pw-local-data-cover="cut-meter.jpg">从两次模型调用查看 Token 用量</span></template><script>
 (() => {
   const art = window.embeddedArt = Object.create(null);
@@ -2431,7 +2449,7 @@ body:has(#ecosystem:not([hidden])) .nav{background:#fff;border-bottom:1px solid 
   function renderRoute(id) {
     switch(id) {
       case 'diagnosis': case 'trial': return heading(id==='trial'?'试用 AI 产品':'业务需求诊断','填写一个具体业务目标，生成可以继续完善的项目简报。')+'<form id="brief" class="panel"><label>项目名称<input name="name" required maxlength="80"></label><label>业务方向<select name="kind"><option>内容营销与获客</option><option>模型接入与开发</option><option>行业定制</option></select></label><label>希望解决什么问题？<textarea name="goal" required maxlength="1500"></textarea></label><button class="action black">生成项目简报</button></form>';
-      case 'workbench':return heading('工作台','管理本机保存的项目简报。') +link('#diagnosis','新建项目简报')+link('#workbench/upload','提交能力包')+(briefList()||panel('默认项目','<p>还没有项目简报。可以从一个近期想解决的业务问题开始。</p>'));
+      case 'workbench/briefs':return heading('项目简报','管理本机保存的项目简报。') +link('#diagnosis','新建项目简报')+link('#workbench/upload','提交能力包')+(briefList()||panel('默认项目','<p>还没有项目简报。可以从一个近期想解决的业务问题开始。</p>'));
       case 'download':return heading('下载 CallWan','在 CallWan 官方下载页选择适合操作系统的客户端。')+link('https://www.callwan.cn/download','打开官方下载页 ↗');
       case 'model-access':return heading('接入 MaaSWan','在模型平台创建 API Key，通过兼容 OpenAI 的接口调用模型。')+panel('支持的模型','<div>'+one('.hero-logos').innerHTML+'</div>')+panel('接入步骤',list(['在模型平台创建 API Key，并设置额度。','在开发工具中配置平台提供的 base_url 与模型标识。','发起首次请求，在用量明细中核对 Token 和费用。'])+link('https://www.maaswan.cn/','进入 MaaSWan ↗'));
       case 'workbench/upload':return uploadKit();
@@ -2973,14 +2991,29 @@ body:has(#ecosystem:not([hidden])) .nav{background:#fff;border-bottom:1px solid 
   const refreshPreviews=installPreviews();
   prepareHome();
 
+  const workStage=one('#pw-stage'), workStyles=one('#work-styles');
+  const stylesAnchor=document.createComment('工作概览方案切换');
+  workStyles.before(stylesAnchor);
+  const narrowNav=matchMedia('(max-width:920px)');
+  function placeStyleSwitcher(){
+    if(narrowNav.matches) workStage.prepend(workStyles);
+    else stylesAnchor.after(workStyles);
+  }
+  narrowNav.addEventListener('change',placeStyleSwitcher);
+  placeStyleSwitcher();
+  let lastBoard='';
   function showRoute() {
     ++switchId;
     const route=location.hash.slice(1).replace(/^[/]/,'')||'top';
     const id=route==='developers'?'ecosystem':route;
     const epPage=id==='ecosystem'||(id.startsWith('ep-')&&ecosystem.contains(document.getElementById(id)));
+    const board=/^workbench(?:-([abc]))?$/.exec(id);
+    workStage.hidden=workStyles.hidden=!board;
+    one('body > footer').hidden=!!board;
+    window.pwOverview?.route(board ? board[1] || 'base' : null);
     const html=renderRoute(id);
     const internal=html!==null;
-    home.hidden=internal||epPage;inside.hidden=!internal;ecosystem.hidden=!epPage;
+    home.hidden=!!board||internal||epPage;inside.hidden=!internal;ecosystem.hidden=!epPage;
     one('#inside>.inside-wrap>.back').hidden=id==='workbench/upload';
     if(!epPage){
       epMotion();
@@ -2995,12 +3028,23 @@ body:has(#ecosystem:not([hidden])) .nav{background:#fff;border-bottom:1px solid 
     }
     for (const section of moreSections) section.hidden = id !== section.id;
     all('[data-studio-item]').forEach((b,i) => b.setAttribute('aria-expanded',String(id==='call-details' && one('[data-step="'+i+'"]')?.getAttribute('aria-pressed')==='true')));
-    const mainRoute=epPage||id==='workbench/upload'?'#ecosystem':internal ? '#'+id : '#top';
-    all('.navin nav a').forEach(a=>{
+    const mainRoute=board||id==='workbench/briefs'||(lastBoard&&id==='workbench/upload')?'#workbench':epPage||id==='workbench/upload'?'#ecosystem':internal ? '#'+id : '#top';
+    all('.navin nav a, .navin .userlinks a').forEach(a=>{
       if(a.hash===mainRoute)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
-    if(internal){content.innerHTML=html;window.scrollTo(0,0);showInside();}
+    if(board){
+      lastBoard='#'+id;
+      window.scrollTo({top:0,behavior:'instant'});
+      refreshCuts();syncMotion();updateReels();
+      return;
+    }
+    if(internal){content.innerHTML=html;window.scrollTo(0,0);showInside();
+      if(id==='workbench/upload' && lastBoard){
+        const back=one('.ep-upload .back',content);
+        back.href=lastBoard;back.textContent='← 返回工作概览';
+      }
+    }
     else if(epPage){
       document.title='开发者生态 · PolaWan';
       if(id==='ecosystem')window.scrollTo(0,0);
@@ -3009,6 +3053,7 @@ body:has(#ecosystem:not([hidden])) .nav{background:#fff;border-bottom:1px solid 
       epMotion();
     }
     else{const target=document.getElementById(id);if(id==='top'||!target)window.scrollTo(0,0);else requestAnimationFrame(()=>target.scrollIntoView());}
+    if(id!=='workbench/upload')lastBoard='';
     refreshCuts();if(!epPage)document.title=internal?one('h1',content).textContent+' · PolaWan':'PolaWan 官网 2.0';syncMotion();updateReels();
   }
   content.addEventListener('submit',e=>{
@@ -3016,11 +3061,11 @@ body:has(#ecosystem:not([hidden])) .nav{background:#fff;border-bottom:1px solid 
     if(form.id==='brief'){
       const name=String(d.get('name')).trim(),goal=String(d.get('goal')).trim();if(!name||!goal)return;
       const advice={'内容营销与获客':'下一步：整理目标客群、产品资料和现有获客渠道。','模型接入与开发':'下一步：确定模型系列、预计调用量与接入方式。','行业定制':'下一步：确认现有系统、业务流程与验收条件。'}[d.get('kind')];
-      set('briefs',[{name,goal,advice},...get('briefs',[])]);location.hash='workbench';
+      set('briefs',[{name,goal,advice},...get('briefs',[])]);location.hash='workbench/briefs';
     }else if(form.id==='post'){const msg=String(d.get('message')).trim();if(msg){set('posts',[msg,...get('posts',[])]);showRoute();}}
     else if(form.id==='feedback-form'){set('feedback',String(d.get('note')).trim());one('[role=status]',form).textContent='反馈草稿已保存在本机。';}
   });
-  window.addEventListener('hashchange',showRoute);showRoute();
+  window.addEventListener('pw-stylechange',showRoute);window.addEventListener('hashchange',showRoute);showRoute();
 })();
 
 </script></body></html>

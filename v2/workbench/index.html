@@ -1,25 +1,3 @@
-<!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<meta name="description" content="PolaWan 开发者工作台 · 工作概览交互原型，数据与操作均为演示。">
-<title>工作概览 · PolaWan 开发者工作台</title>
-<link rel="stylesheet" href="./screen.css"></head>
-<body>
-<header><a href="#overview" aria-label="PolaWan 工作概览"><img src="./assets/logo.svg" alt="PolaWan" width="117" height="26"></a>
-<nav aria-label="官网"><a href="https://jun122598-cell.github.io/polawan-homepage-demo/v2/index.html#top" target="_blank" rel="noopener">首页</a><a href="https://jun122598-cell.github.io/polawan-homepage-demo/v2/index.html#ecosystem" target="_blank" rel="noopener">开发者生态</a><a id="community" href="https://jun122598-cell.github.io/polawan-homepage-demo/v2/community/index.html" target="_blank" rel="noopener">社区</a></nav>
-<div class="user"><a href="#overview">工作台</a><i></i><span class="avatar">演</span>演示账号</div></header>
-<aside><h2>开发者工作台</h2><nav id="side" aria-label="工作台栏目"></nav><div class="level"><b>认证开发者 <span id="cert"></span></b><p>收益分成 80%</p></div></aside>
-<main id="overview">
-<section class="hero"><div class="top"><h1>工作概览</h1><button class="primary" data-act="new">提交能力包</button></div>
-<div class="kpis" id="kpis"></div></section>
-<div class="columns">
-<div class="left"><section class="card tasks"><div class="heading"><h2>需要你处理 <em>4</em></h2><p>3 个能力包待修改　·　1 份账单待确认</p></div><div id="issues"></div></section>
-<section class="card live"><div class="heading"><h2>在架能力包</h2><p>近 30 天 · 按能力包汇总</p></div><div id="online"></div></section></div>
-<section class="card analytics"><div class="heading"><h2>调用来源</h2><div class="switch" aria-label="选择调用来源统计周期"><button data-days="7" aria-pressed="false">近 7 天</button><button data-days="30" aria-pressed="true">近 30 天</button></div></div>
-<div class="dial"><svg id="arcs" viewBox="0 0 240 240" role="img" aria-label="各来源成功调用占比"></svg><div aria-live="polite" class="total"><strong id="sum"></strong><p id="metricName">成功调用（次）</p></div></div>
-<div class="source-head"><span>调用来源</span><span>成功调用</span><span>占比</span></div><div id="dist"></div></section>
-</div></main>
-<dialog id="drawer" aria-labelledby="drawerTitle"></dialog>
-<script src="./workbench.js"></script></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolaWan · 工作概览</title>
+<a href="../index.html#workbench">进入官网工作台</a>
+<script>const h=location.hash.toLowerCase(), variant=(/^#[abc]$/.test(h)?'-'+h[1]:'');location.replace("../index.html#workbench"+variant)</script></html>
