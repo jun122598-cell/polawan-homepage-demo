@@ -178,12 +178,6 @@ dialog textarea{width:100%;background:#f3f6fc;padding:12px;margin-bottom:12px;bo
 .forumTab[aria-pressed=true]{font-weight:500}
 .forumTab::after{content:"";position:absolute;bottom:0;width:3em;height:3px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .2s}
 .forumTab[aria-pressed=true]::after{transform:scaleX(1)}
-#suggestions{padding:var(--pad)}
-#friends{display:grid;gap:22px;margin-top:24px}
-#friends .avatar{width:44px;height:44px}
-#friends .author{font-size:16px}
-#friends .follow{min-width:84px}
-#friends .follow[aria-pressed=true]{background:#f4f6fa;color:#626d80}
 .av8{color:#5743c6;background:#e8e3ff}.av9{color:#107c89;background:#d8f6f7}
 .av10{color:#2e61c3;background:#dcecff}.av11{color:#a06026;background:#fff0d7}
 .av12{color:#138266;background:#dbf4e9}.av13{color:#8654c7;background:#f0e5fc}
@@ -201,21 +195,16 @@ dialog textarea{width:100%;background:#f3f6fc;padding:12px;margin-bottom:12px;bo
 .myOffer p{margin:3px 0 0;font-size:15px}
 .forum #feedHeading{margin:0 0 16px}
 .forum .empty{margin:0;text-align:center;padding:60px 16px;color:var(--muted)}
-@media(min-width:915px) and (min-height:650px){.forum .side{position:sticky;top:calc(var(--bar) + 22px)}}
 @media(max-width:1250px){
- #friends .avatar{width:37px;height:37px}#friends .follow{min-width:72px}#friends .author{font-size:15px}
- #friends{gap:17px;margin-top:18px}.forumTitle{gap:12px}.forumSymbol{width:48px;height:48px}
+ 
+ .forumTitle{gap:12px}.forumSymbol{width:48px;height:48px}
  .forumTitle h1{font-size:24px}.forumTitle p{font-size:14px}
 }
 @media(max-width:914px){
  .forum .content{display:contents}
  #forumHead,#composer,.forum .discussions{width:100%}
- #forumHead{margin:6px 0 0}.forum .discussions{order:2}
- #friends{display:flex;align-items:center;gap:14px;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0;padding:3px}
- #friends .person{flex:none;scroll-snap-align:start;gap:12px;border-right:1px solid var(--line);padding-right:15px}
- #friends .person:last-child{border:0}
- #suggestions{display:flex;align-items:center;gap:18px;padding:13px 18px}
- #suggestions h3{font-size:16px;flex:none}#forumTabs{margin:0 0 14px}
+ #forumHead{margin:6px 0 0}
+ #forumTabs{margin:0 0 14px}
 }
 @media(max-width:760px){
  .forumSymbol{display:none}.forumTitle h1{font-size:22px;line-height:31px}
@@ -233,10 +222,6 @@ dialog textarea{width:100%;background:#f3f6fc;padding:12px;margin-bottom:12px;bo
  .forum .foot{margin-top:8px;padding-top:12px;gap:9px}
  .forum .foot select{height:33px;font-size:13px;padding:0 5px}.forum .foot small{font-size:12px}
  .forum .foot .primary{min-width:64px;height:34px;font-size:14px}
- #suggestions{padding:12px;gap:8px}#suggestions h3{font-size:14px}
- #friends{gap:10px}#friends .person{padding-right:10px}#friends .author{font-size:14px;line-height:19px}
- #friends .personName small{font-size:11px;line-height:16px}#friends .avatar{width:34px;height:34px}
- #friends .follow{min-width:65px;height:28px;font-size:12px;gap:2px}
  .forumTab{font-size:clamp(12px,3.35vw,14px);height:46px}
  .terms{gap:8px}.amount{padding:5px 7px}.terms,.amount{font-size:12px}
  .terms button,.terms button:hover{height:30px;padding:0 10px;font-size:12px}
@@ -245,10 +230,6 @@ dialog textarea{width:100%;background:#f3f6fc;padding:12px;margin-bottom:12px;bo
 @media(max-width:374px){
  .terms{display:grid;grid-template-columns:1fr auto}.terms .amount{grid-column:1/-1;justify-self:start}
  .forum .foot small{font-size:11px}.devBadge svg{display:none}.forum .foot{gap:6px}
-}
-@media(max-width:914px){
- #friends{mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);padding-right:18px}
- #friends .personName{flex:none}
 }
 @media(max-width:560px){.forum .post h3{text-wrap:pretty}}
 /* The lens stays still while the colours drift behind the north star. */
