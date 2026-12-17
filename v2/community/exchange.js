@@ -117,40 +117,84 @@ function bid(n,f){
  dialog.close();refreshMarket();notice('应答已提交')
 }
 const myPoints=()=>1+Math.floor(Math.sqrt(state.earned/20));
+const centerTabs={points:'积分概览',tasks:'赚积分',ledger:'积分明细',rules:'积分规则'};
+let flow='all';
 function balance(){
- return '<div class="hub-balance"><div class="hub-account"><div class="hub-account-label">'+ic('coins',18)+'<span>可用积分</span><span class="hub-level">Lv.'+myPoints()+'</span></div><strong>'+units(state.points)+'</strong><span>历史累计 '+units(state.earned)+' 积分</span></div>'+
- '<div class="hub-earn">'+cta('tasks','做任务，赚积分'+ic('arrow-right',17),'primary')+cta('points','积分中心'+ic('chevron-right',16),'hub-secondary')+'</div><img src="./points-art.svg" alt=""></div>'
+ return '<div class="hub-balance shop-balance"><div class="hub-account"><div class="hub-account-label">'+ic('coins',18)+'<span class="pc-desktop-label">可用积分</span>'+cta('points','可用积分'+ic('chevron-right',16),'pc-mobile-link','aria-label="查看我的积分中心"')+'</div><strong>'+units(state.points)+'</strong></div>'+
+ '<div class="hub-earn">'+cta('tasks','去赚积分'+ic('arrow-right',17),'primary')+'</div><img src="./points-art.svg" alt=""></div>'
 }
 const taskList=()=>[
  ['calendar','每日签到','每天可领取一次',20,'sign-'+day(),'签到'],
  ['gift','新人礼包','每位新用户可领取一次',1000,'gift','领取礼包'],
  ['messages-square','发布帖子','在交流论坛分享经验或作品',10,'forum','去发帖'],
- ['clipboard-list','发布需求','在需求广场发布合作项目',10,'request','去发布']
+ ['clipboard-list','发布需求','在需求广场发布合作项目',10,'request','去发布'],
+ ['star','产品点评','分享使用产品的真实感受',20,'review','暂未开放'],
+ ['calendar','报名活动','同一场活动仅奖励一次',30,'event','暂无活动'],
+ ['users','邀请注册','邀请好友注册 CallWan，每满 3 人额外获得 100 积分',50,'invite','暂未开放']
 ];
-function tasks(){
- const items=taskList().filter(t=>t.join(' ').toLowerCase().includes(needle));
- return '<section id="earn-tasks"><div class="row hd"><h2>赚积分</h2>'+cta('rules','积分规则'+ic('circle-help',16),'more')+'</div><div class="paper task-list">'+items.map(([mark,title,note,v,a,verb])=>{
-   const done=db.ledger.some(e=>e.key===a);
-   return '<div class="task-line"><span class="hub-symbol">'+ic(mark,23)+'</span><div class="task-desc"><b>'+title+'</b><small>'+note+'</small></div><span class="task-points">+'+units(v)+' 积分</span>'+cta('task',done?(a==='gift'?'已领取':'已签到'):verb,'hub-secondary','data-key="'+a+'" '+(done?'disabled':''))+'</div>'
+function tasks(brief=false){
+ const items=taskList().filter(t=>t.slice(1,4).join(' ').toLowerCase().includes(needle)).slice(0,brief&&!needle?2:undefined);
+ return '<section id="earn-tasks"><div class="row hd"><h2>赚积分任务</h2>'+(brief?cta('tasks','全部任务'+ic('chevron-right',16),'more'):'')+'</div><div class="paper task-list">'+items.map(([mark,title,note,v,a,verb])=>{
+   const done=db.ledger.some(e=>e.key===a),locked=['event','review','invite'].includes(a);
+   return '<div class="task-line"><span class="hub-symbol">'+ic(mark,23)+'</span><div class="task-desc"><b>'+title+'</b><small>'+(done?(a==='gift'?'礼包已到账':'今天已签到，明天再来'):note)+'</small></div><span class="task-points">+'+units(v)+' 积分</span>'+(locked?'<span class="pc-later">'+verb+'</span>':cta('task',done?(a==='gift'?'已领取':'已签到'):verb,'hub-secondary','data-key="'+a+'" '+(done?'disabled':'')))+'</div>'
  }).join('')+(!items.length?empty('没有匹配的任务'):'')+'</div></section>'
 }
+function overview(){
+ const lv=myPoints(),start=20*(lv-1)**2,next=20*lv**2;
+ const total=db.ledger.reduce((s,e)=>{s[e.delta>0?0:1]+=Math.abs(e.delta);return s},[0,0]);
+ const stats=[['wallet','可用积分',state.points],['chart-no-axes-column','累计成长积分',state.earned],['coins','积分收入',total[0]],['shopping-bag','积分支出',total[1]]];
+ return '<div class="paper hub-stats">'+stats.map(([i,k,v],index)=>'<div class="hub-stat"><span class="hub-symbol">'+ic(i,23)+'</span><div><small>'+k+'</small><strong class="'+(index?'':'pc-balance')+'">'+units(v)+'</strong></div></div>').join('')+'</div>'+
+ '<section class="hub-balance pc-growth"><div class="pc-progress"><h2 class="pc-level">成长等级 <strong>Lv.'+lv+'</strong></h2><p>距离 Lv.'+(lv+1)+' 还需 '+units(next-state.earned)+' 积分</p>'+
+ '<div class="pc-track" role="progressbar" aria-label="成长积分" aria-valuenow="'+state.earned+'" aria-valuemin="'+start+'" aria-valuemax="'+next+'"><div style="width:'+100*(state.earned-start)/(next-start)+'%"></div></div>'+
+ '<div class="row"><span>本级起点 '+units(start)+'</span><span>当前累计 '+units(state.earned)+'</span><span>下一级 '+units(next)+'</span></div></div><img src="./points-growth.svg" alt=""></section>'+tasks(true)
+}
+function ledger(){
+ let after=state.points;
+ const entries=db.ledger.map(t=>{const e={...t,after};after-=t.delta;return e});
+ if(after)entries.push({title:'历史余额结转',detail:'不计入积分收入',after,delta:0});
+ const rows=entries.filter(e=>(flow==='all'||(flow==='in'?e.delta>0:e.delta<0))&&[e.title,e.detail].join(' ').toLowerCase().includes(needle));
+ const filters=['全部','收入','支出'].map((text,i)=>{
+  const k=['all','in','out'][i];
+  return cta('flow',text,'chip','data-key="'+k+'" aria-pressed="'+(flow===k)+'"')
+ }).join('');
+ return '<section class="paper pc-ledger"><div class="row pc-filter"><div class="inline">'+filters+'</div><small>共 '+rows.length+' 条</small></div>'+
+ (rows.map(e=>{
+  const stamp=e.time?day(e.time)+' '+new Date(e.time).toTimeString().slice(0,5):'';
+  return '<div class="l-row pc-entry"><span class="hub-symbol">'+ic(e.delta>0?'coins':e.delta<0?'shopping-bag':'history',22)+'</span><div><b>'+txt(e.title)+'</b><small>'+txt([stamp,e.detail].filter(Boolean).join(' · '))+'</small></div><section class="pc-delta"><strong class="'+(e.delta>0?'':'pc-deduct')+'">'+(e.delta?(e.delta>0?'+':'')+units(e.delta):'—')+'</strong><small>余额 '+units(e.after)+'</small></section></div>'
+ }).join('')||empty(needle?'没有匹配的积分记录':'暂无'+(flow==='in'?'收入':flow==='out'?'支出':'积分')+'记录'))+'</section>'
+}
+function rules(){
+ const groups=[
+ ['coins','如何获得积分','每日签到可得 20 积分，新人礼包可领取 1,000 积分，每人限领一次。','每发布一篇帖子或一条需求可得 10 积分。'],
+ ['users','点评、活动与邀请','产品点评可得 20 积分。报名活动可得 30 积分，同一场活动限一次。','每邀请一位好友注册 CallWan 可得 50 积分，每满 3 人额外获得 100 积分。'],
+ ['chart-no-axes-column','成长等级','成长积分按获得的积分累计。达到 20、80、180 积分时，分别升至 Lv.2、Lv.3、Lv.4。','兑换只扣可用积分，累计成长积分和等级保持不变。'],
+ ['wallet','积分收支与兑换','收入和支出从启用积分明细时开始统计，历史余额结转不计入收入。','1 积分可兑换 1 次 CallWan 营销内容生成服务，兑换后可在商城查看兑换记录。']
+ ].filter(t=>t.slice(1).join(' ').toLowerCase().includes(needle));
+ return '<section class="paper pc-rules">'+(groups.map(([sym,title,a,b])=>'<div class="pc-rule"><span class="hub-symbol">'+ic(sym,22)+'</span><div><h3>'+title+'</h3><p>'+a+'</p><p>'+b+'</p></div></div>').join('')||empty('没有匹配的积分规则'))+'</section>'
+}
+function center(){
+ const nav='<nav class="paper points-tabs" aria-label="积分中心">'+Object.entries(centerTabs).map(([k,v])=>cta(k,v,'forumTab','aria-pressed="'+(mallPage===k)+'"')).join('')+'</nav>';
+ return head('mall-title','我的积分中心','查看积分收支、任务和成长记录','coins',cta('back','返回积分商城','hub-secondary'))+nav+
+ (mallPage==='rules'?rules():mallPage==='ledger'?ledger():mallPage==='tasks'?tasks():overview())
+}
+
 function mallProduct(){
  if(needle&&!'callwan ai 营销大师 营销内容生成服务 海报 文案 视频 服务额度'.includes(needle))return '';
  return '<section><div class="row hd"><h2>积分兑换</h2></div><article class="paper mall-product"><div class="mall-cover"></div><div class="mall-info"><div class="mall-rating"><span>营销与获客</span><span>'+ic('star',16)+products[0].score+'</span></div><h3>CallWan 营销内容生成服务</h3><p>输入产品信息，生成营销文案、海报和短视频。</p><div class="row mall-price"><div><div><strong>1</strong> 积分 <span>/ 次</span></div><small>每份含 1 次服务额度 · '+(db.stock>900?'库存充足':'剩余 '+db.stock+' 份')+'</small></div>'+cta('buy',db.stock?'立即兑换':'补货中','primary','id="mall-buy" '+(db.stock?'':'disabled'))+'</div></div></article></section>'
 }
-function mallLog(only){
- const logs=db.ledger.filter(l=>(!only||l.delta<0)&&[l.title,l.detail].join('').toLowerCase().includes(needle));
- const legacy=only?state.gifts.map(i=>'<div class="l-row"><b>'+(i?'北极星桌面壁纸':'雪季海报素材包')+'</b><a download class="more" href="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'">下载</a></div>').join(''):'';
- return '<section class="paper hub-log">'+(logs.map(l=>'<div class="l-row"><div><b>'+txt(l.title)+'</b><small>'+txt(l.detail)+' · '+day(l.time)+'</small></div><strong>'+(l.delta>0?'+':'')+units(l.delta)+' 积分</strong></div>').join('')+legacy||empty(only?'暂无兑换记录':'暂无积分明细',cta('back','返回积分商城','more')))+'</section>'
-}
-function rules(){
- return '<section class="paper hub-rules"><h3>如何获得积分</h3><p>每日签到可获得 20 积分，新人礼包可领取 1,000 积分。每次成功发布帖子或需求可获得 10 积分。</p><h3>产品与活动</h3><p>产品点评可获得 20 积分，报名活动可获得 30 积分。每邀请一位好友注册可获得 50 积分，每满 3 人额外获得 100 积分。</p><h3>兑换与等级</h3><p>每份 CallWan 服务额度需要 1 积分。确认兑换后扣除可用积分，历史累计积分和等级保持不变。</p></section>'
+function mallLog(){
+ const logs=db.ledger.filter(l=>l.delta<0&&[l.title,l.detail].join('').toLowerCase().includes(needle));
+ const legacy=state.gifts.map(i=>'<div class="l-row"><b>'+(i?'北极星桌面壁纸':'雪季海报素材包')+'</b><a download class="more" href="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'">下载</a></div>').join('');
+ return '<section class="paper hub-log">'+(logs.map(l=>'<div class="l-row"><div><b>'+txt(l.title)+'</b><small>'+txt(l.detail)+' · '+day(l.time)+'</small></div><strong>'+units(l.delta)+' 积分</strong></div>').join('')+legacy||empty(needle?'没有匹配的兑换记录':'暂无兑换记录',cta('back','返回积分商城','more')))+'</section>'
 }
 function showMall(){
- const sub=['points','tasks','ledger','rules','records'].includes(mallPage),log=mallPage==='records';
- const intro=sub?head('mall-title',log?'兑换记录':'积分中心',log?'查看已兑换的商品和服务额度':'查看积分收支、任务和成长记录',log?'history':'coins',cta('back','返回商城','hub-secondary')):head('mall-title','积分商城','用社区积分兑换产品服务','shopping-bag',cta('records',ic('history',18)+'兑换记录','hub-secondary'));
- const nav='<div class="paper points-tabs">'+['概览','赚积分','积分明细','积分规则'].map((v,i)=>cta(['points','tasks','ledger','rules'][i],v,'forumTab','aria-pressed="'+(mallPage===['points','tasks','ledger','rules'][i])+'"')).join('')+'</div>';
- mall.innerHTML=intro+(log?mallLog(true):sub?balance()+nav+(mallPage==='rules'?rules():mallPage==='tasks'?tasks():mallPage==='ledger'?mallLog(false):'<div class="row hd"><h2>最近收支</h2>'+cta('ledger','积分明细'+ic('chevron-right',16),'more')+'</div>'+mallLog(false)+tasks()):balance()+mallProduct()+tasks());
+ if(Object.hasOwn(centerTabs,mallPage)){mall.innerHTML=center();return}
+ if(mallPage==='records'){
+   mall.innerHTML=head('mall-title','兑换记录','查看已兑换的商品和服务额度','history',cta('back','返回商城','hub-secondary'))+mallLog();
+   return
+ }
+ mall.innerHTML=head('mall-title','积分商城','用社区积分兑换产品服务','shopping-bag',cta('records',ic('history',18)+'兑换记录','hub-secondary'))+balance()+(mallProduct()||empty('没有匹配的商品'));
+
  const wrap=mall.querySelector('.mall-cover');
  if(wrap){
    const template=$('#pair .np-call').cloneNode(true);
@@ -176,12 +220,12 @@ function open(anchor,product){
  if(dialog.open)dialog.close();
  needle='';active='';
  if(mode===3){tab=anchor==='mine'?1:anchor==='answered'?2:0;showMarket();if(anchor==='new')compose();if(anchor==='view'){const n=allNeeds().find(k=>k.id===product);if(n)detail(n)}}
- if(mode===4){mallPage=anchor;showMall();if(anchor==='buy')buy()}
+ if(mode===4){flow='all';mallPage=anchor;showMall();if(anchor==='buy')buy()}
 }
 function search(value){
  needle=value.toLowerCase();
  if(mode===3)listNeeds();
- if(mode===4){if(!['records','ledger'].includes(mallPage))mallPage='';showMall()}
+ if(mode===4)showMall()
 }
 market.addEventListener('change',e=>{if(e.target.closest('.m-selects'))listNeeds()});
 document.addEventListener('submit',e=>{
@@ -204,11 +248,12 @@ document.addEventListener('click',e=>{
    if(op==='closeNeed'&&!confirm('关闭此需求后，将不再接受应答。确认关闭？'))return;
    if(storeChange(()=>{n.status=op==='pick'?1:op==='deal'?2:3;if(op==='pick')n.selected=Number(btn.dataset.index)})){dialog.close();refreshMarket()}break
   }
+  case 'flow':flow=key;showMall();break;
   case 'task':{
    if(key==='forum'){location.hash='forum/new';return}
    if(key==='request'){location.hash='requests/new';return}
    const item=taskList().find(x=>x[4]===key);
-   if(item&&storeChange(()=>award(key,item[1],item[3],item[2]))){showMall();notice('已领取 '+item[3]+' 积分')}break
+   if(item&&(key==='gift'||key==='sign-'+day())&&!db.ledger.some(e=>e.key===key)&&storeChange(()=>award(key,item[1],item[3],item[2]))){showMall();notice('已领取 '+item[3]+' 积分')}break
   }
   case 'back':navigate(4);break;
   case 'buy':buy();break;
