@@ -619,11 +619,11 @@
 .cw-cover .rtile video {transition:opacity .3s ease-in-out}
 .cw-cover .rtile.playing video {transition-duration:0s}
 @media (min-width:1001px) {
-  /* Keep the stage at least one screen tall without constraining its width. */
+  /* CallWan · 1920 稿：区块高 926，内容上距 88，下距 115（含末行分隔线）。 */
   .cw-studio {
     --stage-height:calc(100vh - 65px);
     --column-gap:min(3.75vw,72px);
-    min-height:var(--stage-height);
+    min-height:min(var(--stage-height),48.229167vw,926px);
     padding-block:16px;
     gap:var(--column-gap);
     align-content:center;
@@ -631,9 +631,9 @@
   @supports (height:100dvh) {
     .cw-studio {--stage-height:calc(100dvh - 65px)}
   }
-  .cw-lead h2 {font-size:clamp(34px,min(3.4375vw,7vh),88px)}
-  .cw-lead>p {margin-top:min(1.25vw,2.4vh)}
-  .cw-lead>.cw-actions {margin-top:min(2.1875vw,4.2vh)}
+  .cw-lead h2 {font-size:clamp(34px,min(3.4375vw,7vh),66px)}
+  .cw-lead>p {margin-top:min(1.25vw,2.4vh,24px)}
+  .cw-lead>.cw-actions {margin-top:min(2.1875vw,4.2vh,42px)}
   /* Both columns share one baseline, including while a preview plays. */
   .cw-lead {
     align-self:stretch;
@@ -641,10 +641,10 @@
     grid-template-rows:auto auto auto 1fr;
     align-items:start;
   }
-  .cw-cover {align-self:end;margin-top:min(2.291667vw,4.4vh)}
+  .cw-cover {align-self:end;margin-top:min(2.291667vw,4.4vh,44px)}
   .cw-features {align-self:stretch;gap:0}
   .cw-features button {
-    padding-block:min(1.25vw,2.4vh);
+    padding-block:min(1.25vw,2.4vh,24px);
     grid-template-rows:auto auto auto;
     align-content:center;
   }
@@ -654,6 +654,19 @@
   .cw-icon {margin:0 0 10px}
   .cw-description {margin-top:clamp(10px,1vw,19px)}
   .cw-thumb {align-self:center}
+}
+@media (min-width:1001px) and (min-height:811px) {
+  .cw-studio {padding-block-end:calc(16px + min(1.40625vw,27px))}
+  .cw-features {position:relative}
+  .cw-features::after {
+    content:""; position:absolute; inset-inline:0; top:calc(100% + min(1.25vw,2.4vh,24px));
+    height:1px; background:#d8dee8; pointer-events:none;
+  }
+}
+@media (min-width:1841px) and (min-height:811px) {
+  .cw-features button {grid-template-rows:auto auto 1fr}
+  .cw-icon {margin:14px 0 12px}
+  .cw-description {margin-top:25px}
 }
 @media (min-width:1001px) and (max-width:1550px), (min-width:1551px) and (max-height:810px) {
   .cw-features button {grid-template-rows:auto auto; grid-template-columns:22px minmax(0,1fr) 33%}
