@@ -117,12 +117,31 @@ function bid(n,f){
  dialog.close();refreshMarket();notice('应答已提交')
 }
 const myPoints=()=>1+Math.floor(Math.sqrt(state.earned/20));
-const centerTabs={points:'积分概览',tasks:'赚积分',ledger:'积分明细',rules:'积分规则'};
-let flow='all';
-function balance(){
- return '<div class="hub-balance shop-balance"><div class="hub-account"><div class="hub-account-label">'+ic('coins',18)+'<span class="pc-desktop-label">可用积分</span>'+cta('points','可用积分'+ic('chevron-right',16),'pc-mobile-link','aria-label="查看我的积分中心"')+'</div><strong>'+units(state.points)+'</strong></div>'+
- '<div class="hub-earn">'+cta('tasks','去赚积分'+ic('arrow-right',17),'primary')+'</div><img src="./points-art.svg" alt=""></div>'
+let flow='all',moreTasks=false;
+const panels={ledger:'积分明细',rules:'积分规则',records:'兑换记录'};
+function panelButton(name,style='more'){
+ const opened=mallPage===name;
+ const symbol=style==='more'?'':ic('circle-help',17);
+ return cta(name,symbol+panels[name]+(style==='more'?ic(opened?'chevron-down':'chevron-right',16):''),style,'aria-expanded="'+opened+'" aria-controls="shop-'+name+'"')
 }
+function account(){
+ const lv=myPoints(),start=20*(lv-1)**2,next=20*lv**2;
+ const total=db.ledger.reduce((s,e)=>{s[e.delta>0?0:1]+=Math.abs(e.delta);return s},[0,0]);
+ return '<section class="hub-balance shop-account" aria-label="我的积分">'+
+ '<div class="shop-wallet"><h2 class="hub-account-label">'+ic('coins',21)+'我的积分</h2>'+
+ '<div class="shop-amount"><strong class="pc-balance" aria-label="可用积分 '+state.points+'">'+units(state.points)+'</strong>'+panelButton('ledger')+'</div>'+
+ '<div class="shop-totals"><span>积分收入 '+units(total[0])+'</span><span>积分支出 '+units(total[1])+'</span></div></div>'+
+ '<div class="pc-progress"><div class="row pc-growth-head"><h3 class="pc-level">成长等级 <strong>Lv.'+lv+'</strong></h3><span>距 Lv.'+(lv+1)+' 还差 '+units(next-state.earned)+' 积分</span></div>'+
+ '<div class="pc-track" role="progressbar" aria-label="成长积分" aria-valuenow="'+state.earned+'" aria-valuemin="'+start+'" aria-valuemax="'+next+'"><div style="width:'+100*(state.earned-start)/(next-start)+'%"></div></div>'+
+ '<div class="row pc-marks"><span>累计成长积分 '+units(state.earned)+'</span><span>下一级 '+units(next)+'</span></div></div>'+
+ '<img src="./points-art.svg" alt=""></section>'
+}
+function shopPanel(){
+ if(!Object.hasOwn(panels,mallPage))return '';
+ const body=mallPage==='ledger'?ledger():mallPage==='rules'?rules():mallLog();
+ return '<section class="shop-panel" id="shop-'+mallPage+'" aria-label="'+panels[mallPage]+'"><div class="row hd"><h2>'+panels[mallPage]+'</h2>'+cta('back','收起'+ic('chevron-down',16),'more shop-close')+'</div>'+body+'</section>'
+}
+
 const taskList=()=>[
  ['calendar','每日签到','每天可领取一次',20,'sign-'+day(),'签到'],
  ['gift','新人礼包','每位新用户可领取一次',1000,'gift','领取礼包'],
@@ -132,21 +151,14 @@ const taskList=()=>[
  ['calendar','报名活动','同一场活动仅奖励一次',30,'event','暂无活动'],
  ['users','邀请注册','邀请好友注册 CallWan，每满 3 人额外获得 100 积分',50,'invite','暂未开放']
 ];
-function tasks(brief=false){
- const items=taskList().filter(t=>t.slice(1,4).join(' ').toLowerCase().includes(needle)).slice(0,brief&&!needle?2:undefined);
- return '<section id="earn-tasks"><div class="row hd"><h2>赚积分任务</h2>'+(brief?cta('tasks','全部任务'+ic('chevron-right',16),'more'):'')+'</div><div class="paper task-list">'+items.map(([mark,title,note,v,a,verb])=>{
+function tasks(){
+ const items=taskList().filter(t=>t.slice(1,4).join(' ').toLowerCase().includes(needle)).slice(0,moreTasks||needle?undefined:4);
+ if(!items.length)return '';
+ const expand=needle?'':cta('tasks',(moreTasks?'收起任务':'全部任务')+ic('chevron-down',16),'more shop-toggle','aria-expanded="'+moreTasks+'" aria-controls="task-list"');
+ return '<section id="earn-tasks"><div class="row hd"><h2>赚积分</h2>'+expand+'</div><div id="task-list" class="paper task-list">'+items.map(([mark,title,note,v,a,verb])=>{
    const done=db.ledger.some(e=>e.key===a),locked=['event','review','invite'].includes(a);
    return '<div class="task-line"><span class="hub-symbol">'+ic(mark,23)+'</span><div class="task-desc"><b>'+title+'</b><small>'+(done?(a==='gift'?'礼包已到账':'今天已签到，明天再来'):note)+'</small></div><span class="task-points">+'+units(v)+' 积分</span>'+(locked?'<span class="pc-later">'+verb+'</span>':cta('task',done?(a==='gift'?'已领取':'已签到'):verb,'hub-secondary','data-key="'+a+'" '+(done?'disabled':'')))+'</div>'
- }).join('')+(!items.length?empty('没有匹配的任务'):'')+'</div></section>'
-}
-function overview(){
- const lv=myPoints(),start=20*(lv-1)**2,next=20*lv**2;
- const total=db.ledger.reduce((s,e)=>{s[e.delta>0?0:1]+=Math.abs(e.delta);return s},[0,0]);
- const stats=[['wallet','可用积分',state.points],['chart-no-axes-column','累计成长积分',state.earned],['coins','积分收入',total[0]],['shopping-bag','积分支出',total[1]]];
- return '<div class="paper hub-stats">'+stats.map(([i,k,v],index)=>'<div class="hub-stat"><span class="hub-symbol">'+ic(i,23)+'</span><div><small>'+k+'</small><strong class="'+(index?'':'pc-balance')+'">'+units(v)+'</strong></div></div>').join('')+'</div>'+
- '<section class="hub-balance pc-growth"><div class="pc-progress"><h2 class="pc-level">成长等级 <strong>Lv.'+lv+'</strong></h2><p>距离 Lv.'+(lv+1)+' 还需 '+units(next-state.earned)+' 积分</p>'+
- '<div class="pc-track" role="progressbar" aria-label="成长积分" aria-valuenow="'+state.earned+'" aria-valuemin="'+start+'" aria-valuemax="'+next+'"><div style="width:'+100*(state.earned-start)/(next-start)+'%"></div></div>'+
- '<div class="row"><span>本级起点 '+units(start)+'</span><span>当前累计 '+units(state.earned)+'</span><span>下一级 '+units(next)+'</span></div></div><img src="./points-growth.svg" alt=""></section>'+tasks(true)
+ }).join('')+'</div></section>'
 }
 function ledger(){
  let after=state.points;
@@ -172,28 +184,19 @@ function rules(){
  ].filter(t=>t.slice(1).join(' ').toLowerCase().includes(needle));
  return '<section class="paper pc-rules">'+(groups.map(([sym,title,a,b])=>'<div class="pc-rule"><span class="hub-symbol">'+ic(sym,22)+'</span><div><h3>'+title+'</h3><p>'+a+'</p><p>'+b+'</p></div></div>').join('')||empty('没有匹配的积分规则'))+'</section>'
 }
-function center(){
- const nav='<nav class="paper points-tabs" aria-label="积分中心">'+Object.entries(centerTabs).map(([k,v])=>cta(k,v,'forumTab','aria-pressed="'+(mallPage===k)+'"')).join('')+'</nav>';
- return head('mall-title','我的积分中心','查看积分收支、任务和成长记录','coins',cta('back','返回积分商城','hub-secondary'))+nav+
- (mallPage==='rules'?rules():mallPage==='ledger'?ledger():mallPage==='tasks'?tasks():overview())
-}
-
 function mallProduct(){
  if(needle&&!'callwan ai 营销大师 营销内容生成服务 海报 文案 视频 服务额度'.includes(needle))return '';
- return '<section><div class="row hd"><h2>积分兑换</h2></div><article class="paper mall-product"><div class="mall-cover"></div><div class="mall-info"><div class="mall-rating"><span>营销与获客</span><span>'+ic('star',16)+products[0].score+'</span></div><h3>CallWan 营销内容生成服务</h3><p>输入产品信息，生成营销文案、海报和短视频。</p><div class="row mall-price"><div><div><strong>1</strong> 积分 <span>/ 次</span></div><small>每份含 1 次服务额度 · '+(db.stock>900?'库存充足':'剩余 '+db.stock+' 份')+'</small></div>'+cta('buy',db.stock?'立即兑换':'补货中','primary','id="mall-buy" '+(db.stock?'':'disabled'))+'</div></div></article></section>'
+ return '<section><div class="row hd"><h2>积分兑换</h2>'+panelButton('records')+'</div><article class="paper mall-product"><div class="mall-cover"></div><div class="mall-info"><div class="mall-rating"><span>营销与获客</span><span>'+ic('star',16)+products[0].score+'</span></div><h3>CallWan 营销内容生成服务</h3><p>输入产品信息，生成营销文案、海报和短视频。</p><div class="row mall-price"><div><div><strong>1</strong> 积分 <span>/ 次</span></div><small>每份含 1 次服务额度 · '+(db.stock>900?'库存充足':'剩余 '+db.stock+' 份')+'</small></div>'+cta('buy',db.stock?'立即兑换':'补货中','primary','id="mall-buy" '+(db.stock?'':'disabled'))+'</div></div></article></section>'
 }
 function mallLog(){
  const logs=db.ledger.filter(l=>l.delta<0&&[l.title,l.detail].join('').toLowerCase().includes(needle));
  const legacy=state.gifts.map(i=>'<div class="l-row"><b>'+(i?'北极星桌面壁纸':'雪季海报素材包')+'</b><a download class="more" href="'+(i?'../assets/northstar-poster.jpg':'./winter.webp')+'">下载</a></div>').join('');
- return '<section class="paper hub-log">'+(logs.map(l=>'<div class="l-row"><div><b>'+txt(l.title)+'</b><small>'+txt(l.detail)+' · '+day(l.time)+'</small></div><strong>'+units(l.delta)+' 积分</strong></div>').join('')+legacy||empty(needle?'没有匹配的兑换记录':'暂无兑换记录',cta('back','返回积分商城','more')))+'</section>'
+ return '<section class="paper hub-log">'+(logs.map(l=>'<div class="l-row"><div><b>'+txt(l.title)+'</b><small>'+txt(l.detail)+' · '+day(l.time)+'</small></div><strong>'+units(l.delta)+' 积分</strong></div>').join('')+legacy||empty(needle?'没有匹配的兑换记录':'暂无兑换记录'))+'</section>'
 }
 function showMall(){
- if(Object.hasOwn(centerTabs,mallPage)){mall.innerHTML=center();return}
- if(mallPage==='records'){
-   mall.innerHTML=head('mall-title','兑换记录','查看已兑换的商品和服务额度','history',cta('back','返回商城','hub-secondary'))+mallLog();
-   return
- }
- mall.innerHTML=head('mall-title','积分商城','用社区积分兑换产品服务','shopping-bag',cta('records',ic('history',18)+'兑换记录','hub-secondary'))+balance()+(mallProduct()||empty('没有匹配的商品'));
+ const header=head('mall-title','积分商城','用社区积分兑换产品服务','shopping-bag',panelButton('rules','hub-secondary'));
+ const productsView=mallProduct(),taskView=tasks();
+ mall.innerHTML=header+account()+shopPanel()+productsView+taskView+(!productsView&&!taskView&&!mallPage?empty('没有匹配的商品或任务'):'');
 
  const wrap=mall.querySelector('.mall-cover');
  if(wrap){
@@ -220,7 +223,14 @@ function open(anchor,product){
  if(dialog.open)dialog.close();
  needle='';active='';
  if(mode===3){tab=anchor==='mine'?1:anchor==='answered'?2:0;showMarket();if(anchor==='new')compose();if(anchor==='view'){const n=allNeeds().find(k=>k.id===product);if(n)detail(n)}}
- if(mode===4){flow='all';mallPage=anchor;showMall();if(anchor==='buy')buy()}
+ if(mode===4){
+   flow='all';moreTasks=anchor==='tasks';
+   mallPage=Object.hasOwn(panels,anchor)?anchor:'';
+   if(['tasks','ledger','points','records','rules'].includes(anchor))history.replaceState(history.state,'','#shop');
+   showMall();
+   if(anchor==='buy')buy();
+   if(moreTasks)mall.querySelector('#earn-tasks').scrollIntoView({block:'start'})
+ }
 }
 function search(value){
  needle=value.toLowerCase();
@@ -248,18 +258,31 @@ document.addEventListener('click',e=>{
    if(op==='closeNeed'&&!confirm('关闭此需求后，将不再接受应答。确认关闭？'))return;
    if(storeChange(()=>{n.status=op==='pick'?1:op==='deal'?2:3;if(op==='pick')n.selected=Number(btn.dataset.index)})){dialog.close();refreshMarket()}break
   }
-  case 'flow':flow=key;showMall();break;
+  case 'flow':flow=key;mall.querySelector('.pc-ledger').outerHTML=ledger();mall.querySelector('[data-hub=flow][data-key="'+key+'"]').focus({preventScroll:true});break;
   case 'task':{
    if(key==='forum'){location.hash='forum/new';return}
    if(key==='request'){location.hash='requests/new';return}
    const item=taskList().find(x=>x[4]===key);
    if(item&&(key==='gift'||key==='sign-'+day())&&!db.ledger.some(e=>e.key===key)&&storeChange(()=>award(key,item[1],item[3],item[2]))){showMall();notice('已领取 '+item[3]+' 积分')}break
   }
-  case 'back':navigate(4);break;
+  case 'tasks':{
+   moreTasks=!moreTasks;
+   const section=mall.querySelector('#earn-tasks');
+   section.outerHTML=tasks();mall.querySelector('.shop-toggle').focus({preventScroll:true});break
+  }
+  case 'back':case 'rules':case 'records':case 'ledger':{
+   const prev=mallPage;
+   mallPage=op==='back'||prev===op?'':op;
+   flow='all';showMall();
+   const button=mall.querySelector('[data-hub="'+(mallPage||prev)+'"]');
+   button?.focus({preventScroll:true});
+   const target=mallPage?mall.querySelector('.shop-panel'):button;
+   if(target&&(target.getBoundingClientRect().top<75||target.getBoundingClientRect().top>innerHeight-156))target.scrollIntoView({block:'start'});
+   break
+  }
   case 'buy':buy();break;
   case 'redeem':redeem();break;
   case 'dismiss':dialog.close();break;
-  case 'points':case 'tasks':case 'rules':case 'records':case 'ledger':location.hash='shop/'+op;break
  }
 });
 window.hub={open,search,posted,compose};

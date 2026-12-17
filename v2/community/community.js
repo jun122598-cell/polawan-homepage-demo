@@ -159,10 +159,8 @@ function avatar(i){
 }
 function author(i,badge=false){return '<span class="author">'+users[i][0]+(i===0?icon('badge-check',17):'')+(badge?'<span class="devBadge">'+icon('medal',14)+'金牌开发者</span>':'')+'</span>'}
 function follow(i){const on=state.following.includes(i);return i===7?'':btn('follow',i,(on?icon('check',14):icon('plus',14))+(on?'已关注':mode===2&&friends.includes(i)?'关注 TA':'关注'),'follow','aria-pressed="'+on+'" aria-label="'+(on?'取消关注':'关注')+users[i][0]+'"')}
-function inPoints(){return mode===4&&['#shop/points','#shop/tasks','#shop/ledger','#shop/rules'].includes(location.hash)}
 function sideNav(){
- if(inPoints())$('.score').setAttribute('aria-current','page');else $('.score').removeAttribute('aria-current');
- $('#sections').innerHTML=sections.map(([i,g,label])=>btn('menu',i,icon(g,21)+label,'sectionBtn',!inPoints()&&mode===i?'aria-current="page"':'')).join('');
+ $('#sections').innerHTML=sections.map(([i,g,label])=>btn('menu',i,icon(g,21)+label,'sectionBtn',mode===i?'aria-current="page"':'')).join('');
  $('#topics').innerHTML=topics.map(s=>btn('topic',s,icon('hash',16)+s,'topic','aria-pressed="'+(topic===s)+'"')).join('');
  $('.score b').textContent=state.points;$('.score .level').textContent='Lv.'+(1+Math.floor(Math.sqrt((state.earned??state.points)/20)))
 }
@@ -452,7 +450,7 @@ document.addEventListener('click',async e=>{
    block.querySelector('.terms button').setAttribute('aria-expanded',open);offer.hidden=!open;
    if(open){offer.querySelector('textarea')?.focus({preventScroll:true});offer.scrollIntoView({block:'nearest'})}
    else block.querySelector('.terms button').focus({preventScroll:true});break}
- case 'points':if($('#mall'))location.hash='shop/points';else navigate(4);break;
+ case 'points':navigate(4);break;
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break;
  case 'help':modal('社区助手','<div class="help">'+btn('compose','','分享作品或经验 '+icon('pen-line'))+btn('ask','','发布合作需求 '+icon('clipboard-list'))+btn('rank','reputation','了解产品口碑 '+icon('star'))+btn('find','','搜索社区内容 '+icon('search'))+'</div>');break;
  case 'find':query.focus();break;
@@ -507,13 +505,13 @@ function fromHash(){
  const ranks=mode===1;
  if((ranks||mode>=3)&&!$('#market')){location.replace('./index.html'+location.hash);return}
  if($('#market')){$('#market').hidden=mode!==3;$('#mall').hidden=mode!==4}
- document.title=mode>=3?(mode===3?'需求广场':inPoints()?'我的积分中心':anchor==='records'?'兑换记录':'积分商城')+' · PolaWan 社区':ranks?'产品排行 · PolaWan 社区':forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
+ document.title=mode>=3?(mode===3?'需求广场':'积分商城')+' · PolaWan 社区':ranks?'产品排行 · PolaWan 社区':forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
  if($('#productRanking'))$('#productRanking').hidden=!ranks;
  $('#discussions').hidden=ranks||mode>=3;
  $('#forumHead').hidden=$('#forumTabs').hidden=!forum;
  $('#home').hidden=$('#products').hidden=forum||ranks||mode>=3;
  setComposer(false);
- query.placeholder=mode===3?'搜索需求标题、关键词':mode===4?({ledger:'搜索积分明细',rules:'搜索积分规则',tasks:'搜索积分任务',points:'搜索积分任务',records:'搜索兑换记录'}[anchor]||'搜索商品'):ranks?'搜索产品、点评、用户':forum?'搜索帖子、用户':'搜索帖子、产品、用户';
+ query.placeholder=mode===3?'搜索需求标题、关键词':mode===4?'搜索商品、任务':ranks?'搜索产品、点评、用户':forum?'搜索帖子、用户':'搜索帖子、产品、用户';
  query.setAttribute('aria-label',query.placeholder);
  field.title.required=!forum;
  field.title.placeholder=forum?'标题（选填）':'输入帖子标题';
