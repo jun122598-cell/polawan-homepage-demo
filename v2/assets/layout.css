@@ -1,0 +1,20 @@
+/* PolaWan 2.0 · 全站横向布局
+   1920 设计稿两边各 80。超宽屏固定内容宽度，背景仍占满窗口。
+   每个区块只用一次 .wrap 或 --pw-side，勿在内层重复留白。 */
+:root {
+  --pw-max: 1760px;
+  --pw-gutter: 16px;
+  --pw-side: max(var(--pw-gutter), (100% - var(--pw-max)) / 2);
+}
+@media (min-width: 1056px) {
+  :root { --pw-gutter: 80px; }
+}
+
+.navin, .wrap, .industry-grid, .pw-cloud-in, .ep-wrap, .page {
+  width: calc(100% - 2 * var(--pw-side));
+  margin-inline: auto;
+}
+
+/* CallWan 有全宽底图，直接在栅格两侧留白。 */
+.cw-studio { padding-inline: var(--pw-side); }
+

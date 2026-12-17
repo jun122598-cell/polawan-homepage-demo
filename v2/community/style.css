@@ -2,7 +2,7 @@
 .nav{background:#fff;color:#17191d;position:sticky;top:0;z-index:30;border-bottom:1px solid #15181d12;font-family:"PingFang SC","Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;font-weight:400;font-synthesis:none;line-height:normal}
 .nav a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .nav a:focus-visible{outline:3px solid #5491ff;outline-offset:4px}
-.navin{max-width:1980px;padding:0 clamp(24px,3vw,60px);height:64px;display:flex;align-items:center;gap:52px;margin:auto}
+.navin{height:64px;display:flex;align-items:center;gap:52px;margin:auto}
 .navin .brand{display:inline-block}
 .navin .brand img{width:117px;height:auto;display:block;max-width:100%}
 .navin nav,.navin .userlinks{display:flex;align-items:center;gap:31px;font-size:14px}
@@ -13,7 +13,7 @@
 @media (max-width:900px){.navin{gap:32px}.navin nav,.navin .userlinks{gap:20px}}
 @media (max-width:680px){
   .nav{position:relative}
-  .navin{height:auto;min-height:56px;flex-wrap:wrap;gap:10px 14px;padding:14px 18px 9px}
+  .navin{height:auto;min-height:56px;flex-wrap:wrap;gap:10px 14px;padding-block:14px 9px}
   .navin .brand img{width:95px}
   .navin .userlinks{font-size:12px;gap:14px}
   .navin .account{padding:7px 11px}
