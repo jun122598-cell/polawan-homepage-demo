@@ -101,7 +101,7 @@ h2{font-size:24px;line-height:34px;font-weight:600}h3{font-size:19px;line-height
 .clipCover:is(:hover,:focus-visible) .playIcon{transform:scale(1.07);background-color:#173273c9}
 .clipTime{position:absolute;bottom:12px;right:12px;font:500 13px/1.25 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;width:54px;height:24px;border-radius:6px}
 @media(max-width:560px){.playIcon{width:46px;height:46px}.playIcon svg{width:30px}.clipTime{right:8px;bottom:8px;font-size:12px;height:22px;width:48px}}
-.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;max-width:845px}
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .triptych button{overflow:hidden;border-radius:10px;position:relative;aspect-ratio:1.28}.triptych img{transition:scale .4s;transform-origin:left center}.triptych .pos0 img{transform-origin:16.666% center}.triptych .pos1 img{transform-origin:50% center}.triptych .pos2 img{transform-origin:83.333% center}
 .triptych button:hover img{scale:1.04}.actions{margin-top:22px;gap:32px;font-size:14px;line-height:24px;color:#667085}.actions button{gap:6px}.views{gap:6px;color:#858ea0;margin-left:auto}
 .actions [aria-pressed=true],.actions [aria-expanded=true]{color:var(--blue)}.actions [aria-pressed=true] svg{fill:#dae6ff}

@@ -36,7 +36,7 @@
     document.body.querySelector(':scope > footer').hidden=standalone||id==='workbench';
     portalStyles.forEach(link=>link.media=standalone?'not all':'all');
     communityStyles.forEach(link=>link.media=standalone?'all':'not all');
-    const current=personal||/^shop(?:\/|$)/.test(id)?'#account':standalone?'#community':navHash;
+    const current=personal?'#account':standalone?'#community':navHash;
     header.querySelectorAll('nav a, .userlinks > a').forEach(a=>{
       if(a.hash===current) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');

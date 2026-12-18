@@ -276,3 +276,11 @@ html:has(#dialog[open] .pc-modal){overflow:hidden}
  .shop-totals,.shop-totals span+span{gap:7px}
  .pc-progress .pc-growth-head>span{font-size:11px}
 }
+.wallet-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px}
+.rules-link{color:#415e9d;font-size:14px;gap:4px;white-space:nowrap}
+.rules-link:hover{color:var(--blue)}
+@container hub (max-width:940px){
+ .wallet-head{gap:6px 10px}
+ .rules-link{font-size:13px}
+ .rules-link svg{display:none}
+}

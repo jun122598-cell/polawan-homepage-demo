@@ -23,6 +23,7 @@
   <div id="pr-comments"></div>
 </section>
 <section id="market" class="hub" hidden aria-label="需求广场"></section>
+<section id="mall" class="hub" hidden aria-label="积分商城"></section>
 <dialog id="composer" aria-labelledby="composer-title">
 <form class="paper editor" id="editor"><div class="row"><h3 id="composer-title">发布帖子</h3><button data-act="closeEditor" type="button" aria-label="关闭编辑器"><i data-icon="x"></i></button></div>
 <input name="title" placeholder="输入帖子标题" aria-label="帖子标题" maxlength="70" required>
@@ -38,7 +39,8 @@
 <div id="threadTop" hidden></div>
 <section id="forumHead" class="paper" hidden aria-label="交流论坛">
   <div role="group" aria-label="论坛帖子分类" id="forumTabs"></div>
-  <button type="button" class="primary" data-act="compose" aria-controls="composer" aria-expanded="false"><i data-icon="pen-line"></i>发个帖子</button>
+  <a class="forum-profile" href="#community/user/7" aria-label="我的主页" title="我的主页"><i data-icon="user-round"></i><span>我的主页</span></a>
+  <button type="button" class="primary" data-act="compose" aria-label="发个帖子" aria-controls="composer" aria-expanded="false"><i data-icon="pen-line"></i><span>发<span class="long-label">个</span>帖<span class="long-label">子</span></span></button>
 </section>
 <div class="row hd" id="feedHeading"><h2 id="listTitle">热门讨论</h2><div class="filters" id="filters"></div></div>
 <div id="feed"></div><button id="load" data-act="more" class="moreFeed" aria-controls="feed" hidden>加载更多</button>
@@ -51,13 +53,13 @@
 <section class="paper creators"><h3>推荐创作者</h3><div id="people"></div></section>
 </aside>
 </main>
-<main id="pw-shop" hidden><div class="wrap pa-grid"><section id="mall" class="hub" hidden aria-labelledby="mall-title"></section></div></main>
 <div class="floating"><button data-act="top" id="topper" hidden aria-label="回到顶部"><i data-icon="arrow-up"></i></button><button class="assistant" aria-label="社区助手" title="社区助手" data-act="help"><span class="polar-glass" aria-hidden="true"><span class="polar-coral"></span><span class="polar-rose"></span><span class="polar-cyan"></span><span class="polar-blue"></span><span class="polar-violet"></span><svg viewBox="0 0 40 40" focusable="false"><defs><linearGradient id="north-glint" x2=".3" y2="1"><stop stop-color="white" stop-opacity=".94"/><stop offset=".55" stop-color="white" stop-opacity=".68"/><stop offset="1" stop-color="white" stop-opacity=".81"/></linearGradient></defs><path d="M20 1Q24.5 15.5 39 20Q24.5 24.5 20 39Q15.5 24.5 1 20Q15.5 15.5 20 1Z" fill="url(#north-glint)" stroke="white" stroke-opacity=".82" stroke-width=".65" stroke-linejoin="round"/></svg></span></button></div>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="row"><h3 id="dialog-title"></h3><button aria-label="关闭" data-act="close"><i data-icon="x"></i></button></div><div id="details"></div></dialog>
 <div class="paper" id="authorPreview" hidden></div>
 <div id="toast" role="status" hidden></div>
 `;
   const {glyphs} = window.PWCommunity;
+  glyphs['arrow-left']='<path d="M20 12H4m7-7-7 7 7 7"/>';
   const icon=(n,size=18)=>'<svg data-glyph="'+n+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[n]+'</svg>';
   for (const el of root.querySelectorAll('[data-icon]')) el.outerHTML=icon(el.dataset.icon,el.dataset.icon==='polar'?26:18);
   const searchIcon=document.querySelector('.search [data-icon="search"]');

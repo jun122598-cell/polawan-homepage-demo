@@ -34,7 +34,7 @@ const since=t=>{const n=Math.round((Date.now()-t)/60000);return n<1?'刚刚':n<6
 const today=()=>new Date().toDateString();
 const unread=()=>state.messages.filter(m=>!m.read);
 const pcard=()=>'<img class="pa-face" src="'+esc(state.profile.avatar)+'" alt="">';
-const points=()=>window.PWCommunity.points?.()||{balance:10,signed:false};
+const points=()=>window.PWCommunity.points?.();
 const link=(url,txt,cl='pa-link')=>'<a class="'+cl+'" href="'+url+'">'+txt+'</a>';
 const btn=(act,txt,cl='pa-link',args='')=>'<button type="button" class="'+cl+'" data-pa="'+act+'" '+args+'>'+txt+'</button>';
 const arrow=i('chevron-right',16);
@@ -74,21 +74,24 @@ function badge(count){
 function markCurrent(){
   const selected=current.split('/')[0]==='shop'?'shop':current.startsWith('account/identity')?'account/identity':
     current.startsWith('account/')?'account':current;
-  box.querySelectorAll('.pa-menu[href],.pa-credit a,.pa-bell').forEach(node=>{
+  box.querySelectorAll('.pa-menu[href],.pa-credit a,.pa-settings,.pa-bell').forEach(node=>{
     const id=node.hash?node.hash.slice(1):'messages';
     if(id===selected)node.setAttribute('aria-current','page');
     else node.removeAttribute('aria-current')
   })
 }
-const pages={shop:{route:'#shop'},wallet:{route:'#account/wallet'},reviews:{route:'#products/reviews'}};
-function brief(){
-  const u=state.profile, pts=points();
-  return '<div class="pa-peek-id">'+pcard()+'<div><strong>'+esc(u.name)+'</strong><small>'+i('badge-check',15)+'开发者伙伴</small></div></div>'+
-    '<div class="pa-credit">'+link(pages.shop.route,'<strong>积分商城 '+i('chevron-right',15)+'</strong><span>'+pts.balance+' 积分 · Lv.'+(pts.level||1)+'</span>')+(pts.signed?'<small>'+i('check',15)+'已签到</small>':btn('sign','签到 +20'))+'</div>'+
-    [
-      ['#account','circle-user-round','个人设置'],
-      ['#account/identity','shield','身份认证',state.dis.stage!=='已通过'?'<small>'+state.dis.stage+'</small>':'']
-    ].map(([href,id,label,extra=''])=>link(href,i(id)+label+extra+arrow,'pa-menu')).join('')+btn('logout',i('out')+'退出登录','pa-menu pa-logout')
+const pages={shop:{route:'#shop'},wallet:{route:'#account/wallet'}};
+function brief({balance,earned,start,next,level,signed}){
+  const units=n=>n.toLocaleString('zh-CN');
+  const daily=signed?'<small class="pa-checked">'+i('check',15)+'已签到</small>':btn('sign','签到 +20','pa-sign');
+  const progress='<div class="pa-points"><span>可用积分 <strong>'+units(balance)+'</strong></span><span>积分商城'+arrow+'</span></div>'+
+    '<div class="pa-level"><span>成长等级 Lv.'+level+'</span><span>'+units(earned)+' / '+units(next)+'</span></div>'+
+    '<div class="pa-track" role="progressbar" aria-label="成长积分" aria-valuetext="累计 '+units(earned)+' 积分，距下一级还差 '+units(next-earned)+' 积分" aria-valuenow="'+earned+'" aria-valuemin="'+start+'" aria-valuemax="'+next+'"><div></div></div>';
+  return '<div class="pa-peek-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>'+i('badge-check',15)+'开发者伙伴</small></div>'+daily+'</div>'+
+    '<div class="pa-credit">'+link(pages.shop.route,progress,'pa-growth')+'</div>'+
+    link('#community/user/7',i('user-round')+'我的主页'+arrow,'pa-menu')+
+    link('#account/identity',i('shield')+'身份认证'+(state.dis.stage!=='已通过'?'<small>'+esc(state.dis.stage)+'</small>':'')+arrow,'pa-menu')+
+    '<div class="pa-menu-foot">'+link('#account',i('circle-user-round',17)+'个人设置','pa-settings')+btn('logout',i('out',17)+'退出登录','pa-logout')+'</div>'
 }
 function bell(){
   const list=unread();
@@ -97,9 +100,14 @@ function bell(){
     link('#messages','进入消息中心 '+i('arrow-right',15),'pa-mini-bottom')
 }
 function header(){
-  const count=unread().length,was=preview;
+  const count=unread().length,was=preview,pts=points();
   box.innerHTML=logged()?'<div class="pa-host" data-panel="bell">'+btn('bell',i('bell',22)+badge(count),'pa-icon pa-bell','aria-label="消息中心，'+count+' 条未读" aria-controls="pa-pop-bell" aria-expanded="false"')+'<section id="pa-pop-bell" class="pa-pop" hidden>'+bell()+'</section></div>'+
-  '<div class="pa-host" data-panel="me">'+btn('me',pcard()+'<span>'+esc(state.profile.name)+'</span>'+i('chevron-down',14),'pa-head-user','aria-label="账号菜单" aria-controls="pa-pop-me" aria-expanded="false"')+'<section id="pa-pop-me" class="pa-pop" hidden>'+brief()+'</section></div>':btn('enter','登录 / 注册','account');
+  '<div class="pa-host" data-panel="me">'+btn('me',pcard()+'<span>'+esc(state.profile.name)+'</span>'+i('chevron-down',14),'pa-head-user','aria-label="账号菜单" aria-controls="pa-pop-me" aria-expanded="false"')+'<section id="pa-pop-me" class="pa-pop" hidden>'+(pts?brief(pts):'')+'</section></div>':btn('enter','登录 / 注册','account');
+  const track=box.querySelector('.pa-track');
+  if(track){
+    const {earned,start,next}=pts;
+    track.firstElementChild.style.width=100*(earned-start)/(next-start)+'%';
+  }
   markCurrent();
   if(was)open(was);
   for(const host of box.querySelectorAll('.pa-host')){
@@ -112,7 +120,7 @@ function notify(type,title,text,hash){
  save();header();if(current==='messages')messages();
 }
 function rail(active){
- const items=[['#account','circle-user-round','基本资料'],['#account/identity','shield','身份认证'],[pages.wallet.route,'wallet','我的钱包'],[pages.shop.route,'shopping-bag','积分商城']];
+ const items=[['#account','circle-user-round','基本资料'],['#account/identity','shield','身份认证'],[pages.wallet.route,'wallet','我的钱包']];
  const nav=items.map(([href,glyph,label],idx)=>{
    const attrs=idx===active?'class="pa-nav is-on" aria-current="page"':'class="pa-nav"';
    const dot=idx===1&&logged()&&state.dis.stage==='需补充'?'<span class="pa-dot"></span>':'';
@@ -130,8 +138,7 @@ function profile(){
  return avatarHero()+'<div class="pa-cols"><section class="pa-sheet"><div class="pa-between"><h2>基本资料</h2>'+link('#account/edit',i('pen-line',16)+'编辑资料','pa-soft')+'</div>'+
  row('社区昵称',esc(state.profile.name))+row('个人简介',esc(state.profile.bio||'暂未填写'))+row('登录方式','万大圣账号 · 已绑定')+'</section>'+
  '<section class="pa-sheet"><div class="pa-between"><h2>身份认证</h2>'+link('#account/identity','查看全部 '+arrow)+'</div>'+
- row('实名认证','个人 · 已通过')+row('开发者伙伴','已认证','#account/identity/dev','查看记录')+row('分销伙伴',state.dis.stage==='需补充'?'需补充 · 合作渠道说明':state.dis.stage,'#account/identity/dis',state.dis.stage==='需补充'?'去补充':'查看进度')+'</section></div>'+
- '<section class="pa-sheet pa-quick"><h2>常用入口</h2><div>'+[['#forum/mine','pen-line','我的帖子'],[pages.reviews.route,'star','我的点评'],['#requests/mine','clipboard-list','我发布的需求'],['#requests/answered','messages-square','我的应答']].map(([h,g,n])=>link(h,i(g,21)+n+arrow,'pa-short')).join('')+'</div></section>'
+ row('实名认证','个人 · 已通过')+row('开发者伙伴','已认证','#account/identity/dev','查看记录')+row('分销伙伴',state.dis.stage==='需补充'?'需补充 · 合作渠道说明':state.dis.stage,'#account/identity/dis',state.dis.stage==='需补充'?'去补充':'查看进度')+'</section></div>'
 }
 function edit(){
  const u=state.profile;
@@ -238,7 +245,7 @@ document.addEventListener('click',e=>{
   else if(a==='login')login();
   else if(a==='logout')logout();
   else if(a==='sign'){
-   if(window.PWCommunity.sign()){tip('签到成功，已获得 20 积分')}
+   if(window.PWCommunity.sign()&&document.getElementById('community-root').hidden)tip('签到成功，已获得 20 积分')
   }else if(a==='close')closeView();
   else if(a.startsWith('category')){category=groups[+a.slice(8)];messages()}
   else if(a.startsWith('read-'))read(a.slice(5),true);
