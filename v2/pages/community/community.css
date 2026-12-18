@@ -1,0 +1,15 @@
+/* 社区只在对应路由启用，共用布局由站点外壳提供。 */
+@import url("./base.css");
+@import url("./sky.css");
+@import url("./native.css");
+@import url("./square.css");
+@import url("./gradient.css");
+@import url("./ranking.css");
+@import url("./exchange.css");
+
+/* 定稿配色，候选方案从 skins 覆盖这三个属性。 */
+:where(#community-root) {
+  --community-banner: aurora;
+  --community-cards: native;
+  --community-palette: light;
+}

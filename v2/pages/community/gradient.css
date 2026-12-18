@@ -1,0 +1,74 @@
+.native-pair:where(.gradient-cards),
+.xp-pair:where(.gradient-cards),
+:where(.gradient-cards) .native-pair,
+:where(.gradient-cards) .xp-pair{
+  --ink:#152955;
+  --secondary:#455a81;
+  --accent:#365cf0;
+  --action:linear-gradient(105deg,#1766ed,#6047e9);
+  --ink-light:#56688a;
+}
+:where(.gradient-cards) .np-call .np-cover,
+:where(.gradient-cards) .xp-call .xp-field{
+  background:
+    radial-gradient(ellipse 48% 98% at 97% 0%,#74c6ffde,transparent),
+    radial-gradient(ellipse 57% 81% at 68% 103%,#a99affea,transparent),
+    radial-gradient(ellipse 45% 86% at 32% 103%,#ffbbd3c9,transparent),
+    radial-gradient(ellipse 34% 72% at 0% 101%,#ffdeacc9,transparent),
+    linear-gradient(120deg,#f1f8ff,#d5ebff);
+}
+:where(.gradient-cards) .np-maas .np-cover,
+:where(.gradient-cards) .xp-maas .xp-field{
+  background:
+    radial-gradient(ellipse 50% 88% at 89% 95%,#8c83fff0,transparent),
+    radial-gradient(ellipse 68% 86% at 71% 0%,#ccb1ffe0,transparent),
+    radial-gradient(ellipse 53% 93% at 36% 101%,#71b9ffcf,transparent),
+    radial-gradient(ellipse 40% 84% at 0% 78%,#bef4ffc4,transparent),
+    linear-gradient(120deg,#f0f6ff,#d2dbff);
+}
+:where(.gradient-cards) .np-cover,
+:where(.gradient-cards) .np-creative,
+:where(.gradient-cards) .xp-card,
+:where(.gradient-cards) .xp-model,
+:where(.gradient-cards) .xp-answer b{color:var(--ink)}
+:where(.gradient-cards) .np-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 46% 69% at 12% 56%,#ffffff96,transparent);pointer-events:none}
+:where(.gradient-cards) .np-call .np-field{background:linear-gradient(90deg,#ffffff5c 1px,transparent 1px) center top/8.76cqw 8.76cqw,linear-gradient(#ffffff5c 1px,transparent 1px) center top/8.76cqw 8.76cqw}
+:where(.gradient-cards) .np-maas .np-field{background:radial-gradient(circle,#4d5fb737 .85px,transparent 1.25px) 0 0/8px 8px}
+:where(.gradient-cards) .np-mark{box-shadow:0 3px 10px #446ec719,inset 0 0 0 1px #ffffffbf}
+:where(.gradient-cards) .np-title svg,
+:where(.gradient-cards) .np-cover .rating svg,
+:where(.gradient-cards) .xp-card .rating svg{color:var(--accent)}
+:where(.gradient-cards) .np-cover .rating svg,
+:where(.gradient-cards) .xp-card .rating svg{fill:currentColor}
+:where(.gradient-cards) .np-desc,
+:where(.gradient-cards) .np-cover .rating span,
+:where(.gradient-cards) .xp-desc,
+:where(.gradient-cards) .xp-entry,
+:where(.gradient-cards) .xp-card .rating span{color:var(--secondary)}
+:where(.gradient-cards) .np-cover .rating strong,
+:where(.gradient-cards) .xp-card .rating strong{color:var(--ink)}
+:where(.gradient-cards) .np-sheet,
+:where(.gradient-cards) .np-console{box-shadow:0 0 0 2px #ffffff73,0 7px 26px #3457b82b}
+:where(.gradient-cards) .np-prompt,
+:where(.gradient-cards) .xp-entry{box-shadow:0 4px 17px #3458ac21,0 0 0 1px #d8e3ff96}
+:where(.gradient-cards) .np-prompt-bottom,
+:where(.gradient-cards) .np-python,
+:where(.gradient-cards) .np-models>span{color:var(--ink-light)}
+:where(.gradient-cards) .np-console{background:#fbfcff}
+:where(.gradient-cards) .np-console .np-bar{background:#eef1ff;border-color:#dfe6ff;color:var(--ink)}
+:where(.gradient-cards) .np-leds i{background:#abbcf9}
+:where(.gradient-cards) .np-leds i:nth-child(2){background:#bcb4fc}
+:where(.gradient-cards) .np-leds i:nth-child(3){background:#9dd9ff}
+:where(.gradient-cards) .np-models{border-color:#dfe6ff}
+:where(.gradient-cards) .np-models>span:nth-child(2){color:#5242c7}
+:where(.gradient-cards) .np-models>span:nth-child(2)::after{background:#7964f6}
+:where(.gradient-cards) .np-code{color:#384766}
+:where(.gradient-cards) .np-code u{color:#7c8aa7}
+:where(.gradient-cards) .np-code i{color:#7447d9}
+:where(.gradient-cards) .np-code b{color:#225add}
+:where(.gradient-cards) .np-code em{color:#057d87}
+:where(.gradient-cards) .np-code s{color:#a44c79}
+:where(.gradient-cards) .np-prompt-bottom i,
+:where(.gradient-cards) .xp-entry i,
+:where(.gradient-cards) .xp-go{background:var(--action);color:white;box-shadow:0 3px 9px #315ee026}
+:where(.gradient-cards) .xp-link:is(:hover,:focus-visible) .xp-go{background:linear-gradient(105deg,#0954dc,#5036d6)}
