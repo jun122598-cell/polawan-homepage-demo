@@ -72,7 +72,7 @@ function badge(count){
   return count ? '<em aria-label="'+count+' 条未读">'+(count>99?'99+':count)+'</em>' : '';
 }
 function markCurrent(){
-  const selected=current.split('/')[0]==='shop'?'shop':current.startsWith('account/identity')?'account/identity':
+  const selected=current.split('/')[0]==='shop'?'shop/points':current.startsWith('account/identity')?'account/identity':
     current.startsWith('account/')?'account':current;
   box.querySelectorAll('.pa-menu[href],.pa-credit a,.pa-settings,.pa-bell').forEach(node=>{
     const id=node.hash?node.hash.slice(1):'messages';
@@ -80,15 +80,15 @@ function markCurrent(){
     else node.removeAttribute('aria-current')
   })
 }
-const pages={shop:{route:'#shop'},wallet:{route:'#account/wallet'}};
+const pages={points:{route:'#shop/points'},wallet:{route:'#account/wallet'}};
 function brief({balance,earned,start,next,level,signed}){
   const units=n=>n.toLocaleString('zh-CN');
   const daily=signed?'<small class="pa-checked">'+i('check',15)+'已签到</small>':btn('sign','签到 +20','pa-sign');
-  const progress='<div class="pa-points"><span>可用积分 <strong>'+units(balance)+'</strong></span><span>积分商城'+arrow+'</span></div>'+
+  const progress='<div class="pa-points"><span>可用积分 <strong>'+units(balance)+'</strong></span><span>我的积分'+arrow+'</span></div>'+
     '<div class="pa-level"><span>成长等级 Lv.'+level+'</span><span>'+units(earned)+' / '+units(next)+'</span></div>'+
     '<div class="pa-track" role="progressbar" aria-label="成长积分" aria-valuetext="累计 '+units(earned)+' 积分，距下一级还差 '+units(next-earned)+' 积分" aria-valuenow="'+earned+'" aria-valuemin="'+start+'" aria-valuemax="'+next+'"><div></div></div>';
   return '<div class="pa-peek-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>'+i('badge-check',15)+'开发者伙伴</small></div>'+daily+'</div>'+
-    '<div class="pa-credit">'+link(pages.shop.route,progress,'pa-growth')+'</div>'+
+    '<div class="pa-credit">'+link(pages.points.route,progress,'pa-growth')+'</div>'+
     link('#community/user/7',i('user-round')+'我的主页'+arrow,'pa-menu')+
     link('#account/identity',i('shield')+'身份认证'+(state.dis.stage!=='已通过'?'<small>'+esc(state.dis.stage)+'</small>':'')+arrow,'pa-menu')+
     '<div class="pa-menu-foot">'+link('#account',i('circle-user-round',17)+'个人设置','pa-settings')+btn('logout',i('out',17)+'退出登录','pa-logout')+'</div>'

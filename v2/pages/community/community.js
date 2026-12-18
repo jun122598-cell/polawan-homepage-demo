@@ -121,6 +121,7 @@ function forumResults(){
 }
 function heat(p){return count(p)+replies(p).length*3}
 function forumControls(){
+ $('.forum-portrait').innerHTML=signed()?avatar(7):icon('user-round',18);
  $('#forumTabs').innerHTML=forumTabs.map((s,i)=>btn('tab',i,s,'forumTab','aria-pressed="'+(i===forumTab)+'" aria-controls="feed"')).join('');
 }
 function demand(p){
@@ -1377,7 +1378,7 @@ function panelButton(name,variant='more'){
 function account(){
  const {level:lv,start,next}=points();
  const total=db.ledger.reduce((s,e)=>{s[e.delta>0?0:1]+=Math.abs(e.delta);return s},[0,0]);
- return '<section class="hub-balance shop-account" aria-label="我的积分">'+
+ return '<section class="hub-balance shop-account" id="shop/points" tabindex="-1" aria-label="我的积分">'+
  '<div class="shop-wallet"><div class="wallet-head"><h2 class="hub-account-label">'+ic('coins',21)+'我的积分</h2>'+panelButton('rules','rules-link')+'</div>'+
  '<div class="shop-amount"><strong class="pc-balance" aria-label="可用积分 '+state.points+'">'+units(state.points)+'</strong>'+panelButton('ledger')+'</div>'+
  '<div class="shop-totals"><span>积分收入 '+units(total[0])+'</span><span>积分支出 '+units(total[1])+'</span></div></div>'+
@@ -1552,6 +1553,7 @@ function open(anchor,product){
      return
    }
    showMall();
+   if(anchor==='points')mall.querySelector('.shop-account').focus({preventScroll:true});
    if(anchor==='ledger'||anchor==='rules')openPointsDialog(anchor);
    if(anchor==='buy')buy(product==='maaswan'?1:0);
    if(moreTasks)mall.querySelector('#earn-tasks').scrollIntoView({block:'start'})

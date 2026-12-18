@@ -39,8 +39,8 @@
 <div id="threadTop" hidden></div>
 <section id="forumHead" class="paper" hidden aria-label="交流论坛">
   <div role="group" aria-label="论坛帖子分类" id="forumTabs"></div>
-  <a class="forum-profile" href="#community/user/7" aria-label="我的主页" title="我的主页"><i data-icon="user-round"></i><span>我的主页</span></a>
-  <button type="button" class="primary" data-act="compose" aria-label="发个帖子" aria-controls="composer" aria-expanded="false"><i data-icon="pen-line"></i><span>发<span class="long-label">个</span>帖<span class="long-label">子</span></span></button>
+  <a class="forum-profile" href="#community/user/7"><span class="forum-portrait" aria-hidden="true"></span>我的主页<i data-icon="chevron-right"></i></a>
+  <button type="button" class="primary" data-act="compose" aria-label="发个帖子" aria-controls="composer" aria-expanded="false"><i data-icon="pen-line"></i><span>发个帖子</span></button>
 </section>
 <div class="row hd" id="feedHeading"><h2 id="listTitle">热门讨论</h2><div class="filters" id="filters"></div></div>
 <div id="feed"></div><button id="load" data-act="more" class="moreFeed" aria-controls="feed" hidden>加载更多</button>
