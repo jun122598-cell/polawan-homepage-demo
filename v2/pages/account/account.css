@@ -142,7 +142,7 @@ body:has(.pa-modal[open]){overflow:hidden}
  .pa-login .pa-login-art{background-image:linear-gradient(90deg,#eff8ff 0,#eff8ffd0 45%,transparent 80%),url("../../assets/community/banner.webp")}
 }
 
-/* 个人中心与商城共用导航。 */
+/* 个人设置与商城共用导航。 */
 #pw-account .pa-credit .pa-link{display:grid;gap:1px;justify-items:start;line-height:1.45}
 .pa-credit strong{display:flex;align-items:center;font-size:15px;gap:2px}
 .pa-credit .pa-link span{color:#50658b;font-size:13px;font-variant-numeric:tabular-nums}

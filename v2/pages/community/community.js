@@ -324,7 +324,7 @@ document.addEventListener('click',e=>{
 function returnStrip(title,fallback){
  const from=history.state?.pwFrom||fallback;
  const [area,part,who]=from.slice(1).split('/');
- let name=({community:'社区首页',forum:'交流论坛',account:'个人中心',shop:'积分商城',messages:'消息中心',products:'产品排行',requests:'需求广场',top:'官网首页',ecosystem:'开发者生态',developers:'开发者生态',workbench:'工作台'})[area]||'上一页';
+ let name=({community:'社区首页',forum:'交流论坛',account:'个人设置',shop:'积分商城',messages:'消息中心',products:'产品排行',requests:'需求广场',top:'官网首页',ecosystem:'开发者生态',developers:'开发者生态',workbench:'工作台'})[area]||'上一页';
  if(area==='forum'&&part==='post')name='帖子详情';
  if(area==='forum'&&part==='mine')name='我的帖子';
  if(area==='community'&&part==='user'&&users[+who])name=owner(+who)?'我的主页':users[+who][0]+'的主页';
@@ -718,7 +718,7 @@ function fromHash(){
  root.classList.toggle('forum',forum);
  const ranks=mode===1;
  if($('#market')){$('#market').hidden=mode!==3;$('#mall').hidden=mode!==4}
- document.title=shop?'积分商城 · 个人中心 · PolaWan':mode===3?'需求广场 · PolaWan 社区':ranks?'产品排行 · PolaWan 社区':forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
+ document.title=shop?'积分商城 · 个人设置 · PolaWan':mode===3?'需求广场 · PolaWan 社区':ranks?'产品排行 · PolaWan 社区':forum?'交流论坛 · PolaWan 社区':'PolaWan 社区';
  if($('#productRanking'))$('#productRanking').hidden=!ranks;
  $('#discussions').hidden=ranks||mode>=3;
  $('#forumHead').hidden=!forum||!!threadId;

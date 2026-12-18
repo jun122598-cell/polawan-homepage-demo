@@ -86,7 +86,7 @@ function brief(){
   return '<div class="pa-peek-id">'+pcard()+'<div><strong>'+esc(u.name)+'</strong><small>'+i('badge-check',15)+'开发者伙伴</small></div></div>'+
     '<div class="pa-credit">'+link(pages.shop.route,'<strong>积分商城 '+i('chevron-right',15)+'</strong><span>'+pts.balance+' 积分 · Lv.'+(pts.level||1)+'</span>')+(pts.signed?'<small>'+i('check',15)+'已签到</small>':btn('sign','签到 +20'))+'</div>'+
     [
-      ['#account','circle-user-round','个人中心'],
+      ['#account','circle-user-round','个人设置'],
       ['#account/identity','shield','身份认证',state.dis.stage!=='已通过'?'<small>'+state.dis.stage+'</small>':'']
     ].map(([href,id,label,extra=''])=>link(href,i(id)+label+extra+arrow,'pa-menu')).join('')+btn('logout',i('out')+'退出登录','pa-menu pa-logout')
 }
@@ -118,7 +118,7 @@ function rail(active){
    const dot=idx===1&&logged()&&state.dis.stage==='需补充'?'<span class="pa-dot"></span>':'';
    return '<a href="'+href+'" '+attrs+'>'+i(glyph,20)+label+dot+'</a>';
  }).join('');
- return '<aside class="pa-rail pa-account-rail" aria-label="个人中心"><h2>个人中心</h2>'+nav+'</aside>';
+ return '<aside class="pa-rail pa-account-rail" aria-label="个人设置"><h2>个人设置</h2>'+nav+'</aside>';
 }
 function avatarHero(){
  return '<div class="pa-hero">'+pcard()+'<div><h1>'+esc(state.profile.name)+' '+i('badge-check',22)+'</h1><p>'+esc(state.profile.bio||'社区成员')+'</p></div></div>'
@@ -188,7 +188,7 @@ function route(id){
    document.title='消息中心 · PolaWan';messages();return
  }
  const active=id.includes('/identity')?1:id==='account/wallet'?2:0;
- document.title=['个人中心','身份认证','我的钱包'][active]+' · PolaWan';
+ document.title=['个人设置','身份认证','我的钱包'][active]+' · PolaWan';
  root.innerHTML='<div class="wrap pa-grid">'+rail(active)+'<div class="pa-content">'+[profile,identity,wallet][active]()+'</div></div>';
  if(id==='account/edit')edit();
  if(/^account\/identity\/(dev|dis)$/.test(id)) record(id.endsWith('dev'));

@@ -40,7 +40,7 @@
     if(!board && id!=='workbench/upload')lastBoard='';
     window.PWHome.refresh();
   }
-  // 头像菜单、个人中心与社区内容使用同一种详情历史记录。
+  // 头像菜单、个人设置与社区内容使用同一种详情历史记录。
   function openDetail(hash) {
     if(location.hash!==hash){
       window.PWCommunity.remember();
