@@ -80,25 +80,27 @@ html:has(#composer[open]){overflow:hidden}
 #attachments .uploadPic div{display:flex;gap:4px;position:absolute;bottom:4px;left:4px}
 #attachments .uploadPic div button{position:static}
 #attachments .uploadPic button:hover{background:var(--blue)}
-/* 按正文栏宽度切换列数，12 等分能让 2、3、4 列共用同一外沿。 */
-.album{display:grid;container:photos / inline-size;gap:clamp(5px,.65vw,10px);grid-template-columns:repeat(12,minmax(0,1fr));margin-top:16px}
-.album button{position:relative;grid-column:span 4;min-height:0;align-self:start;aspect-ratio:var(--photo-ratio,1);width:100%;border-radius:clamp(6px,1.6cqw,11px);overflow:hidden;background:#f2f5fa}
+/* 多图左对齐，末行不拉伸。三列最多 3 × 210，四列最多 4 × 184。 */
+.postBody{container:post-body / inline-size}
+.album,.triptych{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+ width:clamp(480px,80%,642px);max-width:100%;margin-top:14px
+}
+.album:is(.a2,.a4){grid-template-columns:repeat(2,minmax(0,1fr));width:clamp(366px,53%,426px)}
+@container post-body (min-width:540px){
+ .album:is(.a4,.a8){grid-template-columns:repeat(4,minmax(0,1fr));width:clamp(640px,90%,754px)}
+}
+.album button,.triptych button{position:relative;aspect-ratio:1;width:100%;border-radius:8px;overflow:hidden;background:#f2f5fa}
 .album img{display:block;object-fit:cover;width:100%;height:100%;transition:transform .3s}
 .album:not(.a1) img{position:absolute;inset:0}
-.album.a2 button{grid-column:span 6}
-@container photos (min-width:580px){
- .album:is(.a4,.a5,.a8) button,.album.a7 button:nth-child(n+4){grid-column:span 3}
- .album.a5 button:first-child{grid-column:span 6;grid-row:span 2;align-self:stretch;aspect-ratio:auto}
-}
-@container photos (width < 580px){
- .album.a4 button,.album.a5 button:nth-child(-n+2),.album.a7 button:nth-child(n+4),.album.a8 button:nth-child(n+7){grid-column:span 6}
-}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .album button:hover img{transform:scale(1.035)}
 }
-.album.a1{display:block}
+.album.a1{display:block;width:440px}
 .album.a1 button{aspect-ratio:auto;display:block;width:fit-content;max-width:100%}
-.album.a1 img{width:auto;height:auto;max-width:100%;max-height:min(64dvh,520px);object-fit:contain}
+.album.a1 img{width:auto;height:auto;max-width:100%;max-height:min(50dvh,340px);object-fit:contain}
+.myPic:not(.examplePic){max-width:min(100%,440px)}
+.myPic:not(.examplePic) img{max-height:min(50dvh,340px);object-fit:contain}
 .zoom.albumLarge{max-height:60dvh;object-fit:contain}
 .albumNav{margin-top:12px}
 @media(max-width:760px){

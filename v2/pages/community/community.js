@@ -565,19 +565,8 @@ new MutationObserver(async mutations=>{
    const items=await getAlbum(p);
    const box=node.querySelector('.album');
    if(!box||!node.isConnected)continue;
-   const images=Array.from(box.querySelectorAll('img'));
-   const fit=()=>{
-     if(!images.every(img=>img.naturalWidth))return;
-     const ratios=images.map(img=>img.naturalWidth/img.naturalHeight).sort((a,b)=>a-b);
-     // 同幅作品优先保留原比例，混合横竖图统一使用方形预览。
-     if(ratios.at(-1)/ratios[0]<1.25){
-       box.style.setProperty('--photo-ratio',Math.max(.8,Math.min(2,ratios[Math.floor(ratios.length/2)])));
-     }
-   };
-   images.forEach((img,i)=>{
-     if(!items[i])return;
-     if(images.length>1)img.addEventListener('load',fit,{once:true});
-     img.src=items[i];
+   box.querySelectorAll('img').forEach((img,i)=>{
+     if(items[i])img.src=items[i];
    });
  }
 }).observe(postFeed,{childList:true});
