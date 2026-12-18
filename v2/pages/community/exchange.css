@@ -167,16 +167,28 @@
 
 .pc-later{flex:none;width:98px;text-align:center;font-size:14px;color:var(--light)}
 .task-line button[disabled]{background:#f4f6fa;color:#798296;opacity:1;cursor:default}
-.pc-ledger,.pc-rules{padding:0 var(--pad)}
-.pc-filter{padding:20px 0;border-bottom:1px solid var(--line);gap:4px}
+/* 积分弹窗的标题和关闭入口常驻，明细与规则在弹窗内滚动。 */
+html:has(#dialog[open] .pc-modal){overflow:hidden}
+#dialog[open]:has(.pc-modal){--pc-pad:clamp(16px,4.5vw,28px);width:min(640px,calc(100vw - 32px));max-height:min(86dvh,760px);padding:0;display:flex;flex-direction:column;overflow:hidden}
+#dialog:has(.pc-modal)>.row{padding:20px var(--pc-pad) 14px;flex:none}
+#dialog:has(.pc-modal)>.row h3{font-size:21px}
+#dialog:has(.pc-modal)>.row button{width:34px;height:34px;border-radius:8px;color:var(--muted);margin-right:-6px}
+#dialog:has(.pc-modal)>.row button:hover{background:#f3f6ff;color:var(--blue)}
+#dialog:has(.pc-modal) #details{margin:0;padding:0 var(--pc-pad) 10px;overflow-y:auto;overscroll-behavior:contain;container:hub / inline-size}
+#details .pc-rule p{margin:0}
+.pc-filter{position:sticky;top:0;z-index:1;background:white;padding:4px 0 16px;border-bottom:1px solid var(--line);gap:4px}
 .pc-filter .inline{gap:8px}
 .pc-filter small,.pc-rule p{color:var(--muted);font-size:14px}
 .pc-filter button[aria-pressed=true]{background:#edf3ff;color:var(--blue)}
+.pc-no-entries{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:32px 0 42px}
+.pc-no-entries>span{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#edf3ff;color:var(--blue);margin-bottom:8px}
+.pc-no-entries>b{font-size:16px}
 .pc-entry b{overflow-wrap:anywhere}
 .pc-delta{flex:none;text-align:right;font-variant-numeric:tabular-nums}
 .pc-delta strong{font-size:19px;line-height:24px}
 .pc-delta .pc-deduct{color:var(--ink)}
-.pc-rule{display:flex;gap:16px;padding:26px 0}
+.pc-rule{display:flex;gap:16px;padding:18px 0}
+.pc-rule:first-child{padding-top:4px}
 .pc-rule+.pc-rule{border-top:1px solid var(--line)}
 .pc-rule h3{font-size:18px;line-height:26px;margin:0 0 8px;font-weight:500}
 .pc-rule p{line-height:1.9;font-size:15px}
@@ -186,7 +198,7 @@
  .pc-later{width:68px;font-size:13px}
  .pc-rule{padding:18px 0;gap:10px}
  .pc-filter .inline{gap:4px}
- .pc-filter{padding:14px 0}
+ .pc-filter{padding:2px 0 12px}
  .pc-filter small,.pc-entry small{font-size:12px}
  .pc-entry{gap:10px;padding:16px 0;min-height:0}
  .pc-entry .hub-symbol,.pc-rule .hub-symbol{display:none}
@@ -217,10 +229,8 @@
 #earn-tasks,.shop-panel,#mall [data-hub]{scroll-margin-top:calc(var(--bar) + 18px)}
 .shop-close svg,.shop-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 .shop-panel .hd{margin:0;padding:24px 0 12px}
-.shop-panel .pc-filter{padding:6px 0 14px}
-.shop-panel .pc-ledger,.shop-panel .pc-rules,.shop-panel .hub-log{padding:0}
+.shop-panel .hub-log{padding:0}
 .shop-panel{padding:0 var(--pad);background:white;border-radius:var(--radius);margin:20px 0}
-.shop-panel .pc-rule:first-child{padding-top:6px}
 .shop-panel .l-row:first-child{padding-top:6px}
 .shop-panel .hd h2{font-size:20px}
 @container hub (max-width:900px){

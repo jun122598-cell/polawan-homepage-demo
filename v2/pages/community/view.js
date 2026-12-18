@@ -53,7 +53,7 @@
 </main>
 <main id="pw-shop" hidden><div class="wrap pa-grid"><section id="mall" class="hub" hidden aria-labelledby="mall-title"></section></div></main>
 <div class="floating"><button data-act="top" id="topper" hidden aria-label="回到顶部"><i data-icon="arrow-up"></i></button><button class="assistant" aria-label="社区助手" title="社区助手" data-act="help"><span class="polar-glass" aria-hidden="true"><span class="polar-coral"></span><span class="polar-rose"></span><span class="polar-cyan"></span><span class="polar-blue"></span><span class="polar-violet"></span><svg viewBox="0 0 40 40" focusable="false"><defs><linearGradient id="north-glint" x2=".3" y2="1"><stop stop-color="white" stop-opacity=".94"/><stop offset=".55" stop-color="white" stop-opacity=".68"/><stop offset="1" stop-color="white" stop-opacity=".81"/></linearGradient></defs><path d="M20 1Q24.5 15.5 39 20Q24.5 24.5 20 39Q15.5 24.5 1 20Q15.5 15.5 20 1Z" fill="url(#north-glint)" stroke="white" stroke-opacity=".82" stroke-width=".65" stroke-linejoin="round"/></svg></span></button></div>
-<dialog id="dialog"><div class="row"><h3></h3><button aria-label="关闭" data-act="close"><i data-icon="x"></i></button></div><div id="details"></div></dialog>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="row"><h3 id="dialog-title"></h3><button aria-label="关闭" data-act="close"><i data-icon="x"></i></button></div><div id="details"></div></dialog>
 <div class="paper" id="authorPreview" hidden></div>
 <div id="toast" role="status" hidden></div>
 `;
