@@ -21,7 +21,6 @@
       case 'download':return heading('下载 CallWan','在 CallWan 官方下载页选择适合操作系统的客户端。')+link('https://www.callwan.cn/download','打开官方下载页 ↗');
       case 'model-access':return heading('接入 MaaSWan','在模型平台创建 API Key，通过兼容 OpenAI 的接口调用模型。')+panel('支持的模型','<div>'+one('.hero-logos').innerHTML+'</div>')+panel('接入步骤',list(['在模型平台创建 API Key，并设置额度。','在开发工具中配置平台提供的 base_url 与模型标识。','发起首次请求，在用量明细中核对 Token 和费用。'])+link('https://www.maaswan.cn/','进入 MaaSWan ↗'));
       case 'workbench/upload':return uploadKit();
-      case 'account':return heading('登录 / 注册','选择你要使用的产品账户。')+panel('CallWan','<p>使用营销工作台、管理客户和内容项目。</p>'+link('https://www.callwan.cn/','打开 CallWan ↗'))+panel('MaaSWan','<p>使用模型账户管理 API Key、额度与费用。</p>'+link('https://www.maaswan.cn/','打开 MaaSWan ↗'));
       case 'feedback':return heading('问题反馈','记录问题和复现步骤，可将内容复制给产品支持。')+'<form id="feedback-form" class="panel"><label>问题描述<textarea name="note" required maxlength="3000">'+escape(get('feedback',''))+'</textarea></label><button class="action black">保存反馈草稿</button><p role="status"></p></form>';
       case 'tourism':case 'export':{const travel=id==='tourism';return heading(travel?'CallWan 文旅版':'CallWan 出海版',travel?'为目的地和旅行产品设计内容与导览。':'围绕目标市场组织多语种营销与采购线索。')+'<img class="case-cover" src="'+(travel?asset('tourism.webp'):asset('export.webp'))+'" alt="">'+panel(travel?'目的地营销':'海外获客',list(travel?['行程规划与内容创作','3D 场景导览','景点内容分发与咨询接待']:['研究目标国家与客户群体','生成面向当地市场的营销内容','管理询盘、客户与跟进计划'])+link('#diagnosis','梳理行业需求'));}
       case 'about':return heading('关于 PolaWan','PolaWan 面向企业与开发者，提供 AI 产品、模型接入和业务场景服务。')+panel('产品与服务','<p>CallWan 服务企业营销，MaaSWan 提供统一模型调用与用量管理。</p>'+link('#studio','查看 CallWan')+link('#model-platform','查看 MaaSWan'));
@@ -30,7 +29,7 @@
   }
   function uploadKit(){
     const draft=get('capability',{}),options=['Skill','Agent','连接器','API','代码包'];
-    return '<div class="ep-upload"><a class="back" href="#ep-types">← 开发者生态</a><h1>提交能力包</h1><p>填写能力说明，选择需要接入的文件。提交审核前，请先完成身份认证。</p>'+
+    return '<div class="ep-upload"><a class="back" href="#ep-types">← 开发者生态</a><h1>提交能力包</h1><p>填写能力说明，选择需要接入的文件。<a href="#account/identity">查看身份认证进度</a></p>'+
       '<form id="ep-upload"><label>能力名称<input name="name" required maxlength="60" value="'+escape(draft.name||'')+'" placeholder="例如，门店智能客服"></label>'+
       '<label>能力类型<select name="type">'+options.map(t=>'<option'+(draft.type===t?' selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
       '<label>使用场景<textarea name="description" required maxlength="1000" rows="4" placeholder="说明解决的问题、输入条件和预期结果">'+escape(draft.description||'')+'</textarea></label>'+

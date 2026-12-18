@@ -7,7 +7,6 @@
 <aside class="rail" aria-label="社区导航">
 <section class="paper sidebar">
 <div id="sections" role="navigation" aria-label="社区栏目"></div>
-<button class="score" data-act="points"><span class="inline"><i data-icon="coins"></i>我的积分</span><b>10</b><span class="level">Lv.1</span><i data-icon="chevron-right"></i></button>
 </section>
 <section class="paper topics" hidden><h3>热门话题</h3><div id="topics"></div></section>
 </aside>
@@ -17,35 +16,30 @@
 <p>发现 AI 产品，<span>交流实战经验，</span><span>分享你的作品</span></p>
 <button type="button" class="primary" data-act="compose" hidden><i data-icon="pen-line"></i>发布帖子</button>
 <button type="button" class="sky-compose" data-act="compose" aria-label="发布帖子"><i data-icon="pen-line"></i><span class="sky-cues" aria-hidden="true"><span>最近用 AI 做了什么？</span><span>分享一个好用的提示词</span><span>聊聊你遇到的难题</span></span><span class="sky-action">发布帖子<i data-icon="arrow-up-right"></i></span></button></div></section>
-<section id="productRanking" aria-labelledby="pr-title" hidden>
-  <div class="forumTitle"><span class="forumSymbol"><i data-icon="chart-no-axes-column"></i></span>
-    <div><h1 id="pr-title">产品排行</h1><p>按社区用户的综合评分排序，满分 10 分</p></div>
-  </div>
+<section id="productRanking" aria-label="产品排行，按社区评分排序，满分 10 分" hidden>
   <div class="pr-board native-pair" id="pr-list"></div>
 
   <div class="row hd" id="pr-heading"><h2>最新点评</h2><div class="filters" id="pr-filters" aria-label="按产品筛选点评" role="group"></div></div>
   <div id="pr-comments"></div>
 </section>
-<section id="market" class="hub" hidden aria-labelledby="m-title"></section>
-<section id="mall" class="hub" hidden aria-labelledby="mall-title"></section>
-<section id="forumHead" class="row" hidden>
-<div class="forumTitle"><span class="forumSymbol"><i data-icon="messages-square"></i></span>
-<div><h1>交流论坛</h1><p>分享案例、作品与真实经验，与同好交流互动</p></div></div>
-<button type="button" class="primary" data-act="compose" aria-controls="composer" aria-expanded="false"><i data-icon="pen-line"></i>发个帖子</button>
-</section>
-<div id="composer" hidden>
-<form class="paper editor" id="editor"><div class="row"><h3>发布帖子</h3><button data-act="closeEditor" type="button" aria-label="收起编辑器"><i data-icon="x"></i></button></div>
+<section id="market" class="hub" hidden aria-label="需求广场"></section>
+<dialog id="composer" aria-labelledby="composer-title">
+<form class="paper editor" id="editor"><div class="row"><h3 id="composer-title">发布帖子</h3><button data-act="closeEditor" type="button" aria-label="关闭编辑器"><i data-icon="x"></i></button></div>
 <input name="title" placeholder="输入帖子标题" aria-label="帖子标题" maxlength="70" required>
-<textarea placeholder="有什么经验或需求想分享？" name="content" rows="4" maxlength="2000" aria-label="帖子内容" required></textarea><input name="budget" hidden aria-label="需求预算" placeholder="预算（选填），如 3,000 – 8,000 元" maxlength="36" autocomplete="off"><div id="attachments"></div>
-<div class="row foot"><select name="kind" aria-label="帖子分类"><option>经验分享</option><option>作品展示</option><option>问题求助</option><option>需求发布</option></select>
-<label class="addimg" aria-label="添加图片" title="添加图片" tabindex="0" role="button"><i data-icon="image-plus"></i><input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+<textarea placeholder="有什么经验或需求想分享？" name="content" rows="4" maxlength="2000" aria-label="帖子内容" required></textarea><div id="postHint" role="status">最多 9 张图片或 1 个视频</div><div id="attachments"></div>
+<div class="row foot"><select name="kind" aria-label="帖子分类"><option>经验分享</option><option>作品展示</option><option>问题求助</option></select>
+<label class="addimg" aria-label="添加图片" title="添加图片" tabindex="0" role="button"><i data-icon="image-plus"></i><input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
 <label class="addimg addvideo" aria-label="添加视频" title="添加视频" tabindex="0" role="button"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2.5"/><path d="m16 10 5.1-3.2c.4-.25.9.02.9.5v9.4c0 .48-.5.75-.9.5L16 14"/></svg><input type="file" accept="video/*" hidden></label>
-<small id="counter">0 / 2000</small><button type="button" class="cancelPost" data-act="closeEditor">取消</button><button class="primary" type="submit">发布</button></div></form></div>
+<small id="counter">0 / 2000</small><button type="button" class="cancelPost" data-act="closeEditor">取消</button><button class="primary" type="submit">发布</button></div></form></dialog>
 <section class="products" id="community-products">
 <div class="row hd"><h2>热门产品</h2><button class="more" data-act="rank" data-id="reputation">查看口碑榜<i data-icon="arrow-right"></i></button></div>
 <div class="pair" id="pair"></div></section>
 <section class="discussions" id="discussions">
-<div class="paper" role="group" aria-label="论坛帖子分类" id="forumTabs" hidden></div>
+<div id="threadTop" hidden></div>
+<section id="forumHead" class="paper" hidden aria-label="交流论坛">
+  <div role="group" aria-label="论坛帖子分类" id="forumTabs"></div>
+  <button type="button" class="primary" data-act="compose" aria-controls="composer" aria-expanded="false"><i data-icon="pen-line"></i>发个帖子</button>
+</section>
 <div class="row hd" id="feedHeading"><h2 id="listTitle">热门讨论</h2><div class="filters" id="filters"></div></div>
 <div id="feed"></div><button id="load" data-act="more" class="moreFeed" aria-controls="feed" hidden>加载更多</button>
 </section>
@@ -57,8 +51,10 @@
 <section class="paper creators"><h3>推荐创作者</h3><div id="people"></div></section>
 </aside>
 </main>
+<main id="pw-shop" hidden><div class="wrap pa-grid"><section id="mall" class="hub" hidden aria-labelledby="mall-title"></section></div></main>
 <div class="floating"><button data-act="top" id="topper" hidden aria-label="回到顶部"><i data-icon="arrow-up"></i></button><button class="assistant" aria-label="社区助手" title="社区助手" data-act="help"><span class="polar-glass" aria-hidden="true"><span class="polar-coral"></span><span class="polar-rose"></span><span class="polar-cyan"></span><span class="polar-blue"></span><span class="polar-violet"></span><svg viewBox="0 0 40 40" focusable="false"><defs><linearGradient id="north-glint" x2=".3" y2="1"><stop stop-color="white" stop-opacity=".94"/><stop offset=".55" stop-color="white" stop-opacity=".68"/><stop offset="1" stop-color="white" stop-opacity=".81"/></linearGradient></defs><path d="M20 1Q24.5 15.5 39 20Q24.5 24.5 20 39Q15.5 24.5 1 20Q15.5 15.5 20 1Z" fill="url(#north-glint)" stroke="white" stroke-opacity=".82" stroke-width=".65" stroke-linejoin="round"/></svg></span></button></div>
 <dialog id="dialog"><div class="row"><h3></h3><button aria-label="关闭" data-act="close"><i data-icon="x"></i></button></div><div id="details"></div></dialog>
+<div class="paper" id="authorPreview" hidden></div>
 <div id="toast" role="status" hidden></div>
 `;
   const {glyphs} = window.PWCommunity;

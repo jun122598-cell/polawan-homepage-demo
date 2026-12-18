@@ -40,6 +40,25 @@
     if(!board && id!=='workbench/upload')lastBoard='';
     window.PWHome.refresh();
   }
+  // 头像菜单、个人中心与社区内容使用同一种详情历史记录。
+  function openDetail(hash) {
+    if(location.hash!==hash){
+      window.PWCommunity.remember();
+      history.pushState({pwFrom:location.hash||'#top'},'',hash);
+    }else{
+      history.replaceState({...history.state,pwFeed:null},'');
+    }
+    showRoute();
+  }
+  window.PWRouter={openDetail};
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('a[href^="#community/user/"]');
+    if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||link.target==='_blank')return;
+    e.preventDefault();
+    const hash=link.hash;
+    if(hash==='#community/user/7')window.PWA.auth(()=>openDetail(hash));
+    else openDetail(hash);
+  });
   window.addEventListener('hashchange',showRoute);
   showRoute();
 })();

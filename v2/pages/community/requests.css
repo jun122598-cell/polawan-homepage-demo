@@ -1,0 +1,68 @@
+/* 需求与应答共用社区弹窗，移动端表单独占可用高度。 */
+#dialog:has(:is(#m-form,#m-bid)){width:min(94vw,680px);max-height:90dvh;overscroll-behavior:contain}
+#dialog :is(#m-form,#m-bid){margin:0;padding:0}
+#dialog :is(#m-form,#m-bid) :is(input,textarea){margin-bottom:0}
+#dialog #m-bid h3,.m-confirm h3{font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+#m-bid .m-muted,#details .m-muted,.m-confirm p{font-size:14px;color:var(--muted);margin-top:6px}
+.m-item .m-ops,.m-upload,.m-file,.m-ok{display:flex;gap:10px;align-items:center}
+.m-ops{flex:none}
+.m-ops .m-quiet,.m-detail .m-quiet{color:#677288;padding:0 6px}
+.m-detail .m-quiet{margin-right:auto}
+.m-ops .m-quiet:hover,.m-detail .m-quiet:hover{color:var(--blue)}
+.m-upload{flex-wrap:wrap;gap:8px 14px}
+.m-upload .hub-secondary{padding:0 14px}
+.m-file{background:#f5f7fb;margin-top:10px;padding:10px 12px;border-radius:8px;color:#3a5686;font-size:14px}
+.m-file span,.m-download{overflow-wrap:anywhere}
+.m-file small{margin-left:auto;white-space:nowrap}
+.m-file button{padding:4px}
+.m-response .m-download{color:var(--blue);font-size:14px;display:flex;max-width:100%;gap:8px;padding:7px 0}
+.m-warning:not(:empty){font-size:14px;color:#29429a;margin-top:10px}
+#m-bid[aria-busy=true] button{opacity:.5;pointer-events:none}
+.m-rule{border-top:1px solid var(--line);margin-top:22px}
+.m-rule span{color:#616d84;font-size:14px}
+.m-response .row span{font-size:14px;color:var(--blue)}
+.m-response b{font-size:16px}
+.m-ok{font-size:14px;color:#2455ce;background:#eef4ff;border-radius:8px;margin-bottom:18px;padding:10px 14px}
+.m-detail .m-actions,.m-confirm .m-actions{margin-top:24px}
+.m-heading h3 button{text-align:left}
+@container hub (max-width:520px){
+ .m-item:has(.m-ops) .m-foot{align-items:stretch;flex-direction:column}
+ .m-ops{justify-content:flex-end}
+}
+@media(max-width:600px){
+ #dialog:has(:is(#m-form,#m-bid)){inset:0;margin:0;border-radius:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;padding:20px 18px}
+ #dialog:has(.m-detail,.m-confirm){padding:20px 16px}
+ #dialog .m-actions{flex-wrap:wrap;gap:8px}
+ #dialog .m-actions button{padding:0 12px}
+ #dialog .m-actions .m-quiet{padding:0 4px}
+ #dialog .m-fields{gap:12px}
+ #dialog .m-fields :is(input,textarea,select){font-size:16px;padding:10px 8px}
+ #dialog .m-response{font-size:14px}
+}
+
+/* 分类、筛选和发布共享同一工具栏。 */
+#market .m-tools{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;padding:0 16px 0 var(--pad)}
+#market #m-tabs{margin:0;justify-content:flex-start;gap:clamp(16px,2.4cqw,30px)}
+#market #m-tabs button{height:66px;font-size:15px}
+#market #m-open{height:38px;padding-inline:16px;font-size:14px;white-space:nowrap}
+#market .m-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#market .hub-select select{width:clamp(103px,11cqw,132px)}
+@container hub (max-width:814px){
+ #market .m-tools{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:0 16px 14px}
+ #market .m-selects{grid-column:1/-1;grid-row:2;margin-top:10px}
+ #market .hub-select select{width:100%}
+ #market #m-tabs{gap:clamp(16px,4cqw,26px)}
+ #market #m-tabs button{height:56px}
+}
+@container hub (max-width:460px){
+ #market .m-tools{padding:0 10px 12px;column-gap:6px}
+ #market #m-tabs{gap:clamp(7px,3cqw,14px)}
+ #market #m-tabs button{font-size:13px;height:50px}
+ #market #m-open{height:33px;font-size:13px;padding:0 10px;gap:3px}
+ #market #m-open svg{width:15px}
+ #market .m-selects{gap:6px}
+}
+@container hub (max-width:325px){
+ #market #m-open svg{display:none}
+ #market #m-open{padding:0 7px}
+}

@@ -1,0 +1,118 @@
+/* Reading and publishing share the community typography and layout. */
+#community-root.forum .content{display:block;width:100%}
+#forumHead{position:sticky;top:var(--bar);z-index:6;display:flex;align-items:center;gap:20px;margin:0 0 16px;padding:0 16px 0 var(--pad);box-shadow:0 4px 12px #182b5f05}
+#forumHead .primary{position:static;height:38px;padding:0 16px;font-size:14px;flex:none;white-space:nowrap}
+#forumTabs{display:flex;align-items:center;flex:1;min-width:0;gap:clamp(18px,1.8vw,34px);overflow-x:auto;scrollbar-width:none;padding:0;margin:0}
+#forumTabs .forumTab{height:66px;flex:none;font-size:15px}
+#forumTabs .forumTab:focus-visible{outline-offset:-4px}
+@media(min-width:915px) and (max-width:1460px){
+ #forumHead{padding-left:18px;gap:14px}
+ #forumTabs{gap:clamp(10px,calc((100% - 350px)/5),20px)}
+ #forumTabs .forumTab{font-size:14px}
+}
+.demand-jump,.threadBack,.profileEdit a,.profileLinks a{display:inline-flex;gap:6px;align-items:center}
+.demand-jump{font-size:14px;color:var(--blue)}
+.threadBack{font-size:15px;color:var(--muted);padding-right:16px;border-right:1px solid #d4dbe9;margin-right:16px}
+#threadTop{margin-bottom:16px}
+#threadTop>span{font-weight:500}
+#community-root:not(.reading) .postCopy{cursor:pointer}
+.reading .postBody{margin:24px 0 0}
+.reading .postBody>h1{font-size:clamp(21px,1.7vw,31px);font-weight:600;line-height:1.5}
+.reading .postBody>.postCopy{line-height:1.95;color:#313948;margin:16px 0}
+.reading .post .comments{border-top:1px solid var(--line);padding-top:24px}
+.postOps{display:flex;align-items:center;gap:12px;flex:none}
+.postOps>span{font-size:12px;line-height:22px;color:var(--blue);background:#edf2ff;padding:0 8px;border-radius:5px}
+.postOps details{position:relative}
+.postOps summary{cursor:pointer;color:var(--muted);list-style:none;letter-spacing:2px;padding:6px}
+.postOps summary::-webkit-details-marker{display:none}
+.postOps details>div{position:absolute;right:0;top:100%;border:1px solid var(--line);border-radius:10px;padding:5px;background:white;box-shadow:0 8px 20px #0b204619;z-index:4}
+.postOps button{width:116px;min-height:38px;font-size:14px;border-radius:7px}
+.postOps button:hover{background:#f2f6ff}
+.memberPic{width:100%;height:100%;object-fit:cover}
+.profileCard{overflow:hidden}
+.memberBand{padding:var(--pad);background:radial-gradient(90% 200% at 82% -105%,#bae9ff,transparent),linear-gradient(110deg,#ecf5ff,#edf0ff 65%,#e8ecff)}
+.memberBand .row{gap:16px;align-items:center;flex-wrap:wrap}
+.memberBand .avatar{width:76px;height:76px;border:3px solid white;box-shadow:0 2px 6px #1e337214}
+.profileBio{flex:1;min-width:120px;overflow-wrap:anywhere}
+.profileBio .author{font-size:24px;font-weight:600;line-height:1.4}
+.profileBio p,.profileStats{font-size:14px;color:#4b5c7b}
+.profileBio p{margin-top:5px}
+.profileStats,.profileEdit,.profileTabs,.profileLinks{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.profileStats{padding-top:16px;font-weight:500}
+.profileEdit{font-size:14px;color:#485979}
+.profileEdit a,.memberBand .follow,.memberBand .follow:hover{padding:0 16px;height:36px;border-radius:8px;background:white;color:var(--blue)}
+.profileTabs,.profileLinks{padding:0 var(--pad);gap:28px}
+.profileLinks{font-size:14px;color:#455271;padding-block:18px;gap:12px;border-bottom:1px solid var(--line)}
+.profileLinks a{padding:6px 10px;background:#f5f7fc;border-radius:7px}
+#authorPreview{position:fixed;z-index:28;width:min(340px,95vw);padding:18px;box-shadow:0 8px 32px #102d631f;border:1px solid var(--line)}
+#authorPreview .personName{min-width:0;flex:1}
+#authorPreview .personName small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#authorPreview .follow{flex:none}
+.pv-foot{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.pv-foot button{color:var(--blue)}
+.score.guest .level{display:none}
+.score.guest b{font-size:13px;color:var(--muted)}
+html:has(#composer[open]){overflow:hidden}
+#composer{padding:0;width:min(720px,94vw);max-height:90dvh}
+#composer #editor{padding:24px;margin:0;box-shadow:none}
+#composer #editor>.row:first-child{display:flex}
+#composer #editor input[name=title],#composer #editor textarea{padding:12px 14px;border:1px solid transparent;font-size:16px;border-radius:9px;background:#f6f8fc;line-height:1.5}
+#composer #editor input[name=title]{height:50px;margin:20px 0 12px;font-size:17px}
+#composer #editor textarea{resize:vertical;min-height:155px}
+#composer #editor :is(input,textarea):focus{border-color:#adbcff;outline:0;background:white}
+#postHint{font-size:13px;color:#6b7790;margin-top:10px}
+#composer .foot{gap:14px;justify-content:flex-start;padding-top:16px;border-top:1px solid var(--line)}
+#composer .foot .cancelPost{display:inline-flex;min-width:32px;color:var(--muted);font-size:14px}
+#composer .foot #counter{margin-left:auto;position:static}
+#composer .foot [type=submit]{min-width:76px;padding-inline:14px}
+#attachments:not(:has(video)){display:flex;flex-wrap:wrap;gap:10px;width:100%}
+#attachments .uploadPic{position:relative}
+#attachments .uploadPic img{width:88px;height:80px}
+#attachments .uploadPic button{background:#0e204a9e;color:white;width:22px;height:22px}
+#attachments .uploadPic div{display:flex;gap:4px;position:absolute;bottom:4px;left:4px}
+#attachments .uploadPic div button{position:static}
+#attachments .uploadPic button:hover{background:var(--blue)}
+.album{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:588px;margin-top:16px}
+.album:is(.a2,.a4){grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+.album button{border-radius:9px;overflow:hidden;aspect-ratio:1;background:#f5f7fc}
+.album img{object-fit:cover;width:100%;height:100%;transition:transform .3s}
+.album button:hover img{transform:scale(1.035)}
+.album.a1{display:block}
+.album.a1 button{aspect-ratio:auto;max-width:100%}
+.album.a1 img{object-fit:contain;max-height:420px}
+.zoom.albumLarge{max-height:60dvh;object-fit:contain}
+.albumNav{margin-top:12px}
+@media(max-width:760px){
+ #forumHead{gap:10px;margin:0 0 12px;padding:0 10px 0 15px}
+ #forumHead .primary{height:34px;font-size:13px;gap:5px;padding:0 11px}
+ #forumTabs{gap:18px}
+ #forumTabs .forumTab{height:54px;font-size:14px}
+ #composer #editor{padding:18px 14px}
+ #composer .foot{gap:10px;flex-wrap:wrap;margin-top:14px}
+ #composer .foot #counter{order:-1;width:100%}
+ #composer .foot .cancelPost{margin-left:auto}
+ #composer .foot [type=submit]{min-width:50px;padding-inline:10px}
+ .memberBand .avatar{width:60px;height:60px}
+ .profileEdit{width:100%;justify-content:space-between}
+ .profileBio .author{font-size:21px}
+ .profileLinks a{padding:6px;font-size:13px}
+}
+
+/* 主页与帖子详情均明确标注返回目的地。 */
+.myProfileNav{display:flex;align-items:center}
+.returnStrip{display:flex;align-items:center;gap:16px;min-height:38px;color:#47546e;font-size:15px;font-weight:500}
+.returnStrip .threadBack{display:inline-flex;align-items:center;gap:3px;min-width:0;height:38px;border:0;padding:0 14px 0 9px;margin:0;color:var(--blue);background:white;box-shadow:inset 0 0 0 1px #dde6fb;border-radius:9px}
+.returnStrip .threadBack span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.returnStrip .threadBack:hover{background:#edf3ff;box-shadow:inset 0 0 0 1px #c7d6fa}
+.returnStrip>span{flex:none}
+.returnStrip+.profileCard{margin-top:14px}
+@media(max-width:1200px){
+ .sidebar #sections{width:100%;justify-content:space-between}
+ .sidebar #sections .sectionBtn{justify-content:center;flex:1;padding-inline:3px}
+}
+@media(max-width:610px){
+ .sidebar #sections .sectionBtn svg{display:none}
+ .returnStrip{gap:12px;font-size:14px}
+ .returnStrip .threadBack{font-size:14px}
+ .returnStrip+.profileCard{margin-top:10px}
+}

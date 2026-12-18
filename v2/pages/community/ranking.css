@@ -1,6 +1,6 @@
-/* 产品排行共享首页产品封面、论坛标题、社区卡片与控件。 */
+/* 产品排行共享首页产品封面、社区卡片与控件。 */
 #productRanking{container:ranking / inline-size;scroll-margin-top:88px}
-.pr-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.pr-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 .pr-card{container:product / inline-size;overflow:hidden}
 .pr-card .np-cover{border-radius:0}
 .pr-place{position:absolute;top:15%;display:flex;align-items:center;gap:1px;color:#2857ef}
@@ -46,7 +46,7 @@
  .pr-place svg{width:16px}
 }
 @container ranking (max-width:650px){
- .pr-board{grid-template-columns:1fr;margin-top:16px}
+ .pr-board{grid-template-columns:1fr}
  .pr-comment{padding:18px var(--pad)}.pr-comment p{margin-left:0;font-size:15px;line-height:25px}
  .pr-comment .personName{gap:8px}.pr-comment .avatar{width:36px;height:36px}
  .pr-value{font-size:13px;gap:3px}.pr-value span{padding:3px 6px;font-size:12px;margin-right:4px}

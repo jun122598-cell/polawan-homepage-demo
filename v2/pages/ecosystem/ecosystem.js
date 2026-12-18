@@ -213,7 +213,7 @@
   <section class="ep-wrap ep-process" id="ep-process" aria-labelledby="ep-join">
     <div class="ep-center"><h2 id="ep-join">如何加入我们</h2><p>注册并完成身份认证后，选择适合你的合作方式</p></div>
     <div class="ep-road">
-      <article><div class="ep-index">/ 01</div><h3>注册与认证</h3><p>注册 PolaWan 账号，选择个人或企业身份，完善认证资料。</p><div class="ep-art"><img class="ep-art-brand" src="./assets/fig-imgPolaWan.svg" alt=""><div class="ep-id"><span></span><i></i><i></i><b>✓</b></div></div><a class="ep-primary" href="#account">登录 / 注册 ↗</a></article>
+      <article><div class="ep-index">/ 01</div><h3>注册与认证</h3><p>注册 PolaWan 账号，选择个人或企业身份，完善认证资料。</p><div class="ep-art"><img class="ep-art-brand" src="./assets/fig-imgPolaWan.svg" alt=""><div class="ep-id"><span></span><i></i><i></i><b>✓</b></div></div><a class="ep-primary" href="#account/identity">身份认证 ↗</a></article>
       <article><div class="ep-index">/ 02</div><h3>提交能力或推荐客户</h3><p>开发者提交能力包，由平台审核并封装。分销伙伴邀请客户注册，由平台跟进。</p><div class="ep-art"><div class="ep-file-icon"><span>&lt;/&gt;</span></div><div class="ep-check">✓</div></div><div class="ep-actions"><a class="ep-primary" href="#workbench/upload">提交能力包 ↗</a><button type="button" data-ep-invite>生成专属邀请码</button></div><div class="ep-code" role="status" hidden><output></output><button type="button" data-ep-copy>复制</button></div></article>
       <article><div class="ep-index">/ 03</div><h3>核对收益</h3><p>产品上架后查看成功调用记录，或在客户成交后核对佣金。账单按月结算。</p><div class="ep-art"><div class="ep-report"><i></i><i></i><i></i><i></i><i></i></div><b class="ep-yuan">¥</b></div><a class="ep-primary" href="#workbench">进入工作台 ↗</a></article>
     </div>

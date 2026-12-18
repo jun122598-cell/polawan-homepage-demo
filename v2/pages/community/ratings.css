@@ -1,0 +1,87 @@
+/* 点评表单与已发表的使用体验 */
+#dialog:has(#pw-review){width:min(94vw,580px);max-height:91dvh;overscroll-behavior:contain}
+#dialog:has(#pw-review) #details{margin-top:16px}
+#pw-review{font-size:14px;line-height:1.5}
+.pr-target{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:10px;background:linear-gradient(118deg,#edf4ff,#f4f4ff)}
+.pr-target img{border-radius:10px;width:44px;height:44px}
+.pr-target b{font-size:17px}
+.pr-target small{display:block;color:#596b8a}
+.pr-target>span{margin-left:auto;color:var(--blue);font-size:13px}
+.pr-caption{margin:18px 0 10px}
+.pr-dimensions{display:grid;gap:8px}
+.pr-dimension{display:grid;grid-template-columns:68px repeat(10,minmax(0,1fr));gap:6px;align-items:center}
+.pr-dimension>span{color:#44516a}
+.pr-dimension label{display:block;position:relative}
+#details .pr-dimension input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pr-dimension label span{display:grid;place-items:center;height:32px;background:#f4f6fb;border:1px solid transparent;border-radius:6px;color:#4f5e79;font-size:14px;transition:background-color .14s,color .14s}
+.pr-dimension label:has(~label input:checked) span{color:#3559bd;background:#ebf1ff}
+.pr-dimension label:hover span{border-color:#6f86ff;color:var(--blue)}
+.pr-dimension input:focus-visible+span{outline:2px solid #698aff;outline-offset:2px}
+.pr-dimension input:checked+span{background:var(--blue);color:white;font-weight:500}
+#pw-review .pr-body{display:block;margin:18px 0 10px}
+#pw-review .pr-body textarea,#pw-review .pr-aspects input{background:#f5f7fc;padding:10px 12px;border-radius:8px;font-size:14px;margin:6px 0 0;display:block;line-height:1.6}
+.pr-aspects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pr-aspects small{margin-left:6px;font-size:12px}
+#pw-review .m-actions{margin-top:20px}
+.pr-comment .pr-manage,.pr-dim-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;color:#667690;font-size:14px}
+.pr-dim-summary{margin:16px 0 0 56px;font-size:13px}
+.pr-dim-summary b{margin-left:2px;color:#1e334f}
+.pr-comment .pr-manage{margin:16px 0 0 56px;padding-top:14px;border-top:1px solid var(--line)}
+.pr-comment .pr-manage button:first-child{color:var(--blue)}
+.pr-comment .pr-extra{font-size:14px;margin-top:5px;line-height:1.7}
+.pr-comment .pr-extra b{display:inline-block;color:#283954;margin-right:10px}
+.pr-comment .personName,.pr-comment .personName>span:last-child{min-width:0}
+.pr-value{flex:none}
+.pr-comment .author{overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.pr-mine .pr-comment+.pr-comment{margin-top:16px}
+#pr-heading{flex-wrap:wrap;row-gap:10px}
+@container ranking (max-width:540px){
+ #pr-heading .filters{width:100%;gap:2px;justify-content:space-between}
+ #pr-heading .filters .chip{padding:5px 8px;font-size:13px}
+}
+@media(max-width:600px){
+ #dialog:has(#pw-review){padding:18px 15px}
+ .pr-target{gap:8px;padding:12px}
+ .pr-target img{width:36px;height:36px}
+ .pr-target>span{width:86px;text-align:right;font-size:12px}
+ .pr-target b{font-size:15px}
+ .pr-target small{font-size:12px}
+ .pr-dimension{grid-template-columns:48px repeat(10,minmax(0,1fr));gap:3px}
+ .pr-dimension>span,.pr-dimension label span{font-size:13px}
+ .pr-dimension label span{height:34px}
+ .pr-aspects{grid-template-columns:1fr}
+ .pr-comment .author{max-width:114px}
+ .pr-comment .pr-manage,.pr-dim-summary{margin-left:0}
+ .pr-value{font-size:13px;gap:3px}
+ .pr-value span{padding:3px 5px;margin-right:3px;font-size:12px}
+ #pr-comments .pr-comment .row{gap:8px}
+}
+@container ranking (max-width:650px){
+ .pr-comment .pr-manage,.pr-dim-summary{margin-left:0}
+ .pr-comment .author{max-width:110px}
+}
+@container product (max-width:336px){
+ .pr-bottom .pr-score span{display:none}
+ .pr-bottom .pr-score{max-width:none}
+}
+/* 两种兑换商品共用产品卡片与积分账户 */
+.mall-goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.mall-goods .mall-product{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0}
+.mall-goods .np-cover{border-radius:0}
+.mall-goods .mall-info{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:20px 24px 24px}
+.mall-goods .mall-info h3{font-size:20px;line-height:1.45}
+.mall-goods .mall-info p{margin-bottom:auto}
+#details .mall-credit{font-size:14px}
+#details #mall-quote{border-radius:8px;padding:12px;background:#f2f6ff;color:#214bc4}
+@container hub (max-width:830px){
+ .mall-goods .mall-info{padding:16px}
+ .mall-goods .mall-info h3{font-size:18px}
+ .mall-goods .mall-price button{height:36px;padding:0 12px;font-size:14px}
+ .mall-goods .mall-price small{font-size:13px}
+}
+@container hub (max-width:650px){
+ .mall-goods{grid-template-columns:1fr}
+}
+/* 访客视角仅展示公开点评，私有操作仅在本人点评容器中提供。 */
+#feed > .pr-comment .pr-manage,#feed > .hub-empty > a[href="#products"]{display:none}
+#feed > .pr-comment+.pr-comment{margin-top:16px}

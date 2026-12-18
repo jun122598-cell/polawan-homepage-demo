@@ -6,6 +6,9 @@
 @import url("./gradient.css");
 @import url("./ranking.css");
 @import url("./exchange.css");
+@import url("./forum.css");
+@import url("./requests.css");
+@import url("./ratings.css");
 
 /* 定稿配色，候选方案从 skins 覆盖这三个属性。 */
 :where(#community-root) {

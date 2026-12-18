@@ -367,3 +367,5 @@ dialog{background:#fbfcfffa}dialog::backdrop{background:#2130583d;backdrop-filte
 [data-bill]{grid-template-columns:30% 23% 23% 24%;padding:0 6px}
 
 [data-upload]{display:flex;align-items:center}
+
+.pw-cert-link{color:inherit;text-decoration:none}

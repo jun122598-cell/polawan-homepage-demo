@@ -12,7 +12,7 @@ tree.addEventListener('error', e=>{if(e.target.localName==='link')ready()},true)
 tree.innerHTML=`<link rel="stylesheet" href="./pages/workbench/overview.css">
 <div class="canvas" data-theme="c"><div class="backdrop" aria-hidden="true"></div>
 <div class="scenery" aria-hidden="true"><div class="sky"></div></div>
-<aside><h2>开发者工作台</h2><nav id="side" aria-label="工作台栏目"></nav><div class="level"><b>认证开发者 <span id="cert"></span></b><p>收益分成 80%</p></div></aside>
+<aside><h2>开发者工作台</h2><nav id="side" aria-label="工作台栏目"></nav><div class="level"><a href="#account/identity" class="pw-cert-link"><b>认证开发者 <span id="cert"></span></b></a><p>收益分成 80%</p></div></aside>
 <main id="overview">
 <section class="hero"><div class="top"><h1>工作概览</h1><button class="primary" data-act="new">提交能力包</button></div>
 <div class="kpis" id="kpis"></div></section>
