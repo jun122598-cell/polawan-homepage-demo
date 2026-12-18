@@ -1,0 +1,113 @@
+/* Drawer-local submission wizard, shared with the overview. */
+form[data-upload] {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+form[data-upload] [hidden],
+form[data-upload] + .bottom [hidden] { display: none; }
+form[data-upload] [data-pane]:not([hidden]) { display: grid; gap: 18px; min-width: 0; }
+form[data-upload] small { font-size: 13px; line-height: 1.6; }
+form[data-upload] .note { padding: 16px 18px; }
+form[data-upload] .note p { font-size: 14px; margin-top: 6px; }
+.up-head h3:focus { outline: none; }
+.up-head [data-counter] { color: var(--blue); font-size: 13px; font-weight: 600; }
+.up-head ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 5px;
+  padding: 0;
+  margin: 14px 0 1px;
+  list-style: none;
+}
+.up-head li {
+  display: grid;
+  gap: 8px;
+  color: var(--mute);
+  text-align: center;
+  font-size: 13px;
+}
+.up-head li::before { content: ""; height: 4px; background: #e2ebf9; border-radius: 4px; }
+.up-head .up-past::before { background: #8dbfff; }
+.up-head [aria-current] { color: var(--blue); font-weight: 600; }
+.up-head [aria-current]::before { background: var(--grad); }
+.up-fix { padding: 14px 16px; background: #fff6eb; border: 1px solid #ffe5c3; border-radius: 12px; }
+.up-fix b { color: #934308; }
+.up-fix p { color: #65482f; line-height: 1.65; margin-top: 5px; }
+form[data-upload] .field { min-width: 0; }
+form[data-upload] .field :is(input,textarea,select) {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #d5e1f2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+form[data-upload] .field select { height: 44px; }
+form[data-upload] .field textarea { resize: vertical; }
+form[data-upload] .field textarea[spellcheck] {
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+form[data-upload] .field :is([readonly],:disabled) { background: #f0f4fa; color: var(--mute); }
+form[data-upload] .field :is(input,textarea,select):focus {
+  outline: none;
+  border-color: #3982ed;
+  box-shadow: 0 0 0 3px #3183fa1e;
+}
+.up-file {
+  display: grid;
+  justify-items: center;
+  border: 1px dashed #9cbef2;
+  background: linear-gradient(110deg,#edf6ff,#f4f5ff);
+  border-radius: 14px;
+  padding: 0 10px 12px;
+}
+.up-file [data-pick] {
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 18px 4px 8px;
+  color: var(--blue);
+}
+.up-file [data-pick] b { font-weight: 550; color: var(--ink); }
+.up-file [data-pick]:hover b { color: var(--blue); }
+.up-file [data-pick] small { max-width: 100%; }
+.up-file [data-sample] { font-size: 13px; color: var(--blue); padding: 5px 14px; border-radius: 18px; background: #fff; }
+.up-file [data-sample]:hover { background: #dcecff; }
+.up-review { display: grid; grid-template-columns: auto minmax(0,1fr); margin: 0; column-gap: 20px; }
+.up-review :is(dt,dd) { margin: 0; padding-block: 11px; box-shadow: inset 0 -1px var(--line); }
+.up-review dt { color: var(--mute); }
+.up-review dd { text-align: right; font-weight: 500; }
+.up-accept { display: flex; gap: 9px; cursor: pointer; }
+.up-accept input { accent-color: var(--blue); margin: 3px 0 0; width: 16px; height: 16px; flex: none; }
+form[data-upload] [role=alert] { scroll-margin-block: 96px; color: #b32f0c; border-radius: 9px; padding: 9px 12px; background: #fff1ed; }
+form[data-upload] .field [aria-invalid] { border-color: #d75434; }
+form[data-upload] + .bottom {
+  position: sticky;
+  bottom: 0;
+  background: #fbfcfffa;
+  padding-block: 14px;
+  margin-bottom: -14px;
+  gap: 10px;
+}
+form[data-upload] + .bottom button { border-radius: 24px; min-height: 42px; }
+form[data-upload] + .bottom button:first-child { margin-right: auto; }
+@media (max-width: 500px) {
+  form[data-upload], form[data-upload] [data-pane] { gap: 15px; }
+  .up-head ol { gap: 3px; }
+  .up-head li { font-size: clamp(10px,3.12vw,13px); }
+  form[data-upload] + .bottom button { font-size: 14px; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  form[data-upload] [data-pane] { animation: fade .18s ease; }
+}

@@ -33,7 +33,7 @@
     communityRoot.hidden=!isCommunity;
     comparison.hidden=!compare;
     search.hidden=!isCommunity;
-    document.body.querySelector(':scope > footer').hidden=standalone||id==='workbench';
+    document.body.querySelector(':scope > footer').hidden=standalone||!document.getElementById('pw-stage').hidden;
     portalStyles.forEach(link=>link.media=standalone?'not all':'all');
     communityStyles.forEach(link=>link.media=standalone?'all':'not all');
     const current=personal?'#account':standalone?'#community':navHash;

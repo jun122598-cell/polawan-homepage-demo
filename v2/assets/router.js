@@ -11,9 +11,9 @@
     if(legacyBoard)history.replaceState(history.state,'','#workbench');
     const id=legacyBoard?'workbench':route==='developers'?'ecosystem':route;
     const epPage=id==='ecosystem'||(id.startsWith('ep-')&&ecosystem.contains(document.getElementById(id)));
-    const board=id==='workbench';
+    const board=/^workbench(?:\/(?:packages|analytics|settlement))?$/.test(id);
     workStage.hidden=!board;
-    window.pwOverview?.route(board);
+    window.pwOverview?.route(board,id);
     const html=window.PWInside.renderRoute(id);
     const internal=html!==null;
     inside.hidden=!internal;
@@ -25,7 +25,7 @@
     const community=window.PWShell.select(id,mainRoute);
     home.hidden=board||internal||epPage||community;
     if(board) {
-      lastBoard='#workbench';
+      lastBoard='#'+id;
       window.scrollTo({top:0,behavior:'instant'});
     } else if(internal) {
       window.PWInside.open(id,html,lastBoard);
