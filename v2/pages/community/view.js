@@ -45,6 +45,11 @@
 <div class="row hd" id="feedHeading"><h2 id="listTitle">热门讨论</h2><div class="filters" id="filters"></div></div>
 <div id="feed"></div><div id="feed-status" role="status"></div>
 </section>
+<section id="searchResults" aria-label="搜索结果" hidden>
+<div class="row hd sr-head"><h2>搜索结果</h2><button type="button" class="more" data-act="clearSearch">清空搜索<i data-icon="x"></i></button></div>
+<p class="sr-summary" id="searchSummary" role="status"></p>
+<div id="searchGroups"></div>
+</section>
 </div>
 <aside class="side" aria-label="社区风向">
 <section id="rankings" class="paper ranking"><div class="row"><h3>热议榜</h3><span class="light">近 7 天</span></div>

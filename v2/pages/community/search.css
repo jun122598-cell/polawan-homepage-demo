@@ -1,0 +1,36 @@
+/* 全局搜索：帖子、用户、产品、需求与商品共用一页结果。 */
+#searchResults{display:block}
+#searchResults .sr-head{margin-top:0}
+.sr-summary{font-size:14px;line-height:22px;color:var(--muted);margin:-6px 0 16px}
+#searchGroups{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#searchGroups .empty{margin:0;padding:56px 20px;text-align:center;color:var(--muted)}
+.sr-group{padding:4px var(--pad) 10px}
+.sr-group-head{padding:14px 0 6px;gap:10px}
+.sr-group-head h3{display:flex;align-items:center;gap:8px;font-size:17px;line-height:26px}
+.sr-group-head h3 svg{color:#4a66c9}
+.sr-count{font-size:12px;line-height:20px;color:#5067b8;background:#eef2ff;border-radius:20px;padding:0 8px;font-weight:500}
+.sr-group-head .more{gap:4px}
+.sr-group-head .more svg{width:15px}
+.sr-list{list-style:none;margin:0;padding:0}
+.sr-list li+li{border-top:1px solid var(--line)}
+.sr-item{display:flex;align-items:center;gap:13px;width:100%;padding:12px 4px;text-align:left;border-radius:8px;transition:background-color .15s}
+.sr-item:hover{background:#f6f9ff;color:inherit}
+.sr-item:hover .sr-text b{color:var(--blue)}
+.sr-item:active{transform:none}
+.sr-item>svg:last-child{flex:none;color:#a4adc0}
+.sr-item>.avatar{flex:none;width:38px;height:38px;font-size:16px}
+.sr-lead{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;overflow:hidden;background:#f1f5ff;color:#4564c8}
+.sr-lead img{width:100%;height:100%;object-fit:cover}
+.sr-text{flex:1;min-width:0;display:grid;gap:2px}
+.sr-text b{font-size:15px;line-height:23px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-text small,.sr-text em{font-size:13px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-text small{color:var(--muted)}
+.sr-text em{font-style:normal;color:var(--light)}
+.sr-tail{flex:none;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:#3b538f;white-space:nowrap}
+.sr-tail svg{fill:#3968ff;color:#3968ff}
+@media(max-width:560px){
+ #searchResults .sr-head{margin-top:0}
+ .sr-group{padding:2px 16px 8px}
+ .sr-text em{display:none}
+ .sr-count{display:none}
+}

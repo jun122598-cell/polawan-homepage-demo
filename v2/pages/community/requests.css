@@ -1,4 +1,4 @@
-/* 需求与应答共用社区弹窗，移动端表单独占可用高度。 */
+/* 发布与应答表单共用社区弹窗，移动端表单独占可用高度。 */
 #dialog:has(:is(#m-form,#m-bid)){width:min(94vw,680px);max-height:90dvh;overscroll-behavior:contain}
 #dialog :is(#m-form,#m-bid){margin:0;padding:0}
 #dialog :is(#m-form,#m-bid) :is(input,textarea){margin-bottom:0}

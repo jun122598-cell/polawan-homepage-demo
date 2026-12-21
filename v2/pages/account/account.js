@@ -20,25 +20,21 @@ const key=accountKey(newAccount);
 function accountData(fresh){
  try{return JSON.parse(localStorage.getItem(accountKey(fresh))||'null')}catch{return null}
 }
-const cards=[
- ['认证','分销伙伴认证需补充资料','请更新合作渠道说明，补充主要服务的客户类型。','#account/identity/dis'],
- ['互动','阿青设计 评论了你的帖子','先确认海报要放在哪里，这个问题很实用。','#forum/post/u1734567890012/comments'],
- ['需求','你的需求收到了新应答','海报批量生成有了新应答，查看对方提交的方案和附件。','#requests/detail/n3'],
- ['认证','开发者伙伴认证已通过','现在可以在工作台管理能力包了。','#account/identity/dev'],
- ['积分','社区积分已到账','欢迎加入 PolaWan 社区，获得 10 积分。','#shop/ledger'],
- ['系统','欢迎来到 PolaWan','完善个人资料，让更多人了解你。','#account/edit']
-];
+const groups=['全部','系统','互动','需求','积分'];
 const state={signedIn:false,profile:{name:'极光',bio:'社区创作者',avatar:'./assets/community/lin.svg'},
-  messages:cards.map(([type,title,text,hash],idx)=>({type,title,text,hash,id:'initial'+idx,read:idx>2,time:Date.now()-[12,49,153,2800,3000,3100][idx]*60000})),
+  messages:[
+    {id:'initial1',type:'互动',title:'阿青设计 评论了你的帖子',text:'先确认海报要放在哪里，这个问题很实用。',hash:'#forum/post/u1734567890012/comments',read:false,time:Date.now()-49*60000},
+    {id:'initial5',type:'系统',title:'欢迎来到 PolaWan',text:'你可以在社区分享创作经验、发布需求，也可以在消息中心查看大家的回应。',hash:'',read:!newAccount,time:newAccount?Date.now():Date.now()-3100*60000}
+  ],
   dis:{stage:'需补充',subject:'个人',network:'本地零售与文创行业',history:[['资料退回','请补充主要服务的客户类型和推广渠道，并说明如何触达客户。',Date.now()-720000],['提交申请','分销伙伴 · 个人',Date.now()-85700000]]}
 };
 state.real=!newAccount;
-state.dev={stage:'已通过',history:[['认证通过','开发者伙伴身份已开通。',state.messages[3].time],['提交申请','开发者伙伴 · 个人',Date.now()-86400000*3]]};
+state.dev={stage:'已通过',history:[['认证通过','开发者伙伴身份已开通。',Date.now()-2800*60000],['提交申请','开发者伙伴 · 个人',Date.now()-86400000*3]]};
 if(newAccount){
  state.profile={...state.profile,name:'星云',bio:''};
  state.dev={stage:'未开通',history:[]};
  state.dis={stage:'未开通',history:[]};
- state.messages=state.messages.slice(4);
+ state.messages=state.messages.filter(m=>m.type==='系统');
 }
 // Only the explicit, newly-created account starts with the registration completed.
 const storedAccount=accountData(newAccount);
@@ -53,7 +49,11 @@ const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true}
 if(newAccount&&!storedAccount?.profile)save();
 const date=t=>new Date(t).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 const since=t=>{const n=Math.round((Date.now()-t)/60000);return n<1?'刚刚':n<60?n+' 分钟前':n<1440?Math.floor(n/60)+' 小时前':date(t)};
-const unread=()=>state.messages.filter(m=>!m.read);
+// Retain previous account records without counting retired fixtures or self-replies in the inbox.
+const inbox=()=>state.messages.filter(m=>groups.includes(m.type)&&m.type!=='全部'&&
+ !['initial2','initial4'].includes(m.id)&&!(m.type==='需求'&&m.text?.includes('可在「我应答的」中查看')));
+const unread=()=>inbox().filter(m=>!m.read);
+const inboxPage=()=>current==='messages'||current==='messages/requests';
 const pcard=()=>'<img class="pa-face" src="'+esc(state.profile.avatar)+'" alt="">';
 const points=()=>window.PWCommunity.points?.();
 const link=(url,txt,cl='pa-link')=>'<a class="'+cl+'" href="'+url+'">'+txt+'</a>';
@@ -110,7 +110,7 @@ function markCurrent(){
     current.startsWith('account/')?'account':current;
   box.querySelectorAll('.pa-menu[href],.pa-credit a,.pa-settings,.pa-bell').forEach(node=>{
     const id=node.hash?node.hash.slice(1):'messages';
-    if(id===selected)node.setAttribute('aria-current','page');
+    if(id===selected||(id==='messages'&&inboxPage()))node.setAttribute('aria-current','page');
     else node.removeAttribute('aria-current')
   })
 }
@@ -133,10 +133,11 @@ function brief({balance,earned,start,next,level,signed,reward,giftClaimed}){
 function bell(){
   const list=unread();
   return '<div class="pa-mini-head"><strong>未读消息</strong>'+(list.length?btn('all','全部已读'):'')+'</div>'+
-    (list.length?list.slice(0,5).map(m=>btn('read-'+m.id,'<b>'+esc(m.title)+'</b><small>'+m.type+' · '+since(m.time)+'</small>','pa-brief')).join(''):'<p class="pa-finished">'+i('checks',25)+'已读完全部消息</p>')+
+    (list.length?list.slice(0,5).map(m=>btn('read-'+esc(m.id),'<b>'+esc(m.title)+'</b><small>'+m.type+' · '+since(m.time)+'</small>','pa-brief')).join(''):'<p class="pa-finished">'+i('checks',25)+'已读完全部消息</p>')+
     link('#messages','进入消息中心 '+i('arrow-right',15),'pa-mini-bottom')
 }
 function header(){
+  document.dispatchEvent(new Event('pw:inbox'));
   const count=unread().length,was=preview,pts=points();
   box.innerHTML=logged()?'<div class="pa-host" data-panel="bell">'+btn('bell',i('bell',22)+badge(count),'pa-icon pa-bell','aria-label="消息中心，'+count+' 条未读" aria-controls="pa-pop-bell" aria-expanded="false"')+'<section id="pa-pop-bell" class="pa-pop" hidden>'+bell()+'</section></div>'+
   '<div class="pa-host" data-panel="me">'+btn('me',pcard()+'<span>'+esc(state.profile.name)+'</span>'+i('chevron-down',14),'pa-head-user','aria-label="账号菜单" aria-controls="pa-pop-me" aria-expanded="false"')+'<section id="pa-pop-me" class="pa-pop" hidden>'+(pts?brief(pts):'')+'</section></div>':btn('enter','登录 / 注册','account');
@@ -152,10 +153,60 @@ function header(){
     host.onpointerleave=e=>{if(e.pointerType==='mouse')popTimer=setTimeout(hide,220)};
   }
 }
-function notify(type,title,text,hash){
- state.messages.unshift({type,title,text,hash,id:Date.now().toString(36),read:false,time:Date.now()});
- save();header();if(current==='messages')messages();
+function updateInbox(){
+ save();header();if(inboxPage()&&logged())messages()
 }
+function notify(type,title,text,hash,id=Date.now().toString(36)){
+ if(!logged()||!groups.slice(1).includes(type)||state.messages.some(m=>m.id===id))return;
+ state.messages.unshift({type,title,text,hash,id,read:false,time:Date.now()});
+ updateInbox()
+}
+function answerEvents(){return state.messages.filter(m=>m.kind==='response')}
+function pendingCards(){return answerEvents().filter(m=>!m.read&&!m.muted)}
+// Dismissing the current batch is independent of marking an answer as read.
+function suppressCards(){
+ const pending=pendingCards();
+ if(!pending.length)return;
+ for(const m of pending)m.muted=true;
+ save();document.dispatchEvent(new Event('pw:inbox'))
+}
+function markSeen(ids){
+ if(!logged())return;
+ const visible=answerEvents().filter(m=>!m.read&&ids.includes(m.id));
+ if(!visible.length)return;
+ for(const m of visible)m.read=true;
+ updateInbox()
+}
+function receive(rows,initial=false){
+ if(!logged()||!rows.length||(initial&&(newAccount||state.replySeeded)))return;
+ const known=new Set(state.messages.map(m=>m.id)),incoming=[];
+ for(const {need,title,bid} of rows){
+   if(!need||!bid?.id||known.has(bid.id))continue;
+   known.add(bid.id);
+   incoming.push({id:bid.id,kind:'response',need,subject:title,bid,type:'需求',
+     title:bid.name+' 应答了「'+title+'」',text:bid.note,hash:'#requests/detail/'+encodeURIComponent(need),
+     read:false,muted:inboxPage(),time:Date.now()});
+ }
+ if(!incoming.length)return;
+ if(initial)state.replySeeded=true;
+ state.messages.unshift(...incoming);
+ updateInbox()
+}
+// Keep the account's read and dismissal states consistent across tabs.
+window.addEventListener('storage',e=>{
+ if(e.key!==key||!e.newValue)return;
+ const other=accountData(newAccount);
+ if(!other||!Array.isArray(other.messages))return;
+ const previous=logged();
+ Object.assign(state,other);
+ if(!logged())hide();
+ header();
+ if(previous!==logged()){
+   window.PWCommunity.repaint?.();
+   if(isPage(current))route(current);
+   window.dispatchEvent(new Event('pw:authchange'));
+ }else if(logged()&&inboxPage())messages()
+});
 function rail(active){
  const items=[['#account','circle-user-round','基本资料'],['#account/identity','shield','身份认证'],[pages.wallet.route,'wallet','我的钱包']];
  const nav=items.map(([href,glyph,label],idx)=>{
@@ -294,7 +345,7 @@ function verification(role,next){
   const msg=role?name+'已开通':'实名认证已完成';
   if(role)state[role]={stage:'已通过',history:[['确认开通',name+'身份已开通。',Date.now()]]};
   // Never save the form fields or verification code.
-  notify('认证',msg,role?'可在身份认证中查看开通记录。':'万大圣实名认证状态已同步。','#account/identity/'+(role||'real'));
+  save();header();
   closeView();
   if(isPage(current))route(current);
   tip(msg);
@@ -350,16 +401,15 @@ function financeDetail(id){
 }
 
 
-const groups=['全部','互动','需求','认证','积分','系统'];
 function messages(){
- const all=state.messages.filter(m=>category==='全部'||category===m.type);
+ const all=inbox().filter(m=>category==='全部'||category===m.type);
  const list=onlyUnread?all.filter(m=>!m.read):all;
- const glyph={'互动':'message-circle','需求':'clipboard-list','认证':'shield','积分':'coins','系统':'bell'};
+ const glyph={'互动':'message-circle','需求':'clipboard-list','积分':'coins','系统':'bell'};
  root.innerHTML='<div class="wrap pa-grid"><aside class="pa-rail"><h2>消息中心</h2>'+groups.map((g,k)=>{
  const cnt=unread().filter(m=>!k||m.type===g).length;
- return btn('category'+k,i(glyph[g]||'rows-3',20)+(k?g+'消息':'全部消息')+(cnt?'<em>'+cnt+'</em>':''),'pa-nav'+(g===category?' is-on':''))
+ return btn('category'+k,i(glyph[g]||'rows-3',20)+'<span>'+g+'<span class="pn-msg-word">消息</span></span>'+(cnt?'<em>'+cnt+'</em>':''),'pa-nav'+(g===category?' is-on':''))
  }).join('')+'</aside><div class="pa-sheet pa-inbox"><div class="pa-between"><h1>'+category+'消息</h1><div class="pa-inbox-ops"><label><input type="checkbox" '+(onlyUnread?'checked':'')+' id="pa-unread">只看未读</label>'+btn('all',i('checks')+(category==='全部'?'全部已读':'本类全部已读'),'pa-soft',all.some(m=>!m.read)?'':'disabled')+'</div></div>'+
- (list.length?list.map(m=>'<article class="pa-msg '+(m.read?'is-read':'')+'"><span class="pa-symbol">'+i(glyph[m.type]||'bell',21)+'</span><button data-pa="read-'+m.id+'" class="pa-msg-content"><strong>'+esc(m.title)+'</strong><p>'+esc(m.text)+'</p><small>'+date(m.time)+'</small></button>'+(m.read?'<small>已读</small>':btn('mark-'+m.id,'标为已读'))+'</article>').join(''):'<div class="pa-finished">'+i('checks',26)+'没有未读消息</div>')+'</div></div>'
+ (list.length?list.map(m=>'<article class="pa-msg '+(m.read?'is-read':'')+'"><span class="pa-symbol">'+i(glyph[m.type]||'bell',21)+'</span><button data-pa="read-'+esc(m.id)+'" class="pa-msg-content"><strong>'+esc(m.title)+'</strong><p>'+esc(m.text)+'</p><small>'+date(m.time)+'</small></button>'+(m.read?'<small>已读</small>':btn('mark-'+esc(m.id),'标为已读'))+'</article>').join(''):'<div class="pa-finished">'+i('checks',26)+(onlyUnread?'没有未读消息':'暂无'+(category==='全部'?'':category)+'消息')+'</div>')+'</div></div>'
 }
 function route(id){
  hide();if(modal.open){modal.close();modal.replaceChildren()}
@@ -372,9 +422,14 @@ function route(id){
    root.innerHTML='<div class="pa-blank">'+btn('enter','登录 / 注册','pa-main')+'</div>';
    auth();return;
  }
- if(id==='messages'){
-   category='全部';onlyUnread=false;
-   document.title='消息中心 · PolaWan';messages();return
+ if(inboxPage()){
+   const previous=history.state?.pwInbox;
+   category=id==='messages/requests'?'需求':previous?.category||'全部';
+   onlyUnread=!!previous?.onlyUnread;
+   suppressCards();
+   document.title='消息中心 · PolaWan';messages();
+   if(previous?.y)window.scrollTo({top:previous.y,behavior:'instant'});
+   return
  }
  const sales=id==='account/distribution';
  const active=id.includes('/identity')?1:id.startsWith('account/wallet')||sales?2:0;
@@ -401,14 +456,27 @@ function closeView(){
  }else if(!logged()&&isPage(current))location.hash='#community';
 }
 function read(id,follow){
- const item=state.messages.find(m=>m.id===id);if(!item)return;
- item.read=true;save();header();
- if(current==='messages')messages();
+ const item=inbox().find(m=>m.id===id);if(!item)return;
+ if(follow&&item.type==='需求'){
+   const need=item.need||item.hash?.match(/^#requests\/(?:view|detail)\/([^/]+)/)?.[1];
+   if(need){
+     if(inboxPage())history.replaceState({...history.state,pwInbox:{category,onlyUnread,y:scrollY}},'');
+     hide();suppressCards();
+     if(item.kind!=='response'){item.read=true;updateInbox()}
+     window.PWCommunity.openRequest(need,item.kind==='response'?item.id:'');
+     return
+   }
+ }
+ item.read=true;updateInbox();
  if(follow){
-  hide();
-  if(item.hash===location.hash){if(isPage(current))route(current);else window.PWCommunity.route()}
-  else if(item.hash.startsWith('#forum/post/'))window.PWRouter.openDetail(item.hash);
-  else location.hash=item.hash;
+   hide();
+   if(!item.hash||item.id==='initial5'){
+     show(esc(item.title),'<p class="pn-article">'+esc(item.text)+'</p>'+btn('close','知道了','pa-main pa-full'));
+     return
+   }
+   if(item.hash===location.hash){if(isPage(current))route(current);else window.PWCommunity.route()}
+   else if(item.hash.startsWith('#forum/post/'))window.PWRouter.openDetail(item.hash);
+   else location.hash=item.hash;
  }
 }
 function login(){
@@ -420,7 +488,7 @@ function login(){
  window.dispatchEvent(new Event('pw:authchange'));
 }
 function logout(){
- state.signedIn=false;save();hide();header();window.PWCommunity.repaint();
+ suppressCards();state.signedIn=false;save();hide();header();window.PWCommunity.repaint();
  if(current==='community')window.PWCommunity.route();else location.hash='#community';
  window.dispatchEvent(new Event('pw:authchange'));
  tip('已退出登录')
@@ -446,13 +514,18 @@ document.addEventListener('click',e=>{
    if(window.PWCheckinUI)window.PWCheckinUI.open();
    else if(window.PWCommunity.sign()&&document.getElementById('community-root').hidden)tip('签到成功，已获得 '+points().reward+' 积分')
   }else if(a==='close')closeView();
-  else if(a.startsWith('category')){category=groups[+a.slice(8)];messages()}
+  else if(a.startsWith('category')){
+    category=groups[+a.slice(8)];
+    current=category==='需求'?'messages/requests':'messages';
+    history.replaceState({...history.state,pwInbox:{category,onlyUnread}},'','#'+current);
+    messages();
+  }
   else if(a.startsWith('read-'))read(a.slice(5),true);
   else if(a.startsWith('mark-'))read(a.slice(5),false);
   else if(a==='all'){
    const filter=box.contains(el)||category==='全部'?null:category;
-   state.messages.forEach(m=>{if(!filter||m.type===filter)m.read=true});
-   save();header();if(current==='messages')messages();tip(filter?'本类消息已读':'消息已全部标为已读');
+   inbox().forEach(m=>{if(!filter||m.type===filter)m.read=true});
+   updateInbox();tip(filter?'本类消息已读':'消息已全部标为已读');
   }
  }
 });
@@ -460,7 +533,7 @@ box.addEventListener('focusin',e=>{const host=e.target.closest('.pa-host');if(ho
 box.addEventListener('focusout',()=>setTimeout(()=>{if(!box.contains(document.activeElement)&&!box.matches(':hover'))hide()},0));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 document.addEventListener('pw:points',header);
-root.addEventListener('change',e=>{if(e.target.id==='pa-unread'){onlyUnread=e.target.checked;messages()}});
+root.addEventListener('change',e=>{if(e.target.id==='pa-unread'){onlyUnread=e.target.checked;history.replaceState({...history.state,pwInbox:{category,onlyUnread}},'');messages()}});
 modal.addEventListener('cancel',e=>{e.preventDefault();closeView()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeView()}});
 modal.addEventListener('change',async e=>{
@@ -486,10 +559,9 @@ modal.addEventListener('submit',e=>{
  }
  if(f.id==='pa-resubmit'){
   const v=f.network.value.trim();if(v.length<6||v===state.dis.network){err.textContent='请补充客户类型、推广渠道和触达方式。';return}
-  state.messages.filter(m=>m.id==='initial0').forEach(m=>m.read=true);
   state.dis.stage='审核中';state.dis.network=v;
   state.dis.history.unshift(['重新提交','资料已提交，正在审核。',Date.now()],['补充合作渠道',v,Date.now()]);
-  closeView();notify('认证','分销伙伴资料已重新提交','申请正在审核，可随时查看进度。','#account/identity/dis');
+  closeView();save();header();
   if(isPage(current))route(current);tip('已重新提交，可在身份认证中查看进度')
  }
 });
@@ -510,7 +582,7 @@ document.addEventListener('click',e=>{
    e.preventDefault();e.stopImmediatePropagation();auth(()=>{location.hash=target.hash});
  }
 },true);
-window.PWA={logged,isPage,route,auth,notify,tip,rail,newAccount,registeredAt:state.registeredAt,verified,hasRole,verify,requireRole,user:()=>({...state.profile})};
+window.PWA={answerEvents,pendingCards,suppressCards,markSeen,receive,unread,logged,isPage,route,auth,notify,tip,rail,newAccount,registeredAt:state.registeredAt,verified,hasRole,verify,requireRole,user:()=>({...state.profile})};
 function verify(next){auth(()=>verified()?next?.():verification(null,next))}
 function requireRole(role,next){
  auth(()=>{
