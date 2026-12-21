@@ -14,6 +14,8 @@ const mount=(tag,id,html)=>{
 };
 const params=new URLSearchParams(location.search);
 const requested=params.get('panel');
+const openWide=requested==='copilot'&&params.get('view')==='wide';
+if(openWide)params.delete('view');
 if(['checkin','copilot'].includes(requested)){
   params.delete('panel');
   history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
@@ -103,11 +105,12 @@ document.addEventListener('visibilitychange',()=>{
 
 // The launcher belongs to the site shell even when the page changes skins.
 const star='<span class="pw-north" aria-hidden="true"><svg viewBox="0 0 48 48" fill="white"><path d="M22 5Q25 20 40 23Q25 26 22 41Q19 26 4 23Q19 20 22 5Z"/><path d="M36 3Q37 9 43 10Q37 11 36 17Q35 11 29 10Q35 9 36 3Z"/></svg></span>';
+const header=el('header.nav');
 const trigger=mount('button','pw-copilot-toggle',star+'<span class="pw-ai-label">AI 助手</span>');
-trigger.setAttribute('aria-label','打开 PolaWan AI 助手');
+el('.userlinks > a[href="#workbench"]',header).before(trigger);
+trigger.setAttribute('aria-label','PolaWan AI 助手');
 trigger.setAttribute('aria-controls','pw-copilot');
 trigger.setAttribute('aria-expanded','false');
-trigger.title='PolaWan AI 助手 · 可拖动调整位置';
 const questions=[
   ['rows-3','帮我比较 CallWan 和 MaaSWan'],
   ['badge-check','企业认证在哪里办理？'],
@@ -116,76 +119,53 @@ const questions=[
 const enlarge='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>';
 const shrink='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M19 10h-5V5m0 5 7-7M5 14h5v5m0-5-7 7"/></svg>';
 const tool=(act,label,svg)=>'<button data-ai="'+act+'" title="'+label+'" aria-label="'+label+'">'+svg+'</button>';
+
+const glyph=path=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+path+'"/></svg>';
+const addChat=glyph('M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2ZM12 7v7m-3.5-3.5h7');
+const panelIcon=glyph('M5 3.5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM9 4v16');
+const pauseIcon=glyph('M9 7v10m6-10v10');
+const trashIcon=glyph('M4 6h16M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6');
 const chat=mount('aside','pw-copilot',
   '<div class="pw-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整助手宽度"></div>'+
-  '<div class="pw-ai-bar"><b>'+star+'PolaWan Copilot</b>'+
-    tool('new','新对话',icon('pen-line'))+tool('expand','最大化',enlarge)+tool('close','关闭助手',icon('x',20))+'</div>'+
-  '<div class="pw-ai-room"><div class="pw-ai-welcome"><div class="pw-ai-comet">'+star+'</div>'+
-    '<h2>今天想了解什么？</h2><p>我可以帮你挑选产品，找到办事入口。</p>'+
-    '<div class="pw-ai-questions">'+questions.map(([glyph,q],index)=>'<button data-ai="prompt" data-preset="'+index+'"><i>'+icon(glyph,19)+'</i><span>'+q+'</span>'+icon('chevron-right',17)+'</button>').join('')+'</div></div>'+
-    '<div class="pw-ai-log" role="log" aria-label="对话内容" hidden></div></div>'+
-  '<div class="pw-ai-bottom"><form><div class="pw-ai-input"><textarea aria-label="输入问题" placeholder=" " rows="2" maxlength="1000"></textarea><span class="pw-ai-hint" aria-hidden="true"></span></div>'+
-    '<div class="pw-ai-actions"><span>Shift + Enter 换行</span><button type="submit" aria-label="发送" data-ai="send" disabled>'+icon('arrow-up',19)+'</button></div></form>'+
-    '<div class="pw-ai-limit">每次对话最多 10 轮</div></div>');
+  '<button data-ai="shade" hidden tabindex="-1" aria-label="收起历史会话"></button>'+
+  '<div class="pw-history" id="pw-ai-history" hidden>'+
+    '<div class="pw-ai-brand">'+star+'PolaWan Copilot'+tool('fold','收起历史会话',panelIcon)+'</div>'+
+    '<button class="pw-create" data-ai="new">'+addChat+'新建会话</button>'+
+    '<div class="pw-thread-list"></div></div>'+
+  '<div class="pw-ai-stage">'+
+    '<div class="pw-ai-bar">'+tool('history','历史会话',panelIcon)+
+      '<b></b>'+tool('new','新建会话',addChat)+tool('expand','展开助手',enlarge)+tool('close','关闭助手',icon('x',20))+'</div>'+
+    '<div class="pw-ai-room"><div class="pw-ai-welcome"><div class="pw-ai-comet">'+star+'<i></i><i></i></div>'+
+      '<h2>今天想了解什么？</h2><p>我可以帮你挑选产品，找到办事入口。</p></div>'+
+      '<div class="pw-ai-questions">'+questions.map(([glyph,q],index)=>'<button data-ai="prompt" data-preset="'+index+'"><i>'+icon(glyph,19)+'</i><span>'+q+'</span>'+icon('chevron-right',17)+'</button>').join('')+'</div>'+
+      '<div class="pw-ai-log" role="log" aria-label="对话内容"></div></div>'+
+    '<div class="pw-ai-bottom"><form class="pw-composer"><div class="pw-ai-input"><textarea aria-label="输入问题" placeholder=" " rows="2" maxlength="1000"></textarea><span class="pw-ai-hint" aria-hidden="true"></span></div>'+
+      '<div class="pw-ai-actions"><span>Shift + Enter 换行</span><button type="submit" aria-label="发送" data-ai="send" disabled></button></div></form>'+
+      '<div class="pw-ai-limit"></div></div>'+
+  '</div>');
 chat.hidden=true;
 chat.setAttribute('aria-label','PolaWan Copilot');
-const ai=s=>el(s,chat),field=ai('textarea'),send=ai('[data-ai=send]'),log=ai('.pw-ai-log'),welcome=ai('.pw-ai-welcome'),room=ai('.pw-ai-room'),expand=ai('[data-ai=expand]'),grip=ai('.pw-grip');
+const ai=s=>el(s,chat),field=ai('textarea'),send=ai('[data-ai=send]'),log=ai('.pw-ai-log'),room=ai('.pw-ai-room');
+const expand=ai('[data-ai=expand]'),grip=ai('.pw-grip'),rail=ai('.pw-history'),historyButton=ai('[data-ai=history]');
+const questionRow=ai('.pw-ai-questions'),bottom=ai('.pw-ai-bottom'),mobile=matchMedia('(max-width:760px)');
 const chatOpen=()=>!chat.hidden;
-let turns=0,waiting=0,hintTimer,hintIndex=0;
+const wide=()=>chat.classList.contains('pw-full');
+historyButton.setAttribute('aria-controls',rail.id);
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let hintTimer,hintIndex=0;
 const examples=['问问 PolaWan…','哪款产品适合做营销海报？','在哪里提交能力包？','签到积分怎么兑换服务？'];
 function hint(){
   clearTimeout(hintTimer);
   const holder=ai('.pw-ai-hint');
   holder.replaceChildren();
   if(!chatOpen()||document.activeElement===field||field.value)return;
+  const turns=current?.turns.length;
   if(reduce.matches||turns){holder.textContent=turns?'继续提问…':examples[0];return}
   [...examples[hintIndex++%examples.length]].forEach((ch,i)=>{
     const span=document.createElement('span');
     span.textContent=ch;span.style.animationDelay=i*45+'ms';holder.append(span);
   });
   hintTimer=setTimeout(hint,4900);
-}
-function controls(){
-  const ended=turns>=10;
-  field.disabled=ended;
-  send.disabled=ended||!!waiting||!field.value.trim();
-  ai('.pw-ai-limit').textContent=ended?'已达 10 轮，开启新对话继续提问':turns?'本次对话 '+turns+' / 10 轮':'每次对话最多 10 轮';
-  ai('form').hidden=ended;
-  hint();
-}
-function resetChat(){
-  clearTimeout(waiting);waiting=0;
-  log.replaceChildren();log.hidden=true;welcome.hidden=false;
-  field.value='';turns=0;hintIndex=0;controls();
-}
-function setExpanded(big){
-  chat.classList.toggle('pw-full',big);
-  expand.innerHTML=big?shrink:enlarge;
-  expand.title=big?'还原':'最大化';expand.setAttribute('aria-label',expand.title);
-  expand.setAttribute('aria-pressed',String(big));
-}
-function headerPosition(){
-  if(!chatOpen())return;
-  const bottom=Math.max(0,Math.round(el('header.nav').getBoundingClientRect().bottom));
-  chat.style.setProperty('--pw-nav-end',bottom+'px');
-}
-function showChat(){
-  if(sheet.open||chatOpen())return;
-  chat.hidden=false;trigger.hidden=true;
-  trigger.setAttribute('aria-expanded','true');
-  headerPosition();updateWidth();
-  document.body.classList.add('pw-chat-active');
-  ai('[data-ai=close]').focus({preventScroll:true});
-  hint();
-  if(turns)room.scrollTop=room.scrollHeight;
-}
-function hideChat(focus=true){
-  if(!chatOpen())return;
-  clearTimeout(hintTimer);
-  chat.hidden=true;trigger.hidden=false;trigger.setAttribute('aria-expanded','false');
-  document.body.classList.remove('pw-chat-active');
-  setExpanded(false);
-  if(focus)trigger.focus({preventScroll:true});
 }
 const identity=['查看身份认证','#account/identity'],market=['前往需求广场','#requests'],compare=['查看产品排行','#products'];
 function match(q){
@@ -203,26 +183,285 @@ function match(q){
   if(/钱包|收益|账单|结算/.test(q))return ['在「个人设置 → 我的钱包」查看资金流水和结算进度。','开发者可以在工作台按能力包查看收益明细。',[['查看钱包','#account/wallet'],['收益结算','#workbench/settlement']]];
   return ['你想了解哪方面？','我可以帮你比较 CallWan 和 MaaSWan、查找认证入口，或说明怎样发布需求。也可以直接进入下面的页面。',[compare,identity,market]];
 }
-function submit(raw){
-  const q=raw.trim();
-  if(!q||turns>=10||waiting)return;
-  field.value='';turns++;
-  welcome.hidden=true;log.hidden=false;
-  const user=document.createElement('p');user.className='pw-ai-user';user.textContent=q;
-  const ans=document.createElement('div');ans.className='pw-ai-reply';
-  ans.innerHTML=star+'<div class="pw-ai-wait" aria-label="正在回复"><i></i><i></i><i></i></div>';
-  log.append(user,ans);
-  room.scrollTop=room.scrollHeight;
+
+// Each choice continues the same thread. Destinations use the existing site router.
+const guides={
+  compare:{
+    title:'你更想用 AI 做什么？',
+    choices:[
+      ['制作营销内容','用现有的产品资料，生成海报、营销 PPT 或短视频。','营销'],
+      ['给应用接入模型','通过统一接口调用不同模型，对比效果和响应速度。','模型'],
+      ['先了解两款产品的区别','对比适用人群、使用方式和交付结果。','对比']
+    ]
+  },
+  marketing:{
+    title:'你准备怎么完成这次营销？',
+    choices:[
+      ['自己制作海报','准备产品照片和卖点，用 CallWan 生成主视觉。','海报'],
+      ['制作一份营销 PPT','整理产品优势，面向客户介绍方案。','营销 PPT'],
+      ['找人协作交付','在需求广场发布任务，邀请开发者应答。','发布需求']
+    ]
+  },
+  help:{
+    title:'你想先了解哪一项？',
+    choices:[
+      ['产品选择','比较 CallWan 与 MaaSWan 的用途。','对比'],
+      ['开发者合作','了解伙伴认证和提交能力包的步骤。','开发者'],
+      ['积分与兑换','查看签到奖励和可兑换服务。','积分']
+    ]
+  }
+};
+function response(turn){
+  const q=turn.topic||turn.q;
   const [title,detail,links]=match(q);
-  waiting=setTimeout(()=>{
-    waiting=0;
-    ans.innerHTML=star+'<div class="pw-ai-answer"><b>'+title+'</b><p>'+detail+'</p><div>'+links.map(([label,url])=>'<a href="'+url+'">'+label+icon('arrow-right',14)+'</a>').join('')+'</div></div>';
-    controls();
-    room.scrollTop=Math.max(0,room.scrollHeight-room.clientHeight);
-  },reduce.matches?20:520);
-  controls();
+  let guide;
+  if(!turn.follow&&!turn.final){
+    if(links[0]?.[1]==='#call-details'&&links[1]?.[1]==='#models')guide='compare';
+    else if(/营销|推广|获客/.test(q)&&!(/海报|ppt|视频/i.test(q)))guide='marketing';
+    else if(links[0]===compare)guide='help';
+  }
+  if(guide==='compare')return {title:'CallWan 帮你直接制作营销内容，MaaSWan 帮你给应用接入大模型。',guide};
+  if(guide==='marketing')return {title:'可以用 CallWan 自己制作，也可以在需求广场找人协作。',guide};
+  if(guide==='help')return {title:'我能帮你选择产品、了解伙伴合作，或找到积分入口。',guide};
+  if(/ppt/i.test(q))return {title:'用 CallWan 的「营销 PPT」准备客户提案。',detail:'放入产品介绍、客户需求和案例，先生成提纲，再逐页确认卖点与配图。需要设计支持时，可以把页数、风格和交付时间写进需求。',links:[['了解 CallWan','#call-details'],market]};
+  if(/海报/.test(q))return {title:'用 CallWan 的「海报视觉」制作营销海报。',detail:'上传产品照片，写清目标人群、主卖点和使用场景。先选画面比例，再生成两版主视觉，对比标题和产品在手机上的辨识度。',links:[['了解 CallWan','#call-details'],market]};
+  return {title,detail,links};
 }
-ai('form').addEventListener('submit',e=>{e.preventDefault();submit(field.value)});
+function milestones(turn,answer){
+  const category=answer.guide==='compare'?'产品对比':answer.guide==='marketing'?'营销协作':answer.guide?'站内服务':answer.links.map(item=>item[0]).join('、');
+  return [
+    ['messages-square','思考摘要',turn.follow?'根据你补充的方向整理建议。':'本次问题涉及'+category+'。'],
+    ['rows-3',answer.guide==='compare'?'对比产品能力':'梳理可用服务',answer.guide==='compare'?'CallWan 提供营销创作工具，MaaSWan 提供模型接口。':answer.title],
+    ['chart-column',answer.guide?'整理可选方向':'匹配站内入口',answer.guide?guides[answer.guide].choices.map(c=>c[0]).join('、')+'。':'相关入口包括'+category+'。']
+  ];
+}
+
+// The time line belongs to each turn, so a background thread can finish after switching or reloading.
+const stageMs=1300,processMs=stageMs*3;
+const elapsed=t=>t.pausedAt??Math.max(0,Date.now()-t.start);
+const isBusy=t=>t&&elapsed(t)<processMs;
+const last=t=>t?.turns.at(-1);
+const running=t=>isBusy(last(t))&&last(t).pausedAt==null;
+const stateKey=()=> 'pw-copilot-history-'+(read().loggedIn?read().account:'guest');
+let current=null,threads=[],tickTimer,pendingDelete=null;
+function loadThreads(){
+  current=null;pendingDelete=null;
+  try{
+    const saved=JSON.parse(localStorage.getItem(stateKey()));
+    if(Array.isArray(saved)){
+      threads=saved.filter(t=>Number.isSafeInteger(t.id)&&Array.isArray(t.turns)&&t.turns.length&&t.turns.every(v=>typeof v.q==='string'&&Number.isFinite(v.start)));
+      return;
+    }
+  }catch{}
+  threads=read().loggedIn?['在哪里提交能力包？','哪款产品适合做营销海报？','签到积分怎么兑换服务？'].map((q,i)=>({id:i+1,turns:[{q,start:Date.now()-(i+1)*3600000}]})):[];
+}
+function save(){
+  try{localStorage.setItem(stateKey(),JSON.stringify(threads))}catch{}
+}
+function threadName(t){
+  const q=t.turns[0].q;
+  return ['CallWan 与 MaaSWan 对比','企业认证办理入口','营销工具与需求发布'][questions.findIndex(item=>item[1]===q)]||q;
+}
+function listThreads(){
+  const row=t=>{
+    const title=escapeText(threadName(t));
+    if(pendingDelete===t.id)return '<div class="pw-confirm">删除此会话？<button data-ai="keep">取消</button><button data-ai="delete" data-id="'+t.id+'">删除</button></div>';
+    const badge=running(t)?'<i class="pw-spin" aria-label="进行中"></i>':last(t).pausedAt!=null?'<small>已暂停</small>':'';
+    return '<div class="pw-thread'+(t===current?' chosen':'')+'"><button data-ai="thread" data-id="'+t.id+'" title="'+title+'" aria-current="'+(t===current)+'">'+icon('message-circle',16)+'<span>'+title+'</span>'+badge+'</button>'+
+      '<button data-ai="remove" data-id="'+t.id+'" aria-label="删除会话" title="删除会话">'+trashIcon+'</button></div>';
+  };
+  const active=threads.filter(running),other=threads.filter(t=>!running(t));
+  ai('.pw-thread-list').innerHTML=(active.length?'<h3>正在进行 <span>'+active.length+'</span></h3>'+active.map(row).join(''):'')+
+    '<h3>历史会话</h3>'+(other.map(row).join('')||'<div class="pw-no-history">'+icon('messages-square',24)+'<span>暂无历史会话</span></div>');
+  historyButton.classList.toggle('has-tasks',!!active.length);
+}
+function setHistory(show){
+  rail.hidden=!show;
+  ai('[data-ai=shade]').hidden=!show||wide();
+  historyButton.setAttribute('aria-expanded',String(show));
+  chat.classList.toggle('pw-with-history',show);
+  ai('.pw-ai-stage').inert=show&&!wide();
+  if(show)listThreads();
+}
+function layout(){
+  const isLanding=!current;
+  chat.classList.toggle('pw-landing',isLanding);
+  if(wide()&&isLanding){
+    room.insertBefore(bottom,questionRow);
+  }else if(bottom.parentNode===room)ai('.pw-ai-stage').append(bottom);
+  ai('.pw-ai-bar b').textContent=current?threadName(current):wide()?'':'PolaWan Copilot';
+}
+function setExpanded(big){
+  chat.classList.toggle('pw-full',big&&!mobile.matches);
+  document.body.classList.toggle('pw-chat-side',chatOpen()&&!wide());
+  expand.innerHTML=wide()?shrink:enlarge;
+  expand.title=wide()?'还原为侧栏':'展开助手';expand.setAttribute('aria-label',expand.title);
+  expand.setAttribute('aria-pressed',String(wide()));
+  setHistory(wide());layout();
+}
+function headerPosition(){
+  if(chatOpen())chat.style.setProperty('--pw-nav-end',Math.max(0,Math.round(header.getBoundingClientRect().bottom))+'px');
+}
+function showChat(big=false){
+  if(sheet.open||chatOpen())return;
+  chat.hidden=false;
+  trigger.setAttribute('aria-expanded','true');
+  document.body.classList.add('pw-chat-active');
+  setExpanded(big);updateWidth();headerPosition();render();
+  ai('[data-ai=close]').focus({preventScroll:true});
+}
+function hideChat(focus=true){
+  if(!chatOpen())return;
+  clearTimeout(hintTimer);clearTimeout(tickTimer);
+  chat.hidden=true;trigger.setAttribute('aria-expanded','false');
+  document.body.classList.remove('pw-chat-active','pw-chat-side');
+  if(focus)trigger.focus({preventScroll:true});
+}
+function controls(){
+  const t=last(current),count=current?.turns.length||0;
+  const busy=isBusy(t),ended=count>=10&&!busy;
+  const mode=busy?(t.pausedAt!=null?'继续生成':'暂停生成'):'发送';
+  if(send.title!==mode){
+    send.title=mode;send.setAttribute('aria-label',mode);
+    send.innerHTML=!busy?icon('arrow-up',20):t.pausedAt!=null?glyph('M8 5l11 7-11 7Z'):pauseIcon;
+  }
+  send.disabled=!busy&&(ended||!field.value.trim());
+  field.disabled=ended;
+  ai('.pw-composer').hidden=ended;
+  ai('.pw-ai-limit').innerHTML=ended?'已达 10 轮，<button data-ai="new">新建会话</button>继续提问':count?'本次对话 '+count+' / 10 轮':'每次对话最多 10 轮';
+  hint();
+}
+
+// Only the visible progress indicators tick. Keep open details, input focus and scroll position intact.
+function record(turn,answer){
+  const busy=isBusy(turn);
+  return '<details class="pw-record"'+(busy?' open':'')+'><summary><b></b><span></span>'+icon('chevron-right',14)+'</summary>'+
+    '<div class="pw-steps">'+milestones(turn,answer).map(([key,name,info])=>
+      '<details><summary><i>'+icon(key,15)+'</i><strong>'+name+'</strong><span></span>'+icon('chevron-right',14)+'</summary><p>'+escapeText(info)+'</p></details>'
+    ).join('')+'</div></details>';
+}
+function paintRecord(node,t){
+  const dt=Math.min(processMs,elapsed(t)),phase=Math.floor(dt/stageMs);
+  const paused=t.pausedAt!=null,isNew=node.dataset.phase!==String(phase);
+  const seconds=ms=>(ms/1000).toFixed(1)+' 秒';
+  if(isNew){
+    node.dataset.phase=phase;
+    node.classList.toggle('pw-processing',phase<3&&!paused);
+    el('summary b',node).textContent=phase===3?'处理记录':paused?'已暂停':'正在思考';
+  }
+  el('summary span',node).textContent=phase+' / 3 步 · '+seconds(dt);
+  node.querySelectorAll('.pw-steps details').forEach((step,i)=>{
+    if(!isNew&&i!==phase)return;
+    const badge=el('summary span',step);
+    if(isNew){
+      step.open=i===phase;
+      step.dataset.state=i<phase?'done':i>phase?'wait':paused?'paused':'active';
+      badge.innerHTML=i<phase?icon('check',13)+'已完成':i>phase?'等待':paused?'已暂停':'<i class="pw-spin"></i>进行中 <time></time>';
+    }
+    const timer=el('time',badge);
+    if(timer)timer.textContent=seconds(dt-i*stageMs);
+  });
+}
+function options(turn,guide,active){
+  const {title,choices}=guides[guide];
+  return '<div class="pw-options"><h3>'+title+'</h3>'+choices.map(([label,info],i)=>
+    '<button data-ai="option" data-pick="'+i+'"'+(active?'':' disabled')+(turn.pick===i?' class="picked"':'')+'><i>'+(i+1)+'</i><span><b>'+label+'</b><small>'+info+'</small></span>'+icon(turn.pick===i?'check':'arrow-right',17)+'</button>'
+  ).join('')+(active?'<form class="pw-custom"><input type="text" aria-label="其他想法" placeholder="其他想法…" maxlength="500"><button disabled>发送</button></form>':'')+'</div>';
+}
+function message(turn){
+  const answer=response(turn),busy=isBusy(turn);
+  const output=busy?'':'<b>'+answer.title+'</b>';
+  const more=busy?'':answer.guide?options(turn,answer.guide,turn===last(current)&&current.turns.length<10):
+    '<p>'+answer.detail+'</p><div class="pw-result-links">'+answer.links.map(([label,url])=>'<a href="'+url+'">'+label+icon('arrow-right',14)+'</a>').join('')+'</div>';
+  const content=busy||answer.guide?output+record(turn,answer)+more:record(turn,answer)+output+more;
+  return '<p class="pw-ai-user">'+escapeText(turn.q)+'</p><div class="pw-ai-reply'+(busy&&turn.pausedAt==null?' is-running':'')+'">'+star+'<div class="pw-ai-answer">'+content+'</div></div>';
+}
+function reveal(reply){
+  if(reduce.matches)return;
+  reply.classList.add('just-in');
+  // Keep final line breaks and scroll height while writing the answer.
+  let delay=0;
+  for(const part of reply.querySelectorAll('.pw-ai-answer>b,.pw-ai-answer>p')){
+    const chunks=part.textContent.match(/[a-zA-Z0-9]+|.{1,2}/gu)||[];
+    part.replaceChildren(...chunks.map(text=>{
+      const span=document.createElement('span');
+      span.className='pw-ink';span.textContent=text;
+      span.style.animationDelay=delay+'ms';delay+=13;
+      return span;
+    }));
+  }
+}
+function scrollEnd(){room.scrollTop=room.scrollHeight}
+function render(scroll=true){
+  clearTimeout(tickTimer);
+  layout();listThreads();
+  const turns=current?.turns||[];
+  log.innerHTML=turns.map(message).join('');
+  log.querySelectorAll('.pw-record').forEach((node,i)=>paintRecord(node,turns[i]));
+  controls();
+  if(scroll)scrollEnd();
+  if(!current)room.scrollTop=0;
+  schedule();
+}
+function schedule(tasks=threads.filter(running)){
+  if(!tasks.length||!chatOpen())return;
+  tickTimer=setTimeout(()=>{
+    const follow=room.scrollTop+room.clientHeight>room.scrollHeight-68;
+    const pending=tasks.filter(running);
+    if(pending.length<tasks.length){
+      if(tasks.includes(current)&&!pending.includes(current)){
+        const turn=last(current);
+        log.lastElementChild.remove();
+        log.lastElementChild.remove();
+        log.insertAdjacentHTML('beforeend',message(turn));
+        reveal(log.lastElementChild);
+        paintRecord(el('.pw-record',log.lastElementChild),turn);
+        controls();
+      }
+      listThreads();
+    }
+    if(pending.includes(current))paintRecord(el('.pw-record',log.lastElementChild),last(current));
+    if(follow&&tasks.includes(current))scrollEnd();
+    schedule(pending);
+  },100);
+}
+function selectThread(t){
+  pendingDelete=null;current=t;
+  field.value='';hintIndex=0;
+  if(!wide())setHistory(false);
+  render();
+  if(!t&&!mobile.matches)field.focus({preventScroll:true});
+}
+function submit(raw,pick){
+  const q=raw.trim(),prev=last(current);
+  if(!q||current?.turns.length>=10||isBusy(prev))return;
+  if(!current)current={id:Date.now(),turns:[]};
+  const turn={q,start:Date.now(),final:current.turns.length===9};
+  if(pick!=null){
+    const guide=prev&&response(prev).guide;
+    if(!guide||prev.pick!=null)return;
+    prev.pick=pick;
+    turn.follow=true;
+    if(pick>=0)turn.topic=guides[guide].choices[pick][2];
+  }
+  current.turns.push(turn);
+  threads=[current,...threads.filter(t=>t!==current)];
+  field.value='';pendingDelete=null;
+  save();render();
+}
+function toggleProgress(){
+  const t=last(current);
+  if(!isBusy(t))return;
+  if(t.pausedAt==null)t.pausedAt=Math.min(processMs-1,elapsed(t));
+  else{t.start=Date.now()-t.pausedAt;delete t.pausedAt}
+  save();render();
+}
+chat.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.matches('.pw-custom'))submit(el('input',e.target).value,-1);
+  else if(isBusy(last(current)))toggleProgress();
+  else submit(field.value);
+});
 field.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit(field.value)}
   if(e.key!=='Escape')e.stopPropagation();
@@ -230,40 +469,55 @@ field.addEventListener('keydown',e=>{
 field.addEventListener('input',controls);
 field.addEventListener('focus',hint);
 field.addEventListener('blur',hint);
+log.addEventListener('input',e=>{
+  if(e.target.matches('.pw-custom input'))el('button',e.target.form).disabled=!e.target.value.trim();
+});
 chat.addEventListener('click',e=>{
   if(e.target.closest('a')){hideChat(false);return}
   const button=e.target.closest('[data-ai]');
   if(!button)return;
+  const id=Number(button.dataset.id);
   switch(button.dataset.ai){
-    case 'new':resetChat();break;
-    case 'expand':setExpanded(!chat.classList.contains('pw-full'));break;
+    case 'new':selectThread(null);break;
+    case 'expand':setExpanded(!wide());if(current)scrollEnd();break;
     case 'close':hideChat();break;
+    case 'history':setHistory(true);ai('[data-ai=fold]').focus();break;
+    case 'fold':case 'shade':setHistory(false);historyButton.focus();break;
     case 'prompt':submit(questions[+button.dataset.preset][1]);break;
+    case 'option':submit(el('b',button).textContent,+button.dataset.pick);break;
+    case 'thread':selectThread(threads.find(t=>t.id===id));break;
+    case 'remove':pendingDelete=id;listThreads();break;
+    case 'keep':pendingDelete=null;listThreads();break;
+    case 'delete':
+      threads=threads.filter(t=>t.id!==id);pendingDelete=null;save();
+      if(current?.id===id)selectThread(null);
+      else listThreads();
+      break;
   }
 });
 document.addEventListener('keydown',e=>{
-  if(chatOpen()&&e.key==='Escape'&&!el('dialog[open]')){e.stopPropagation();hideChat()}
+  if(chatOpen()&&e.key==='Escape'&&!el('dialog[open]')){
+    e.stopPropagation();
+    if(!wide()&&!rail.hidden){setHistory(false);historyButton.focus()}
+    else hideChat();
+  }
 },true);
-window.addEventListener('scroll',headerPosition,{passive:true});
+header.addEventListener('click',e=>{
+  if(e.target.closest('a[href^="#"],[data-pa^="read-"],#query'))hideChat(false);
+},true);
+header.addEventListener('focusin',e=>{if(e.target.id==='query')hideChat(false)});
 window.addEventListener('hashchange',()=>{
   if(sheet.open)sheet.close();
   hideChat(false);
 });
 window.addEventListener('pw:authchange',()=>{
-  resetChat();hideChat(false);muted='';
+  hideChat(false);loadThreads();field.value='';log.replaceChildren();ai('.pw-thread-list').replaceChildren();muted='';
   if(!read().loggedIn){if(sheet.open)sheet.close();return}
   reminder=setTimeout(remind,420);
 });
 
-// Keep the floating control and the resizable panel within the viewport.
 const clamp=(value,min,max)=>Math.max(min,Math.min(value,max));
 let moved=false,customWidth=460;
-function position(x,y){
-  const r=trigger.getBoundingClientRect();
-  trigger.style.right='auto';trigger.style.bottom='auto';
-  trigger.style.left=clamp(x,10,innerWidth-r.width-10)+'px';
-  trigger.style.top=clamp(y,10,innerHeight-r.height-10)+'px';
-}
 function updateWidth(value=customWidth){
   customWidth=clamp(value,360,Math.max(460,Math.min(820,innerWidth*.72)));
   document.body.style.setProperty('--pw-chat-width',customWidth+'px');
@@ -284,24 +538,21 @@ function draggable(node,drag){
     node.onlostpointercapture=()=>{node.onpointermove=null};
   });
 }
-draggable(trigger,(e,r,x,y)=>position(r.left+e.clientX-x,r.top+e.clientY-y));
 draggable(grip,e=>updateWidth(innerWidth-e.clientX));
-trigger.addEventListener('click',e=>{if(!moved||!e.detail)showChat();moved=false});
-for(const node of [trigger,grip])node.addEventListener('keydown',e=>{
-  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+trigger.addEventListener('click',()=>chatOpen()?hideChat():showChat());
+grip.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();
-  const rect=node.getBoundingClientRect();
-  const dx=e.key==='ArrowRight'?24:e.key==='ArrowLeft'?-24:0;
-  if(node===grip)updateWidth(customWidth-dx);
-  else position(rect.x+dx,rect.y+(e.key==='ArrowDown'?24:e.key==='ArrowUp'?-24:0));
+  updateWidth(customWidth+(e.key==='ArrowLeft'?24:-24));
 });
+new ResizeObserver(headerPosition).observe(header);
 window.addEventListener('resize',()=>{
-  trigger.style.removeProperty('bottom');trigger.style.removeProperty('right');
-  trigger.style.removeProperty('left');trigger.style.removeProperty('top');
+  if(mobile.matches&&wide())setExpanded(false);
   headerPosition();updateWidth();
 });
+loadThreads();
 if(requested==='checkin')openDaily();
-else if(requested==='copilot')showChat();
+else if(requested==='copilot')showChat(openWide);
 else if(!params.has('write')){
   reminder=setTimeout(remind,480);
 }
