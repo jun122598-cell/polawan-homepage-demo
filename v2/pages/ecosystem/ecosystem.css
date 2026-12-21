@@ -1,5 +1,5 @@
 /* 开发者生态 */
-.ep,.ep-upload {--ep-grad:linear-gradient(43.82deg,#2450ff 0%,#7f49ff 100%)}
+.ep {--ep-grad:linear-gradient(43.82deg,#2450ff 0%,#7f49ff 100%)}
 .ep {--ep-blue:#1366ec;--ep-muted:#595f6b;color:#191c21;background:#fff;font-size:16px}
 .ep :is(h1,h2,h3){font-weight:600;letter-spacing:0;margin:0}
 .ep h2 {font-size:34px;line-height:1.5}
@@ -8,7 +8,7 @@
 .ep [id^="ep-"] {scroll-margin-top:85px}
 #ecosystem{scroll-margin-top:128px}
 .ep-actions,.ep-role-links {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.ep .ep-primary,.ep .ep-secondary,.ep-upload .ep-primary {position:relative;display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:0 24px;height:44px;border-radius:8px;font-size:16px;font-weight:500;color:#fff;background:var(--ep-grad);box-shadow:0 10px 24px #305de128;transition:box-shadow .3s ease-in-out;overflow:hidden}
+.ep .ep-primary,.ep .ep-secondary {position:relative;display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:0 24px;height:44px;border-radius:8px;font-size:16px;font-weight:500;color:#fff;background:var(--ep-grad);box-shadow:0 10px 24px #305de128;transition:box-shadow .3s ease-in-out;overflow:hidden}
 .ep .ep-secondary {background:#ffffffc4;color:#181818;box-shadow:0 8px 24px #5070bb15}
 .ep-primary svg {fill:none;stroke:currentColor;stroke-width:1.4;width:18px;transition:transform .3s ease}
 .ep-primary:after {content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at var(--mx,50%) var(--my,60%),#ffffff50,transparent 80%);pointer-events:none;transition:opacity .3s ease-in-out}
@@ -81,13 +81,6 @@
 .ep-code:not([hidden]) {display:flex;gap:12px;align-items:center;margin-top:12px;font-size:15px;font-weight:500}
 .ep-code output {user-select:all;font-family:ui-monospace,monospace}
 .ep-process {margin-top:clamp(80px,6.25vw,120px);--ep-grad:linear-gradient(219.39deg,#7f49ff,#2450ff)}
-.ep-upload {max-width:760px}
-.ep-upload form {display:grid;gap:18px;margin-top:24px}
-.ep-upload label {display:grid;gap:8px;font-weight:500}
-.ep-upload :is(input,textarea,select) {width:100%;padding:13px;background:white;color:inherit;border-radius:8px;border:1px solid #d6deed}
-.ep-upload button {justify-self:start}
-.ep-upload p {color:#515d75;line-height:1.7}
-.ep-upload output {font-size:14px;color:#166151}
 @media(max-width:1055px){
   .ep h2,.ep-help h2{font-size:24px;line-height:36px}
 }

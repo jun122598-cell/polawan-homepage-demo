@@ -1,113 +1,145 @@
-/* Drawer-local submission wizard, shared with the overview. */
-form[data-upload] {
-  display: grid;
-  gap: 20px;
-  min-width: 0;
-  margin: 0;
-  font-size: 14px;
-  overflow-wrap: anywhere;
+/* One centered wizard for the developer site, project briefs and workbench. */
+html:has(#kit-dialog[open]) {overflow:hidden}
+#kit-dialog {
+  --kit-line:#e7ebf3; --kit-blue:#2450ff; --kit-muted:#6b768b; --kit-pad:28px;
+  --kit-gradient:linear-gradient(106deg,#2450ff,#7749ff);
+  margin:auto; padding:0; width:720px; max-width:calc(100vw - 32px);
+  max-height:calc(100dvh - 48px); border:0; border-radius:18px; overflow:hidden;
+  color:#191e28; background:#fff; box-shadow:0 22px 84px #0b1e4e30,0 4px 18px #0c22400d;
+  font:400 14px/1.5 var(--face); font-variant-numeric:tabular-nums;
 }
-form[data-upload] [hidden],
-form[data-upload] + .bottom [hidden] { display: none; }
-form[data-upload] [data-pane]:not([hidden]) { display: grid; gap: 18px; min-width: 0; }
-form[data-upload] small { font-size: 13px; line-height: 1.6; }
-form[data-upload] .note { padding: 16px 18px; }
-form[data-upload] .note p { font-size: 14px; margin-top: 6px; }
-.up-head h3:focus { outline: none; }
-.up-head [data-counter] { color: var(--blue); font-size: 13px; font-weight: 600; }
-.up-head ol {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0,1fr));
-  gap: 5px;
-  padding: 0;
-  margin: 14px 0 1px;
-  list-style: none;
+#kit-dialog[open] {display:flex;flex-direction:column}
+#kit-dialog::backdrop {background:rgb(16 28 56 / 38%);backdrop-filter:blur(4px)}
+#kit-dialog :is(.kit-head,.kit-actions,.kit-steps) {display:flex;align-items:center;flex:none;padding-inline:var(--kit-pad)}
+#kit-dialog .kit-head {height:76px;justify-content:space-between}
+#kit-title {font-size:22px;font-weight:600;line-height:30px}
+#kit-dialog button {
+  position:static;width:auto;height:auto;z-index:auto;background:none;border-radius:0;
+  display:inline-flex;align-items:center;justify-content:center;font:inherit;cursor:pointer
 }
-.up-head li {
-  display: grid;
-  gap: 8px;
-  color: var(--mute);
-  text-align: center;
-  font-size: 13px;
+#kit-dialog [data-close] {width:32px;height:32px;color:#53617a;background:#f4f6fb;border-radius:50%}
+#kit-dialog [data-close]:hover {background:#eaf0ff;color:var(--kit-blue)}
+#kit-dialog :is(button,a):focus-visible {outline:2px solid #5073ff;outline-offset:2px}
+.kit-steps {margin:0;padding-block:0 20px;list-style:none;border-bottom:1px solid var(--kit-line)}
+.kit-steps li {display:flex;align-items:center;gap:8px;color:var(--kit-muted);white-space:nowrap}
+.kit-steps li:not(:last-child) {flex:1}
+.kit-steps li:not(:last-child)::after {content:"";height:1px;background:#dfe5f1;flex:1;margin:0 12px 0 4px}
+.kit-steps li span {display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font:500 13px/1 var(--face);background:#f0f3f9}
+.kit-steps [aria-current],.kit-steps .up-past {color:var(--kit-blue);font-weight:500}
+.kit-steps [aria-current] span {background:var(--kit-gradient);color:white;box-shadow:0 3px 9px #4162fa25}
+.kit-steps .up-past span {background:#eaf1ff}
+.kit-steps .up-past:not(:last-child)::after {background:#8fafff}
+#ep-upload {
+  min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding:16px;
+  padding:22px var(--kit-pad) 24px;margin:0;outline:none;overflow-wrap:anywhere;
 }
-.up-head li::before { content: ""; height: 4px; background: #e2ebf9; border-radius: 4px; }
-.up-head .up-past::before { background: #8dbfff; }
-.up-head [aria-current] { color: var(--blue); font-weight: 600; }
-.up-head [aria-current]::before { background: var(--grad); }
-.up-fix { padding: 14px 16px; background: #fff6eb; border: 1px solid #ffe5c3; border-radius: 12px; }
-.up-fix b { color: #934308; }
-.up-fix p { color: #65482f; line-height: 1.65; margin-top: 5px; }
-form[data-upload] .field { min-width: 0; }
-form[data-upload] .field :is(input,textarea,select) {
-  min-width: 0;
-  width: 100%;
-  font: inherit;
-  font-weight: 400;
-  color: var(--ink);
-  background: white;
-  border: 1px solid #d5e1f2;
-  border-radius: 10px;
-  padding: 10px 12px;
-  transition: box-shadow .15s ease, border-color .15s ease;
+#ep-upload [data-pane] {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#ep-upload .field {display:grid;gap:7px;min-width:0;font-weight:500;color:#272f3f}
+#ep-upload .fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#ep-upload .field:has([required])>span::after {content:" *";color:var(--kit-blue)}
+#ep-upload small {color:#758097;font-size:13px;font-weight:400;line-height:1.5}
+#ep-upload .field :is(input,textarea,select) {
+  width:100%;min-width:0;min-height:42px;padding:9px 12px;border-radius:8px;
+  border:1px solid #d8dfeb;background:#fff;color:inherit;font-weight:400;outline:0;
+  transition:box-shadow .18s,border-color .18s;
 }
-form[data-upload] .field select { height: 44px; }
-form[data-upload] .field textarea { resize: vertical; }
-form[data-upload] .field textarea[spellcheck] {
-  font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+#ep-upload .field :is(input,textarea)::placeholder {color:#909aae}
+#ep-upload .field :is(input,textarea,select):focus {border-color:#4777ff;box-shadow:0 0 0 3px #4074fa1a}
+#ep-upload .field :is([readonly],:disabled) {background:#f4f7fc;color:var(--kit-muted)}
+#ep-upload .field textarea {resize:vertical;min-height:78px}
+#ep-upload .field textarea[name=description] {height:90px}
+#ep-upload .field textarea[spellcheck] {font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+#ep-upload p {line-height:1.65;color:#556176}
+#ep-upload .note {padding:14px 16px;border-radius:10px;background:#f2f6ff;color:#284c9c}
+#ep-upload .note p {margin:4px 0 0}
+#ep-upload .kit-prepare {display:flex;align-items:center;gap:9px;font-size:13px;color:#49618c;padding:12px 14px}
+#ep-upload .kit-prepare svg {flex:none;color:#3766ee}
+#ep-upload .up-fix {padding:14px 16px;background:#fff6eb;border:1px solid #ffe5c3;border-radius:10px}
+#ep-upload .up-fix b {color:#934308}
+#ep-upload .up-fix p {color:#65482f;margin-top:5px}
+#ep-upload .up-file {
+  display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);
+  border:1px dashed #a7bfef;border-radius:12px;padding:0 8px 14px;background:#f6f9ff
 }
-form[data-upload] .field :is([readonly],:disabled) { background: #f0f4fa; color: var(--mute); }
-form[data-upload] .field :is(input,textarea,select):focus {
-  outline: none;
-  border-color: #3982ed;
-  box-shadow: 0 0 0 3px #3183fa1e;
+#ep-upload .up-file:is(.dragging,:hover) {background:#eef4ff;border-color:var(--kit-blue)}
+#ep-upload [data-pick] {flex-direction:column;gap:6px;width:100%;padding:16px 6px 9px;color:var(--kit-blue)}
+#ep-upload [data-pick] b {font-weight:500;color:#293853}
+#ep-upload [data-pick] small {max-width:100%;overflow-wrap:anywhere}
+#ep-upload [data-sample] {font-size:13px;padding:4px 12px;background:white;border:1px solid #dce6ff;color:var(--kit-blue);border-radius:7px}
+#ep-upload .up-methods {margin:0;min-width:0;padding:0;border:0;display:flex;gap:8px 24px;flex-wrap:wrap}
+#ep-upload .up-methods legend {font-weight:500;margin:0 0 8px;padding:0}
+#ep-upload :is(.up-methods,.up-tiers) label {display:flex;align-items:center;gap:8px;cursor:pointer}
+#ep-upload input[type=checkbox] {accent-color:var(--kit-blue);width:16px;height:16px;margin:0;flex:none;cursor:pointer}
+#ep-upload [data-pricing] .fields {row-gap:14px}
+#ep-upload .up-methods:has([name=share]:checked) ~ .fields [data-buyout] {grid-column:1/-1}
+#ep-upload [data-pricing] .note {font-size:13px;padding:12px 14px}
+#kit-rates {width:100%;margin-top:10px;border-spacing:0;border:1px solid var(--kit-line);border-radius:9px;overflow:hidden;font-size:13px}
+#kit-rates :is(th,td) {padding:8px 12px;text-align:right;font-weight:400}
+#kit-rates th:first-child {text-align:left}
+#kit-rates thead {background:#f5f8fd;color:#5e6a81}
+#kit-rates tbody tr+tr>* {border-top:1px solid var(--kit-line)}
+#kit-rates tbody td:last-child {color:var(--kit-blue);font-weight:500}
+#ep-upload .up-summary summary {display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px;cursor:pointer;padding:12px 14px;border-radius:9px;background:#f2f6ff}
+#ep-upload .up-summary summary::after {content:none}
+#ep-upload summary::-webkit-details-marker {display:none}
+#ep-upload .up-summary summary b {font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ep-upload .up-summary summary span {display:flex;flex:none;gap:5px;align-items:center;color:var(--kit-blue);font-size:13px}
+#ep-upload .up-summary[open] summary svg {transform:rotate(180deg)}
+#ep-upload .up-standards h3 {font-size:16px;font-weight:500;margin:0 0 2px}
+#ep-upload .up-standards>div {display:grid;align-items:baseline;grid-template-columns:100px minmax(0,1fr) 100px;gap:14px;padding:12px 0;border-bottom:1px solid var(--kit-line)}
+#ep-upload .up-standards b {font-weight:500}
+#ep-upload .up-standards p {font-size:13px;margin:0}
+#ep-upload .up-standards small {text-align:right}
+#ep-upload .up-review {display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;margin:0}
+#ep-upload .up-review :is(dt,dd) {margin:0;padding:9px 0;box-shadow:inset 0 -1px var(--kit-line)}
+#ep-upload dt {color:var(--kit-muted)}
+#ep-upload dd {text-align:right;font-weight:500}
+#ep-upload .up-accept {display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+#ep-upload .up-accept input {margin-top:3px}
+#ep-upload [role=alert] {font-size:13px;color:#a74c16;border-radius:8px;background:#fff5e9;padding:8px 12px}
+#ep-upload .field [aria-invalid] {border-color:#e78a46}
+#kit-dialog .kit-actions {gap:10px;justify-content:flex-end;padding-block:17px 20px;border-top:1px solid var(--kit-line);background:white}
+#kit-dialog .kit-actions a {display:flex;align-items:center;gap:6px;margin-right:auto;color:var(--kit-muted);font-size:13px}
+#kit-dialog .kit-actions a:hover {color:var(--kit-blue)}
+#kit-dialog .kit-actions button {padding-inline:18px;min-height:40px;border-radius:8px;font-weight:500;white-space:nowrap}
+#kit-dialog [data-cancel] {color:#546075}
+#kit-dialog :is([data-save],[data-prev]) {border:1px solid #dce3ef}
+#kit-dialog .kit-actions button:not([data-next]):hover {background:#f2f6ff;color:var(--kit-blue)}
+#kit-dialog [data-next] {min-width:98px;color:white;background:var(--kit-gradient);box-shadow:0 5px 14px #3057ef22}
+#kit-dialog [data-next]:hover {filter:brightness(1.07)}
+@media(max-width:700px){
+  #kit-dialog {--kit-pad:18px;max-height:calc(100dvh - 28px);border-radius:16px}
+  #kit-dialog .kit-head {height:62px}
+  #kit-title {font-size:20px}
+  .kit-steps {padding-bottom:14px}
+  .kit-steps li {position:relative;flex:1;gap:5px;flex-direction:column;font-size:clamp(10px,2.9vw,13px)}
+  .kit-steps li:not(:last-child)::after {position:absolute;top:12px;left:calc(50% + 16px);width:calc(100% - 32px);margin:0}
+  #ep-upload {padding-block:16px}
+  #ep-upload [data-pane],#ep-upload .fields {gap:13px}
+  #ep-upload .up-standards>div {grid-template-columns:1fr auto;gap:4px 10px;padding:8px 0}
+  #ep-upload .up-standards ~ .note {padding:10px 12px}
+  #ep-upload .up-standards p {grid-row:2;grid-column:1/-1}
+  #kit-rates :is(th,td) {padding:8px 5px}
+  #kit-dialog .kit-actions {padding-block:12px 15px;gap:7px;flex-wrap:wrap}
+  #kit-dialog .kit-actions a {width:100%;margin-bottom:4px}
+  #kit-dialog .kit-actions button {font-size:13px;padding-inline:10px;min-width:0}
+  #kit-dialog [data-cancel] {margin-right:auto}
 }
-.up-file {
-  display: grid;
-  justify-items: center;
-  border: 1px dashed #9cbef2;
-  background: linear-gradient(110deg,#edf6ff,#f4f5ff);
-  border-radius: 14px;
-  padding: 0 10px 12px;
+@media(max-width:500px){
+  #ep-upload .fields {grid-template-columns:minmax(0,1fr)}
+  #ep-upload .up-methods {column-gap:15px}
+  #ep-upload .up-methods small {font-size:12px}
+  #kit-rates {font-size:12px}
+  #ep-upload .field :is(input,select,textarea) {font-size:16px}
+  #kit-dialog .kit-actions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #kit-dialog .kit-actions a {grid-column:1/-1}
+  #kit-dialog .kit-actions button {width:100%;padding-inline:2px}
+  #kit-dialog [data-prev][hidden] + [data-next] {grid-column:span 2}
 }
-.up-file [data-pick] {
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  min-width: 0;
-  padding: 18px 4px 8px;
-  color: var(--blue);
-}
-.up-file [data-pick] b { font-weight: 550; color: var(--ink); }
-.up-file [data-pick]:hover b { color: var(--blue); }
-.up-file [data-pick] small { max-width: 100%; }
-.up-file [data-sample] { font-size: 13px; color: var(--blue); padding: 5px 14px; border-radius: 18px; background: #fff; }
-.up-file [data-sample]:hover { background: #dcecff; }
-.up-review { display: grid; grid-template-columns: auto minmax(0,1fr); margin: 0; column-gap: 20px; }
-.up-review :is(dt,dd) { margin: 0; padding-block: 11px; box-shadow: inset 0 -1px var(--line); }
-.up-review dt { color: var(--mute); }
-.up-review dd { text-align: right; font-weight: 500; }
-.up-accept { display: flex; gap: 9px; cursor: pointer; }
-.up-accept input { accent-color: var(--blue); margin: 3px 0 0; width: 16px; height: 16px; flex: none; }
-form[data-upload] [role=alert] { scroll-margin-block: 96px; color: #b32f0c; border-radius: 9px; padding: 9px 12px; background: #fff1ed; }
-form[data-upload] .field [aria-invalid] { border-color: #d75434; }
-form[data-upload] + .bottom {
-  position: sticky;
-  bottom: 0;
-  background: #fbfcfffa;
-  padding-block: 14px;
-  margin-bottom: -14px;
-  gap: 10px;
-}
-form[data-upload] + .bottom button { border-radius: 24px; min-height: 42px; }
-form[data-upload] + .bottom button:first-child { margin-right: auto; }
-@media (max-width: 500px) {
-  form[data-upload], form[data-upload] [data-pane] { gap: 15px; }
-  .up-head ol { gap: 3px; }
-  .up-head li { font-size: clamp(10px,3.12vw,13px); }
-  form[data-upload] + .bottom button { font-size: 14px; padding-inline: 14px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  form[data-upload] [data-pane] { animation: fade .18s ease; }
+@media(prefers-reduced-motion:no-preference){
+  #kit-dialog[open] {animation:kit-in .2s ease-out}
+  #kit-dialog[open]::backdrop {animation:kit-fade .2s ease-out}
+  #ep-upload [data-pane] {animation:kit-fade .16s ease}
+  @keyframes kit-in {from {opacity:0;transform:translateY(8px) scale(.99)}}
+  @keyframes kit-fade {from {opacity:0}}
 }

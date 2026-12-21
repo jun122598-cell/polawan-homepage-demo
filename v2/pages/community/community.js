@@ -137,7 +137,8 @@ const sections=[
  {mode:4,route:'#shop',glyph:'shopping-bag',label:'积分商城'}
 ];
 const topics=['海报设计','模型接入','AI 获客','流程自动化'];
-const key='polawan-community-20261216',state={custom:[],liked:[],saved:[],following:[],replies:{},lastReply:{},proposals:{},viewed:[],points:10,gifts:[],draft:{}};
+const newAccount=window.PWA.newAccount;
+const key='polawan-community-20261216'+(newAccount?'-new':''),state={custom:[],liked:[],saved:[],following:[],replies:{},lastReply:{},proposals:{},viewed:[],points:10,gifts:[],draft:{}};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
 const signed=()=>!!window.PWA?.logged();
 const owner=i=>i===7&&signed();
@@ -146,13 +147,13 @@ function syncAuthor(){
  users[7]=[txt(info?.name||'林晓'),txt(info?.bio||'社区成员'),'林'];
 }
 syncAuthor();
-if(!state.starterThread){
+if(!newAccount&&!state.starterThread){
  state.starterThread=true;
  state.custom.push({id:'u1734567890012',user:7,title:'我把海报需求整理成了三个问题',kind:'经验分享',time:'昨天 16:20',
  body:'海报放在哪里？希望谁看到？看完后希望他做什么？\n这次做冬季新品海报，我把这三句写在需求的最前面。设计师先定了门店灯箱和朋友圈两种尺寸，再一起讨论文案，少改了好几轮。',topic:'海报设计',likes:12,views:236,replies:[[1,'先确认海报要放在哪里，这个问题很实用。']]});
 }
 // 只在首次打开新版主页时补齐记录，用户清空后不再写回。
-if(!state.profileRecordsV1){
+if(!newAccount&&!state.profileRecordsV1){
  state.profileRecordsV1=true;
  const now=Date.now(),hour=3600000;
  if(!state.custom.some(p=>p.id==='u1734567890013')){
@@ -423,28 +424,29 @@ function profileView(){
  '<div class="profileTabs">'+tabs.map((name,j)=>btn('profileTab',profileTabs[j],name,'forumTab','aria-pressed="'+(profileTab===profileTabs[j])+'"')).join('')+'</div></section>';
  if(profileTab==='reviews'){
    $('#feed').innerHTML=mine?'<div class="pr-mine">'+productRank.myReviews()+'</div>':productRank.byUser(i);
-   $('#load').hidden=true;return;
+   return;
  }
  listing=profileTab==='saved'?state.saved.slice().reverse().map(post).filter(Boolean):profileTab==='activity'?activities():records;
  $('#feed').innerHTML=listing.slice(0,limit).map(profileTab==='activity'?activityItem:article).join('')||profileEmpty(profileTab,mine);
- $('#load').hidden=listing.length<=limit;
 }
 function threadView(){
  const p=post(threadId);
  $('#threadTop').innerHTML=returnStrip();
- $('#load').hidden=true;
  $('#feed').innerHTML=p?article(p):'<div class="paper empty">该帖子已删除或暂不可见。</div>';
 }
-const pageSize=24;
+const pageSize=24,feedList=$('#feed'),feedStatus=$('#feed-status');
 let limit=pageSize,listing=[];
+// 窄屏下榜单位于帖子下方，快速拖到页底也需要补齐刚刚越过的列表尾部。
 function loadMore(){
- if(limit>=listing.length)return;
+ if(limit>=listing.length||feedList.getBoundingClientRect().bottom>innerHeight+320)return;
  const batch=listing.slice(limit,limit+pageSize);
- $('#feed').insertAdjacentHTML('beforeend',batch.map(inProfile('activity')?activityItem:article).join(''));
+ feedList.insertAdjacentHTML('beforeend',batch.map(inProfile('activity')?activityItem:article).join(''));
  limit+=batch.length;
- $('#load').hidden=limit>=listing.length;
+ feedStatus.textContent='新增 '+batch.length+' 条，已显示 '+limit+' 条。';
 }
 function feed(){
+ listing=[];
+ feedStatus.textContent='';
  $('#threadTop').hidden=!threadId&&profileId===null;
  if(threadId||profileId!==null){
    $('#feedHeading').hidden=true;
@@ -462,12 +464,17 @@ function feed(){
  const empty=forum&&!scoped?['还没有帖子。','关注感兴趣的作者后，就能在这里看到他们的帖子。','还没有新帖子。','还没有回复。'][forumTab]:'没有找到相关帖子，换个关键词试试。';
  const matches=term&&!forum?products.filter(p=>[p.name,p.title,p.desc].join(' ').toLowerCase().includes(term.toLowerCase())):[];
  $('#feed').innerHTML=matches.map(p=>'<a class="paper result" href="#'+p.link+'">'+p.name+' · '+p.title+icon('arrow-up-right')+'</a>').join('')+listing.slice(0,limit).map(article).join('')+(!listing.length&&!matches.length?'<div class="paper empty">'+empty+'</div>':'');
- $('#load').hidden=listing.length<=limit
 }
 
 function go(el){(typeof el==='string'?$(el):el)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function reset(){filter=mode===3?'需求发布':'全部';forumTab=0;user=null;term=topic=query.value='';limit=pageSize}
-function update(){sideNav();if(mode<3)feed();else $('#feed').replaceChildren();ranking()}
+function update(sideY){
+ sideNav();
+ if(mode===0||mode===2)feed();
+ else {listing=[];feedStatus.textContent='';feedList.replaceChildren()}
+ ranking();
+ if(typeof sideY==='number')$('.side').scrollTop=sideY;
+}
 function toggle(arr,val){
  const old=state[arr],previous=state.likeTimes[val],remove=old.includes(val);
  state[arr]=remove?old.filter(v=>v!==val):[...old,val];
@@ -715,7 +722,7 @@ dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 function rank(){navigate(1)}
 function remember(){
  if(!active)return;
- history.replaceState({...history.state,pwFeed:{hash:location.hash,forumTab,limit,filter,term,topic,profileTab,y:scrollY}},'');
+ history.replaceState({...history.state,pwFeed:{hash:location.hash,forumTab,limit,filter,term,topic,profileTab,y:scrollY,sideY:$('.side').scrollTop}},'');
 }
 function visit(hash){
  if(location.hash===hash)return;
@@ -787,13 +794,15 @@ async function onCommunityAction(e){
    if(mode===2)forumCompose.focus({preventScroll:true});
    break;
  case 'rank':rank(id);break;
- case 'expandRank':expanded=!expanded;ranking();if(!expanded)go('#rankings');break;
+ case 'expandRank':expanded=!expanded;ranking();if(!expanded){
+  if(matchMedia('(min-width:915px)').matches)$('.side').scrollTop=0;
+  else go('#rankings');
+ }break;
  case 'open':case 'detail':if(threadId!==id)openThread(id);break;
  case 'person':visit('#community/user/'+i);break;
  case 'topic':{let on=topic===id;reset();if(!on)topic=id;update();go('#discussions');break}
  case 'filter':filter=id;limit=pageSize;feed();break;
  case 'clear':reset();update();go('#discussions');break;
- case 'more':loadMore();break;
  case 'follow':if(!toggle('following',i))break;if(mode===2&&forumTab===1)feed();all('[data-act="follow"][data-id="'+id+'"]').forEach(el=>el.outerHTML=follow(i));break;
  case 'like':case 'save':{
    const field=a==='like'?'liked':'saved';
@@ -824,7 +833,7 @@ function navigate(id){
  if(Number(id)===4&&!signed())return window.PWA.auth(()=>navigate(4));
  const hash=sections.find(item=>item.mode===Number(id)).route;
  if(location.hash===hash)fromHash();
- else location.hash=hash;
+ else {remember();location.hash=hash}
 }
 const oldPosts={route:'#forum/mine'};
 function fromHash(){
@@ -862,6 +871,7 @@ function fromHash(){
  reset();
  const snapshot=history.state?.pwFeed;
  const restore=snapshot&&snapshot.hash===location.hash;
+ const sideY=restore?snapshot.sideY||0:0;
  if(restore){
   forumTab=forumTabs[snapshot.forumTab]&&(signed()||snapshot.forumTab!==1)?snapshot.forumTab:0;
   limit=snapshot.limit;filter=snapshot.filter;topic=snapshot.topic;query.value=term=snapshot.term;
@@ -873,14 +883,14 @@ function fromHash(){
      if(!state.viewed.includes(threadId)){state.viewed.push(threadId);persist()}
      if(!shownReplies.has(threadId))openComments.add(threadId);
    }else if(profileId!==null)document.title=(owner(profileId)?'我的主页':users[profileId][0]+'的主页')+' · PolaWan 社区';
-   update();
+   update(sideY);
    scrollTo({top:restore?snapshot.y:0,behavior:'instant'});
    if(sub==='comments'&&!restore)requestAnimationFrame(()=>$('#feed .comments')?.scrollIntoView({block:'center'}));
    return;
  }
  const id=section==='forum'?anchor:section;
  if(id&&post(id)){history.replaceState(history.state,'','#forum/post/'+id);fromHash();return}
- update();
+ update(sideY);
  if(forum&&anchor==='new'){
    history.replaceState(history.state,'','#forum');
    window.scrollTo(0,0);compose();return
@@ -1089,7 +1099,7 @@ const inDays=(n,t=Date.now())=>day(t+86400000*n);
 const time=t=>{const delta=(Date.now()-t)/3600000;return delta<1?'刚刚':delta<24?Math.floor(delta)+' 小时前':delta<168?Math.floor(delta/24)+' 天前':day(t).replaceAll('-','.')};
 const empty=(msg,extra='')=>'<div class="paper hub-empty">'+txt(msg)+extra+'</div>';
 const select=(id,long,items)=>'<label class="hub-select"><select id="'+id+'" aria-label="'+long+'">'+items.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select>'+ic('chevron-down',16)+'</label>';
-const db=state.hubV1??={stamp:Date.now(),requests:[],bids:{},ledger:[],stock:999};
+const db=state.hubV1??={stamp:Date.now(),requests:[],bids:{},ledger:[],stock:999,skipExample:newAccount};
 state.earned??=Math.max(10,state.points);
 function storeChange(fn){
  const old=JSON.stringify(db),pts=state.points,earned=state.earned;
@@ -1121,6 +1131,7 @@ const seed=[
    {name:'阿青设计',price:2200,duration:5,note:'用 CallWan 建立门店海报模板。先定稿两种版式，再批量替换文案、门店名和地址。',files:[{name:'门店海报交付计划.txt',content:'第 1 天　确认门店清单及品牌素材。\n第 2 至 3 天　完成双尺寸模板和校对。\n第 4 至 5 天　批量生成并交付 30 家门店海报。'}]},
    {name:'林一',price:1500,duration:7,note:'支持表格导入门店信息，交付可重复使用的生成脚本和使用说明。'}]:[]
 }));
+if(newAccount)seed.find(n=>n.id==='n3').owner='林晓';
 const logged=()=>window.PWA.logged();
 const own=n=>logged()&&n.owner==='我';
 const isOpen=n=>n.status===0&&n.deadline>=day();
@@ -1134,7 +1145,7 @@ const visibleBids=n=>own(n)?n.bids:logged()&&myBid(n)?[myBid(n)]:[];
 const answered=n=>logged()&&!!myBid(n);
 const needHash=id=>'#requests/detail/'+id;
 const tabHashes=['#requests','#requests/mine','#requests/answered'];
-let tab=0,needle='',active='',mallPage='';
+let tab=0,needle='',active='';
 function stats(){
  const list=allNeeds();
  return '<div class="paper hub-stats">'+[
@@ -1193,7 +1204,7 @@ function enterMarket(anchor,id){
 }
 function compose(n){
  if(mode!==3){location.hash='requests/new';return}
- if(!logged())return window.PWA.auth(()=>compose(n));
+ if(!window.PWA.verified())return window.PWA.verify(()=>compose(n));
  if(n&&(!own(n)||!isOpen(n)))return;
  active=n?.id||'';
  modal(n?'编辑需求':'发布需求','<form id="m-form" class="hub-form">'+
@@ -1357,12 +1368,14 @@ async function bid(n,f){
 }
 const myPoints=()=>1+Math.floor(Math.sqrt(state.earned/20));
 let flow='all',moreTasks=false;
-const panels={ledger:'积分明细',rules:'积分规则',records:'兑换记录'};
+const panels={
+ ledger:{route:'#shop/ledger',title:'积分明细',render:ledger},
+ rules:{route:'#shop/rules',title:'积分规则',render:rules},
+ records:{route:'#shop/records',title:'兑换记录',render:mallLog}
+};
 function panelButton(name,variant='more'){
- const opened=mallPage===name;
  const symbol=variant==='more'?'':ic('circle-help',17);
- const attrs=name==='records'?'aria-expanded="'+opened+'" aria-controls="shop-records"':'aria-haspopup="dialog" aria-controls="dialog"';
- return cta(name,symbol+panels[name]+(variant==='more'?ic(opened?'chevron-down':'chevron-right',16):''),variant,attrs)
+ return cta(name,symbol+panels[name].title+(variant==='more'?ic('chevron-right',16):''),variant,'aria-haspopup="dialog" aria-controls="dialog"')
 }
 function account(){
  const {level:lv,start,next}=points();
@@ -1376,20 +1389,17 @@ function account(){
  '<div class="row pc-marks"><span>累计成长积分 '+units(state.earned)+'</span><span>下一级 '+units(next)+'</span></div></div>'+
  '<img src="./assets/community/points-art.svg" alt=""></section>'
 }
-function shopPanel(){
- if(mallPage!=='records')return '';
- return '<section class="shop-panel" id="shop-records" aria-label="兑换记录"><div class="row hd"><h2>'+panels.records+'</h2>'+cta('back','收起'+ic('chevron-down',16),'more shop-close')+'</div>'+mallLog()+'</section>'
-}
-
-// 弹窗沿用原有明细和规则链接，不重绘下方的商城或收起已打开的兑换记录。
+// 共享商城弹窗，兼容原有直达链接，并保留底页的筛选和滚动位置。
 let pointsDialog=null;
 function openPointsDialog(name){
- const hash='#shop/'+name;
- const previous=location.hash===hash?'#shop':location.hash;
+ const hash=panels[name].route;
+ const previous=location.hash===hash||location.hash.startsWith('#shop/buy')?'#shop':location.hash;
  pointsDialog={hash,previous,name};
  if(location.hash!==hash)history.replaceState(history.state,'',hash);
  flow='all';
- modal(panels[name],'<div class="pc-modal" id="shop-'+name+'">'+(name==='ledger'?ledger():rules())+'</div>');
+ const panel=panels[name];
+ modal(panel.title,'<div class="pc-modal" id="shop-'+name+'">'+panel.render()+'</div>');
+ dialog.querySelector('[data-act="close"]')?.focus({preventScroll:true});
  $('#details').scrollTop=0
 }
 dialog.addEventListener('close',()=>{
@@ -1420,6 +1430,7 @@ function tasks(){
    return '<div class="task-line"><span class="hub-symbol">'+ic(mark,23)+'</span><div class="task-desc"><b>'+title+'</b><small>'+(done?(a==='gift'?'礼包已到账':a==='review'?'两款产品的首次点评奖励均已领取':'今天已签到，明天再来'):note)+'</small></div><span class="task-points">+'+units(v)+' 积分</span>'+(locked?'<span class="pc-later">'+verb+'</span>':cta('task',done?(a==='gift'?'已领取':a==='review'?'已完成':'已签到'):verb,'hub-secondary','data-key="'+a+'" '+(done?'disabled':'')))+'</div>'
  }).join('')+'</div></section>'
 }
+const stampOf=t=>t?day(t)+' '+new Date(t).toTimeString().slice(0,5):'';
 function ledger(){
  let after=state.points;
  const entries=db.ledger.map(t=>{const e={...t,after};after-=t.delta;return e});
@@ -1432,7 +1443,7 @@ function ledger(){
  const blank='<div class="pc-no-entries"><span>'+ic(flow==='out'?'shopping-bag':'coins',25)+'</span><b>暂无'+(flow==='in'?'收入':flow==='out'?'支出':'积分')+'记录</b><small>'+(flow==='out'?'兑换产品后，可在这里查看扣除的积分。':'完成签到或发布帖子后，可在这里查看获得的积分。')+'</small></div>';
  return '<section class="pc-ledger"><div class="row pc-filter"><div class="inline" role="group" aria-label="收支筛选">'+filters+'</div><small role="status">共 '+rows.length+' 条</small></div>'+
  (rows.map(e=>{
-  const stamp=e.time?day(e.time)+' '+new Date(e.time).toTimeString().slice(0,5):'';
+  const stamp=stampOf(e.time);
   return '<div class="l-row pc-entry"><span class="hub-symbol">'+ic(e.delta>0?'coins':e.delta<0?'shopping-bag':'history',22)+'</span><div><b>'+txt(e.title)+'</b><small>'+txt([stamp,e.detail].filter(Boolean).join(' · '))+'</small></div><section class="pc-delta"><strong class="'+(e.delta>0?'':'pc-deduct')+'">'+(e.delta?(e.delta>0?'+':'')+units(e.delta):'—')+'</strong><small>余额 '+units(e.after)+'</small></section></div>'
  }).join('')||blank)+'</section>'
 }
@@ -1451,22 +1462,25 @@ const goods=[
 ];
 db.modelStock??=999;
 let chosen=0;
+const matchesGood=item=>[item.label,item.title,item.desc,item.tags].join(' ').toLowerCase().includes(needle);
 function mallProduct(){
  const cards=goods.map((item,i)=>{
-   if(needle&&![item.label,item.title,item.desc,item.tags].join(' ').toLowerCase().includes(needle))return '';
+   if(needle&&!matchesGood(item))return '';
    const stock=db[item.stock];
    return '<article class="paper mall-product"><div class="mall-cover" data-product="'+i+'"></div><div class="mall-info"><div class="mall-rating"><span>'+item.label+'</span><span>'+ic('star',16)+products[i].score+'</span></div><h3>'+item.title+'</h3><p>'+item.desc+'</p><div class="row mall-price"><div><div><strong>'+item.cost+'</strong> 积分 <span>/ 份</span></div><small>每份含 1 '+item.unit+(stock<=100?' · 剩余 '+stock+' 份':'')+'</small></div>'+cta('buy',stock?'立即兑换':'补货中','primary','data-index="'+i+'" id="mall-buy'+(i?'-maas':'')+'" '+(stock?'':'disabled'))+'</div></div></article>'
  }).join('');
  return cards?'<section><div class="row hd"><h2>积分兑换</h2>'+panelButton('records')+'</div><div class="mall-goods">'+cards+'</div></section>':''
 }
 function mallLog(){
- const logs=db.ledger.filter(l=>l.delta<0&&[l.title,l.detail].join('').toLowerCase().includes(needle));
- const legacy=state.gifts.map(i=>'<div class="l-row"><b>'+(i?'北极星桌面壁纸':'雪季海报素材包')+'</b><a download class="more" href="'+(i?'./assets/northstar-poster.jpg':'./assets/community/winter.webp')+'">下载</a></div>').join('');
- return '<section class="paper hub-log">'+(logs.map(l=>'<div class="l-row"><div><b>'+txt(l.title)+'</b><small>'+txt(l.detail)+' · '+day(l.time)+'</small></div><strong>'+units(l.delta)+' 积分</strong></div>').join('')+legacy||empty(needle?'没有匹配的兑换记录':'暂无兑换记录'))+'</section>'
+ const logs=db.ledger.filter(l=>l.delta<0&&(!needle||[l.title,l.detail].join('').toLowerCase().includes(needle)||goods.some(item=>item.title===l.title&&matchesGood(item))));
+ const rows=logs.map(l=>'<div class="l-row pc-entry"><span class="hub-symbol">'+ic('shopping-bag',22)+'</span><div><b>'+txt(l.title)+'</b><small>'+txt([stampOf(l.time),l.detail].filter(Boolean).join(' · '))+'</small></div><section class="pc-delta"><strong class="pc-deduct">'+units(l.delta)+' 积分</strong></section></div>').join('');
+ const legacy=state.gifts.map(i=>'<div class="l-row pc-entry"><span class="hub-symbol">'+ic('image',22)+'</span><div><b>'+(i?'北极星桌面壁纸':'雪季海报素材包')+'</b></div><a download class="more" href="'+(i?'./assets/northstar-poster.jpg':'./assets/community/winter.webp')+'">下载</a></div>').join('');
+ if(rows||legacy)return rows+legacy;
+ return '<div class="pc-no-entries"><span>'+ic('shopping-bag',25)+'</span><b>'+(needle?'没有匹配的兑换记录':'暂无兑换记录')+'</b><small>'+(needle?'试试其他关键词，或清空搜索后查看全部记录。':'兑换商品后，可在这里查看到账情况和消耗的积分。')+'</small></div>'
 }
 function showMall(){
  const productsView=mallProduct(),taskView=tasks();
- mall.innerHTML=account()+shopPanel()+productsView+taskView+(!productsView&&!taskView&&!mallPage?empty('没有匹配的商品或任务'):'');
+ mall.innerHTML=account()+productsView+taskView+(!productsView&&!taskView?empty('没有匹配的商品或任务'):'');
 
  const track=mall.querySelector('.pc-track');
  if(track){
@@ -1527,7 +1541,7 @@ function redeem(){
  const item=goods[chosen],amount=count+' '+item.unit,cost=item.cost*count;
  if(!storeChange(()=>{db[item.stock]-=count;award('redeem-'+Date.now(),item.title,-cost,amount+' · 已到账')}))return;
  showMall();
- window.PWA.notify('积分',products[chosen].name+' 兑换成功',amount+'已到账，消耗 '+cost+' 积分。','#shop/records');
+ window.PWA.notify('积分',products[chosen].name+' 兑换成功',amount+'已到账，消耗 '+cost+' 积分。',panels.records.route);
  modal('兑换成功','<section class="hub-buy"><b>'+products[chosen].name+' '+amount+'已到账</b><p>'+item.usage+'。剩余 '+units(state.points)+' 积分。</p><div class="m-actions">'+cta('dismiss','完成','hub-secondary')+cta('viewRecords','查看兑换记录','primary')+'</div></section>')
 }
 function open(anchor,product){
@@ -1536,14 +1550,13 @@ function open(anchor,product){
  if(mode===3)enterMarket(anchor,product);
  if(mode===4){
    flow='all';moreTasks=anchor==='tasks';
-   mallPage=anchor==='records'?anchor:'';
    if(!window.PWA.logged()) {
      mall.innerHTML='<div class="paper hub-empty">登录后可查看积分和兑换记录'+cta('loginShop','登录 / 注册','primary')+'</div>';
      return
    }
    showMall();
    if(anchor==='points')mall.querySelector('.shop-account').focus({preventScroll:true});
-   if(anchor==='ledger'||anchor==='rules')openPointsDialog(anchor);
+   if(Object.hasOwn(panels,anchor))openPointsDialog(anchor);
    if(anchor==='buy')buy(product==='maaswan'?1:0);
    if(moreTasks)mall.querySelector('#earn-tasks').scrollIntoView({block:'start'})
  }
@@ -1553,7 +1566,11 @@ function search(value){
  if(mode===3)listNeeds();
  if(mode===4&&window.PWA.logged())showMall()
 }
-market.addEventListener('change',e=>{if(e.target.closest('.m-selects'))listNeeds()});
+function revealList(){
+ const tools=$('.m-tools'),top=parseFloat(getComputedStyle(tools).top)||0;
+ if($('#m-overview').getBoundingClientRect().bottom<top)window.scrollBy({top:$('#m-list').getBoundingClientRect().top-tools.offsetHeight-top-16,behavior:'instant'});
+}
+market.addEventListener('change',e=>{if(e.target.closest('.m-selects')){listNeeds();revealList()}});
 root.addEventListener('submit',e=>{
  if(e.target.id==='m-form'){e.preventDefault();submitNeed(e.target)}
  if(e.target.id==='m-bid'){e.preventDefault();bid(allNeeds().find(k=>k.id===active),e.target)}
@@ -1565,7 +1582,7 @@ root.addEventListener('click',e=>{
  switch(op){
   case 'reset':tab=0;needle=query.value='';history.replaceState({},'',tabHashes[0]);showMarket();break;
   case 'tab':{
-   const set=()=>{tab=+btn.dataset.i;history.replaceState({},'',tabHashes[tab]);listNeeds()};
+   const set=()=>{tab=+btn.dataset.i;history.replaceState({},'',tabHashes[tab]);listNeeds();revealList()};
    if(+btn.dataset.i&&!logged())window.PWA.auth(set);else set();
    break
   }
@@ -1596,24 +1613,13 @@ root.addEventListener('click',e=>{
    const section=mall.querySelector('#earn-tasks');
    section.outerHTML=tasks();mall.querySelector('.shop-toggle').focus({preventScroll:true});break
   }
-  case 'rules':case 'ledger':openPointsDialog(op);break;
-  case 'back':case 'records':{
-   const prev=mallPage;
-   mallPage=op==='back'||prev===op?'':op;
-   history.replaceState(history.state,'',mallPage?'#shop/'+mallPage:'#shop');
-   flow='all';showMall();
-   const button=mall.querySelector('[data-hub="'+(mallPage||prev)+'"]');
-   button?.focus({preventScroll:true});
-   const target=mallPage?mall.querySelector('.shop-panel'):button;
-   if(target&&(target.getBoundingClientRect().top<75||target.getBoundingClientRect().top>innerHeight-156))target.scrollIntoView({block:'start'});
-   break
-  }
+  case 'rules':case 'ledger':case 'records':openPointsDialog(op);break;
+  case 'viewRecords':openPointsDialog('records');break;
   case 'loginShop':window.PWA.auth(()=>open(location.hash.split('/')[1]));break;
   case 'buy':window.PWA.auth(()=>buy(Number(btn.dataset.index)));break;
-  case 'earn':case 'viewRecords':{
+  case 'earn':{
     dialog.close();needle=query.value='';
-    const dest=op==='earn'?'tasks':'records';
-    if(location.hash==='#shop/'+dest)open(dest);else location.hash='shop/'+dest;
+    if(location.hash==='#shop/tasks')open('tasks');else location.hash='shop/tasks';
     break
   }
   case 'redeem':redeem();break;
@@ -1637,7 +1643,7 @@ function positionHelp(){
    floating.append(helper)
  }
 }
-function onScroll(){hideAuthor();$('#topper').hidden=scrollY<640}
+function onScroll(){loadMore();hideAuthor();$('#topper').hidden=scrollY<640}
 function onHelper(e){if(!root.contains(helper))return onCommunityAction(e)}
 function route(){
  if(!active){
@@ -1645,6 +1651,7 @@ function route(){
    positionHelp();
    dock.addEventListener('change',positionHelp);
    window.addEventListener('scroll',onScroll,{passive:true});
+   window.addEventListener('resize',loadMore);
    helper.addEventListener('click',onHelper);
  }
  applySkin();
@@ -1663,6 +1670,7 @@ function leave(){
  all('.xp-scene').forEach(node=>node.dispatchEvent(new Event('pw:stop')));
  dock.removeEventListener('change',positionHelp);
  window.removeEventListener('scroll',onScroll);
+ window.removeEventListener('resize',loadMore);
  helper.removeEventListener('click',onHelper);
  helper.hidden=false;
  positionHelp()

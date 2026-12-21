@@ -41,8 +41,10 @@ window.PWSections = function({tree, $, ico, todos, face, panel, btn, note, nf, c
   function upload(i){
     const item=base[i]||null;
     if(item&&!pending(item))return;
-    window.pwUpload({tree,panel,close,ico,existsName:name=>allPacks().some(d=>d.name===name),onSubmit(d){
-      const row={...item,...d,key:d.key||'demo'+state.submitted.length,state:'拆包中',inProgress:true,icon:item?.icon||'pack',color:'#346afa',bg:'#eaf1ff'};
+    if(!window.PWA.hasRole('dev'))return window.PWA.requireRole('dev',()=>upload(i));
+    close();
+    window.pwUpload({ico,existsName:name=>allPacks().some(d=>d.name===name),onSubmit(d){
+      const row={...item,...d,key:d.key||'submitted'+state.submitted.length,state:'拆包中',inProgress:true,icon:item?.icon||'pack',color:'#346afa',bg:'#eaf1ff'};
       state.submitted.unshift(row);
       resetPacks();syncTasks();navigate(1);
     }},item);
@@ -51,7 +53,7 @@ window.PWSections = function({tree, $, ico, todos, face, panel, btn, note, nf, c
     if(d.inProgress){
       panel('处理详情',`<h3>${escape(d.name)}　${escape(d.ver)}</h3>`+note('拆包中','平台将解析接口和依赖。拆包成功后进入审核，审核通过后再组装。')+
         (find(d.key)?`<p class="ok">${find(d.key).ver} 仍在架，可继续调用。</p>`:'')+
-        (d.i!=null?act('查看上一版 '+base[d.i].ver+' 的记录','history:'+d.i):'')+'<small>本次为演示提交，没有上传文件。刷新后恢复示例状态。</small>');return;
+        (d.i!=null?act('查看上一版 '+base[d.i].ver+' 的记录','history:'+d.i):''));return;
     }
     if(d.i!=null)return details(d.i);
     const st=stats(30,d.key);
@@ -84,7 +86,7 @@ window.PWSections = function({tree, $, ico, todos, face, panel, btn, note, nf, c
       const op=d.legacy?'':historical?'history:'+d.i:d.i!=null&&!d.inProgress?'detail:'+d.i:'pack:'+d.key;
       const main=historical?act('返回最新版本','reset'):d.i!=null&&!d.inProgress?btn('重新上传','upload'+d.i,'wb-action'):d.inProgress?'':act('调用分析','calls:'+d.key,'wb-action');
       return `<div class="wb-row pack-row">
-        <div class="wb-name">${face(d)}<div><strong>${escape(d.name)}</strong><small>${d.legacy?'1 个早期版本，已由新版替代':d.inProgress?'演示提交 · 正在解析接口和依赖':d.why||'已通过全部处理环节'}</small></div></div>
+        <div class="wb-name">${face(d)}<div><strong>${escape(d.name)}</strong><small>${d.legacy?'1 个早期版本，已由新版替代':d.inProgress?'正在解析接口和依赖':d.why||'已通过全部处理环节'}</small></div></div>
         <span class="ver">${escape(d.ver||'—')}</span>
         <span>${status}</span>
         <span class="live-ver">${live?`<span class="liveName">${live.ver}</span>`:'—'}</span>

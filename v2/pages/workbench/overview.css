@@ -1,5 +1,4 @@
 @import url('./sections.css');
-@import url('./upload.css');
 /* PolaWan · 工作概览 · 极光雪境 */
 *{box-sizing:border-box}
 .canvas{--ink:#191c21;--mute:#626f82;--blue:#235be8;--line:#e9edf5;--side:clamp(200px,13.125vw,252px);--grad:linear-gradient(106deg,#2450ff,#7f49ff)}

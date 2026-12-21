@@ -43,7 +43,7 @@
   <button type="button" class="primary" data-act="compose" aria-label="发个帖子" aria-controls="composer" aria-expanded="false"><i data-icon="pen-line"></i><span>发个帖子</span></button>
 </section>
 <div class="row hd" id="feedHeading"><h2 id="listTitle">热门讨论</h2><div class="filters" id="filters"></div></div>
-<div id="feed"></div><button id="load" data-act="more" class="moreFeed" aria-controls="feed" hidden>加载更多</button>
+<div id="feed"></div><div id="feed-status" role="status"></div>
 </section>
 </div>
 <aside class="side" aria-label="社区风向">

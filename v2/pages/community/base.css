@@ -14,6 +14,12 @@ h2{font-size:24px;line-height:34px;font-weight:600}h3{font-size:19px;line-height
 .paper{background:white;border-radius:var(--radius);box-shadow:0 3px 15px #223f8106;min-width:0}
 .row,.inline{display:flex;align-items:center}.row{justify-content:space-between}.inline{gap:8px}
 .rail,.side,.content{min-width:0}.rail,.side{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.rail{position:sticky;top:calc(var(--bar) + 22px)}
+/* Keep the hot list in view as the feed moves. The lower lists can scroll independently. */
+@media(min-width:915px){
+ .page>.side{position:sticky;top:calc(var(--bar) + 22px);max-height:calc(100dvh - var(--bar) - 38px);overflow:auto;scrollbar-width:thin;scrollbar-color:#d2dbed transparent;border-radius:var(--radius)}
+ .page>.side::-webkit-scrollbar{width:4px}
+ .page>.side::-webkit-scrollbar-thumb{background:#d2dbed;border-radius:4px}
+}
 .sidebar{padding:14px}.sidebar #sections{display:grid;gap:5px}
 .sectionBtn{justify-content:flex-start;width:100%;padding:0 20px;height:54px;font-size:16px;gap:16px;border-radius:9px;color:#373e4e}
 .sectionBtn svg{stroke-width:1.65}.sectionBtn:hover,.topic:hover{background:#f5f8ff}.sectionBtn[aria-current]{color:var(--blue);font-weight:500;background:#edf3ff}
@@ -131,12 +137,10 @@ dialog::backdrop{background:#0e183854;backdrop-filter:blur(4px)}dialog:has(.zoom
 @media(max-width:395px){.sectionBtn{padding:0 5px;font-size:12px}.actions{gap:9px}.post{padding:14px}.navin:where(:has(#query)) nav{gap:18px;font-size:13px}.search{width:calc(100% - 199px)}.actions{font-size:11px}.product{padding-left:10px;height:140px}.product p{font-size:11px}.product h3{font-size:17px}.hero p{max-width:155px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-.moreFeed,.moreFeed:hover{display:flex;margin:24px auto 0;padding:0 14px;min-width:80px;height:28px;background:var(--brand);color:white;font-size:13px;line-height:20px;font-weight:500;border-radius:99px}
-.moreFeed:hover{box-shadow:0 4px 14px #315bff36;transform:translateY(-1px)}
-.moreFeed:active{transform:scale(.97)}
+#feed-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:914px){.side{overflow-anchor:none}}
 .myPic.examplePic{display:block;max-width:100%;width:400px;margin-top:18px}
 .examplePic img{display:block;aspect-ratio:16/9;width:100%;object-fit:cover;margin:0}
-@media(pointer:coarse){.moreFeed,.moreFeed:hover{height:40px;padding:0 24px;font-size:14px}}
 dialog textarea{width:100%;background:#f3f6fc;padding:12px;margin-bottom:12px;border-radius:8px;resize:vertical}
 .hero p{text-wrap:balance}
 @media(max-width:1449px){.floating{bottom:18px}.floating button{width:34px;height:34px}}

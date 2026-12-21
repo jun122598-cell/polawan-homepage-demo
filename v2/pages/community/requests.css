@@ -41,7 +41,8 @@
 }
 
 /* 分类、筛选和发布共享同一工具栏。 */
-#market .m-tools{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;padding:0 16px 0 var(--pad)}
+#market .m-tools{position:sticky;top:var(--bar);z-index:6;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;padding:0 16px 0 var(--pad);box-shadow:0 4px 12px #182b5f05}
+#market .m-item{scroll-margin-top:120px}
 #market #m-tabs{margin:0;justify-content:flex-start;gap:clamp(16px,2.4cqw,30px)}
 #market #m-tabs button{height:66px;font-size:15px}
 #market #m-open{height:38px;padding-inline:16px;font-size:14px;white-space:nowrap}

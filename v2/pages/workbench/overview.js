@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const host=document.getElementById('pw-board');
-let setView;
+let board;
 function mount(){
 const tree=host.attachShadow({mode:'open'});
 host.style.visibility='hidden';
@@ -14,7 +14,7 @@ tree.innerHTML=`<link rel="stylesheet" href="./pages/workbench/overview.css">
 <div class="scenery" aria-hidden="true"><div class="sky"></div></div>
 <aside><h2>开发者工作台</h2><nav id="side" aria-label="工作台栏目"></nav><div class="level"><a href="#account/identity" class="pw-cert-link"><b>认证开发者 <span id="cert"></span></b></a><p>收益分成 80%</p></div></aside>
 <main id="overview">
-<section class="hero"><div class="top"><h1>工作概览</h1><button class="primary" data-act="new">提交能力包</button><div id="tools" hidden></div></div>
+<section class="hero"><div class="top"><h1>工作概览</h1><button class="primary" data-act="new" aria-haspopup="dialog">提交能力包</button><div id="tools" hidden></div></div>
 <div class="kpis" id="kpis"></div><div class="kpis" id="metrics" hidden></div></section>
 <div id="section" hidden></div>
 <div class="columns">
@@ -127,14 +127,20 @@ tree.querySelectorAll('.kpi').forEach((tile,i)=>{
 
 if(tree.querySelector("link").sheet)ready();
 drawer.addEventListener("close",()=>{if(!drawer.open)document.documentElement.classList.remove('pw-modal')});
-return (visible,id)=>{
-  if(drawer.open)drawer.close();
-  document.documentElement.classList.remove('pw-modal');
-  if(visible)sections.show(id);
+return {
+  upload:sections.upload,
+  route(visible,id){
+    if(drawer.open)drawer.close();
+    document.documentElement.classList.remove('pw-modal');
+    if(visible)sections.show(id);
+  }
 };
 }
-window.pwOverview={route(visible,id){
-  if(visible&&!setView)setView=mount();
-  if(setView)setView(visible,id);
-}};
+window.pwOverview={
+  route(visible,id){
+    if(visible)board??=mount();
+    board?.route(visible,id);
+  },
+  upload(){ (board??=mount()).upload() }
+};
 })();

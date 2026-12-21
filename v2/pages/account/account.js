@@ -13,7 +13,9 @@ const paths={
 };
 const i=(name,w=18)=>paths[name]?'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>':icon(name,w);
 const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
-const key='pw-portal-id-v2';
+// The first-time account has its own state, leaving the existing partner and records untouched.
+const newAccount=new URLSearchParams(location.search).get('account')==='new';
+const key='pw-portal-id-v2'+(newAccount?'-new':'');
 const cards=[
  ['认证','分销伙伴认证需补充资料','请更新合作渠道说明，补充主要服务的客户类型。','#account/identity/dis'],
  ['互动','阿青设计 评论了你的帖子','先确认海报要放在哪里，这个问题很实用。','#forum/post/u1734567890012/comments'],
@@ -26,7 +28,19 @@ const state={signedIn:true,profile:{name:'林晓',bio:'产品设计师，关注 
   messages:cards.map(([type,title,text,hash],idx)=>({type,title,text,hash,id:'initial'+idx,read:idx>2,time:Date.now()-[12,49,153,2800,3000,3100][idx]*60000})),
   dis:{stage:'需补充',subject:'个人',network:'本地零售与文创行业',history:[['资料退回','请补充主要服务的客户类型和推广渠道，并说明如何触达客户。',Date.now()-720000],['提交申请','分销伙伴 · 个人',Date.now()-85700000]]}
 };
+state.real=!newAccount;
+state.dev={stage:'已通过',history:[['认证通过','开发者伙伴身份已开通。',state.messages[3].time],['提交申请','开发者伙伴 · 个人',Date.now()-86400000*3]]};
+if(newAccount){
+ state.profile={...state.profile,name:'星禾',bio:''};
+ state.dev={stage:'未开通',history:[]};
+ state.dis={stage:'未开通',history:[]};
+ state.messages=state.messages.slice(4);
+}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+const verified=()=>logged()&&state.real;
+const hasRole=role=>verified()&&state[role].stage==='已通过';
+const maskedPhone=newAccount?'135 **** 0682':'138 **** 0003';
+const roleLabels={dev:'开发者伙伴',dis:'分销伙伴'};
 const logged=()=>!!state.signedIn, isPage=id=>/^(?:messages|account)(?:\/|$)/.test(id);
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}};
 const date=t=>new Date(t).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -52,7 +66,7 @@ function show(title,body,extra=''){
 function auth(fn){
   if(logged()){fn?.();return true}
   afterLogin=fn;
-  show('登录 PolaWan','<div class="pa-login-art"></div><p>选择账号，继续访问社区与工作台</p><div class="pa-login-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>万大圣账号 · 体验账号</small></div>'+i('circle-check',22)+'</div>'+btn('login','使用此账号登录','pa-main pa-full')+'<p class="pa-note">登录后可同步查看社区动态与身份认证进度。</p>','pa-login');
+  show('登录 PolaWan','<div class="pa-login-art"></div><p>选择账号，继续访问社区与工作台</p><div class="pa-login-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>万大圣账号 · '+maskedPhone+'</small></div>'+i('circle-check',22)+'</div>'+btn('login','使用此账号登录','pa-main pa-full')+'<p class="pa-note">登录后可同步查看社区动态与身份认证进度。</p>','pa-login');
   return false
 }
 function hide(){
@@ -80,17 +94,18 @@ function markCurrent(){
     else node.removeAttribute('aria-current')
   })
 }
-const pages={points:{route:'#shop/points'},wallet:{route:'#account/wallet'}};
+const pages={real:{route:'#account/identity/real'},points:{route:'#shop/points'},wallet:{route:'#account/wallet'}};
 function brief({balance,earned,start,next,level,signed}){
   const units=n=>n.toLocaleString('zh-CN');
   const daily=signed?'<small class="pa-checked">'+i('check',15)+'已签到</small>':btn('sign','签到 +20','pa-sign');
   const progress='<div class="pa-points"><span>可用积分 <strong>'+units(balance)+'</strong></span><span>我的积分'+arrow+'</span></div>'+
     '<div class="pa-level"><span>成长等级 Lv.'+level+'</span><span>'+units(earned)+' / '+units(next)+'</span></div>'+
     '<div class="pa-track" role="progressbar" aria-label="成长积分" aria-valuetext="累计 '+units(earned)+' 积分，距下一级还差 '+units(next-earned)+' 积分" aria-valuenow="'+earned+'" aria-valuemin="'+start+'" aria-valuemax="'+next+'"><div></div></div>';
-  return '<div class="pa-peek-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>'+i('badge-check',15)+'开发者伙伴</small></div>'+daily+'</div>'+
+  const who=hasRole('dev')?'开发者伙伴':hasRole('dis')?'分销伙伴':verified()?'已实名认证':'未实名认证';
+  return '<div class="pa-peek-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>'+i(verified()?'badge-check':'shield',15)+who+'</small></div>'+daily+'</div>'+
     '<div class="pa-credit">'+link(pages.points.route,progress,'pa-growth')+'</div>'+
     link('#community/user/7',i('user-round')+'我的主页'+arrow,'pa-menu')+
-    link('#account/identity',i('shield')+'身份认证'+(state.dis.stage!=='已通过'?'<small>'+esc(state.dis.stage)+'</small>':'')+arrow,'pa-menu')+
+    (verified()?link('#account/identity',i('shield')+'身份认证'+(['需补充','审核中'].includes(state.dis.stage)?'<small>'+esc(state.dis.stage)+'</small>':'')+arrow,'pa-menu'):btn('verify',i('shield')+'完成实名认证'+arrow,'pa-menu'))+
     '<div class="pa-menu-foot">'+link('#account',i('circle-user-round',17)+'个人设置','pa-settings')+btn('logout',i('out',17)+'退出登录','pa-logout')+'</div>'
 }
 function bell(){
@@ -129,42 +144,189 @@ function rail(active){
  return '<aside class="pa-rail pa-account-rail" aria-label="个人设置"><h2>个人设置</h2>'+nav+'</aside>';
 }
 function avatarHero(){
- return '<div class="pa-hero">'+pcard()+'<div><h1>'+esc(state.profile.name)+' '+i('badge-check',22)+'</h1><p>'+esc(state.profile.bio||'社区成员')+'</p></div></div>'
+ return '<div class="pa-hero">'+pcard()+'<div><h1>'+esc(state.profile.name)+(verified()?i('badge-check',22):'')+'</h1><p>'+esc(state.profile.bio||'社区成员')+'</p></div></div>'
 }
 function row(title,detail,url,act){
  return '<div class="pa-row"><div><strong>'+title+'</strong><p>'+detail+'</p></div>'+(url?link(url,act+arrow):'')+'</div>'
 }
 function profile(){
+ const roleRow=k=>row(roleLabels[k],state[k].stage==='需补充'?'需补充 · 合作渠道说明':state[k].stage,'#account/identity/'+k,roleAction(state[k].stage));
  return avatarHero()+'<div class="pa-cols"><section class="pa-sheet"><div class="pa-between"><h2>基本资料</h2>'+link('#account/edit',i('pen-line',16)+'编辑资料','pa-soft')+'</div>'+
- row('社区昵称',esc(state.profile.name))+row('个人简介',esc(state.profile.bio||'暂未填写'))+row('登录方式','万大圣账号 · 已绑定')+'</section>'+
+ row('社区昵称',esc(state.profile.name))+row('个人简介',esc(state.profile.bio||'暂未填写'))+
+ '<div class="pa-row"><div><strong>万大圣账号</strong><p>'+maskedPhone+'</p></div>'+btn('switch','切换账号'+arrow)+'</div></section>'+
  '<section class="pa-sheet"><div class="pa-between"><h2>身份认证</h2>'+link('#account/identity','查看全部 '+arrow)+'</div>'+
- row('实名认证','个人 · 已通过')+row('开发者伙伴','已认证','#account/identity/dev','查看记录')+row('分销伙伴',state.dis.stage==='需补充'?'需补充 · 合作渠道说明':state.dis.stage,'#account/identity/dis',state.dis.stage==='需补充'?'去补充':'查看进度')+'</section></div>'
+ row('实名认证',verified()?'个人 · 已通过':'未认证',pages.real.route,verified()?'查看记录':'去认证')+roleRow('dev')+roleRow('dis')+'</section></div>'+
+ '<section class="pa-sheet pa-quick"><h2>常用服务</h2><div>'+
+ [['#workbench/packages','code','我提交的能力包'],['#requests/mine','clipboard-list','我发布的需求'],['#account/distribution','users','我的分销记录'],[pages.points.route,'coins','我的积分']]
+ .map(([url,glyph,label])=>link(url,i(glyph,21)+label+arrow,'pa-shortcut')).join('')+'</div></section>'
 }
 function edit(){
  const u=state.profile;
  show('编辑资料','<form id="pa-edit"><div class="pa-editor-face">'+pcard()+'<label class="pa-soft" tabindex="0">更换头像<input type="file" hidden accept="image/png,image/webp,image/jpeg" id="pa-img"></label></div><label>社区昵称<input required maxlength="16" name="nickname" value="'+esc(u.name)+'" autocomplete="off"></label><label>个人简介<textarea name="bio" maxlength="88" rows="3" placeholder="写下你感兴趣的话题">'+esc(u.bio)+'</textarea></label><p class="pa-error" role="status"></p><div class="pa-end">'+btn('close','取消','pa-soft')+'<button class="pa-main">保存资料</button></div></form>')
 }
+function roleAction(stage){
+ return ({'未开通':'去开通','需补充':'补充资料','审核中':'查看进度'})[stage]||'认证记录'
+}
 function identity(){
- const approved=state.dis.stage==='已通过';
- function role(dev){
-   const stage=dev?'已通过':state.dis.stage;
-   return '<article class="pa-role"><div class="pa-between"><span class="pa-symbol">'+i(dev?'code':'users',26)+'</span><span class="pa-tag '+(stage==='需补充'?'pa-amber':'')+'">'+stage+'</span></div>'+
-    '<h3>'+(dev?'开发者伙伴':'分销伙伴')+'</h3><p>'+(dev?'提交能力包，管理调用与收益。':'推荐企业客户，查看推广及佣金记录。')+'</p>'+
-    '<div class="pa-reason">'+(dev?'个人认证已通过，可进入开发者工作台。':esc(state.dis.history[0][1]))+'</div>'+
-    '<div class="pa-between"><small>'+date(dev?state.messages.find(m=>m.id==='initial3').time:state.dis.history[0][2])+' 更新</small>'+link(dev?'#account/identity/dev':'#account/identity/dis',stage==='需补充'?'补充资料':stage==='审核中'?'查看进度':'认证记录',stage==='需补充'?'pa-main':'pa-soft')+'</div></article>'
+ function role(k){
+  const dev=k==='dev', {stage,history}=state[k], inactive=stage==='未开通';
+  const note=inactive?(verified()?'已实名认证，确认协议即可开通。':'首次开通时需验证个人信息。'):history[0][1];
+  return '<article class="pa-role"><div class="pa-between"><span class="pa-symbol">'+i(dev?'code':'users',26)+'</span><span class="pa-tag '+(stage==='需补充'?'pa-amber':inactive?'pa-inactive':'')+'">'+stage+'</span></div>'+
+   '<h3>'+roleLabels[k]+'</h3><p>'+(dev?'提交能力包，管理调用与收益。':'推荐企业客户，查看推广及佣金记录。')+'</p>'+
+   '<div class="pa-reason">'+esc(note)+'</div>'+
+   '<div class="pa-between"><small>'+(inactive?'':date(history[0][2])+' 更新')+'</small>'+link('#account/identity/'+k,roleAction(stage),inactive||stage==='需补充'?'pa-main':'pa-soft')+'</div></article>'
  }
- return '<section class="pa-sheet"><h1>身份认证</h1><div class="pa-row"><span class="pa-symbol">'+i('shield',25)+'</span><div><strong>实名认证</strong><p>万大圣账号 · 个人</p></div><span class="pa-tag">'+i('check',15)+'已通过</span></div></section><div class="pa-cols">'+role(true)+role(false)+'</div>'+
- '<section class="pa-sheet"><h2>相关服务</h2>'+row('开发者工作台','管理已提交的能力包，查看账单和收益。','#workbench','进入工作台')+row('分销合作',approved?'可生成专属邀请码。':'认证通过后，可使用专属邀请码推荐客户。','#ep-partner-dis','了解合作方式')+'</section>'
+ return '<section class="pa-sheet"><h1>身份认证</h1><div class="pa-row"><span class="pa-symbol">'+i('shield',25)+'</span><div><strong>实名认证</strong><p>万大圣账号 · '+maskedPhone+'</p></div>'+
+ (verified()?link(pages.real.route,i('check',15)+'已通过'+arrow,'pa-tag'):link(pages.real.route,'去认证','pa-main'))+'</div></section><div class="pa-cols">'+role('dev')+role('dis')+'</div>'+
+ '<section class="pa-sheet"><h2>相关服务</h2>'+row('开发者工作台','管理已提交的能力包，查看账单和收益。','#workbench','进入工作台')+row('分销合作',hasRole('dis')?'可生成专属邀请码。':'认证通过后，可使用专属邀请码推荐客户。','#ep-partner-dis','了解合作方式')+'</section>'
+}
+function switchAccount(){
+ const accountLink=(fresh,title,mobile)=>{
+  const params=new URLSearchParams(location.search);
+  if(fresh)params.set('account','new');else params.delete('account');
+  const label=i('circle-user-round',26)+'<div><strong>'+esc(fresh===newAccount?state.profile.name:title)+'</strong><p>万大圣账号 · '+mobile+'</p></div>';
+  if(fresh===newAccount)return '<div class="pa-row pa-choose">'+label+'<span class="pa-tag">当前账号</span></div>';
+  return link('?'+esc(params.toString())+'#account',label+arrow,'pa-row pa-choose')
+ };
+ show('切换账号',accountLink(false,'林晓','138 **** 0003')+accountLink(true,'星禾','135 **** 0682'))
+}
+function realInfo(){
+ return '<div class="pa-verified">'+i('shield',25)+'<div><strong>'+(newAccount?'星*':'林*')+'　'+(newAccount?'00**************3X':'11**************28')+'</strong><p>已通过万大圣实名认证</p></div></div>'
+}
+function realRecord(){
+ show('实名认证',realInfo()+row('绑定手机号',maskedPhone)+row('认证方式','万大圣个人实名认证')+'<div class="pa-end">'+btn('close','知道了','pa-main')+'</div>')
+}
+function verification(role,next){
+ const needs=!verified(),name=roleLabels[role],title=role?'开通'+name:'验证个人信息';
+ const text=role?(role==='dev'?'提交能力包并查看调用和结算记录。':'通过专属邀请码推荐客户，查看推广佣金。'):'完成万大圣实名认证后，发布需求和开通伙伴身份无需重复验证。';
+ const action=role?(needs?'验证并开通':'确认开通'):'验证并完成';
+ const agreement=role?name:'实名认证服务';
+ const input=(key,label,placeholder,length,attrs='')=>`<div class="pa-field">
+   <label for="pa-${key}">${label}</label>
+   <div class="pa-inline"><input id="pa-${key}" name="${key}" maxlength="${length}" autocomplete="off" placeholder="${placeholder}" aria-describedby="err-${key}" ${attrs} required>
+   ${key==='otp'?btn('code','获取验证码'):''}</div><p class="pa-error" role="alert" id="err-${key}"></p></div>`;
+ show(title,`<p class="pa-intro">${text}</p>
+  <form id="pa-verify" autocomplete="off" novalidate>
+   ${needs?`<div class="pa-prefill">${i('shield',18)}<span>无需填写真实身份信息</span>${btn('fill','使用预填资料')}</div>
+    ${input('realName','真实姓名','与身份证上的姓名一致',20)}
+    ${input('documentNo','身份证号','18 位身份证号',18,'spellcheck="false"')}
+    ${input('otp','短信验证码 <small>'+maskedPhone+'</small>','6 位验证码',6,'inputmode="numeric"')}`:realInfo()}
+   <div><div class="pa-consent"><input type="checkbox" name="agree" aria-describedby="err-agree" id="pa-agree" required>
+    <div><label for="pa-agree">我已阅读并同意</label>${btn('terms','《'+agreement+'协议》','pa-link','aria-expanded="false" aria-controls="pa-terms"')}</div></div>
+    <p class="pa-error" role="alert" id="err-agree"></p>
+    <p id="pa-terms" hidden>${role?(role==='dev'?'仅提交有权发布的能力包，确保接口和定价信息真实、准确。':'通过本人专属邀请码推荐客户，按实际成交记录结算佣金。'):''}实名认证用于确认账号归属。本页不向服务器提交姓名、证件号或验证码。</p></div>
+   <div class="pa-end">${btn('close','取消','pa-soft')}<button type="submit" class="pa-main">${action}</button></div>
+  </form>`,'pa-verification');
+ const form=modal.querySelector('#pa-verify'),f=form.elements;
+ const error=(field,message='')=>{
+  field.setAttribute('aria-invalid',String(!!message));
+  form.querySelector('#err-'+field.name).textContent=message
+ };
+ form.oninput=e=>{
+  if(e.target===f.otp)f.otp.value=f.otp.value.replace(/\D/g,'');
+  if(e.target===f.documentNo)f.documentNo.value=f.documentNo.value.toUpperCase();
+  error(e.target)
+ };
+ // Reserved, non-issuable region code. Only synthetic, masked identity data is used.
+ const number='00000020000101003';
+ const checkDigit=s=>'10X98765432'[[7,9,10,5,8,4,2,1,6,3,7,9,10,5,8,4,2].reduce((v,m,j)=>v+m*Number(s[j]),0)%11];
+ const id=number+checkDigit(number);
+ let code='',until=0;
+ function send(){
+  const button=form.querySelector('[data-pa=code]');
+  if(button.disabled)return;
+  code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+  f.otp.value=code;error(f.otp);
+  until=Date.now()+60000;
+  function tick(){
+   if(!form.isConnected||!modal.open)return;
+   const seconds=Math.max(0,Math.ceil((until-Date.now())/1000));
+   button.disabled=seconds>0;
+   button.textContent=seconds?seconds+' 秒后重发':'重新获取';
+   if(seconds)setTimeout(tick,1000)
+  }
+  tick()
+ }
+ form.onclick=e=>{
+  const button=e.target.closest('[data-pa]'),act=button?.dataset.pa;
+  if(act==='fill'){
+   f.realName.value=newAccount?'星禾':'林晓';f.documentNo.value=id;
+   error(f.realName);error(f.documentNo);
+   if(!code)send();else {f.otp.value=code;error(f.otp)}
+  }else if(act==='code')send();
+  else if(act==='terms'){
+   const terms=form.querySelector('#pa-terms');
+   terms.hidden=!terms.hidden;button.setAttribute('aria-expanded',String(!terms.hidden))
+  }
+ };
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(needs){
+   const person=f.realName.value.trim();
+   error(f.realName,/^[\u3400-\u9fffA-Za-z· ]{2,20}$/.test(person)?'':'请输入 2 至 20 个汉字或英文字母');
+   error(f.documentNo,f.documentNo.value===id?'':'请使用上方预填资料中的 18 位证件号');
+   error(f.otp,!code?'请先获取验证码':code!==f.otp.value?'验证码不正确，请重新输入':'');
+  }
+  error(f.agree,f.agree.checked?'':'请先阅读并同意协议');
+  const invalid=form.querySelector('[aria-invalid="true"]');
+  if(invalid){invalid.focus();return}
+  state.real=true;
+  const msg=role?name+'已开通':'实名认证已完成';
+  if(role)state[role]={stage:'已通过',history:[['确认开通',name+'身份已开通。',Date.now()]]};
+  // Never save the form fields or verification code.
+  notify('认证',msg,role?'可在身份认证中查看开通记录。':'万大圣实名认证状态已同步。','#account/identity/'+(role||'real'));
+  closeView();
+  if(isPage(current))route(current);
+  tip(msg);
+  next?.();
+ }
 }
 function record(dev){
- const history=dev?[['认证通过','开发者伙伴身份已开通。',state.messages.find(m=>m.id==='initial3').time],['提交申请','开发者伙伴 · 个人',Date.now()-86400000*3]]:state.dis.history;
+ const history=(dev?state.dev:state.dis).history;
  const amend=!dev&&state.dis.stage==='需补充';
  show(dev?'开发者伙伴认证':'分销伙伴认证','<ol class="pa-record">'+history.map(([title,desc,time])=>'<li><strong>'+title+'</strong><small>'+date(time)+'</small><p>'+esc(desc)+'</p></li>').join('')+'</ol>'+
  (amend?'<form id="pa-resubmit"><label>合作渠道说明<textarea required rows="4" maxlength="360" name="network" placeholder="填写客户类型、推广渠道及触达方式">'+esc(state.dis.network)+'</textarea></label><p class="pa-error" role="status"></p><div class="pa-end">'+btn('close','取消','pa-soft')+'<button class="pa-main">重新提交</button></div></form>':
  '<div class="pa-end">'+(dev?link('#workbench','进入工作台','pa-main'):btn('close','知道了','pa-main'))+'</div>'))
 }
+function financeGroups(){
+ return [
+  {key:'balance',label:'可用余额',action:'查看入账明细',empty:'收益到账后，可在这里查看入账明细。',record:newAccount?null:{
+   id:'income',period:'11 月',amount:'¥860.00',status:'已到账',steps:['调用记录已汇总','账单已确认','收益已入账']}},
+  {key:'pending',label:'待结算',action:'查看结算进展',empty:'账单生成后，可在这里跟踪结算进度。',record:newAccount?null:{
+   id:'pending-knowledge',period:'12 月上半月',amount:'¥240.00',status:'待结算',steps:['调用记录已汇总','结算审核中','等待收益入账']}},
+  {key:'commission',label:'推广佣金',action:'查看佣金记录',empty:'推广佣金按月结算，出账后可在这里查看。'}
+ ];
+}
+function financeEmpty(title,description,iconName='wallet'){
+ return '<div class="pa-finished pa-fund-empty">'+i(iconName,30)+'<strong>'+title+'</strong><small>'+description+'</small></div>';
+}
 function wallet(){
- return '<section class="pa-sheet"><h1>我的钱包</h1><div class="pa-vault"><p>可用余额（元）</p><strong>0.00</strong><small>收入结算后，资金变动会记录在这里。</small></div><div class="pa-between"><h2>资金流水</h2>'+link('#workbench','查看业务账单 '+arrow)+'</div><div class="pa-finished">'+i('wallet',28)+'暂无资金流水</div></section>'
+ const groups=financeGroups(),base=pages.wallet.route+'/';
+ const summary=groups.map(({key,label,record,action})=>link(base+key,
+  '<span>'+label+'</span><strong>'+(record?.amount||'¥0.00')+'</strong><span class="pa-link">'+action+arrow+'</span>','pa-fund-total')).join('');
+ const records=groups.filter(g=>g.record).reverse().map(({key,record:r})=>link(base+key+'/'+r.id,
+  '<div><strong>企业知识助手</strong><p>'+r.period+'能力分成</p></div><b>'+r.amount+'</b><span class="pa-tag'+(key==='pending'?' pa-amber':'')+'">'+r.status+'</span>'+arrow,'pa-row pa-fund-row')).join('');
+ return '<section class="pa-sheet"><div class="pa-between"><h1>我的钱包</h1>'+link('#account/distribution','我的分销记录'+arrow)+'</div>'+
+  '<div class="pa-vault pa-fund-summary">'+summary+'</div><div class="pa-between"><h2>资金流水</h2>'+link('#workbench/settlement','查看业务账单'+arrow)+'</div>'+
+  (records||financeEmpty('暂无资金流水','有新的结算或入账时，记录会显示在这里。'))+'</section>';
+}
+function distribution(){
+ const orders=newAccount?[]:[['林间日常','¥12,600.00','待结算'],['阿哲测评','¥8,400.00','已结算'],['周末去哪儿','¥6,900.00','待结算']];
+ return '<section class="pa-sheet"><div class="pa-between"><h1>我的分销记录</h1>'+link(pages.wallet.route,'返回钱包'+arrow)+'</div>'+
+  (orders.length?'<p class="pa-fund-note">客户使用你的邀请码注册后，成交记录会显示在这里。推广佣金按月结算。</p>'+
+   '<table class="pa-fund-orders"><thead><tr><th>客户</th><th>成交金额</th><th>结算状态</th></tr></thead><tbody>'+
+    orders.map(([name,amount,status])=>'<tr><th scope="row">'+name+'</th><td>'+amount+'</td><td><span class="pa-tag'+(status==='待结算'?' pa-amber':'')+'">'+status+'</span></td></tr>').join('')+
+   '</tbody></table>':financeEmpty('暂无分销记录','通过专属邀请码注册的客户成交后，可在这里查看结算状态。','users'))+'</section>';
+}
+function financeDetail(id){
+ const [,,key,recordId,...extra]=id.split('/');
+ const group=financeGroups().find(g=>g.key===key),r=group?.record;
+ const footer='<div class="pa-end">'+btn('close','返回钱包','pa-soft')+'</div>';
+ if(!group||extra.length||(recordId&&recordId!==r?.id))return show('资金流水',financeEmpty('未找到这笔记录','请返回钱包查看当前账户的资金流水。')+footer);
+ if(!r)return show(group.label,financeEmpty(key==='balance'?'暂无入账记录':'暂无'+group.label+'记录',group.empty)+footer);
+ const progress=r.steps.map((step,n)=>'<li class="'+(key==='balance'||!n?'done':n===1?'now':'later')+'">'+step+'</li>').join('');
+ show(key==='balance'?'入账明细':'结算明细','<div class="pa-fund-receipt"><strong>'+r.amount+'</strong><span>'+r.status+'</span><p>企业知识助手 · '+r.period+'能力分成</p></div>'+
+  '<strong>结算进展</strong><ol class="pa-record pa-fund-progress">'+progress+'</ol>'+footer);
 }
 
 
@@ -180,7 +342,7 @@ function messages(){
  (list.length?list.map(m=>'<article class="pa-msg '+(m.read?'is-read':'')+'"><span class="pa-symbol">'+i(glyph[m.type]||'bell',21)+'</span><button data-pa="read-'+m.id+'" class="pa-msg-content"><strong>'+esc(m.title)+'</strong><p>'+esc(m.text)+'</p><small>'+date(m.time)+'</small></button>'+(m.read?'<small>已读</small>':btn('mark-'+m.id,'标为已读'))+'</article>').join(''):'<div class="pa-finished">'+i('checks',26)+'没有未读消息</div>')+'</div></div>'
 }
 function route(id){
- hide();if(modal.open)modal.close();
+ hide();if(modal.open){modal.close();modal.replaceChildren()}
  current=id;
  markCurrent();
  if(!isPage(id)){root.hidden=true;root.replaceChildren();return}
@@ -194,17 +356,28 @@ function route(id){
    category='全部';onlyUnread=false;
    document.title='消息中心 · PolaWan';messages();return
  }
- const active=id.includes('/identity')?1:id==='account/wallet'?2:0;
+ const sales=id==='account/distribution';
+ const active=id.includes('/identity')?1:id.startsWith('account/wallet')||sales?2:0;
  document.title=['个人设置','身份认证','我的钱包'][active]+' · PolaWan';
- root.innerHTML='<div class="wrap pa-grid">'+rail(active)+'<div class="pa-content">'+[profile,identity,wallet][active]()+'</div></div>';
+ const panel=sales&&hasRole('dis')?distribution:[profile,identity,wallet][active];
+ root.innerHTML='<div class="wrap pa-grid">'+rail(active)+'<div class="pa-content">'+panel()+'</div></div>';
  if(id==='account/edit')edit();
- if(/^account\/identity\/(dev|dis)$/.test(id)) record(id.endsWith('dev'));
+ if('#'+id===pages.real.route)verified()?realRecord():verify();
+ if(/^account\/identity\/(dev|dis)$/.test(id)){
+  const role=id.split('/').pop();
+  if(state[role].stage==='未开通')verification(role);
+  else record(role==='dev');
+ }
+ if(id.startsWith('account/wallet/'))financeDetail(id);
+ if(sales&&!hasRole('dis'))requireRole('dis',()=>{location.hash='#account/distribution'});
 }
 function closeView(){
- modal.close();afterLogin=null;
+ modal.close();modal.replaceChildren();afterLogin=null;
  if(current==='account/edit'||current.startsWith('account/identity/')){
   current=current==='account/edit'?'account':'account/identity';
   history.replaceState(history.state,'','#'+current);
+ }else if(current.startsWith('account/wallet/')||current==='account/distribution'&&!hasRole('dis')){
+  current='account/wallet';history.replaceState(history.state,'','#'+current);
  }else if(!logged()&&isPage(current))location.hash='#community';
 }
 function read(id,follow){
@@ -244,6 +417,8 @@ document.addEventListener('click',e=>{
   }else if(a==='enter')auth();
   else if(a==='login')login();
   else if(a==='logout')logout();
+  else if(a==='switch')switchAccount();
+  else if(a==='verify')verify();
   else if(a==='sign'){
    if(window.PWCommunity.sign()&&document.getElementById('community-root').hidden)tip('签到成功，已获得 20 积分')
   }else if(a==='close')closeView();
@@ -291,19 +466,33 @@ modal.addEventListener('submit',e=>{
   state.dis.stage='审核中';state.dis.network=v;
   state.dis.history.unshift(['重新提交','资料已提交，正在审核。',Date.now()],['补充合作渠道',v,Date.now()]);
   closeView();notify('认证','分销伙伴资料已重新提交','申请正在审核，可随时查看进度。','#account/identity/dis');
-  route('account/identity');tip('已重新提交，可在身份认证中查看进度')
+  if(isPage(current))route(current);tip('已重新提交，可在身份认证中查看进度')
  }
 });
 document.addEventListener('click',e=>{
  const target=e.composedPath().find(n=>n.matches?.('a[href^="#"],[data-ep-invite]'));
  if(!target)return;
- if(target.matches('[data-ep-invite]')&&state.dis.stage!=='已通过'){
-   e.preventDefault();e.stopImmediatePropagation();auth(()=>{location.hash='#account/identity/dis'});return
+ if(target.matches('[data-ep-invite]')&&!hasRole('dis')){
+   e.preventDefault();e.stopImmediatePropagation();requireRole('dis',()=>target.click());return
  }
- if(!logged()&&/^#(?:account|shop|workbench|messages)(?:\/|$)/.test(target.hash)){
+ if(/^#workbench(?:\/(?:packages|analytics|settlement))?$/.test(target.hash)&&!hasRole('dev')){
+   e.preventDefault();e.stopImmediatePropagation();requireRole('dev',()=>{location.hash=target.hash});return
+ }
+ if(target.hash==='#account/distribution'&&!hasRole('dis')){
+   e.preventDefault();e.stopImmediatePropagation();requireRole('dis',()=>{location.hash=target.hash});return
+ }
+ if(!logged()&&target.hash!=='#workbench/upload'&&/^#(?:account|shop|workbench|messages)(?:\/|$)/.test(target.hash)){
    e.preventDefault();e.stopImmediatePropagation();auth(()=>{location.hash=target.hash});
  }
 },true);
-window.PWA={logged,isPage,route,auth,notify,rail,user:()=>({...state.profile})};
+window.PWA={logged,isPage,route,auth,notify,tip,rail,newAccount,verified,hasRole,verify,requireRole,user:()=>({...state.profile})};
+function verify(next){auth(()=>verified()?next?.():verification(null,next))}
+function requireRole(role,next){
+ auth(()=>{
+   if(hasRole(role))return next?.();
+   if(state[role].stage==='未开通')verification(role,next);
+   else record(role==='dev');
+ })
+}
 header();
 })();
