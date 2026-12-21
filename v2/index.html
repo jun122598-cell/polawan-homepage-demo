@@ -12,6 +12,7 @@
 <link rel="stylesheet" data-section="portal" href="./pages/home/home.css">
 <link rel="stylesheet" data-section="portal" href="./pages/inside/inside.css">
 <link rel="stylesheet" href="./pages/workbench/upload.css">
+<link rel="stylesheet" href="./pages/workbench/developer.css">
 <link rel="stylesheet" data-section="portal" href="./pages/ecosystem/ecosystem.css">
 <link rel="stylesheet" media="not all" data-section="community" href="./pages/community/community.css">
 <link rel="stylesheet" media="not all" data-section="community" href="./pages/compare/compare.css">
@@ -31,7 +32,36 @@
 <body>
 <main id="home" hidden></main>
 <main id="ecosystem" class="ep" hidden aria-label="开发者生态"></main>
-<div id="pw-stage" hidden><div class="wrap" id="pw-board"></div></div>
+<div id="pw-stage" hidden>
+  <main id="pw-developer" hidden>
+    <section class="dev-sky" aria-labelledby="dev-heading">
+      <div class="dev-horizon" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1 id="dev-heading">开发者中心</h1>
+        <p>在 CallWan 发布插件，跟踪调用与收益。</p>
+        <a class="dev-enter" href="https://dev-developer.callwan.cn/" target="_blank" rel="noopener" aria-label="进入 CallWan 开发者中心（新标签页）">进入<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </section>
+    <section class="dev-practice wrap" aria-labelledby="dev-tools">
+      <h2 id="dev-tools">实践中心</h2>
+      <div class="dev-entries">
+        <a class="dev-tile dev-analytics" href="https://dev-developer.callwan.cn/dashboard" target="_blank" rel="noopener" aria-label="调用分析（新标签页）">
+          <h3>调用分析<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          <p>查看成功调用次数、调用来源和收益趋势。</p>
+        </a>
+        <a class="dev-tile dev-plugins" href="https://dev-developer.callwan.cn/my/plugins" target="_blank" rel="noopener" aria-label="我的插件（新标签页）">
+          <h3>我的插件<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          <p>提交插件、上传新版本，跟踪审核进度。</p>
+        </a>
+        <a class="dev-tile dev-docs" href="https://dev-developer.callwan.cn/docs" target="_blank" rel="noopener" aria-label="开发者文档（新标签页）">
+          <h3>开发者文档<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          <p>查阅接入指南、接口规范和插件上架要求。</p>
+        </a>
+      </div>
+    </section>
+  </main>
+  <div class="wrap" id="pw-board" hidden></div>
+</div>
 <main id="pw-personal" hidden></main>
 <main id="inside" hidden></main>
 <dialog id="kit-dialog" aria-labelledby="kit-title"></dialog>

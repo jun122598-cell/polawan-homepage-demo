@@ -23,15 +23,22 @@ if(['checkin','copilot'].includes(requested)){
 const sheet=mount('dialog','pw-checkin','');
 sheet.setAttribute('aria-labelledby','pw-daily-title');
 sheet.tabIndex=-1;
+const giftButton=mount('button','pw-gift','<img src="./assets/welcome-gift.svg" alt=""><span>登录领积分</span>');
+giftButton.type='button';
+giftButton.setAttribute('aria-haspopup','dialog');
+giftButton.hidden=read().loggedIn;
+giftButton.addEventListener('click',()=>window.PWA.auth());
 const markKey=()=> 'pw-daily-muted-'+read().account;
-let muted='';
-function dismiss(){
+let muted='',gift=false,reminder;
+function silence(){
   muted=read().today;
   try{localStorage.setItem(markKey(),muted)}catch{}
+}
+function dismiss(){
+  silence();
   sheet.close();
 }
-function renderDaily(celebrate=false){
-  const {signed,streak,balance,level,growth,from,next,reward}=read();
+function streakRow(signed,streak,reward){
   const pos=(signed?streak-1:streak)%7;
   const days=Array.from({length:7},(_,k)=>{
     const done=k<pos||(signed&&k===pos);
@@ -40,46 +47,68 @@ function renderDaily(celebrate=false){
       (done?'<i>'+icon('check',18)+'</i>':'<img src="./assets/star-point.svg" alt="">')+
       '<b>'+(done?'已签':'+'+reward)+'</b></li>';
   }).join('');
+  return '<ol aria-label="连续七天签到进度">'+days+'</ol>';
+}
+function renderReward(celebrate=false){
+  const {signed,streak,balance,level,growth,from,next,reward,giftClaimed,giftReward}=read();
   const ratio=next?Math.max(0,Math.min(1,(growth-from)/(next-from))):1;
-  const lead=signed?'签到成功':'今日签到';
-  sheet.innerHTML='<div class="pw-daily-top"><div class="pw-daily-art" aria-hidden="true"><img src="./assets/daily-calendar.svg" alt=""><img src="./assets/star-point.svg" alt=""></div>'+
-   '<div class="pw-daily-kicker">'+icon(signed?'circle-check':'coins',17)+lead+'</div>'+
-   '<h2 id="pw-daily-title">'+(signed?'已获得':'签到领')+' <strong>'+reward+'</strong> 积分</h2>'+
-   '<p>'+(streak?'已连续签到 <b>'+streak+'</b> 天':'每天签到，积累积分提升等级')+'</p>'+
-   '<button type="button" data-daily="later" aria-label="关闭签到弹窗">'+icon('x',18)+'</button></div>'+
-   '<div class="pw-daily-content"><ol aria-label="连续七天签到进度">'+days+'</ol>'+
-   '<div class="pw-level"><div><b>成长等级 <em>Lv.'+level+'</em></b><span>'+growth+(next?' / '+next:'')+'</span></div>'+
+  const done=gift?giftClaimed:signed;
+  const lead=gift?(done?'新人礼包已到账':'新人礼包'):(done?'签到成功':'今日签到');
+  const text=gift?(done?'可前往积分商城兑换产品服务':'欢迎加入 PolaWan，每个账号限领一次'):
+    (streak?'已连续签到 <b>'+streak+'</b> 天':'每天签到，积累积分提升等级');
+  const units=value=>value.toLocaleString('zh-CN');
+  const art=gift?'./assets/welcome-gift.svg':'./assets/daily-calendar.svg';
+  sheet.classList.toggle('pw-newcomer',gift);
+  sheet.innerHTML='<div class="pw-daily-top"><div class="pw-daily-art" aria-hidden="true"><img src="'+art+'" alt=""><img src="./assets/star-point.svg" alt=""></div>'+
+   '<div class="pw-daily-kicker">'+icon(done?'circle-check':gift?'gift':'coins',17)+lead+'</div>'+
+   '<h2 id="pw-daily-title">'+(done?'已获得':gift?'领取':'签到领')+' <strong>'+units(gift?giftReward:reward)+'</strong> 积分</h2>'+
+   '<p>'+text+'</p>'+
+   '<button type="button" data-daily="later" aria-label="关闭'+(gift?'新人礼包':'签到弹窗')+'">'+icon('x',18)+'</button></div>'+
+   '<div class="pw-daily-content">'+(gift?'':streakRow(signed,streak,reward))+
+   '<div class="pw-level"><div><b>成长等级 <em>Lv.'+level+'</em></b><span>'+units(growth)+(next?' / '+units(next):'')+'</span></div>'+
    '<div class="pw-track" role="progressbar" aria-label="等级进度" aria-valuenow="'+Math.round(100*ratio)+'"><i></i></div>'+
-   '<div><span>可用积分 <b>'+balance+'</b></span><span>'+(next?'距 Lv.'+(level+1)+' 还差 '+(next-growth)+' 积分':'已达最高等级')+'</span></div></div>'+
+   '<div><span>可用积分 <b>'+units(balance)+'</b></span><span>'+(next?'距 Lv.'+(level+1)+' 还差 '+units(next-growth)+' 积分':'已达最高等级')+'</span></div></div>'+
    '<p role="alert" hidden></p>'+
-   '<button class="pw-daily-main" data-daily="'+(signed?'done':'claim')+'">'+(signed?'完成':'立即签到')+'</button>'+
-   (signed?'<a href="#shop/points" data-daily="points">查看我的积分 '+icon('chevron-right',14)+'</a>':'<button class="pw-daily-skip" data-daily="skip">今天不再提醒</button>')+'</div>';
+   '<button class="pw-daily-main" data-daily="'+(done?'done':'claim')+'">'+(done?'完成':gift?'领取新人礼包':'立即签到')+'</button>'+
+   (done?'<a href="#shop/points" data-daily="points">查看我的积分 '+icon('chevron-right',14)+'</a>':'<button class="pw-daily-skip" data-daily="skip">今天不再提醒</button>')+'</div>';
   el('.pw-track i',sheet).style.width=ratio*100+'%';
-  sheet.classList.toggle('pw-daily-success',signed);
+  sheet.classList.toggle('pw-daily-success',done);
   if(celebrate){
     sheet.classList.add('pw-daily-celebrate');
     sheet.focus({preventScroll:true});
   }
 }
-function openDaily(){
-  if(!read().loggedIn)return window.PWA.auth(openDaily);
+function openReward(isGift=false){
+  if(!read().loggedIn)return window.PWA.auth(()=>openReward(isGift));
   if(sheet.open)return;
   hideChat(false);
+  gift=isGift;
   sheet.classList.remove('pw-daily-celebrate');
-  renderDaily();
+  renderReward();
   sheet.showModal();
   sheet.focus({preventScroll:true});
+  // The two reward types share one automatic prompt per account per calendar day.
+  silence();
 }
-window.PWCheckinUI={open:openDaily};
-let reminder;
+window.PWCheckinUI={open:()=>openReward(),openGift:()=>openReward(true)};
 function remind(){
   clearTimeout(reminder);
   const r=read();
   if(!r.loggedIn||r.signed||muted===r.today||chatOpen()||document.hidden)return;
   try{if(localStorage.getItem(markKey())===r.today)return}catch{}
   if(el('dialog[open]')||el('input:focus,textarea:focus,[contenteditable=true]:focus'))return;
-  openDaily();
+  if(r.registeredToday){
+    if(!r.giftClaimed&&r.giftReward>0)openReward(true);
+  }else if(r.reward>0)openReward();
 }
+// A sign-in that also opens a form must not put a second modal over the first.
+function queueReminder(){
+  clearTimeout(reminder);
+  reminder=setTimeout(remind,420);
+}
+document.addEventListener('close',e=>{
+  if(e.target!==sheet&&e.target.matches('dialog')&&read().loggedIn)queueReminder();
+},true);
 sheet.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
 sheet.addEventListener('click',e=>{
   if(e.target===sheet){
@@ -89,17 +118,18 @@ sheet.addEventListener('click',e=>{
   }
   const cmd=e.target.closest('[data-daily]')?.dataset.daily;
   if(cmd==='claim'){
-    const ok=window.PWCheckin.claim();
-    if(ok||read().signed)renderDaily(ok);
+    const ok=gift?window.PWCheckin.claimGift():window.PWCheckin.claim();
+    if(ok||(gift?read().giftClaimed:read().signed))renderReward(ok);
     else{
       const err=el('[role=alert]',sheet);
-      err.hidden=false;err.textContent='签到未保存，请稍后再试。';
+      err.hidden=false;err.textContent='积分未保存，请稍后再试。';
     }
   }else if(cmd)dismiss();
 });
-document.addEventListener('pw:points',()=>{if(sheet.open)renderDaily()});
+document.addEventListener('pw:points',()=>{if(sheet.open)renderReward()});
 document.addEventListener('visibilitychange',()=>{
-  if(sheet.open&&!document.hidden)renderDaily();
+  if(document.hidden)return;
+  if(sheet.open)renderReward();else queueReminder();
 });
 
 
@@ -512,8 +542,10 @@ window.addEventListener('hashchange',()=>{
 });
 window.addEventListener('pw:authchange',()=>{
   hideChat(false);loadThreads();field.value='';log.replaceChildren();ai('.pw-thread-list').replaceChildren();muted='';
-  if(!read().loggedIn){if(sheet.open)sheet.close();return}
-  reminder=setTimeout(remind,420);
+  giftButton.hidden=read().loggedIn;
+  clearTimeout(reminder);
+  if(!giftButton.hidden){if(sheet.open)sheet.close();return}
+  queueReminder();
 });
 
 const clamp=(value,min,max)=>Math.max(min,Math.min(value,max));
@@ -551,7 +583,7 @@ window.addEventListener('resize',()=>{
   headerPosition();updateWidth();
 });
 loadThreads();
-if(requested==='checkin')openDaily();
+if(requested==='checkin')openReward();
 else if(requested==='copilot')showChat(openWide);
 else if(!params.has('write')){
   reminder=setTimeout(remind,480);

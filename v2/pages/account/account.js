@@ -15,7 +15,11 @@ const i=(name,w=18)=>paths[name]?'<svg aria-hidden="true" width="'+w+'" height="
 const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 // The first-time account has its own state, leaving the existing partner and records untouched.
 const newAccount=new URLSearchParams(location.search).get('account')==='new';
-const key='pw-portal-id-v2'+(newAccount?'-new':'');
+const accountKey=fresh=>'pw-portal-id-v2'+(fresh?'-new':'');
+const key=accountKey(newAccount);
+function accountData(fresh){
+ try{return JSON.parse(localStorage.getItem(accountKey(fresh))||'null')}catch{return null}
+}
 const cards=[
  ['认证','分销伙伴认证需补充资料','请更新合作渠道说明，补充主要服务的客户类型。','#account/identity/dis'],
  ['互动','阿青设计 评论了你的帖子','先确认海报要放在哪里，这个问题很实用。','#forum/post/u1734567890012/comments'],
@@ -24,25 +28,29 @@ const cards=[
  ['积分','社区积分已到账','欢迎加入 PolaWan 社区，获得 10 积分。','#shop/ledger'],
  ['系统','欢迎来到 PolaWan','完善个人资料，让更多人了解你。','#account/edit']
 ];
-const state={signedIn:true,profile:{name:'林晓',bio:'产品设计师，关注 AI 创作与工作流。',avatar:'./assets/community/lin.svg'},
+const state={signedIn:false,profile:{name:'极光',bio:'社区创作者',avatar:'./assets/community/lin.svg'},
   messages:cards.map(([type,title,text,hash],idx)=>({type,title,text,hash,id:'initial'+idx,read:idx>2,time:Date.now()-[12,49,153,2800,3000,3100][idx]*60000})),
   dis:{stage:'需补充',subject:'个人',network:'本地零售与文创行业',history:[['资料退回','请补充主要服务的客户类型和推广渠道，并说明如何触达客户。',Date.now()-720000],['提交申请','分销伙伴 · 个人',Date.now()-85700000]]}
 };
 state.real=!newAccount;
 state.dev={stage:'已通过',history:[['认证通过','开发者伙伴身份已开通。',state.messages[3].time],['提交申请','开发者伙伴 · 个人',Date.now()-86400000*3]]};
 if(newAccount){
- state.profile={...state.profile,name:'星禾',bio:''};
+ state.profile={...state.profile,name:'星云',bio:''};
  state.dev={stage:'未开通',history:[]};
  state.dis={stage:'未开通',history:[]};
  state.messages=state.messages.slice(4);
 }
-try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+// Only the explicit, newly-created account starts with the registration completed.
+const storedAccount=accountData(newAccount);
+if(storedAccount)Object.assign(state,storedAccount);
+else if(newAccount){state.signedIn=true;state.registeredAt=Date.now()}
 const verified=()=>logged()&&state.real;
 const hasRole=role=>verified()&&state[role].stage==='已通过';
-const maskedPhone=newAccount?'135 **** 0682':'138 **** 0003';
+const accountLabel=newAccount?'新注册账号':'常用账号';
 const roleLabels={dev:'开发者伙伴',dis:'分销伙伴'};
 const logged=()=>!!state.signedIn, isPage=id=>/^(?:messages|account)(?:\/|$)/.test(id);
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}};
+if(newAccount&&!storedAccount?.profile)save();
 const date=t=>new Date(t).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 const since=t=>{const n=Math.round((Date.now()-t)/60000);return n<1?'刚刚':n<60?n+' 分钟前':n<1440?Math.floor(n/60)+' 小时前':date(t)};
 const unread=()=>state.messages.filter(m=>!m.read);
@@ -65,8 +73,21 @@ function show(title,body,extra=''){
 function auth(fn){
   if(logged()){fn?.();return true}
   afterLogin=fn;
-  show('登录 PolaWan','<div class="pa-login-art"></div><p>选择账号，继续访问社区与工作台</p><div class="pa-login-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>万大圣账号 · '+maskedPhone+'</small></div>'+i('circle-check',22)+'</div>'+btn('login','使用此账号登录','pa-main pa-full')+'<p class="pa-note">登录后可同步查看社区动态与身份认证进度。</p>','pa-login');
+  const other=accountData(!newAccount);
+  const alternate=!newAccount&&!other?'新用户注册':'使用'+esc(other?.profile?.name||(newAccount?'极光':'星云'))+'账号登录';
+  show('登录 PolaWan','<div class="pa-login-art"></div><p>选择账号，继续访问社区与工作台</p><div class="pa-login-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>万大圣账号 · '+accountLabel+'</small></div>'+i('circle-check',22)+'</div>'+btn('login','使用此账号登录','pa-main pa-full')+btn(!newAccount&&!other?'register':'login-other',alternate,'pa-soft pa-full pa-alternate')+'<p class="pa-note">'+(!newAccount&&!other?'新用户注册后可领取 1,000 积分':'登录后可查看社区动态与身份认证进度')+'</p>','pa-login');
   return false
+}
+function loginOther(){
+  // Each account has a separate portal profile, points ledger and conversation store.
+  const params=new URLSearchParams(location.search);
+  if(newAccount)params.delete('account');else params.set('account','new');
+  const other=accountData(!newAccount)||{};
+  if(!newAccount&&!other.profile&&!other.registeredAt)other.registeredAt=Date.now();
+  other.signedIn=true;
+  try{localStorage.setItem(accountKey(!newAccount),JSON.stringify(other))}
+  catch{modal.querySelector('.pa-note').textContent='请允许浏览器保存登录状态后重试';return}
+  location.replace(location.pathname+(params.size?'?'+params:'')+location.hash);
 }
 function hide(){
   clearTimeout(popTimer);preview=pinned='';
@@ -94,7 +115,7 @@ function markCurrent(){
   })
 }
 const pages={real:{route:'#account/identity/real'},points:{route:'#shop/points'},wallet:{route:'#account/wallet'}};
-function brief({balance,earned,start,next,level,signed,reward}){
+function brief({balance,earned,start,next,level,signed,reward,giftClaimed}){
   const units=n=>n.toLocaleString('zh-CN');
   const daily=btn('sign',signed?'<small class="pa-checked">'+i('check',15)+'已签到</small>':'签到 +'+reward,
     signed?'pa-link':'pa-sign','aria-haspopup="dialog"');
@@ -104,6 +125,7 @@ function brief({balance,earned,start,next,level,signed,reward}){
   const who=hasRole('dev')?'开发者伙伴':hasRole('dis')?'分销伙伴':verified()?'已实名认证':'未实名认证';
   return '<div class="pa-peek-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>'+i(verified()?'badge-check':'shield',15)+who+'</small></div>'+daily+'</div>'+
     '<div class="pa-credit">'+link(pages.points.route,progress,'pa-growth')+'</div>'+
+    (newAccount&&!giftClaimed?btn('gift',i('gift')+'新人礼包<small>领取积分</small>'+arrow,'pa-menu','aria-haspopup="dialog"'):'')+
     link('#community/user/7',i('user-round')+'我的主页'+arrow,'pa-menu')+
     (verified()?link('#account/identity',i('shield')+'身份认证'+(['需补充','审核中'].includes(state.dis.stage)?'<small>'+esc(state.dis.stage)+'</small>':'')+arrow,'pa-menu'):btn('verify',i('shield')+'完成实名认证'+arrow,'pa-menu'))+
     '<div class="pa-menu-foot">'+link('#account',i('circle-user-round',17)+'个人设置','pa-settings')+btn('logout',i('out',17)+'退出登录','pa-logout')+'</div>'
@@ -153,7 +175,7 @@ function profile(){
  const roleRow=k=>row(roleLabels[k],state[k].stage==='需补充'?'需补充 · 合作渠道说明':state[k].stage,'#account/identity/'+k,roleAction(state[k].stage));
  return avatarHero()+'<div class="pa-cols"><section class="pa-sheet"><div class="pa-between"><h2>基本资料</h2>'+link('#account/edit',i('pen-line',16)+'编辑资料','pa-soft')+'</div>'+
  row('社区昵称',esc(state.profile.name))+row('个人简介',esc(state.profile.bio||'暂未填写'))+
- '<div class="pa-row"><div><strong>万大圣账号</strong><p>'+maskedPhone+'</p></div>'+btn('switch','切换账号'+arrow)+'</div></section>'+
+ '<div class="pa-row"><div><strong>万大圣账号</strong><p>'+accountLabel+'</p></div>'+btn('switch','切换账号'+arrow)+'</div></section>'+
  '<section class="pa-sheet"><div class="pa-between"><h2>身份认证</h2>'+link('#account/identity','查看全部 '+arrow)+'</div>'+
  row('实名认证',verified()?'个人 · 已通过':'未认证',pages.real.route,verified()?'查看记录':'去认证')+roleRow('dev')+roleRow('dis')+'</section></div>'+
  '<section class="pa-sheet pa-quick"><h2>常用服务</h2><div>'+
@@ -176,25 +198,25 @@ function identity(){
    '<div class="pa-reason">'+esc(note)+'</div>'+
    '<div class="pa-between"><small>'+(inactive?'':date(history[0][2])+' 更新')+'</small>'+link('#account/identity/'+k,roleAction(stage),inactive||stage==='需补充'?'pa-main':'pa-soft')+'</div></article>'
  }
- return '<section class="pa-sheet"><h1>身份认证</h1><div class="pa-row"><span class="pa-symbol">'+i('shield',25)+'</span><div><strong>实名认证</strong><p>万大圣账号 · '+maskedPhone+'</p></div>'+
+ return '<section class="pa-sheet"><h1>身份认证</h1><div class="pa-row"><span class="pa-symbol">'+i('shield',25)+'</span><div><strong>实名认证</strong><p>万大圣账号 · '+accountLabel+'</p></div>'+
  (verified()?link(pages.real.route,i('check',15)+'已通过'+arrow,'pa-tag'):link(pages.real.route,'去认证','pa-main'))+'</div></section><div class="pa-cols">'+role('dev')+role('dis')+'</div>'+
  '<section class="pa-sheet"><h2>相关服务</h2>'+row('开发者工作台','管理已提交的能力包，查看账单和收益。','#workbench','进入工作台')+row('分销合作',hasRole('dis')?'可生成专属邀请码。':'认证通过后，可使用专属邀请码推荐客户。','#ep-partner-dis','了解合作方式')+'</section>'
 }
 function switchAccount(){
- const accountLink=(fresh,title,mobile)=>{
+ const accountLink=(fresh,title,kind)=>{
   const params=new URLSearchParams(location.search);
   if(fresh)params.set('account','new');else params.delete('account');
-  const label=i('circle-user-round',26)+'<div><strong>'+esc(fresh===newAccount?state.profile.name:title)+'</strong><p>万大圣账号 · '+mobile+'</p></div>';
+  const label=i('circle-user-round',26)+'<div><strong>'+esc(fresh===newAccount?state.profile.name:title)+'</strong><p>万大圣账号 · '+kind+'</p></div>';
   if(fresh===newAccount)return '<div class="pa-row pa-choose">'+label+'<span class="pa-tag">当前账号</span></div>';
   return link('?'+esc(params.toString())+'#account',label+arrow,'pa-row pa-choose')
  };
- show('切换账号',accountLink(false,'林晓','138 **** 0003')+accountLink(true,'星禾','135 **** 0682'))
+ show('切换账号',accountLink(false,'极光','常用账号')+accountLink(true,'星云','新注册账号'))
 }
 function realInfo(){
- return '<div class="pa-verified">'+i('shield',25)+'<div><strong>'+(newAccount?'星*':'林*')+'　'+(newAccount?'00**************3X':'11**************28')+'</strong><p>已通过万大圣实名认证</p></div></div>'
+ return '<div class="pa-verified">'+i('shield',25)+'<div><strong>'+accountLabel+'</strong><p>已通过万大圣实名认证</p></div></div>'
 }
 function realRecord(){
- show('实名认证',realInfo()+row('绑定手机号',maskedPhone)+row('认证方式','万大圣个人实名认证')+'<div class="pa-end">'+btn('close','知道了','pa-main')+'</div>')
+ show('实名认证',realInfo()+row('账号类型',accountLabel)+row('认证方式','万大圣个人实名认证')+'<div class="pa-end">'+btn('close','知道了','pa-main')+'</div>')
 }
 function verification(role,next){
  const needs=!verified(),name=roleLabels[role],title=role?'开通'+name:'验证个人信息';
@@ -208,9 +230,9 @@ function verification(role,next){
  show(title,`<p class="pa-intro">${text}</p>
   <form id="pa-verify" autocomplete="off" novalidate>
    ${needs?`<div class="pa-prefill">${i('shield',18)}<span>无需填写真实身份信息</span>${btn('fill','使用预填资料')}</div>
-    ${input('realName','真实姓名','与身份证上的姓名一致',20)}
-    ${input('documentNo','身份证号','18 位身份证号',18,'spellcheck="false"')}
-    ${input('otp','短信验证码 <small>'+maskedPhone+'</small>','6 位验证码',6,'inputmode="numeric"')}`:realInfo()}
+    ${input('realName','真实姓名','点击上方按钮预填',20,'readonly')}
+    ${input('documentNo','身份证号','仅使用预填资料',18,'readonly')}
+    ${input('otp','短信验证码 <small>'+accountLabel+'</small>','点击获取后自动填入',6,'readonly')}`:realInfo()}
    <div><div class="pa-consent"><input type="checkbox" name="agree" aria-describedby="err-agree" id="pa-agree" required>
     <div><label for="pa-agree">我已阅读并同意</label>${btn('terms','《'+agreement+'协议》','pa-link','aria-expanded="false" aria-controls="pa-terms"')}</div></div>
     <p class="pa-error" role="alert" id="err-agree"></p>
@@ -227,10 +249,8 @@ function verification(role,next){
   if(e.target===f.documentNo)f.documentNo.value=f.documentNo.value.toUpperCase();
   error(e.target)
  };
- // Reserved, non-issuable region code. Only synthetic, masked identity data is used.
- const number='00000020000101003';
- const checkDigit=s=>'10X98765432'[[7,9,10,5,8,4,2,1,6,3,7,9,10,5,8,4,2].reduce((v,m,j)=>v+m*Number(s[j]),0)%11];
- const id=number+checkDigit(number);
+ // Synthetic local fixture only. No personal data is needed for this interaction.
+ const id='POLAWAN-SAMPLE-001';
  let code='',until=0;
  function send(){
   const button=form.querySelector('[data-pa=code]');
@@ -250,7 +270,7 @@ function verification(role,next){
  form.onclick=e=>{
   const button=e.target.closest('[data-pa]'),act=button?.dataset.pa;
   if(act==='fill'){
-   f.realName.value=newAccount?'星禾':'林晓';f.documentNo.value=id;
+   f.realName.value='虚拟用户';f.documentNo.value=id;
    error(f.realName);error(f.documentNo);
    if(!code)send();else {f.otp.value=code;error(f.otp)}
   }else if(act==='code')send();
@@ -263,8 +283,8 @@ function verification(role,next){
   e.preventDefault();
   if(needs){
    const person=f.realName.value.trim();
-   error(f.realName,/^[\u3400-\u9fffA-Za-z· ]{2,20}$/.test(person)?'':'请输入 2 至 20 个汉字或英文字母');
-   error(f.documentNo,f.documentNo.value===id?'':'请使用上方预填资料中的 18 位证件号');
+   error(f.realName,/^[\u3400-\u9fffA-Za-z· ]{2,20}$/.test(person)?'':'请先使用上方的预填资料');
+   error(f.documentNo,f.documentNo.value===id?'':'请先使用上方的预填资料');
    error(f.otp,!code?'请先获取验证码':code!==f.otp.value?'验证码不正确，请重新输入':'');
   }
   error(f.agree,f.agree.checked?'':'请先阅读并同意协议');
@@ -416,6 +436,8 @@ document.addEventListener('click',e=>{
    else {open(a);pinned=a}
   }else if(a==='enter')auth();
   else if(a==='login')login();
+  else if(a==='register'||a==='login-other')loginOther();
+  else if(a==='gift'){hide();window.PWCheckinUI.openGift()}
   else if(a==='logout')logout();
   else if(a==='switch')switchAccount();
   else if(a==='verify')verify();
@@ -477,7 +499,8 @@ document.addEventListener('click',e=>{
  if(target.matches('[data-ep-invite]')&&!hasRole('dis')){
    e.preventDefault();e.stopImmediatePropagation();requireRole('dis',()=>target.click());return
  }
- if(/^#workbench(?:\/(?:packages|analytics|settlement))?$/.test(target.hash)&&!hasRole('dev')){
+ if(target.hash==='#workbench')return;
+ if(/^#workbench\/(?:packages|analytics|settlement)$/.test(target.hash)&&!hasRole('dev')){
    e.preventDefault();e.stopImmediatePropagation();requireRole('dev',()=>{location.hash=target.hash});return
  }
  if(target.hash==='#account/distribution'&&!hasRole('dis')){
@@ -487,7 +510,7 @@ document.addEventListener('click',e=>{
    e.preventDefault();e.stopImmediatePropagation();auth(()=>{location.hash=target.hash});
  }
 },true);
-window.PWA={logged,isPage,route,auth,notify,tip,rail,newAccount,verified,hasRole,verify,requireRole,user:()=>({...state.profile})};
+window.PWA={logged,isPage,route,auth,notify,tip,rail,newAccount,registeredAt:state.registeredAt,verified,hasRole,verify,requireRole,user:()=>({...state.profile})};
 function verify(next){auth(()=>verified()?next?.():verification(null,next))}
 function requireRole(role,next){
  auth(()=>{

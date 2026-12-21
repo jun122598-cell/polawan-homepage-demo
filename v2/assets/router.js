@@ -17,12 +17,16 @@
     const upload=route==='workbench/upload';
     if(kit.open)kit.close();
     const destination=legacyBoard||upload?'workbench':route==='developers'?'ecosystem':route;
-    const gated=/^workbench(?:\/(?:packages|analytics|settlement))?$/.test(destination)&&!window.PWA.hasRole('dev');
+    // The links page is public. Saved dashboard and upload links still need a developer account.
+    const gated=(upload||/^workbench\/(?:packages|analytics|settlement)$/.test(destination))&&!window.PWA.hasRole('dev');
     const id=gated?'account/identity':destination;
     const epPage=id==='ecosystem'||(id.startsWith('ep-')&&ecosystem.contains(document.getElementById(id)));
     const board=/^workbench(?:\/(?:packages|analytics|settlement))?$/.test(id);
     workStage.hidden=!board;
-    window.pwOverview?.route(board,id);
+    const directory=id==='workbench';
+    one('#pw-developer').hidden=!directory;
+    one('#pw-board').hidden=!board||directory;
+    window.pwOverview?.route(board&&!directory,id);
     const html=window.PWInside.renderRoute(id);
     const internal=html!==null;
     inside.hidden=!internal;
@@ -37,6 +41,7 @@
       history.replaceState(history.state,'','#account/identity');
       window.PWA.requireRole('dev',()=>{location.hash=upload?'#workbench/upload':'#'+destination});
     }else if(board) {
+      if(directory)document.title='开发者中心 · PolaWan';
       if(upload)window.pwOverview.upload();
       window.scrollTo({top:0,behavior:'instant'});
     } else if(internal) {

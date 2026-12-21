@@ -43,6 +43,7 @@
 .pa-menu svg:first-child{color:var(--dim)}
 .pa-menu svg:last-child:not(:first-child){margin-left:auto;color:#9da6b7}
 .pa-menu small{margin-left:auto;color:#96520c}
+.pa-menu[data-pa=gift] small{color:var(--pa)}
 #pw-account .pa-menu small+svg:last-child{margin-left:0}
 #pw-account .pa-menu[aria-current="page"]{background:var(--ice);color:var(--pa)}
 #pw-account .pa-menu[aria-current="page"] svg:first-child,#pw-account .pa-bell[aria-current="page"]{color:var(--pa)}
@@ -139,6 +140,7 @@ body:has(.pa-modal[open]){overflow:hidden}
 .pa-login-id svg{margin-left:auto}
 .pa-note{font-size:13px;color:var(--dim);text-align:center;margin-top:16px}
 .pa-full{width:100%;height:45px}
+.pa-login .pa-alternate{margin-top:10px;max-width:100%;white-space:nowrap;overflow:hidden}
 .pa-toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);padding:12px 22px;white-space:nowrap;border-radius:12px;color:#fff;font:400 14px/1.5 var(--face);background:#1c2949;z-index:150}
 @media(min-width:1560px){.pa-grid{gap:28px}.pa-content,.pa-cols{gap:24px}.pa-row{padding-block:26px}}
 @media(max-width:1320px){.pa-grid{grid-template-columns:200px minmax(0,1fr);gap:18px}.pa-hero{padding:28px}.pa-hero>div{max-width:75%}}

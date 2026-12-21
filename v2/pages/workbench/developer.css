@@ -1,0 +1,139 @@
+/* Public workbench. All four destinations live on the CallWan developer site. */
+#pw-developer{
+  --dev-fog:#f7f8fc;
+  min-height:calc(100svh - 65px);
+  display:flex;
+  flex-direction:column;
+  background:var(--dev-fog);
+  font:400 16px/1.5 var(--face);
+  color:#171b25;
+}
+.dev-sky{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:center;
+  text-align:center;
+  height:clamp(382px,29vw,690px);
+  color:#fff;
+  background:linear-gradient(#1346b5 0%,#3366da 44%,#8cb6fa 71%,var(--dev-fog) 97%);
+}
+.dev-horizon{
+  position:absolute;inset:0;
+  z-index:-1;overflow:hidden;
+  background:url('../../assets/dev-hero.jpg') center / max(100%,1030px) 100% no-repeat;
+  mask-image:linear-gradient(black 88%,transparent 100%);
+}
+.dev-horizon:before,.dev-horizon:after{
+  content:'';position:absolute;inset:0;
+  pointer-events:none
+}
+.dev-horizon:before{
+  background:radial-gradient(ellipse 25% 16% at 50% 8%,#a7d6ff82,transparent),
+    radial-gradient(ellipse 18% 34% at 65% 14%,#dbaaff52,transparent);
+  mix-blend-mode:screen;
+  animation:dev-light 8s ease-in-out infinite alternate;
+}
+.dev-horizon:after{
+  background:radial-gradient(circle at 50.3% 3.2%,white 1px,#bfeaffaa 2px,transparent 12px),
+    radial-gradient(circle at 6% 49%,white 1px,transparent 2px),
+    radial-gradient(circle at 14% 56%,#fff 1px,transparent 2px),
+    radial-gradient(circle at 85% 53%,#e9f5ff 1px,transparent 2px),
+    radial-gradient(circle at 91% 49%,#fff 1px,transparent 2px);
+  animation:dev-spark 3.6s ease-in-out infinite alternate;
+}
+.dev-sky .wrap{padding-bottom:clamp(40px,4vw,94px)}
+#pw-developer h1{font-size:clamp(44px,3.1vw,60px);font-weight:500;line-height:1.23;letter-spacing:.01em}
+.dev-sky p{margin:15px auto 28px;font-size:clamp(17px,1.05vw,20px);color:#f9fcff}
+.dev-enter{
+  display:inline-flex;justify-content:center;align-items:center;gap:10px;
+  min-width:132px;height:46px;border-radius:9px;
+  font-size:16px;font-weight:500;color:#2853ef;background:white;
+  box-shadow:0 5px 18px #163c9f29;
+  transition:box-shadow .25s,color .25s;
+}
+.dev-enter svg{width:16px;height:16px;transition:transform .28s}
+.dev-enter:hover{box-shadow:0 6px 22px #0e20605c;color:#5034df}
+.dev-enter:hover svg{transform:translate(2px,-2px)}
+.dev-enter:focus-visible{outline-color:white}
+.dev-practice{
+  display:flex;flex-direction:column;justify-content:center;flex:1;
+  padding-block:clamp(38px,3.2vw,66px) clamp(54px,4vw,90px);
+}
+#pw-developer h2{
+  font-size:clamp(30px,2.1vw,38px);font-weight:500;
+  text-align:center;letter-spacing:0;line-height:1.35;margin:0 0 clamp(26px,1.7vw,34px);
+}
+.dev-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.15vw,22px)}
+.dev-tile{
+  --tint:#e8effe;
+  position:relative;isolation:isolate;overflow:hidden;
+  display:block;border-radius:clamp(16px,1.2vw,24px);
+  padding:clamp(27px,2.05vw,40px) clamp(24px,1.9vw,36px);
+  background:var(--tint);
+  width:100%;min-width:0;aspect-ratio:1.22;min-height:368px;
+  transition:box-shadow .3s ease;
+}
+.dev-tile:before{
+  content:'';position:absolute;inset:auto 0 0;z-index:-1;
+  height:84%;background:var(--illustration) center bottom / 100% 100% no-repeat;
+  mask-image:linear-gradient(transparent,#000 22%);
+}
+.dev-analytics{--illustration:url('../../assets/dev-analytics.jpg')}
+.dev-plugins{--illustration:url('../../assets/dev-plugins.jpg');--tint:#f0f1fc}
+.dev-plugins:before{height:min(71%,calc(100% - 122px));mask-image:linear-gradient(transparent,#000 5%)}
+.dev-docs{--illustration:url('../../assets/dev-docs.jpg')}
+#pw-developer h3{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:clamp(20px,1.3vw,24px);letter-spacing:0;line-height:1.4;font-weight:500;
+}
+.dev-tile h3 svg{color:#374765;flex:none}
+.dev-tile p{margin-top:10px;font-size:clamp(15px,.9vw,17px);line-height:1.6;color:#404b61}
+.dev-tile:is(:hover,:focus-visible){box-shadow:0 2px 12px #192a561a}
+@keyframes dev-light{from{opacity:.2;transform:translateX(-12%)}to{opacity:.87;transform:translateX(9%)}}
+@keyframes dev-spark{0%,100%{opacity:.16}46%{opacity:1}}
+@keyframes dev-appear{from{opacity:0;transform:translateY(54px)}to{opacity:1;transform:none}}
+@keyframes dev-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .dev-sky .wrap{animation:dev-appear .7s ease-out both}
+  .dev-practice h2{animation:dev-appear .8s ease-out both}
+  .dev-entries{animation:dev-appear .8s .1s ease-out both}
+  .dev-tile{animation:dev-fade .8s ease-out both}
+  .dev-tile:nth-child(2){animation-delay:.15s}
+  .dev-tile:nth-child(3){animation-delay:.3s}
+}
+@media(prefers-reduced-motion:reduce){
+  .dev-horizon:before,.dev-horizon:after{animation:none}
+  .dev-tile,.dev-enter,.dev-enter svg{transition:none}
+}
+@media(max-width:1190px){
+  .dev-tile{padding:24px;aspect-ratio:auto;height:calc(25vw + 86px);min-height:324px}
+  .dev-tile:before{height:69%}
+  .dev-plugins:before{height:60%}
+}
+@media(max-width:880px){
+  .dev-tile{padding:22px 17px;min-height:280px}
+  .dev-tile p{font-size:14px}
+  .dev-tile:before{height:62%}
+  .dev-plugins:before{height:56%}
+  .dev-entries{gap:12px}
+}
+@media(max-width:760px){
+  .dev-sky{height:355px}
+  .dev-sky .wrap{padding-bottom:36px}
+  #pw-developer h1{font-size:38px}
+  .dev-sky p{font-size:15px;margin:12px 0 22px}
+  .dev-enter{min-width:114px;height:42px;font-size:15px}
+  .dev-practice{padding:30px 0 44px;justify-content:flex-start}
+  #pw-developer h2{font-size:26px;margin-bottom:20px}
+  .dev-entries{grid-template-columns:minmax(0,1fr);gap:14px}
+  .dev-tile{min-height:155px;height:auto;padding:24px 42% 24px 20px;display:flex;flex-direction:column;justify-content:center}
+  #pw-developer h3{font-size:18px;justify-content:flex-start;gap:7px}
+  .dev-tile h3 svg{width:15px;height:15px}
+  .dev-tile p{margin-top:7px}
+  .dev-tile:before{
+    height:100%;width:min(47%,220px);background-size:100% auto;background-position:bottom right;
+    left:auto;mask-image:linear-gradient(90deg,transparent,#000 15%);
+  }
+  .dev-plugins:before{background-position:center right}
+}

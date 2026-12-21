@@ -144,7 +144,7 @@ const signed=()=>!!window.PWA?.logged();
 const owner=i=>i===7&&signed();
 function syncAuthor(){
  const info=window.PWA?.user();
- users[7]=[txt(info?.name||'林晓'),txt(info?.bio||'社区成员'),'林'];
+ users[7]=[txt(info?.name||'极光'),txt(info?.bio||'社区成员'),'极'];
 }
 syncAuthor();
 if(!newAccount&&!state.starterThread){
@@ -1130,7 +1130,7 @@ const seed=[
    {name:'阿青设计',price:2200,duration:5,note:'用 CallWan 建立门店海报模板。先定稿两种版式，再批量替换文案、门店名和地址。',files:[{name:'门店海报交付计划.txt',content:'第 1 天　确认门店清单及品牌素材。\n第 2 至 3 天　完成双尺寸模板和校对。\n第 4 至 5 天　批量生成并交付 30 家门店海报。'}]},
    {name:'林一',price:1500,duration:7,note:'支持表格导入门店信息，交付可重复使用的生成脚本和使用说明。'}]:[]
 }));
-if(newAccount)seed.find(n=>n.id==='n3').owner='林晓';
+if(newAccount)seed.find(n=>n.id==='n3').owner='极光';
 const logged=()=>window.PWA.logged();
 const own=n=>logged()&&n.owner==='我';
 const isOpen=n=>n.status===0&&n.deadline>=day();
@@ -1411,10 +1411,10 @@ dialog.addEventListener('close',()=>{
  mall.querySelector('[data-hub="'+name+'"]')?.focus({preventScroll:true})
 });
 
-const checkinReward=20;
+const checkinReward=20,giftReward=1000;
 const taskList=()=>[
  ['calendar','每日签到','每天可领取一次',checkinReward,'sign-'+day(),'签到'],
- ['gift','新人礼包','每位新用户可领取一次',1000,'gift','领取礼包'],
+ ['gift','新人礼包','每位新用户可领取一次',giftReward,'gift','领取礼包'],
  ['messages-square','发布帖子','在交流论坛分享经验或作品',10,'forum','去发帖'],
  ['clipboard-list','发布需求','在需求广场发布合作项目',10,'request','去发布'],
  ['star','产品点评','首次点评每款产品可获 20 积分',20,'review','去点评'],
@@ -1514,7 +1514,8 @@ function quote(){
 function points(today=day()){
  const level=myPoints();
  return {balance:state.points,level,earned:state.earned,start:20*(level-1)**2,next:20*level**2,
-   signed:db.ledger.some(e=>e.key==='sign-'+today),reward:checkinReward}
+   signed:db.ledger.some(e=>e.key==='sign-'+today),reward:checkinReward,
+   giftClaimed:db.ledger.some(e=>e.key==='gift'),giftReward}
 }
 function changedPoints(){
  document.dispatchEvent(new Event('pw:points'))
@@ -1530,7 +1531,8 @@ function claim(key,quiet=false){
 // 以原积分账本为准，未签时从昨天倒推。按本地自然日计算，跨月和夏令时不受影响。
 function checkinInfo(){
  const cursor=new Date(),today=day(cursor);
- const {signed,balance,level,earned,start,next,reward}=points(today);
+ const {signed,balance,level,earned,start,next,reward,giftClaimed}=points(today);
+ const registeredToday=!!window.PWA.registeredAt&&day(window.PWA.registeredAt)===today;
  const keys=new Set(db.ledger.map(t=>t.key));
  cursor.setHours(12,0,0,0);
  if(!signed)cursor.setDate(cursor.getDate()-1);
@@ -1539,7 +1541,8 @@ function checkinInfo(){
    streak++;
    cursor.setDate(cursor.getDate()-1);
  }
- return {loggedIn:logged(),account:newAccount?'new':'partner',today,signed,streak,balance,level,growth:earned,from:start,next,reward}
+ return {loggedIn:logged(),account:newAccount?'new':'partner',today,signed,streak,balance,level,growth:earned,from:start,next,reward,
+   registeredToday,giftClaimed,giftReward}
 }
 function refreshRewards(){
  changedPoints();
@@ -1573,7 +1576,11 @@ function sign(quiet=false){
  syncLedger();
  return claim('sign-'+day(),quiet)
 }
-window.PWCheckin={read:checkinInfo,claim:()=>logged()&&sign(true)};
+window.PWCheckin={read:checkinInfo,claim:()=>logged()&&sign(true),claimGift(){
+ if(!logged())return false;
+ syncLedger();
+ return claim('gift',true)
+}};
 function reviewed(key){return db.ledger.some(e=>e.key==='review-'+key)}
 function rewardReview(key,name){
  if(!storeChange(()=>award('review-'+key,'产品点评',20,'首次点评 '+name)))return false;
@@ -1649,7 +1656,7 @@ root.addEventListener('click',e=>{
    if(key==='forum'){location.hash='forum/new';return}
    if(key==='request'){location.hash='requests/new';return}
    if(key==='review'){location.hash='products';return}
-   if(key==='gift')window.PWA.auth(()=>claim(key));
+   if(key==='gift')window.PWA.auth(()=>window.PWCheckinUI?window.PWCheckinUI.openGift():claim(key));
    if(key.startsWith('sign-'))window.PWA.auth(()=>window.PWCheckinUI?window.PWCheckinUI.open():sign());
    break
   }
