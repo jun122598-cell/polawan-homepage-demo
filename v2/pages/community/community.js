@@ -784,7 +784,6 @@ async function onCommunityAction(e){
  }
  case 'gallery':gallery(id,Number(b.dataset.image));break;
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break;
- case 'help':modal('社区助手','<div class="help">'+btn('compose','','分享作品或经验 '+icon('pen-line'))+btn('ask','','发布合作需求 '+icon('clipboard-list'))+btn('rank','reputation','了解产品口碑 '+icon('star'))+btn('find','','搜索社区内容 '+icon('search'))+'</div>');break;
  case 'find':query.focus();break;
  case 'compose':compose(mode===3?'需求发布':'');break;
  case 'ask':compose('需求发布');break;
@@ -1412,8 +1411,9 @@ dialog.addEventListener('close',()=>{
  mall.querySelector('[data-hub="'+name+'"]')?.focus({preventScroll:true})
 });
 
+const checkinReward=20;
 const taskList=()=>[
- ['calendar','每日签到','每天可领取一次',20,'sign-'+day(),'签到'],
+ ['calendar','每日签到','每天可领取一次',checkinReward,'sign-'+day(),'签到'],
  ['gift','新人礼包','每位新用户可领取一次',1000,'gift','领取礼包'],
  ['messages-square','发布帖子','在交流论坛分享经验或作品',10,'forum','去发帖'],
  ['clipboard-list','发布需求','在需求广场发布合作项目',10,'request','去发布'],
@@ -1449,7 +1449,7 @@ function ledger(){
 }
 function rules(){
  const groups=[
- ['coins','如何获得积分','每日签到可得 20 积分，新人礼包可领取 1,000 积分，每人限领一次。','每发布一篇帖子或一条需求可得 10 积分。'],
+ ['coins','如何获得积分','每日签到可得 '+checkinReward+' 积分，新人礼包可领取 1,000 积分，每人限领一次。','每发布一篇帖子或一条需求可得 10 积分。'],
  ['users','点评、活动与邀请','每个产品首次点评可得 20 积分，修改或删除后再点评不重复奖励。报名活动可得 30 积分，同一场活动限一次。','每邀请一位好友注册 CallWan 可得 50 积分，每满 3 人额外获得 100 积分。'],
  ['chart-no-axes-column','成长等级','成长积分按获得的积分累计。达到 20、80、180 积分时，分别升至 Lv.2、Lv.3、Lv.4。','兑换只扣可用积分，累计成长积分和等级保持不变。'],
  ['wallet','积分收支与兑换','收入和支出从启用积分明细时开始统计，历史余额结转不计入收入。','1 积分兑换 1 次 CallWan 营销内容生成服务，10 积分兑换 1 元 MaaSWan 模型调用体验额度。']
@@ -1511,26 +1511,69 @@ function quote(){
  $('#mall-quote').textContent=err||'获得 '+n+' '+item.unit+'，消耗 '+cost+' 积分，兑换后剩余 '+(state.points-cost)+' 积分';
  $('#mall-confirm').disabled=!!err;return err?0:n
 }
-function points(){
+function points(today=day()){
  const level=myPoints();
  return {balance:state.points,level,earned:state.earned,start:20*(level-1)**2,next:20*level**2,
-   signed:db.ledger.some(e=>e.key==='sign-'+day())}
+   signed:db.ledger.some(e=>e.key==='sign-'+today),reward:checkinReward}
 }
 function changedPoints(){
  document.dispatchEvent(new Event('pw:points'))
 }
-function claim(key){
+function claim(key,quiet=false){
  const item=taskList().find(t=>t[4]===key);
  if(!item||db.ledger.some(e=>e.key===key))return false;
  if(!storeChange(()=>award(key,item[1],item[3],item[2])))return false;
  if(mode===4)showMall();
- if(!root.hidden)notice(item[1]+'成功，获得 '+item[3]+' 积分');
+ if(!quiet&&!root.hidden)notice(item[1]+'成功，获得 '+item[3]+' 积分');
  return true
 }
-function sign(){
- if(!window.PWA.logged()){window.PWA.auth(sign);return false}
- return claim('sign-'+day())
+// 以原积分账本为准，未签时从昨天倒推。按本地自然日计算，跨月和夏令时不受影响。
+function checkinInfo(){
+ const cursor=new Date(),today=day(cursor);
+ const {signed,balance,level,earned,start,next,reward}=points(today);
+ const keys=new Set(db.ledger.map(t=>t.key));
+ cursor.setHours(12,0,0,0);
+ if(!signed)cursor.setDate(cursor.getDate()-1);
+ let streak=0;
+ while(keys.has('sign-'+day(cursor))){
+   streak++;
+   cursor.setDate(cursor.getDate()-1);
+ }
+ return {loggedIn:logged(),account:newAccount?'new':'partner',today,signed,streak,balance,level,growth:earned,from:start,next,reward}
 }
+function refreshRewards(){
+ changedPoints();
+ if(mode===4&&!root.hidden&&logged())showMall()
+}
+// 另一标签页可能已完成签到，同步现有账本，避免重复提示和重复入账。
+function syncLedger(){
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem(key))}catch{return}
+ const entries=saved?.hubV1?.ledger;
+ if(!Array.isArray(entries)||entries.length<=db.ledger.length)return;
+ db.ledger=entries;
+ state.points=saved.points;
+ state.earned=saved.earned??Math.max(10,state.points);
+ refreshRewards()
+}
+window.addEventListener('storage',e=>{if(e.key===key)syncLedger()});
+let currentDay=day(),dayTimer;
+function watchDay(){
+ clearTimeout(dayTimer);
+ const today=day();
+ if(currentDay!==today){currentDay=today;refreshRewards()}
+ const midnight=new Date();
+ midnight.setHours(24,0,0,0);
+ dayTimer=setTimeout(watchDay,midnight.getTime()-Date.now()+100)
+}
+watchDay();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)watchDay()});
+function sign(quiet=false){
+ if(!logged()){window.PWA.auth(()=>sign(quiet));return false}
+ syncLedger();
+ return claim('sign-'+day(),quiet)
+}
+window.PWCheckin={read:checkinInfo,claim:()=>logged()&&sign(true)};
 function reviewed(key){return db.ledger.some(e=>e.key==='review-'+key)}
 function rewardReview(key,name){
  if(!storeChange(()=>award('review-'+key,'产品点评',20,'首次点评 '+name)))return false;
@@ -1606,7 +1649,9 @@ root.addEventListener('click',e=>{
    if(key==='forum'){location.hash='forum/new';return}
    if(key==='request'){location.hash='requests/new';return}
    if(key==='review'){location.hash='products';return}
-   if(key==='gift'||key==='sign-'+day())window.PWA.auth(()=>claim(key));break
+   if(key==='gift')window.PWA.auth(()=>claim(key));
+   if(key.startsWith('sign-'))window.PWA.auth(()=>window.PWCheckinUI?window.PWCheckinUI.open():sign());
+   break
   }
   case 'tasks':{
    moreTasks=!moreTasks;
@@ -1634,25 +1679,12 @@ Object.assign(window.PWCommunity,{points:hub.points,sign:hub.sign});
 // 账号组件早于积分账本加载，首次绘制后同步已保存的余额与签到状态。
 document.dispatchEvent(new Event('pw:points'));
 
-const dock=matchMedia('(max-width:1449px)');
-const helper=$('.assistant'),floating=$('.floating'),links=document.querySelector('.navin .userlinks');
-function positionHelp(){
- if(active&&dock.matches&&links){
-   links.insertBefore(helper,links.querySelector('a'));
- }else{
-   floating.append(helper)
- }
-}
 function onScroll(){loadMore();hideAuthor();$('#topper').hidden=scrollY<640}
-function onHelper(e){if(!root.contains(helper))return onCommunityAction(e)}
 function route(){
  if(!active){
    active=true;
-   positionHelp();
-   dock.addEventListener('change',positionHelp);
    window.addEventListener('scroll',onScroll,{passive:true});
    window.addEventListener('resize',loadMore);
-   helper.addEventListener('click',onHelper);
  }
  applySkin();
  fromHash();
@@ -1668,12 +1700,8 @@ function leave(){
  if(dialog.open)dialog.close();
  all('video').forEach(v=>v.pause());
  all('.xp-scene').forEach(node=>node.dispatchEvent(new Event('pw:stop')));
- dock.removeEventListener('change',positionHelp);
  window.removeEventListener('scroll',onScroll);
  window.removeEventListener('resize',loadMore);
- helper.removeEventListener('click',onHelper);
- helper.hidden=false;
- positionHelp()
 }
 function repaint(){
  syncAuthor();

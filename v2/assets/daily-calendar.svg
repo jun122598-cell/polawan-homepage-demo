@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="174" viewBox="0 0 242 174" fill="none">
+ <defs>
+  <linearGradient id="edge" x1="0" x2="1" y1="0" y2=".3"><stop stop-color="#8fafff"/><stop offset=".18" stop-color="#4a7eff"/><stop offset=".65" stop-color="#4c50ec"/><stop offset=".91" stop-color="#846bff"/><stop offset=".98" stop-color="#becfff"/><stop offset="1" stop-color="#8274ed"/></linearGradient>
+  <linearGradient id="face" x1=".11" y1=".08" x2=".86" y2=".98"><stop stop-color="#a2f6ff"/><stop offset=".25" stop-color="#5ba6ff"/><stop offset=".57" stop-color="#3c63ff"/><stop offset=".8" stop-color="#7651ff"/><stop offset="1" stop-color="#cfadff"/></linearGradient>
+  <linearGradient id="glass" x1=".1" y1="0" x2=".72" y2="1"><stop stop-color="#fff"/><stop offset=".63" stop-color="#f2fcff"/><stop offset=".89" stop-color="#d2dcff"/><stop offset="1" stop-color="#98b2ff"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#dff6ff"/><stop offset="1" stop-color="#b5acff"/></linearGradient>
+  <linearGradient id="ring" x1="0" y1=".45" x2="1" y2=".35"><stop stop-color="#609aff"/><stop offset=".15" stop-color="#9bcdff"/><stop offset=".47" stop-color="#fff"/><stop offset=".75" stop-color="#b3c8ff"/><stop offset="1" stop-color="#6165ce"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#394fe9" stop-opacity=".37"/><stop offset="1" stop-color="#7876fb" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="128" cy="148" rx="90" ry="13" fill="url(#shadow)"/>
+ <path d="M27 116C-23 96 131 25 207 34C254 40 207 95 97 116C67 122 43 122 27 116Z" stroke="white" stroke-opacity=".65"/>
+ <circle cx="33" cy="88" r="3" fill="white"/><circle cx="197" cy="35" r="2" fill="white"/>
+ <g transform="matrix(.99 -.21 .12 .97 44 42)">
+  <rect x="8" y="4" width="126" height="108" rx="20" fill="url(#edge)" stroke="#d7ddff"/>
+  <rect x="4" y="3" width="126" height="108" rx="20" fill="url(#glass)" stroke="white"/>
+  <rect width="126" height="108" rx="19" fill="url(#face)" stroke="url(#rim)" stroke-width="2"/>
+  <rect x="4" y="4" width="118" height="100" rx="16" stroke="white" stroke-opacity=".54"/>
+  <path d="M5 35H121M5 33H121" stroke="white" stroke-opacity=".45"/>
+  <path d="M5 35V21Q5 5 21 5H105Q121 5 121 21V35Z" fill="white" fill-opacity=".24"/>
+  <circle cx="30" cy="19" r="8.5" fill="#405cc5" stroke="white" stroke-opacity=".8"/>
+  <circle cx="95" cy="19" r="8.5" fill="#405cc5" stroke="white" stroke-opacity=".8"/>
+  <rect x="24" y="-9" width="13" height="32" rx="6.5" fill="url(#ring)" stroke="#e3efff"/>
+  <rect x="89" y="-9" width="13" height="32" rx="6.5" fill="url(#ring)" stroke="#e3efff"/>
+  <path d="m39 69 15 15 31-31" stroke="#313fc2" stroke-opacity=".46" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m39 66 15 15 31-31" stroke="url(#glass)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9 95 92 6H41L5 44V86Q5 91 9 95Z" fill="white" fill-opacity=".09"/>
+ </g>
+ <path d="M34 33Q36 44 46 45Q36 46 34 57Q32 46 22 45Q32 44 34 33ZM202 50Q203 57 211 58Q203 59 202 66Q201 59 193 58Q201 57 202 50Z" fill="white"/>
+ <path d="M41 124Q42 130 48 131Q42 132 41 138Q40 132 34 131Q40 130 41 124Z" fill="#909cff"/>
+</svg>

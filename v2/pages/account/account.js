@@ -45,7 +45,6 @@ const logged=()=>!!state.signedIn, isPage=id=>/^(?:messages|account)(?:\/|$)/.te
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}};
 const date=t=>new Date(t).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 const since=t=>{const n=Math.round((Date.now()-t)/60000);return n<1?'刚刚':n<60?n+' 分钟前':n<1440?Math.floor(n/60)+' 小时前':date(t)};
-const today=()=>new Date().toDateString();
 const unread=()=>state.messages.filter(m=>!m.read);
 const pcard=()=>'<img class="pa-face" src="'+esc(state.profile.avatar)+'" alt="">';
 const points=()=>window.PWCommunity.points?.();
@@ -95,9 +94,10 @@ function markCurrent(){
   })
 }
 const pages={real:{route:'#account/identity/real'},points:{route:'#shop/points'},wallet:{route:'#account/wallet'}};
-function brief({balance,earned,start,next,level,signed}){
+function brief({balance,earned,start,next,level,signed,reward}){
   const units=n=>n.toLocaleString('zh-CN');
-  const daily=signed?'<small class="pa-checked">'+i('check',15)+'已签到</small>':btn('sign','签到 +20','pa-sign');
+  const daily=btn('sign',signed?'<small class="pa-checked">'+i('check',15)+'已签到</small>':'签到 +'+reward,
+    signed?'pa-link':'pa-sign','aria-haspopup="dialog"');
   const progress='<div class="pa-points"><span>可用积分 <strong>'+units(balance)+'</strong></span><span>我的积分'+arrow+'</span></div>'+
     '<div class="pa-level"><span>成长等级 Lv.'+level+'</span><span>'+units(earned)+' / '+units(next)+'</span></div>'+
     '<div class="pa-track" role="progressbar" aria-label="成长积分" aria-valuetext="累计 '+units(earned)+' 积分，距下一级还差 '+units(next-earned)+' 积分" aria-valuenow="'+earned+'" aria-valuemin="'+start+'" aria-valuemax="'+next+'"><div></div></div>';
@@ -393,16 +393,16 @@ function read(id,follow){
 }
 function login(){
  const fn=afterLogin;afterLogin=null;state.signedIn=true;modal.close();
- const remind=state.remind!==today()&&!points().signed;
- state.remind=today();save();header();
+ save();header();
  window.PWCommunity.repaint?.();
  if(isPage(current))route(current);else if(!fn&&!document.getElementById('community-root').hidden)window.PWCommunity.route();
  if(fn)fn();
- if(remind)tip('今日还未签到，可在头像菜单领取 20 积分',3800);
+ window.dispatchEvent(new Event('pw:authchange'));
 }
 function logout(){
  state.signedIn=false;save();hide();header();window.PWCommunity.repaint();
  if(current==='community')window.PWCommunity.route();else location.hash='#community';
+ window.dispatchEvent(new Event('pw:authchange'));
  tip('已退出登录')
 }
 document.addEventListener('click',e=>{
@@ -420,7 +420,9 @@ document.addEventListener('click',e=>{
   else if(a==='switch')switchAccount();
   else if(a==='verify')verify();
   else if(a==='sign'){
-   if(window.PWCommunity.sign()&&document.getElementById('community-root').hidden)tip('签到成功，已获得 20 积分')
+   hide();
+   if(window.PWCheckinUI)window.PWCheckinUI.open();
+   else if(window.PWCommunity.sign()&&document.getElementById('community-root').hidden)tip('签到成功，已获得 '+points().reward+' 积分')
   }else if(a==='close')closeView();
   else if(a.startsWith('category')){category=groups[+a.slice(8)];messages()}
   else if(a.startsWith('read-'))read(a.slice(5),true);
