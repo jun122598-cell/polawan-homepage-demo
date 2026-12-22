@@ -40,8 +40,6 @@
 :is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__actions>:is(button,a):nth-child(n+2){background:#eef3ff;color:#234ce6;box-shadow:none}
 :is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__actions>:is(button,a):hover{filter:brightness(1.05);box-shadow:0 6px 16px #3752cc26;transform:translateY(-1px)}
 .pw-state__actions :focus-visible,.pw-toast button:focus-visible,.pw-connect button:focus-visible{outline:2px solid var(--pw-state-brand);outline-offset:3px}
-.pw-state[data-pw-state="loading"] .pw-state__art{animation:pw-state-hover 2.4s ease-in-out infinite}
-@keyframes pw-state-hover{0%,100%{transform:translateY(1px)}50%{transform:translateY(-6px)}}
 #pw-exception{background:radial-gradient(ellipse 66% 65% at 50% 2%,#edf5ff,transparent),#fafbfe}
 #pw-exception .pw-state--page{min-height:calc(100svh - 65px)}
 .pw-toast,.pw-connect{
@@ -77,4 +75,4 @@ body :is(#m-form,#community-root,.pa-verification,.pa-modal,#pw-gallery) :is(inp
  .pw-toast{bottom:max(22px,env(safe-area-inset-bottom))}
  .pw-connect{top:calc(14px + env(safe-area-inset-top))}
 }
-@media(prefers-reduced-motion:reduce){.pw-state[data-pw-state="loading"] .pw-state__art,.pw-toast,.pw-connect{animation:none}.pw-state .pw-state__actions>:is(button,a){transition:none}}
+@media(prefers-reduced-motion:reduce){.pw-toast,.pw-connect{animation:none}.pw-state .pw-state__actions>:is(button,a){transition:none}}

@@ -7,7 +7,7 @@
  const modes={panel:'卡片',inline:'紧凑',mini:'迷你',page:'整页'};
  const usage={
   empty:'列表暂时没有内容时，指向有内容的页面。',search:'保留关键词，允许重新输入或清空筛选。',posts:'在自己的主页提供发帖入口，查看他人主页时隐藏。',saved:'区分未收藏和无权查看，提供浏览入口。',messages:'只看未读时，读完后可以回到全部消息。',gift:'在兑换记录弹窗中引导前往积分商城。',
-  login:'登录成功后继续访问原内容。',forbidden:'提供身份认证入口，不显示受限内容。',missing:'失效的地址保留顶栏，并提供可用的返回路径。',offline:'整页无法访问时显示。编辑期间断网使用顶部提示。',failed:'只替换加载失败的区域，保留其他内容和输入。',maintenance:'说明服务暂不可用，提供可用的退出路径。',loading:'等待内容时显示，保留当前页面布局。'
+  login:'登录成功后继续访问原内容。',forbidden:'提供身份认证入口，不显示受限内容。',missing:'失效的地址保留顶栏，并提供可用的返回路径。',offline:'整页无法访问时显示。编辑期间断网使用顶部提示。',failed:'只替换加载失败的区域，保留其他内容和输入。',maintenance:'说明服务暂不可用，提供可用的退出路径。',loading:'主星轻轻呼吸，小星沿轨道运行。开启减少动态效果后，显示静态星形。'
  };
  const dialog=document.createElement('dialog');
  dialog.className='pw-spec';dialog.setAttribute('aria-labelledby','pw-spec-title');document.body.append(dialog);
@@ -54,17 +54,19 @@
   selected=sets[tab]?.includes(key)?key:sets[tab]?.[0];
   document.title='状态与反馈 · PolaWan';
   if(dialog.open)dialog.close();
-  paint()
+  paint();
+  if(tab==='notice'&&variant==='loading')spec('loading')
  }
  function spec(key){
   const guide=key==='guide',title=guide?'使用规范':S.preset(key).title;
-  const dimensions=Object.entries(modes).map(([k,v])=>`<tr ${!guide&&mode===k?'class="is-current"':''}><th scope="row">${v}</th>${sizes[k].map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('');
+  const activeSize=key==='loading'?'inline':mode;
+  const dimensions=Object.entries(modes).map(([k,v])=>`<tr ${!guide&&activeSize===k?'class="is-current"':''}><th scope="row">${v}</th>${sizes[k].map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('');
   dialog.innerHTML=`<header><h2 id="pw-spec-title">${title}</h2><button type="button" aria-label="关闭">${S.closeIcon}</button></header>
-    ${guide?'':'<img class="ps-detail-art" src="./assets/states/'+key+'.svg" alt="">'}
+    ${guide?'':'<img class="ps-detail-art" src="'+S.artURL(key)+'" alt="">'}
     <p>${guide?'在页面、内容卡片、弹窗与侧栏中按可用空间选择尺寸。标题说明当前状态，正文给出原因，主按钮提供下一步操作。':usage[key]}</p>
     <div class="ps-table"><table><caption>桌面端尺寸（px）</caption><thead><tr><th>场景</th><th>插图</th><th>标题 / 行高</th><th>正文 / 行高</th><th>按钮</th></tr></thead><tbody>${dimensions}</tbody></table></div>
     ${guide?'<p>编辑过程中断网，顶部提示保留草稿。网络恢复后继续未完成的任务。校验错误跟随字段，短暂的操作结果用轻提示。</p>':
-    '<div class="ps-spec-actions"><a class="ps-primary" download="PolaWan-'+key+'.svg" href="./assets/states/'+key+'.svg">下载 SVG</a></div>'}`;
+    '<div class="ps-spec-actions"><a class="ps-primary" download="PolaWan-'+key+'.svg" href="'+S.artURL(key,true)+'">下载 SVG</a></div>'}`;
   dialog.querySelector('button').onclick=()=>dialog.close();
   dialog.showModal()
  }
@@ -98,6 +100,9 @@
  });
  root.addEventListener('input',e=>{if(e.target.id==='ps-input')validate()});
  root.addEventListener('submit',e=>{e.preventDefault();if(validate())S.toast('校验通过','success');else root.querySelector('#ps-input').focus()});
+ dialog.addEventListener('close',()=>{
+  if(location.hash==='#states/notice/loading'&&!dialog.open)history.replaceState(history.state,'','#states/notice')
+ });
  dialog.addEventListener('click',e=>{if(e.target===dialog&&!dialog.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentElement)){
   const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
  }});

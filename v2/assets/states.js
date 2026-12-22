@@ -31,6 +31,13 @@
   if(spec.command)return '<button type="button" data-pws-command="'+escape(spec.command)+'">'+label+'</button>';
   return ''
  }
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const artURL=(kind,download=false)=>'./assets/states/'+kind+'.svg'+(kind==='loading'?'?rev=382aeb80ec55'+(reduce.matches&&!download?'#still':''):'');
+ reduce.addEventListener('change',()=>{
+  for(const img of document.querySelectorAll('img.pw-state__art, img.ps-detail-art')){
+   if(img.getAttribute('src')?.startsWith('./assets/states/loading.svg'))img.src=artURL('loading')
+  }
+ });
  function block(key,opts={}){
   const kind=Object.hasOwn(catalog,key)?key:'empty';
   const size=sizes.includes(opts.size)?opts.size:'panel';
@@ -39,7 +46,7 @@
   const role=kind==='loading'?' role="status" aria-live="polite"':'';
   const tag=size==='page'?'h1':'h3';
   return `<div class="pw-state pw-state--${size}" data-pw-state="${kind}"${role}>
-   <img class="pw-state__art" src="./assets/states/${kind}.svg" alt="" width="144" height="96" draggable="false">
+   <img class="pw-state__art" src="${artURL(kind)}" alt="" width="144" height="96" draggable="false">
    <${tag} class="pw-state__title">${escape(title)}</${tag}>
    ${description?'<p class="pw-state__desc">'+escape(description)+'</p>':''}
    ${slot?'<div class="pw-state__slot">'+slot+'</div>':''}
@@ -174,6 +181,6 @@
    case 'back':if(history.length>1)history.back();else location.hash='top';break
   }
  });
- window.PWState={block,toast,feedback,escape,preset,sizes,kinds:Object.keys(catalog),closeIcon,network,isOffline,issue,issueBody,clearIssue,reachable};
+ window.PWState={block,artURL,toast,feedback,escape,preset,sizes,kinds:Object.keys(catalog),closeIcon,network,isOffline,issue,issueBody,clearIssue,reachable};
  if(isOffline())network()
 })();
