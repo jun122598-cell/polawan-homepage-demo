@@ -140,3 +140,32 @@
  .rq-hero{background-image:linear-gradient(120deg,#e2f4ff,#d3e2ff);background-size:cover;background-position:center}
  #market .hub-select select{padding-left:4px;font-size:12px}
 }
+/* 仅发布者可见的审核进度。状态文字与图形共同表达结果。 */
+#market .hub-status.stage1{color:#2456cf;background:#edf3ff}
+#market .hub-status.stage2{color:#a74212;background:#fff0e5}
+#market .rq-audit{--tone:#2757c6;display:flex;align-items:flex-start;gap:10px;margin:20px 0 0;padding:15px 17px;border-radius:12px;background:linear-gradient(105deg,#edf4ff,#f4f7ff);color:var(--tone);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+#market .rq-audit.returned{--tone:#a44212;background:#fff5ed}
+#market .rq-audit svg{flex:none;margin-top:3px}
+#market .rq-audit b{display:block;font-weight:600;margin-bottom:3px}
+#market .rq-audit span{font-size:14px;color:#455369}
+#market .rq-audit.brief{padding:10px 13px;margin-top:14px;font-size:14px;gap:7px}
+#market .rq-audit.brief b{display:inline;margin-right:10px}
+#market .rq-audit.brief svg{height:16px;width:16px}
+#market .rq-audit+h2{border-top:none;padding-top:0;margin-top:20px}
+@container hub (max-width:540px){
+ #market .rq-audit{padding:12px;margin-top:16px;gap:7px}
+ #market .rq-audit span{font-size:13px}
+ #market .m-item:has(.stage1,.stage2) .m-foot{flex-wrap:wrap}
+ #market .m-item:has(.stage1,.stage2) .m-ops{margin-left:auto}
+}
+#dialog:has(.rq-contact){width:min(472px,calc(100vw - 32px));max-height:90dvh}
+.rq-contact .rq-subject{display:flex;align-items:center;gap:10px;background:#f1f5ff;padding:13px 15px;color:#213761;border-radius:10px;overflow-wrap:anywhere}
+.rq-subject svg{flex:none;color:var(--blue)}
+.rq-subject strong{font-size:15px;line-height:1.6;font-weight:500}
+#details .rq-contact p{font-size:15px;color:#46546b;line-height:1.75;margin:16px 0 0}
+#details .rq-contact label{display:block;margin:17px 0 8px;font-weight:500;font-size:15px}
+#details .rq-contact textarea{display:block;resize:vertical;line-height:1.6;background:white;padding:12px;margin:0;border:1px solid #d9e1f2;font-family:inherit;font-size:15px}
+#details .rq-contact textarea:focus{outline:2px solid #dce7ff;border-color:#4b79ed}
+#details #rq-result{font-size:13px;color:#556783;margin:9px 0}
+#dialog .rq-contact .m-actions{justify-content:flex-end;gap:10px}
+@media(max-width:540px){#details .rq-contact textarea{font-size:16px}}

@@ -18,12 +18,16 @@
     }));
     const modes = deliveryModes.map(mode => '<label><input type="radio" name="delivery" value="'+txt(mode)+'"'+(mode===preset?' checked':'')+'><span>'+symbol(mode)+txt(mode)+'</span></label>').join('');
     const categories = cats.map((cat,i) => '<option value="'+i+'">'+txt(cat)+'</option>').join('');
-    const submitText = n ? '保存修改' : '发布需求';
+    const rejected = n?.review === 'rejected';
+    const heading = rejected ? '修改需求' : '发布需求';
+    const submitText = rejected ? '重新提交审核' : '提交审核';
+    const failureText = '提交失败，请稍后重试';
 
-    modal(n ? '编辑需求' : '发布需求', `
+    modal(heading, `
       <form id="m-form" class="pw-re" novalidate>
         <div class="re-body">
           <div class="re-section">
+            ${rejected ? '<div class="re-reason" role="note"><b>退回原因</b><span></span></div>' : ''}
             <label class="re-field">
               <span>需求标题<small id="re-title-count"></small></span>
               <input name="title" required minlength="5" maxlength="70" autocomplete="off" placeholder="用一句话说明你想做什么，至少 5 个字">
@@ -86,7 +90,8 @@
     const upload = $('#re-upload');
     const intro = document.createElement('small');
     intro.className = 're-intro';
-    intro.textContent = '需求发布后公开可见，请勿填写隐私信息';
+    intro.textContent = '审核通过后公开，请勿填写隐私信息';
+    if (rejected) $('.re-reason span').textContent = String(n.reason || '').trim() || '请检查需求说明，修改后重新提交。';
     dialog.querySelector('#dialog-title').after(intro);
 
     let busy = false, reading = false, disposed = false;
@@ -233,7 +238,7 @@
     function setBusy(value) {
       busy = value;
       submit.disabled = close.disabled = $('#re-cancel').disabled = value;
-      submit.textContent = value ? '正在保存…' : submitText;
+      submit.textContent = value ? '正在提交…' : submitText;
       $('.re-body').inert = value;
       form.setAttribute('aria-busy', String(value));
     }
@@ -262,9 +267,9 @@
           refs:photos.map(photo => photo.ref)
         });
         if (ok && dialog.open && form.isConnected) dialog.close();
-        if (!ok) feedback('未能保存，请稍后重试');
+        if (!ok) feedback(failureText);
       } catch (err) {
-        feedback(err?.message || '保存失败，请稍后重试');
+        feedback(err?.message || failureText);
       } finally {
         if (!disposed) setBusy(false);
       }

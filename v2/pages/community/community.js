@@ -1259,7 +1259,7 @@ const productRank=(() => {
 const hub=(() => {
 const market=$('#market'), mall=$('#mall');
 const cats=['企业连接器','数字员工','AI 生成','数据分析','定制开发','AI 培训服务'];
-const statuses=['招募中','已关闭'];
+const statuses=['招募中','已关闭','审核中','未通过'];
 const symbols={
  screen:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-5 0h10"/>',
  pin:'<path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
@@ -1270,6 +1270,7 @@ const symbols={
  download:'<path d="M12 3v13M7 11l5 5 5-5M4 17v4h16v-4"/>',
  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3m3 0h2"/>',
  wallet:'<path d="M19 8V5a1 1 0 0 0-1.3-1L5 6a3 3 0 0 0-2 3v9a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H4"/><path d="M21 12h-5a2 2 0 0 0 0 4h5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/>',
  history:'<path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6m3-4v5l3 2"/>',
  done:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
  company:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1M2 21h20"/>'
@@ -1331,6 +1332,11 @@ seed.push(...[
  ['pn-film','企业品牌宣传视频制作',2,3000,8000,'制作一支 60 秒的品牌短片，展示企业的产品能力和客户场景，适配官网首屏及线下展会。',['16:9 横版','提供字幕文件']],
 ].map(([id,title,cat,min,max,description,requirements],i)=>({id,title,cat,min,max,description,requirements,
     deadline:inDays(12+i,db.stamp),owner:newAccount?'极光':'我',status:0,created:db.stamp-(5+i)*3600000,bids:[]})));
+// 审核样例仅供常用演示账号在「我发布的」中查看。
+if(!newAccount)seed.push(
+ {id:'rq-pending',owner:'我',review:'pending',ticket:'review-sample',title:'门店客流与销售周报自动生成',description:'每周一汇总 6 家门店的销售、客流与库存，生成带图表的周报并发送到企业微信。',cat:3,delivery:'线上远程',min:3000,max:6000,created:db.stamp-1200000,deadline:inDays(24,db.stamp),status:0,bids:[]},
+ {id:'rq-rejected',owner:'我',review:'rejected',reason:'请补充需要处理的图片数量、输出尺寸和文件格式，方便开发者准确报价。',title:'新品上架主图批量制作',description:'希望根据上传的商品白底图，为多个电商平台生成符合上架标准的主图。',cat:2,delivery:'线上远程',min:0,max:0,created:db.stamp-3600000,deadline:inDays(21,db.stamp),status:0,bids:[]}
+);
 const extraOffers=[
  {name:'一页视觉',price:2600,duration:4,note:'先交付一套横竖版样张，核对字号与留白后，为 30 家门店批量输出海报。'},
  {name:'知行智能',price:9600,duration:14,note:'整理常见问题和产品手册，提供带出处的回答，低置信度问题转交给客服。'},
@@ -1360,13 +1366,23 @@ window.addEventListener('pw:authchange',()=>{
 });
 seedReplies();
 const own=n=>logged()&&n.owner==='我';
-const isOpen=n=>n.status===0&&(!n.deadline||n.deadline>=day());
-const statusOf=n=>Number(!isOpen(n));
+// 旧记录默认已通过。只有初审退回的需求可修改，已发布的需求走人工处理。
+const published=n=>!n.review;
+const isOpen=n=>published(n)&&n.status===0&&(!n.deadline||n.deadline>=day());
+const editable=n=>own(n)&&n.review==='rejected';
+const canRequestChange=n=>own(n)&&isOpen(n);
+const removable=n=>own(n)&&isOpen(n)&&bidCount(n)===0;
+const statusOf=n=>n.review==='pending'?2:n.review==='rejected'?3:Number(!isOpen(n));
 const budget=n=>!n.min?'面议':money(n.min)+(n.min===n.max?'':' – '+units(n.max));
 const ownerLabel=n=>n.owner!=='我'?n.owner:own(n)?'我':'社区用户';
-const allNeeds=()=>[...db.requests.filter(n=>logged()||n.owner!=='我'),...seed.filter(n=>!db.requests.some(m=>m.id===n.id))].filter(n=>!db.removedNeeds?.includes(n.id))
+const allNeeds=()=>[...db.requests,...seed.filter(n=>!db.requests.some(m=>m.id===n.id))]
+ .filter(n=>!db.removedNeeds?.includes(n.id)&&(published(n)||own(n)))
  .map(normalizeNeed).map(n=>{
    if(n.owner!=='我')return n;
+   if(!logged()){
+     const {bids,...publicNeed}=n;
+     return {...publicNeed,publicCount:n.publicCount??bids.length,bids:[]};
+   }
    const answers=window.PWA.answerEvents().filter(m=>m.need===n.id).map(m=>m.bid);
    if(demoIds.includes(n.id)){
      const bids=answers.length?answers:firstBatch().filter(r=>r.need===n.id).map(r=>r.bid);
@@ -1393,6 +1409,7 @@ db.threads??={};
 const saved=n=>logged()&&db.savedRequests.includes(n.id);
 const bookmark=n=>cta('bookmark',ic('bookmark',18)+'<span>'+(saved(n)?'已收藏':'收藏')+'</span>','rq-save','aria-pressed="'+saved(n)+'" aria-label="'+(saved(n)?'取消收藏':'收藏需求')+'"');
 function toggleSave(n){
+ if(!published(n))return;
  if(!logged())return window.PWA.auth(()=>{
    const current=allNeeds().find(item=>item.id===n.id);
    if(!current||mode!==3)return;
@@ -1408,15 +1425,33 @@ function toggleSave(n){
 const tabHashes=['#requests','#requests/mine','#requests/answered','#requests/saved'];
 let tab=0,needle='',active='';
 function stats(){
- const list=allNeeds();
+ const list=allNeeds().filter(published);
  return '<div class="rq-hero"><div><h1>需求广场</h1><p><b>'+list.filter(isOpen).length+'</b> 条需求招募中<i></i>累计 <b>'+list.reduce((v,n)=>v+bidCount(n),0)+'</b> 人次应答</p></div>'+
  cta('new',ic('plus',18)+'发布需求','primary','id="m-open"')+'</div>'
 }
-function status(n){return '<span class="hub-status stage'+(isOpen(n)?0:3)+'">'+statuses[statusOf(n)]+'</span>'}
+function status(n){
+ const value=statusOf(n);
+ return '<span class="hub-status stage'+[0,3,1,2][value]+'">'+statuses[value]+'</span>'
+}
+function reviewNote(n,compact=false){
+ if(!own(n)||!n.review)return '';
+ const failed=n.review==='rejected';
+ if(compact&&!failed)return '';
+ const reason=failed?txt(n.reason||'请检查需求说明，修改后重新提交。'):'通过后会公开展示，届时开发者可以应答。';
+ return '<div class="rq-audit'+(failed?' returned':'')+(compact?' brief':'')+'" role="status">'+ic(failed?'info':'history',18)+
+   '<div><b>'+(failed?'退回原因':'审核中')+'</b><span>'+reason+'</span></div></div>'
+}
+function syncStatuses(){
+ const menu=$('#m-status'),pos=menu.selectedIndex;
+ const items=tab===1?statuses:statuses.slice(0,2);
+ if(menu.options.length===items.length+1)return;
+ menu.replaceChildren(...['全部状态',...items].map((label,i)=>new Option(label,String(i))));
+ menu.selectedIndex=pos>0&&pos<=items.length?pos:0;
+}
 function matchingNeeds(word){
  const match=matcher(word);
  const a=$('#m-type')?.selectedIndex||0,b=$('#m-status')?.selectedIndex||0,k=$('#m-sort')?.selectedIndex||0,d=$('#m-delivery')?.selectedIndex||0;
- const scope=[()=>true,own,answered,saved][tab];
+ const scope=[published,own,answered,saved][tab];
  const found=allNeeds().filter(n=>scope(n)&&(!a||n.cat===a-1)&&(!b||statusOf(n)===b-1)&&(!d||n.delivery===deliveryModes[d-1])&&match(n.title,n.description,ownerLabel(n),cats[n.cat],n.delivery));
  found.sort((x,y)=>[y.created-x.created,y.max-x.max,statusOf(x)-statusOf(y)||(x.deadline||'9999').localeCompare(y.deadline||'9999'),bidCount(y)-bidCount(x)][k]);
  return found;
@@ -1428,21 +1463,24 @@ function portrait(name){
  return i>=0?avatar(i):'';
 }
 function requestCard(n){
- const name=ownerLabel(n);
+ const name=ownerLabel(n),privateItem=!published(n);
+ const label=privateItem?(n.review==='rejected'?'去修改':'查看进度'):own(n)?'管理需求':answered(n)?'我的应答':'查看详情';
  return '<article class="paper m-item" data-key="'+txt(n.id)+'">'+
   '<div class="m-heading">'+status(n)+'<h3>'+cta('detail',txt(n.title))+'</h3><strong>'+budget(n)+'</strong></div>'+
   '<p>'+txt(n.description)+'</p>'+
   '<div class="rq-conditions"><span>'+deliveryIcon(n)+txt(n.delivery)+'</span><span>'+cats[n.cat]+'</span></div>'+
+  (tab===1?reviewNote(n,true):'')+
   '<div class="m-foot"><div class="m-meta"><span class="rq-publisher">'+(portrait(name)||ic('company',16))+txt(own(n)?'我发布的':name)+'</span>'+
-  '<span>'+time(n.created)+(own(n)?'':'发布')+'</span>'+
+  '<span>'+time(n.created)+(privateItem?'提交':own(n)?'':'发布')+'</span>'+
   '<span>'+ic('calendar',15)+(n.deadline?n.deadline.replaceAll('-','.')+' 截止':'未设截止日期')+'</span>'+
-  '<span>'+ic('messages-square',16)+bidCount(n)+' 人应答</span></div>'+
-  '<div class="m-ops">'+bookmark(n)+cta('detail',(own(n)?'管理需求':answered(n)?'我的应答':'查看详情')+ic('chevron-right',15),'rq-link')+'</div></div></article>'
+  (privateItem?'<span>仅自己可见</span>':'<span>'+ic('messages-square',16)+bidCount(n)+' 人应答</span>')+'</div>'+
+  '<div class="m-ops">'+(privateItem?'':bookmark(n))+cta(n.review==='rejected'?'editNeed':'detail',label+ic('chevron-right',15),'rq-link')+'</div></div></article>'
 }
 function listNeeds(){
+ syncStatuses();
  if(!$('#m-list'))return;
  const found=matchingNeeds(needle),filtered=!!needle||all('.m-selects select').some(el=>el.id!=='m-sort'&&el.selectedIndex);
- const list=allNeeds(),counts=[list.length,list.filter(own).length,list.filter(answered).length,list.filter(saved).length];
+ const list=allNeeds(),counts=[list.filter(published).length,list.filter(own).length,list.filter(answered).length,list.filter(saved).length];
  all('#m-tabs button').forEach((el,i)=>{
    el.setAttribute('aria-pressed',i===tab);
    el.querySelector('small').textContent=i&&logged()?counts[i]:''
@@ -1455,7 +1493,7 @@ function listNeeds(){
 function showMarket(){
  market.innerHTML='<div id="m-overview">'+stats()+'</div><div class="paper m-tools">'+
   '<div id="m-tabs">'+['全部需求','我发布的','我应答的','我的收藏'].map((v,i)=>cta('tab',v+'<small></small>','forumTab','data-i="'+i+'"')).join('')+'</div>'+
-  '<div class="m-selects">'+select('m-type','需求类型',['全部类型',...cats])+select('m-status','需求状态',['全部状态',...statuses])+select('m-delivery','期望交付方式',['全部交付方式',...deliveryModes])+
+  '<div class="m-selects">'+select('m-type','需求类型',['全部类型',...cats])+select('m-status','需求状态',['全部状态',...statuses.slice(0,2)])+select('m-delivery','期望交付方式',['全部交付方式',...deliveryModes])+
   '<div class="rq-filter-result"><span id="rq-total"></span>'+cta('clearFilters','清空筛选','','id="rq-clear" hidden')+'</div>'+
   select('m-sort','排序',['最新发布','预算最高','截止最近','应答最多'])+'</div></div>'+
   '<div id="m-list" aria-live="polite"></div>';
@@ -1510,7 +1548,7 @@ function enterMarket(anchor,id){
 function compose(n){
  if(mode!==3){location.hash='requests/new';return}
  if(!window.PWA.verified())return window.PWA.verify(()=>compose(n));
- if(n&&(!own(n)||!isOpen(n)))return;
+ if(n&&!editable(n))return;
  active=n?.id||'';
  window.PWRequestEditor.open(n,{modal,dialog,ic,txt,cats,deliveryModes,day,inDays,readImage,save:fields=>saveRequest(n,fields)})
 }
@@ -1534,14 +1572,36 @@ async function saveRequest(old,fields){
  try{
    if(added.length)await dbFiles('readwrite',store=>added.forEach(({key,file})=>store.put(file,key)));
    const current=old&&allNeeds().find(n=>n.id===old.id);
-   if(!logged()||!dialog.open||active!==(old?.id||'')||old&&(!current||!own(current)||!isOpen(current)))throw Error('需求状态已变更，请刷新后重试。');
-   const n={...(current||{id,owner:'我',created:Date.now(),bids:[],status:0}),...fields,refs};
-   if(!storeChange(()=>{updateNeed(n);if(!old)award(n.id,'发布需求',10,n.title)}))throw Error('浏览器存储空间不足，请减少图片后重试。');
-   removeFiles(old?.refs.filter(item=>!refs.some(x=>x.key===item.key)));
-   refreshMarket();detail(n,old?'需求已更新':'需求已发布，获得 10 积分');
+   if(!logged()||!dialog.open||active!==(old?.id||'')||(old&&(!current||!editable(current))))throw Error('需求状态已变更，请刷新后重试。');
+   const stamp=Date.now(),ticket=id+'-'+stamp;
+   const draft={...fields,refs,review:'pending',reason:'',ticket,submittedAt:stamp};
+   const n={...current,...draft,id,owner:'我',created:stamp,bids:[],status:0};
+   if(!storeChange(()=>updateNeed(n)))throw Error('浏览器存储空间不足，请减少图片后重试。');
+   removeFiles(current?.refs.filter(item=>!refs.some(ref=>ref.key===item.key)));
+   refreshMarket();detail(n,'已提交审核，可在「我发布的」查看进度');
    return true;
  }catch(e){removeFiles(added);throw Error(e instanceof DOMException?'参考图保存失败，请检查浏览器存储权限和可用空间。':e.message)}
 }
+// 静态演示的结果回执。发布人没有审批入口。真正上线时权限、公开范围、积分均需服务端校验。
+document.addEventListener('pw:request-reviewed',e=>{
+ const {id,ticket,decision,reason}=e.detail||{};
+ if(!logged()||!ticket||!['approved','rejected'].includes(decision))return;
+ const current=allNeeds().find(n=>n.id===id&&own(n));
+ if(!current)return;
+ if(current.review!=='pending'||current.ticket!==ticket)return;
+ const {review,ticket:serial,reason:oldReason,submittedAt,...fields}=current;
+ const approved=decision==='approved';
+ const next=approved?{...fields,created:Date.now()}:
+   {...fields,review:'rejected',reason:typeof reason==='string'?reason.trim():''};
+ if(!storeChange(()=>{
+   updateNeed(next);
+   if(approved)award(id,'发布需求',10,next.title)
+ }))return;
+ if(!root.hidden&&mode===3){
+   if(location.hash===needHash(id)&&$('.pn-detail-page'))renderDetail(next);
+   else refreshMarket();
+ }
+});
 function detail(n,message=''){
  if(dialog.open)dialog.close();
  if(location.hash!==needHash(n.id))openRequest(n.id);
@@ -1603,33 +1663,77 @@ function renderDetail(n){
  active=n.id;
  document.title=n.title+' · 需求详情 · PolaWan';
  const bids=visibleBids(n),can=isOpen(n),mine=own(n),has=answered(n);
- const commands=mine?(can?cta('editNeed',ic('pen-line',17)+'编辑需求','primary')+cta('closeNeed','关闭需求','hub-secondary'):'')+cta('removeNeed','删除需求','m-quiet'):
+ const commands=mine?
+   (editable(n)?cta('editNeed',ic('pen-line',17)+'修改后重新提交','primary'):'')+
+   (canRequestChange(n)?cta('requestChange',ic('pen-line',17)+'申请修改','primary')+cta('closeNeed','关闭需求','hub-secondary'):'')+
+   (removable(n)?cta('removeNeed','删除需求','m-quiet'):''):
    can?cta('offer',ic('send',17)+(has?'修改应答':'我来应答'),'primary')+(has?cta('withdraw','撤回应答','m-quiet'):''):'';
+ const live=published(n);
+ const nav=live?bookmark(n):'';
+ const sign=!live?'仅自己可见':mine?'我发布的':has?'已应答':'';
+ const stamp=live?n.created:(n.submittedAt||n.created);
+ const count=live?'<div>'+ic('messages-square',17)+'已有应答<b>'+bidCount(n)+' 人</b></div>':'';
  market.innerHTML='<div class="pn-detail-page">'+
   '<section class="paper pn-brief">'+
-  '<nav class="pn-back" aria-label="详情导航">'+cta('backRequest',ic('arrow-left',17)+'返回'+txt(backLabel))+'<span>/</span>需求详情'+bookmark(n)+'</nav>'+
-  '<div class="m-tags">'+status(n)+'<span>'+cats[n.cat]+'</span>'+(mine?'<span>我发布的</span>':has?'<span>已应答</span>':'')+'</div>'+
+  '<nav class="pn-back" aria-label="详情导航">'+cta('backRequest',ic('arrow-left',17)+'返回'+txt(backLabel))+'<span>/</span>需求详情'+nav+'</nav>'+
+  '<div class="m-tags">'+status(n)+'<span>'+cats[n.cat]+'</span>'+(sign?'<span>'+sign+'</span>':'')+'</div>'+
   '<h1 tabindex="-1">'+txt(n.title)+'</h1>'+
-  '<div class="pn-byline">'+(portrait(ownerLabel(n))||ic('company',16))+txt(ownerLabel(n))+'<i></i>'+day(n.created).replaceAll('-','.')+' 发布</div>'+
+  '<div class="pn-byline">'+(portrait(ownerLabel(n))||ic('company',16))+txt(ownerLabel(n))+'<i></i>'+day(stamp).replaceAll('-','.')+(live?' 发布':' 提交')+'</div>'+
+  reviewNote(n)+
   '<h2>需求说明</h2><p>'+txt(n.description)+'</p>'+
   referenceStrip(n)+'</section>'+
   '<aside class="paper pn-summary" aria-label="需求信息"><div class="pn-price"><span>项目预算</span><strong>'+budget(n)+'</strong></div>'+
-  '<div class="pn-facts"><div>'+deliveryIcon(n)+'期望交付方式<b>'+txt(n.delivery)+'</b></div><div>'+ic('calendar',17)+'应答截止<b>'+(n.deadline?n.deadline.replaceAll('-','.'):'未设置')+'</b></div><div>'+ic('messages-square',17)+'已有应答<b>'+bidCount(n)+' 人</b></div></div>'+
+  '<div class="pn-facts"><div>'+deliveryIcon(n)+'期望交付方式<b>'+txt(n.delivery)+'</b></div><div>'+ic('calendar',17)+'应答截止<b>'+(n.deadline?n.deadline.replaceAll('-','.'):'未设置')+'</b></div>'+count+'</div>'+
   (commands?'<div class="pn-actions">'+commands+'</div>':'')+'</aside>'+
-  window.PWRequestThreads.render(n,bids,{ic,txt,money,portrait,mine,has,can,bidCount:bidCount(n),history:conversations(n,bids),targetId,logged:logged(),open:can})+'</div>';
- window.PWRequestThreads.mount(market,{send:(key,text)=>sendPrivate(n.id,key,text)});
+  (live?window.PWRequestThreads.render(n,bids,{ic,txt,money,portrait,mine,has,can,bidCount:bidCount(n),history:conversations(n,bids),targetId,logged:logged(),open:can}):'')+'</div>';
+ if(live)window.PWRequestThreads.mount(market,{send:(key,text)=>sendPrivate(n.id,key,text)});
  showRefs(n);
  const target=market.querySelector('.pn-target-bid');
  market.querySelector('h1').focus({preventScroll:true});
  if(target&&target.getBoundingClientRect().bottom>innerHeight-12)target.scrollIntoView({block:'center',behavior:'instant'});
- document.dispatchEvent(new CustomEvent('pw:request-detail',{detail:{id:n.id,root:market,targetId}}));
+ if(live)document.dispatchEvent(new CustomEvent('pw:request-detail',{detail:{id:n.id,root:market,targetId}}));
+}
+// 仅协助整理申请。原型不发送工单、不直接更改已通过的内容或展示状态。
+function requestChange(n,contact=false){
+ if(!n||!canRequestChange(n)||active!==n.id||location.hash!==needHash(n.id))return;
+ const subject='<div class="rq-subject">'+ic('file',18)+'<strong>'+txt(n.title)+'</strong></div>';
+ if(!contact){
+   modal('申请修改','<div class="m-confirm rq-contact">'+subject+
+     '<p>已发布的需求需由平台协助修改。如需调整需求内容、预算或交付方式，请联系客服。</p>'+
+     '<div class="m-actions">'+cta('cancel','取消','hub-secondary')+cta('contactSupport','联系客服','primary')+'</div></div>');
+   return;
+ }
+ modal('联系客服','<div class="m-confirm rq-contact">'+subject+
+   '<label for="rq-note">修改说明</label><textarea id="rq-note" rows="4" maxlength="500" placeholder="请说明要修改的内容和修改后的要求。请勿填写隐私信息。"></textarea>'+
+   '<p role="status" id="rq-result">演示版暂未接入客服。复制申请内容后，请通过平台客服渠道发送。</p>'+
+   '<div class="m-actions">'+cta('cancel','取消','hub-secondary')+cta('copyChange','复制申请内容','primary')+'</div></div>');
+ const input=$('#rq-note');
+ input.focus();
+ input.oninput=()=>{input.setCustomValidity('');$('#rq-copy')?.remove();$('#rq-result').textContent='申请内容仅用于复制，不会自动发送。'};
+}
+async function copyChange(n){
+ const input=$('#rq-note'),result=$('#rq-result');
+ if(!n||!canRequestChange(n)||!dialog.open||!input||active!==n.id)return;
+ const note=input.value.trim();
+ if(!note){input.setCustomValidity('请填写修改说明');input.reportValidity();return}
+ const content=['申请修改需求《'+n.title+'》','需求编号  '+n.id,'修改说明  '+note].join('\n');
+ try{
+   await navigator.clipboard.writeText(content);
+   result.textContent='已复制，请将申请内容发送给平台客服。';
+ }catch{
+   const copy=document.createElement('textarea');
+   copy.readOnly=true;copy.rows=5;copy.value=content;copy.setAttribute('aria-label','待复制的申请内容');
+   $('#rq-copy')?.remove();copy.id='rq-copy';result.after(copy);
+   copy.focus();copy.select();
+   result.textContent='请手动复制下方申请内容，再发给平台客服。';
+ }
 }
 function confirmNeed(n,op){
  const withdraw=op==='withdraw',remove=op==='removeNeed';
- if(!logged()||(withdraw?!answered(n):!own(n)))return;
+ if(!logged()||(withdraw?!answered(n):!own(n))||(remove&&!removable(n))||(!remove&&!isOpen(n)))return;
  active=n.id;
  const label=withdraw?'撤回应答':remove?'删除需求':'关闭需求';
- const note=withdraw?'撤回后，这份应答、附件和双方留言将移除，招募期间可重新应答。':remove?(bidCount(n)?'已有 '+bidCount(n)+' 人应答。若要保留记录，建议关闭需求。':'')+'删除后，原链接和附件将无法访问，操作无法撤销。':'关闭后将停止接收应答和留言，原有记录仍可查看。';
+ const note=withdraw?'撤回后，这份应答、附件和双方留言将移除，招募期间可重新应答。':remove?'删除后，原链接和附件将无法访问，操作无法撤销。':'关闭后将停止接收应答和留言，原有记录仍可查看。';
  modal('确认'+label+'？','<div class="m-confirm"><h3>'+txt(n.title)+'</h3><p>'+note+'</p><div class="m-actions">'+cta('cancel','取消','hub-secondary')+cta('confirmNeed','确认'+label,'primary','data-job="'+op+'"')+'</div></div>');
 }
 function commitChange(n,op){
@@ -1641,12 +1745,12 @@ function commitChange(n,op){
  }else if(op==='closeNeed'&&own(n)&&isOpen(n)){
    const closed={...n,status:3};
    if(storeChange(()=>updateNeed(closed))){refreshMarket();detail(closed,'需求已关闭')}
- }else if(op==='removeNeed'&&own(n)){
+ }else if(op==='removeNeed'&&removable(n)){
    if(!storeChange(()=>{db.requests=db.requests.filter(k=>k.id!==n.id);
      db.savedRequests=db.savedRequests.filter(id=>id!==n.id);
      for(const id of Object.keys(db.threads))if(id.startsWith(n.id+'|'))delete db.threads[id];
      (db.removedNeeds??=[]).push(n.id)}))return;
-   removeFiles(n.refs);for(const b of n.bids)removeFiles(b.files);
+   removeFiles(n.refs);
    dialog.close();
    if(market.querySelector('.pn-detail-page'))backFromRequest();else refreshMarket();
    notice('需求已删除')
@@ -1788,7 +1892,7 @@ const taskList=()=>[
  ['calendar','每日签到','每天可领取一次',checkinReward,'sign-'+day(),'签到'],
  ['gift','新人礼包','每位新用户可领取一次',giftReward,'gift','领取礼包'],
  ['messages-square','发布帖子','在交流论坛分享经验或作品',10,'forum','去发帖'],
- ['clipboard-list','发布需求','在需求广场发布合作项目',10,'request','去发布'],
+ ['clipboard-list','发布需求','首次审核通过并公开后获得积分',10,'request','去发布'],
  ['star','产品点评','首次点评每款产品可获 20 积分',20,'review','去点评'],
  ['calendar','报名活动','同一场活动仅奖励一次',30,'event','暂无活动'],
  ['users','邀请注册','邀请好友注册 CallWan，每满 3 人额外获得 100 积分',50,'invite','暂未开放']
@@ -2002,7 +2106,7 @@ root.addEventListener('click',e=>{
  switch(op){
   case 'reset':tab=0;needle=query.value='';finder.sync();history.replaceState({},'',tabHashes[0]);showMarket();break;
   case 'tab':{
-   const set=()=>{tab=+btn.dataset.i;history.replaceState({},'',tabHashes[tab]);listNeeds();revealList()};
+   const set=()=>{tab=+btn.dataset.i;if($('#m-status').selectedIndex>2)$('#m-status').selectedIndex=0;history.replaceState({},'',tabHashes[tab]);listNeeds();revealList()};
    if(+btn.dataset.i&&!logged())window.PWA.auth(set);else set();
    break
   }
@@ -2022,6 +2126,9 @@ root.addEventListener('click',e=>{
   case 'detail':if(n)openRequest(n.id);break;
   case 'offer':if(n)offer(n);break;
   case 'editNeed':if(n)compose(n);break;
+  case 'requestChange':requestChange(n);break;
+  case 'contactSupport':requestChange(n,true);break;
+  case 'copyChange':copyChange(n);break;
   case 'download':downloadFile(n,+btn.dataset.ix,+btn.dataset.file);break;
   case 'attach':$('#m-bid [type=file]')?.click();break;
   case 'detach':staged.splice(+btn.dataset.i,1);showFiles();break;
@@ -2061,7 +2168,7 @@ root.addEventListener('click',e=>{
 });
 // 全局搜索只返回公开的需求和兑换信息，不检索应答或个人账本。
 function matches(test){
- const needs=allNeeds().filter(n=>test(n.title,n.description,ownerLabel(n),cats[n.cat],n.delivery))
+ const needs=allNeeds().filter(published).filter(n=>test(n.title,n.description,ownerLabel(n),cats[n.cat],n.delivery))
   .map(n=>({id:n.id,title:n.title,note:cats[n.cat]+' · '+ownerLabel(n),price:budget(n),href:needHash(n.id)}));
  const available=goods.filter(g=>test(g.title,g.label,g.desc,g.tags))
   .map(g=>({title:g.title,note:g.label,price:g.cost+' 积分',href:'#shop/buy/'+g.slug}));

@@ -43,6 +43,19 @@ html:has(#dialog[open] .pw-re) { overflow:hidden }
 }
 #m-form .re-body { min-height:0; flex:auto; overflow:auto; overscroll-behavior:contain; padding:20px var(--re-gutter); scroll-padding:12px }
 #m-form .re-section { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) }
+#m-form .re-reason {
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  padding:10px 14px;
+  border:1px solid #ffdfc5;
+  border-radius:9px;
+  color:#803c20;
+  font-size:13px;
+  background:#fff7ef;
+}
+#m-form .re-reason b { flex:none; font-weight:600; color:#ad4a12 }
+#m-form .re-reason span { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere }
 #m-form .re-field { display:flex; flex-direction:column; gap:7px; min-width:0 }
 #m-form .re-field > :first-child { display:flex; align-items:center; gap:9px; color:#242d41; font-weight:500 }
 #m-form small { font-size:12px; line-height:18px; color:var(--re-quiet); font-weight:400 }
@@ -153,6 +166,7 @@ html:has(#dialog[open] .pw-re) { overflow:hidden }
   #dialog:has(.pw-re) > .row button { grid-column:2; grid-row:1 / span 2 }
   #dialog:has(.pw-re) .re-intro { font-size:12px }
   #m-form .re-body { padding-block:16px }
+  #m-form .re-reason { display:grid; grid-template-columns:minmax(0,1fr); gap:3px; padding:9px 12px }
   #m-form .re-terms { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:15px 10px }
   #m-form .re-terms > :last-child { grid-column:1 / -1 }
   #m-form :is(input:not([type=checkbox],[type=radio]),textarea,select) { font-size:16px; padding-inline:10px }
