@@ -52,22 +52,17 @@ html:has(#pw-checkin[open]){overflow:hidden}
 #pw-checkin li.is-today{background:linear-gradient(#f1f8ff,#e8ebff);border-color:#5073ff;color:var(--pw-accent);font-weight:600;box-shadow:0 4px 12px #335cff10,inset 0 0 0 .5px #5277ff}
 #pw-checkin li.is-today b{color:var(--pw-accent)}
 #pw-checkin li.is-today i{background:var(--pw-primary);color:white}
-#pw-checkin .pw-level{margin:26px 0 25px}
-.pw-level>div:not(.pw-track){display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;color:var(--pw-sub);font-variant-numeric:tabular-nums}
-.pw-level b{font-size:15px;color:var(--pw-text);font-weight:500}
-.pw-level em{color:var(--pw-accent);font-style:normal;font-weight:600;margin-left:3px}
-.pw-level span b{font-size:14px;margin-left:3px}
-.pw-track{height:7px;margin:10px 0;border-radius:8px;background:#eaf0fb;overflow:hidden}
-.pw-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3295ff,#4856ff 62%,#9969ff)}
+#pw-checkin .pw-available{margin:20px 0;display:flex;align-items:center;justify-content:space-between;color:var(--pw-sub);font-size:14px}
+.pw-available span{display:inline-flex;align-items:center;gap:7px}
+.pw-available svg{color:var(--pw-accent)}
+.pw-available strong{font-size:20px;font-weight:600;color:var(--pw-text);font-variant-numeric:tabular-nums}
 #pw-checkin .pw-daily-main{display:flex;color:white;background:var(--pw-primary);font-weight:500;font-size:16px;width:100%;height:48px;border-radius:9px;box-shadow:0 6px 14px #374eff24}
 #pw-checkin .pw-daily-main:hover{transform:translateY(-1px);box-shadow:0 7px 20px #374eff40}
 #pw-checkin :is(.pw-daily-skip,[data-daily=points]){display:flex;margin:14px auto 0;width:max-content;gap:2px;font-size:14px;line-height:24px;color:var(--pw-sub)}
 #pw-checkin :is(.pw-daily-skip,[data-daily=points]):hover{color:var(--pw-accent)}
 #pw-checkin [role=alert]{margin-bottom:9px;color:#865410;font-size:13px}
 .pw-daily-celebrate .is-today i,.pw-daily-celebrate .pw-daily-art img+img{animation:pw-pop .58s ease both}
-.pw-daily-celebrate .pw-track i{transform-origin:left;animation:pw-grow .7s ease-out}
 @keyframes pw-pop{0%{transform:scale(.7) rotate(-18deg)}55%{transform:scale(1.17) rotate(6deg)}}
-@keyframes pw-grow{from{transform:scaleX(.1)}}
 @media(max-width:585px){
  #pw-checkin{border-radius:19px}
  #pw-checkin .pw-daily-top{height:145px;padding:25px 18px 0}
@@ -82,8 +77,6 @@ html:has(#pw-checkin[open]){overflow:hidden}
  #pw-checkin li img,#pw-checkin li i{width:23px;height:24px}
  #pw-checkin li b{font-size:14px}
  #pw-checkin li.is-signed b{font-size:11px}
- #pw-checkin .pw-level{margin:20px 0}
- .pw-level>div:not(.pw-track){font-size:12px}
 }
 @media(max-width:355px){.pw-daily-art{right:-2%;top:34px}#pw-checkin .pw-daily-content{padding-inline:10px}}
 
@@ -101,7 +94,7 @@ html:has(#pw-checkin[open]){overflow:hidden}
 #pw-gift:hover span{box-shadow:0 5px 18px #384fee55}
 #pw-gift:focus-visible{outline:3px solid #729bfe;outline-offset:2px;border-radius:12px}
 @keyframes pw-gift-float{50%{transform:translateY(-4px) rotate(4deg)}}
-#pw-checkin.pw-newcomer .pw-level{margin-top:5px}
+#pw-checkin.pw-newcomer .pw-available{margin-top:5px}
 #pw-checkin.pw-newcomer h2 strong{letter-spacing:-.6px}
 .pw-newcomer .pw-daily-art{width:180px;right:52px;top:8px}
 .pw-newcomer .pw-daily-art img+img{right:1%;bottom:6%;width:34%}

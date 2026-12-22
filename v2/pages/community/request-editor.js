@@ -10,11 +10,9 @@
     lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>'
   };
   const symbol = name => '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[name]+'</svg>';
-  const split = value => value.split(/[,，、\n]/).map(s => s.trim()).filter(Boolean);
 
   function open(n, {modal, dialog, ic, txt, cats, deliveryModes, day, inDays, readImage, save}) {
     const preset = deliveryModes.includes(n?.delivery) ? n.delivery : '都可以';
-    const skills = [...(n?.skills || [])];
     const photos = (n?.refs || []).map(ref => ({
       ref, src:ref.src?.startsWith('./assets/') ? ref.src : ''
     }));
@@ -55,21 +53,6 @@
             <div class="re-field">
               <span id="re-modes-title">期望交付方式</span>
               <div class="re-modes" role="radiogroup" aria-labelledby="re-modes-title">${modes}</div>
-            </div>
-          </div>
-          <div class="re-section re-extras">
-            <div class="re-pair">
-              <div class="re-field">
-                <label for="re-skills">技能标签 <small id="re-skill-count"></small></label>
-                <div class="re-tags">
-                  <div id="re-chips"></div>
-                  <input id="re-skills" name="skills" autocomplete="off" enterkeyhint="done" placeholder="输入后回车添加，如 Python">
-                </div>
-              </div>
-              <label class="re-field">
-                <span>硬性要求 <small>选填</small></span>
-                <input name="requirements" maxlength="200" placeholder="如需本地部署，多项用逗号分隔">
-              </label>
             </div>
             <div class="re-field">
               <span>参考图片 <small id="re-photo-count"></small></span>
@@ -128,7 +111,6 @@
     if (n) {
       fields.deadline.value = n.deadline || inDays(14);
       fields.category.value = n.cat;
-      fields.requirements.value = (n.requirements || []).join('，');
       fields.min.value = n.min || '';
       fields.max.value = n.max || '';
       fields.negotiable.checked = !Number(n.min) && !Number(n.max);
@@ -139,58 +121,6 @@
     }
     fields.negotiable.onchange = toggleRange;
     toggleRange();
-
-    // Chips stay separate from the free-text requirements of older requests.
-    function showSkills() {
-      $('#re-skill-count').textContent = '选填 · '+skills.length+' / 5';
-      $('#re-chips').innerHTML = skills.map((skill,i) =>
-        '<button type="button" data-skill="'+i+'" aria-label="移除标签 '+txt(skill)+'"><span>'+txt(skill)+'</span>'+ic('x',13)+'</button>'
-      ).join('');
-      fields.skills.hidden = skills.length >= 5;
-      fields.skills.placeholder = skills.length ? '回车添加' : '输入后回车添加，如 Python';
-    }
-    function addSkills() {
-      const seen = new Set(skills.map(s => s.toLowerCase()));
-      const next = [];
-      for (const skill of split(fields.skills.value)) {
-        if (!seen.has(skill.toLowerCase())) {
-          next.push(skill);
-          seen.add(skill.toLowerCase());
-        }
-      }
-      if (next.length+skills.length > 5) {
-        invalid(fields.skills,'最多添加 5 个技能标签，请删减后再试');
-        return false;
-      }
-      skills.push(...next);
-      fields.skills.value = '';
-      fields.skills.removeAttribute('aria-invalid');
-      showSkills();
-      return true;
-    }
-    fields.skills.addEventListener('keydown', e => {
-      if (e.isComposing || e.keyCode===229) return;
-      if (['Enter',',','，','、'].includes(e.key)) {
-        e.preventDefault();
-        addSkills();
-      } else if (e.key==='Backspace' && !fields.skills.value && skills.length) {
-        skills.pop();
-        showSkills();
-      }
-    });
-    fields.skills.addEventListener('blur', () => {
-      if (fields.skills.value.trim() && split(fields.skills.value).length + skills.length <= 5) addSkills();
-    });
-    $('.re-tags').onclick = e => {
-      const button = e.target.closest('button');
-      if (button) {
-        skills.splice(+button.dataset.skill,1);
-        feedback('');
-        showSkills();
-      }
-      fields.skills.focus();
-    };
-    showSkills();
 
     // A thumbnail belongs to this editing session. Only the save callback
     // persists new Files or removes references from an old request.
@@ -312,7 +242,7 @@
       e.stopPropagation();
       if (busy || reading || disposed || !dialog.open) return;
       feedback('');
-      const {title, description, category, deadline, min, max, negotiable, requirements, delivery} = fields;
+      const {title, description, category, deadline, min, max, negotiable, delivery} = fields;
       if (title.value.trim().length < 5 || title.value.length > 70) return invalid(title,'请填写 5 至 70 个字的需求标题');
       if (description.value.trim().length < 10 || description.value.length > 2000) return invalid(description,'请填写 10 至 2000 个字的详细描述');
       if (category.selectedIndex < 0) return invalid(category,'请选择需求类型');
@@ -323,14 +253,13 @@
         }
         if (+max.value < +min.value) return invalid(max,'预算上限不能低于下限');
       }
-      if (!addSkills()) return;
       setBusy(true);
       try {
         const ok = await save({
           title:title.value.trim(), description:description.value.trim(), cat:+category.value,
           min:negotiable.checked ? 0 : +min.value, max:negotiable.checked ? 0 : +max.value,
-          deadline:deadline.value, requirements:split(requirements.value), delivery:delivery.value,
-          skills:[...skills], refs:photos.map(photo => photo.ref)
+          deadline:deadline.value, delivery:delivery.value,
+          refs:photos.map(photo => photo.ref)
         });
         if (ok && dialog.open && form.isConnected) dialog.close();
         if (!ok) feedback('未能保存，请稍后重试');

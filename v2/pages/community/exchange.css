@@ -209,65 +209,41 @@ html:has(#dialog[open] .pc-modal){overflow:hidden}
 @container hub (max-width:340px){.pc-filter .chip{padding:6px}}
 /* 积分商城 */
 #sections:empty + .score{visibility:hidden}
-.shop-account{display:grid;grid-template-columns:26% 40% 1fr;gap:0;padding-block:30px;min-height:196px;color:#172b55}
-.shop-wallet{align-self:center}
+.shop-account{display:grid;grid-template-columns:32% 36% 1fr;gap:0;min-height:174px;color:#172b55}
 .shop-account .hub-account-label{font-size:17px;line-height:25px;font-weight:500;gap:9px;color:#233a67}
-.shop-amount,.shop-totals,.pc-level{display:flex;align-items:center}
-.shop-amount{gap:21px;margin:6px 0 10px;flex-wrap:wrap}
-.pc-balance{font:600 48px/54px "Helvetica Neue",Arial,sans-serif;letter-spacing:-1.5px;color:#142952}
+.shop-amount{display:flex;gap:16px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.pc-balance{font:600 clamp(38px,4.6cqw,48px)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1.5px;color:#142952}
 .shop-amount .more{color:#3156bc;gap:2px}
-.shop-totals{gap:15px;line-height:22px;font-size:14px;color:#4b6082}
-.shop-totals span+span{display:flex;gap:15px;align-items:center}
-.shop-totals span+span:before{content:"";height:12px;width:1px;background:#8197c455}
-.pc-progress{border-left:1px solid #ffffffbf;padding-left:clamp(24px,4cqw,48px);font-size:14px;line-height:22px;color:#4b6082}
-.pc-growth-head{gap:8px;flex-wrap:wrap}
-.pc-level{color:#25395e;font-size:17px;line-height:26px;font-weight:500;gap:9px}
-.pc-level strong{color:#2952db;font:600 16px/24px "Helvetica Neue",Arial,sans-serif;padding:0 8px;border-radius:6px;background:#ffffffac}
-.pc-track{background:#ffffffbf;height:8px;border-radius:6px;margin:19px 0 13px}
-.pc-track>div{width:var(--progress);background:linear-gradient(90deg,#285afa,#785aff);border-radius:6px;height:100%;position:relative}
-.pc-track>div:after{content:"";position:absolute;right:-7px;top:-3px;width:8px;height:8px;background:#725aff;border-radius:50%;border:3px solid white;box-shadow:0 2px 5px #293c8826}
-.shop-account img{right:0;width:34%;height:92%;top:4%}
+.shop-totals{display:flex;justify-content:space-evenly;font-size:14px;color:#4b6082;border-left:1px solid #ffffffbf}
+.shop-totals span{display:grid;gap:10px}
+.shop-totals b{font:500 clamp(21px,2.4cqw,28px)/1.2 "Helvetica Neue",Arial,sans-serif;color:#1d3664}
+.shop-account img{right:0;width:31%;height:94%;top:3%}
 #earn-tasks,#mall [data-hub]{scroll-margin-top:calc(var(--bar) + 18px)}
 .shop-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
-@container hub (max-width:900px){
- .shop-account{grid-template-columns:31% 41% 1fr;min-height:174px}
- .shop-account img{right:-3%;width:31%}
- .pc-progress{padding-left:22px}
- .pc-progress,.shop-totals{font-size:13px}
- .shop-totals,.shop-totals span+span{gap:9px}
- .shop-amount{gap:12px}
- .pc-balance{font-size:41px;line-height:48px}
-}
-@container hub (max-width:750px){
- .shop-account{grid-template-columns:35% 40% 1fr}
+@container hub (max-width:790px){
+ .shop-account{grid-template-columns:38% 37% 1fr;min-height:158px}
  .shop-account img{right:-2%;width:28%}
- .pc-growth-head{display:grid;gap:4px}
- .pc-track{margin:11px 0 8px}
- .pc-progress{padding-left:18px}
+ .shop-totals{font-size:13px}
+ .shop-amount{gap:10px}
  .pc-rule p{font-size:14px}
 }
 @container hub (max-width:590px){
  .shop-account{display:block;padding:20px;min-height:0}
- .shop-account img{top:2px;right:-3%;height:125px;width:47%}
- .shop-totals,.shop-totals span+span{gap:12px}
- .shop-amount{margin:3px 0 5px;gap:12px;max-width:65%}
- .pc-balance{font-size:36px;line-height:42px}
+ .shop-account img{top:4px;right:-3%;height:116px;width:44%}
+ .shop-amount{gap:12px;max-width:65%}
+ .pc-balance{font-size:36px}
  .shop-amount .more{font-size:13px}
- .pc-progress{padding:13px 0 0;margin:14px 0 0;border:0;border-top:1px solid #ffffffb8}
- .pc-growth-head{display:flex;gap:5px}
- .shop-account .hub-account-label,.pc-level{font-size:15px;gap:6px}
- .pc-level strong{font-size:13px;padding:0 6px;line-height:21px}
- .pc-marks,.shop-totals,.pc-growth-head>span{font-size:12px;line-height:18px}
- .pc-track{height:6px;margin:10px 0}
- .pc-track>div:after{top:-4px}
+ .shop-account .hub-account-label{font-size:15px;gap:6px}
+ .shop-totals{justify-content:flex-start;gap:20px;border:0;margin-top:12px}
+ .shop-totals span{display:flex;gap:6px;align-items:baseline}
+ .shop-totals b{font-size:15px}
 }
 @container hub (max-width:340px){
  .shop-account{padding:15px}
- .shop-account img{width:39%;height:100px;top:7px}
+ .shop-account img{width:39%;height:96px;top:6px}
  .shop-amount{gap:7px;max-width:72%}
  .pc-balance{font-size:32px}
- .shop-totals,.shop-totals span+span{gap:7px}
- .pc-progress .pc-growth-head>span{font-size:11px}
+ .shop-totals{gap:12px}
 }
 .wallet-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px}
 .rules-link{color:#415e9d;font-size:14px;gap:4px;white-space:nowrap}

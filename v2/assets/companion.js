@@ -50,12 +50,11 @@ function streakRow(signed,streak,reward){
   return '<ol aria-label="连续七天签到进度">'+days+'</ol>';
 }
 function renderReward(celebrate=false){
-  const {signed,streak,balance,level,growth,from,next,reward,giftClaimed,giftReward}=read();
-  const ratio=next?Math.max(0,Math.min(1,(growth-from)/(next-from))):1;
+  const {signed,streak,balance,reward,giftClaimed,giftReward}=read();
   const done=gift?giftClaimed:signed;
   const lead=gift?(done?'新人礼包已到账':'新人礼包'):(done?'签到成功':'今日签到');
   const text=gift?(done?'可前往积分商城兑换产品服务':'欢迎加入 PolaWan，每个账号限领一次'):
-    (streak?'已连续签到 <b>'+streak+'</b> 天':'每天签到，积累积分提升等级');
+    (streak?'已连续签到 <b>'+streak+'</b> 天':'每天签到一次，积分可在商城兑换服务');
   const units=value=>value.toLocaleString('zh-CN');
   const art=gift?'./assets/welcome-gift.svg':'./assets/daily-calendar.svg';
   sheet.classList.toggle('pw-newcomer',gift);
@@ -65,13 +64,10 @@ function renderReward(celebrate=false){
    '<p>'+text+'</p>'+
    '<button type="button" data-daily="later" aria-label="关闭'+(gift?'新人礼包':'签到弹窗')+'">'+icon('x',18)+'</button></div>'+
    '<div class="pw-daily-content">'+(gift?'':streakRow(signed,streak,reward))+
-   '<div class="pw-level"><div><b>成长等级 <em>Lv.'+level+'</em></b><span>'+units(growth)+(next?' / '+units(next):'')+'</span></div>'+
-   '<div class="pw-track" role="progressbar" aria-label="等级进度" aria-valuenow="'+Math.round(100*ratio)+'"><i></i></div>'+
-   '<div><span>可用积分 <b>'+units(balance)+'</b></span><span>'+(next?'距 Lv.'+(level+1)+' 还差 '+units(next-growth)+' 积分':'已达最高等级')+'</span></div></div>'+
+   '<div class="pw-available"><span>'+icon('coins',17)+'可用积分</span><strong>'+units(balance)+'</strong></div>'+
    '<p role="alert" hidden></p>'+
    '<button class="pw-daily-main" data-daily="'+(done?'done':'claim')+'">'+(done?'完成':gift?'领取新人礼包':'立即签到')+'</button>'+
    (done?'<a href="#shop/points" data-daily="points">查看我的积分 '+icon('chevron-right',14)+'</a>':'<button class="pw-daily-skip" data-daily="skip">今天不再提醒</button>')+'</div>';
-  el('.pw-track i',sheet).style.width=ratio*100+'%';
   sheet.classList.toggle('pw-daily-success',done);
   if(celebrate){
     sheet.classList.add('pw-daily-celebrate');
@@ -183,7 +179,7 @@ const wide=()=>chat.classList.contains('pw-full');
 historyButton.setAttribute('aria-controls',rail.id);
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let hintTimer,hintIndex=0;
-const examples=['问问 PolaWan…','哪款产品适合做营销海报？','在哪里提交能力包？','签到积分怎么兑换服务？'];
+const examples=['问问 PolaWan…','哪款产品适合做营销海报？','在哪里提交插件？','签到积分怎么兑换服务？'];
 function hint(){
   clearTimeout(hintTimer);
   const holder=ai('.pw-ai-hint');
@@ -204,13 +200,13 @@ function match(q){
     'CallWan 可以根据产品资料制作海报、营销 PPT 和短视频。MaaSWan 通过统一接口调用多个模型，适合对比效果、开发应用。比如要做新品海报，可以从 CallWan 的「海报视觉」开始。',
     [['了解 CallWan','#call-details'],['查看可用模型','#models']]];
   if(/企业认证|企业实名/.test(q))return ['打开右上角头像菜单，选择「身份认证」。','这里可以查看实名认证和伙伴身份进度。当前可办理个人实名认证，企业主体认证暂未提供独立入口。',[identity]];
-  if(/签到|积分|兑换|等级/.test(q))return ['进入「社区 → 积分商城」，选中产品服务后点击「立即兑换」。','点右上角头像可以查看可用积分和成长进度。每日签到可获得 20 积分，兑换只扣可用积分，成长等级不受影响。',[['查看积分商城','#shop'],['查看我的积分','#shop/points']]];
-  if(/能力包|提交能力|开发者|合作伙伴|分销|认证/.test(q))return ['从「开发者生态」进入合作模式，选择开发者伙伴或分销伙伴。','提交能力包需要开发者伙伴身份。完成认证后，在工作台点击「提交能力包」，依次填写基本信息、代码包、接口定义、定价与结算、安全与合规。',[identity,['提交能力包','#workbench/upload']]];
+  if(/签到|积分|兑换|等级/.test(q))return ['进入「社区 → 积分商城」，选中产品服务后点击「立即兑换」。','点右上角头像可以查看可用积分。每日签到可获得 20 积分，兑换后可以在「积分明细」里查看收支。',[['查看积分商城','#shop'],['查看我的积分','#shop/points']]];
+  if(/插件|能力包|提交能力|开发者|合作伙伴|分销|认证/.test(q))return ['从「开发者生态」进入合作模式，选择开发者伙伴或分销伙伴。','在工作台选择「我的插件」，登录 CallWan 开发者中心后即可提交插件、上传新版本和查看审核进度。',[identity,['我的插件','https://dev-developer.callwan.cn/my/plugins']]];
   if(/营销|推广|海报|callwan|视频|获客|ppt/i.test(q))return ['推荐用 CallWan 做营销内容。','在「海报视觉」填写产品卖点、目标人群和投放渠道，生成主视觉。如果需要团队协作，进入「需求广场」点击「发布需求」，写明交付物、预算和截止时间。',[['了解 CallWan','#call-details'],market]];
   if(/maas|模型|接口|api|调用/i.test(q))return ['MaaSWan 提供统一的模型接入方式。','可以先在官网比较不同模型，再根据自己的应用场景选择接口。建议用同一组任务对比输出质量和响应速度。',[['查看模型','#models'],['了解接入方式','#model-access']]];
   if(/需求|应答|合作|找人|招募/.test(q))return ['在社区的「需求广场」点击「发布需求」。','填写需求标题、目标、预算和交付时间。发布后在「我发布的」中查看应答，完成招募后可以关闭需求。',[market,['我发布的需求','#requests/mine']]];
   if(/发帖|帖子|论坛|社区|收藏|分享/.test(q))return ['打开交流论坛，点击右上角「发个帖子」。','可以添加图片或视频，选择内容分类后发布。点头像进入「我的主页」可以管理已发帖子和收藏。',[['进入论坛','#forum'],['我的主页','#community/user/7']]];
-  if(/钱包|收益|账单|结算/.test(q))return ['在「个人设置 → 我的钱包」查看资金流水和结算进度。','开发者可以在工作台按能力包查看收益明细。',[['查看钱包','#account/wallet'],['收益结算','#workbench/settlement']]];
+  if(/钱包|收益|账单|结算/.test(q))return ['在「个人设置 → 我的钱包」查看资金流水和结算进度。','在工作台选择「调用分析」，可以查看插件的调用来源和收益趋势。',[['查看钱包','#account/wallet'],['调用分析','https://dev-developer.callwan.cn/dashboard']]];
   return ['你想了解哪方面？','我可以帮你比较 CallWan 和 MaaSWan、查找认证入口，或说明怎样发布需求。也可以直接进入下面的页面。',[compare,identity,market]];
 }
 
@@ -236,7 +232,7 @@ const guides={
     title:'你想先了解哪一项？',
     choices:[
       ['产品选择','比较 CallWan 与 MaaSWan 的用途。','对比'],
-      ['开发者合作','了解伙伴认证和提交能力包的步骤。','开发者'],
+      ['开发者合作','了解伙伴认证和插件提交流程。','开发者'],
       ['积分与兑换','查看签到奖励和可兑换服务。','积分']
     ]
   }
@@ -283,7 +279,7 @@ function loadThreads(){
       return;
     }
   }catch{}
-  threads=read().loggedIn?['在哪里提交能力包？','哪款产品适合做营销海报？','签到积分怎么兑换服务？'].map((q,i)=>({id:i+1,turns:[{q,start:Date.now()-(i+1)*3600000}]})):[];
+  threads=read().loggedIn?['在哪里提交插件？','哪款产品适合做营销海报？','签到积分怎么兑换服务？'].map((q,i)=>({id:i+1,turns:[{q,start:Date.now()-(i+1)*3600000}]})):[];
 }
 function save(){
   try{localStorage.setItem(stateKey(),JSON.stringify(threads))}catch{}
@@ -402,7 +398,7 @@ function message(turn){
   const answer=response(turn),busy=isBusy(turn);
   const output=busy?'':'<b>'+answer.title+'</b>';
   const more=busy?'':answer.guide?options(turn,answer.guide,turn===last(current)&&current.turns.length<10):
-    '<p>'+answer.detail+'</p><div class="pw-result-links">'+answer.links.map(([label,url])=>'<a href="'+url+'">'+label+icon('arrow-right',14)+'</a>').join('')+'</div>';
+    '<p>'+answer.detail+'</p><div class="pw-result-links">'+answer.links.map(([label,url])=>'<a href="'+url+'"'+(url.startsWith('https://')?' target="_blank" rel="noopener"':'')+'>'+label+icon('arrow-right',14)+'</a>').join('')+'</div>';
   const content=busy||answer.guide?output+record(turn,answer)+more:record(turn,answer)+output+more;
   return '<p class="pw-ai-user">'+escapeText(turn.q)+'</p><div class="pw-ai-reply'+(busy&&turn.pausedAt==null?' is-running':'')+'">'+star+'<div class="pw-ai-answer">'+content+'</div></div>';
 }

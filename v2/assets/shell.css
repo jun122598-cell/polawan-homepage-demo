@@ -36,4 +36,5 @@ footer a{transition:color .3s ease-in-out}
 footer a:hover{color:var(--link-blue,#195abf)}
 #pw-stage{isolation:isolate;position:relative;overflow:clip}
 #pw-board{display:block}
+#pw-board.wb-full{width:100%;margin-inline:0}
 html.pw-modal{overflow:hidden}

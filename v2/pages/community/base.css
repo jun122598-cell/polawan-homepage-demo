@@ -14,17 +14,12 @@ h2{font-size:24px;line-height:34px;font-weight:600}h3{font-size:19px;line-height
 .paper{background:white;border-radius:var(--radius);box-shadow:0 3px 15px #223f8106;min-width:0}
 .row,.inline{display:flex;align-items:center}.row{justify-content:space-between}.inline{gap:8px}
 .rail,.side,.content{min-width:0}.rail,.side{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.rail{position:sticky;top:calc(var(--bar) + 22px)}
-/* Keep the hot list in view as the feed moves. The lower lists can scroll independently. */
-@media(min-width:915px){
- .page>.side{position:sticky;top:calc(var(--bar) + 22px);max-height:calc(100dvh - var(--bar) - 38px);overflow:auto;scrollbar-width:thin;scrollbar-color:#d2dbed transparent;border-radius:var(--radius)}
- .page>.side::-webkit-scrollbar{width:4px}
- .page>.side::-webkit-scrollbar-thumb{background:#d2dbed;border-radius:4px}
-}
+/* 侧栏完整展开，随页面一起滚动。 */
 .sidebar{padding:14px}.sidebar #sections{display:grid;gap:5px}
 .sectionBtn{justify-content:flex-start;width:100%;padding:0 20px;height:54px;font-size:16px;gap:16px;border-radius:9px;color:#373e4e}
 .sectionBtn svg{stroke-width:1.65}.sectionBtn:hover,.topic:hover{background:#f5f8ff}.sectionBtn[aria-current]{color:var(--blue);font-weight:500;background:#edf3ff}
 .score{border-top:1px solid var(--line);width:100%;margin-top:14px;padding:21px 8px 9px;gap:6px;font-size:14px;white-space:nowrap;color:#545d71}
-.score .inline{gap:7px}.score .inline svg{color:#5275fa}.score b{color:var(--ink);font-size:16px;margin-right:auto}.level{line-height:20px;padding:0 6px;font-size:11px;border-radius:4px;color:#4766cf;background:#edf2ff}.score>svg{width:14px;color:var(--light)}
+.score .inline{gap:7px}.score .inline svg{color:#5275fa}.score b{color:var(--ink);font-size:16px;margin-right:auto}.score>svg{width:14px;color:var(--light)}
 .topics{padding:24px 20px 18px}.topics h3{font-size:17px;padding-left:8px;margin-bottom:12px}
 .topic{width:100%;font-size:15px;padding:10px 8px;color:#4e5769;gap:10px;justify-content:flex-start;border-radius:6px}.topic svg{color:#7089d6}.topic[aria-pressed=true]{color:var(--blue);font-weight:500}
 .primary,.primary:hover{height:44px;padding:0 25px;gap:9px;background:var(--brand);border-radius:8px;color:white;font-weight:500;font-size:15px;box-shadow:0 6px 16px #315bff21}

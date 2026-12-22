@@ -58,7 +58,6 @@
 #authorPreview .follow{flex:none}
 .pv-foot{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .pv-foot button{color:var(--blue)}
-.score.guest .level{display:none}
 .score.guest b{font-size:13px;color:var(--muted)}
 html:has(#composer[open]){overflow:hidden}
 #composer{padding:0;width:min(720px,94vw);max-height:90dvh}
