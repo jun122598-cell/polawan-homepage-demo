@@ -1,0 +1,177 @@
+/* Shared request composer. Only the fields scroll, so Save remains reachable. */
+html:has(#dialog[open] .pw-re) { overflow:hidden }
+#dialog[open]:has(#m-form.pw-re) {
+  --re-gutter:clamp(20px,3.5vw,32px);
+  --re-stroke:#dce2ed;
+  --re-quiet:#69758c;
+  display:flex;
+  flex-direction:column;
+  width:min(800px,calc(100vw - 32px));
+  max-height:calc(100dvh - 48px);
+  padding:0;
+  border-radius:20px;
+  overflow:hidden;
+  background:#fff;
+  color:var(--ink);
+}
+#dialog:has(.pw-re) > .row {
+  flex:none;
+  padding:21px var(--re-gutter) 17px;
+  justify-content:flex-start;
+  gap:14px;
+  background:radial-gradient(55% 180% at 85% -25%,#e8eaff,transparent),
+    linear-gradient(111deg,#f0f7ff,#f8fbff 62%,#f5f3ff);
+}
+#dialog:has(.pw-re) > .row h3 { font-size:22px; font-weight:600; white-space:nowrap }
+#dialog:has(.pw-re) .re-intro { font-size:13px; color:#596985 }
+#dialog:has(.pw-re) > .row button {
+  color:#576681;
+  margin:-3px -6px -3px auto;
+  width:34px;
+  height:34px;
+  border-radius:9px;
+}
+#dialog:has(.pw-re) > .row button:hover { background:white; color:var(--blue) }
+#dialog:has(.pw-re) #details { margin:0; display:flex; flex-direction:column; min-height:0; flex:1 1 auto }
+#m-form.pw-re {
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  flex:1 1 auto;
+  font-size:14px;
+  line-height:20px;
+}
+#m-form .re-body { min-height:0; flex:auto; overflow:auto; overscroll-behavior:contain; padding:20px var(--re-gutter); scroll-padding:12px }
+#m-form .re-section { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) }
+#m-form .re-extras { margin-top:20px; padding-top:18px; border-top:1px solid var(--line) }
+#m-form .re-field { display:flex; flex-direction:column; gap:7px; min-width:0 }
+#m-form .re-field > :first-child { display:flex; align-items:center; gap:9px; color:#242d41; font-weight:500 }
+#m-form small { font-size:12px; line-height:18px; color:var(--re-quiet); font-weight:400 }
+#m-form :is(#re-description-count,#re-title-count) { margin-left:auto; font-variant-numeric:tabular-nums }
+#m-form :is(input:not([type=checkbox],[type=radio]),textarea,select), #m-form .re-tags {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  height:40px;
+  margin:0;
+  padding:0 12px;
+  border:1px solid var(--re-stroke);
+  border-radius:9px;
+  background:#fff;
+  color:#1d2637;
+  font:inherit;
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+#m-form :is(input:not([type=checkbox],[type=radio]),textarea,select):focus, #m-form .re-tags:focus-within {
+  border-color:#6488ff;
+  box-shadow:0 0 0 3px #315aff10;
+}
+#m-form input:disabled { background:#f5f7fb; color:#838da2; cursor:not-allowed }
+#m-form :is(input,textarea)::placeholder { color:#8993a8; opacity:1 }
+#m-form .re-field textarea { padding:9px 12px; line-height:22px; min-height:84px; height:90px; resize:vertical }
+#m-form .re-terms { display:grid; grid-template-columns:1fr 1.08fr 1.56fr; gap:16px }
+#m-form .re-select { position:relative }
+#m-form .re-select select { appearance:none; cursor:pointer; padding-right:32px }
+#m-form .re-select svg { position:absolute; right:11px; top:50%; transform:translateY(-50%); pointer-events:none; color:#697791 }
+#m-form input[type=date] { display:block; padding-right:9px; text-align:left }
+#m-form input[type=date]::-webkit-date-and-time-value { text-align:left }
+#m-form input[type=date]::-webkit-calendar-picker-indicator { cursor:pointer; opacity:.65 }
+#m-form .re-range { display:flex; align-items:center; gap:9px }
+#m-form input[type=number] { appearance:textfield; font-variant-numeric:tabular-nums }
+#m-form input::-webkit-inner-spin-button, #m-form input::-webkit-outer-spin-button { appearance:none }
+#m-form .re-negotiable { display:flex; align-items:center; gap:5px; margin-left:auto; font-weight:400; font-size:13px; color:#47556d }
+#m-form .re-negotiable input[type=checkbox] { accent-color:var(--blue); cursor:pointer; background:none; width:15px; height:15px; padding:0; margin:0 }
+#m-form .re-modes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+#m-form .re-modes label { position:relative }
+#m-form .re-modes input[type=radio] { position:absolute; inset:0; cursor:pointer; height:100%; width:100%; margin:0; opacity:0 }
+#m-form .re-modes span {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  height:40px;
+  border:1px solid var(--re-stroke);
+  border-radius:9px;
+  color:#49556c;
+  transition:background .12s, border-color .12s;
+}
+#m-form .re-modes label:hover span { background:#f5f8ff; border-color:#b0c3ff }
+#m-form .re-modes input:checked + span { background:#edf3ff; border-color:#4873ff; color:#204fea; font-weight:500 }
+#m-form .re-modes input:focus-visible + span { outline:2px solid #6889ff; outline-offset:2px }
+#m-form .re-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+#m-form .re-tags { display:flex; align-items:center; flex-wrap:wrap; min-height:40px; height:auto; gap:6px; padding:6px 8px; cursor:text }
+#m-form #re-chips,#m-form #re-thumbs { display:contents }
+#m-form #re-chips button { max-width:100%; height:26px; padding:0 6px 0 9px; font-size:13px; border-radius:6px; color:#2855da; background:#edf3ff }
+#m-form #re-chips button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#m-form #re-chips button:hover { background:#e1eaff }
+#m-form .re-tags input#re-skills { flex:1 0 100px; height:26px; border:none; padding:0 4px; box-shadow:none }
+#m-form .re-gallery { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+#m-form #re-upload, #m-form .re-thumb [data-preview] { border-radius:9px; background:#f7f9ff; color:#365cf2; font-size:13px; height:56px }
+#m-form #re-upload { padding:0 20px; border:1px dashed #adc0fd; gap:8px }
+#m-form #re-upload:hover { background:#eef4ff; border-color:var(--blue) }
+#m-form .re-thumb { position:relative }
+#m-form .re-thumb [data-preview] { width:64px; color:var(--muted); font-size:12px; overflow:hidden; cursor:zoom-in }
+#m-form .re-thumb img { object-fit:cover; width:100%; height:100% }
+#m-form .re-thumb [data-remove] {
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  border:2px solid white;
+  background:#384155;
+  color:white;
+}
+#m-form .re-thumb [data-remove]:hover { background:#c53434 }
+#m-form .re-preview { padding:0; border:0; width:fit-content; max-width:95vw; max-height:95dvh; border-radius:12px; background:#202332 }
+#m-form .re-preview img { display:block; max-width:95vw; max-height:95dvh; object-fit:contain }
+#m-form .re-preview button { position:absolute; right:12px; top:12px; width:38px; height:38px; border-radius:50%; background:#111a; color:white }
+#m-form .re-preview::backdrop { background:#0b122aa8 }
+#m-form .re-footer {
+  padding:15px var(--re-gutter);
+  flex:none;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  border-top:1px solid var(--line);
+}
+#m-form .re-footer small { margin-right:auto; display:flex; align-items:center; gap:6px; color:#626e83; font-size:13px }
+#m-form .re-footer button { height:40px; padding:0 22px; border-radius:9px; font-size:14px; font-weight:500 }
+#m-form #re-cancel { border:1px solid var(--re-stroke) }
+#m-form #re-cancel:hover { background:#f8faff }
+#m-form .re-error { flex-basis:100%; color:#c5302d; font-size:13px }
+#m-form [aria-invalid=true]:is(input,textarea,select), #m-form .re-tags:has(input[aria-invalid=true]) { border-color:#d95252; box-shadow:0 0 0 3px #d9525212 }
+
+@media (max-height:820px) and (min-width:701px) {
+  #dialog[open]:has(#m-form.pw-re) { max-height:calc(100dvh - 28px) }
+  #dialog:has(.pw-re) > .row { padding-block:15px }
+  #m-form .re-body { padding-block:14px }
+  #m-form .re-section { gap:12px }
+  #m-form .re-extras { margin-top:15px; padding-top:14px }
+  #m-form .re-field textarea { height:84px }
+  #m-form .re-footer { padding-block:12px }
+}
+@media (max-width:700px) {
+  #dialog[open]:has(#m-form.pw-re) { inset:0; width:100%; max-width:100%; margin:0; height:100dvh; max-height:100dvh; border-radius:0; --re-gutter:18px }
+  #dialog:has(.pw-re) > .row { padding-top:calc(14px + env(safe-area-inset-top)); padding-bottom:12px; display:grid; grid-template-columns:1fr auto; gap:3px 8px }
+  #dialog:has(.pw-re) > .row h3 { font-size:20px }
+  #dialog:has(.pw-re) > .row button { grid-column:2; grid-row:1 / span 2 }
+  #dialog:has(.pw-re) .re-intro { font-size:12px }
+  #m-form .re-body { padding-block:16px }
+  #m-form .re-terms { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:15px 10px }
+  #m-form .re-terms > :last-child { grid-column:1 / -1 }
+  #m-form :is(input:not([type=checkbox],[type=radio]),textarea,select) { font-size:16px; padding-inline:10px }
+  #m-form :is(input,textarea)::placeholder { font-size:14px }
+  #m-form .re-pair { grid-template-columns:minmax(0,1fr) }
+  #m-form .re-modes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  #m-form .re-footer { padding-block:10px calc(12px + env(safe-area-inset-bottom)); gap:8px }
+  #m-form .re-footer small { flex-basis:100%; justify-content:center; font-size:12px }
+  #m-form .re-footer button { flex:1; height:42px; padding-inline:8px }
+  #m-form .re-footer .primary { flex:2 }
+}
+@media (max-width:359px) {
+  #m-form .re-terms { grid-template-columns:minmax(0,1fr) }
+}
