@@ -346,7 +346,13 @@
   epHero.addEventListener('error',()=>{one('.ep-chapters',ecosystem).hidden=true});
 
   let inviteCode='';
+  window.addEventListener('pw:authchange',()=>{
+    if(window.PWA?.hasRole('dis'))return;
+    inviteCode='';
+    all('.ep-code').forEach(box=>{box.hidden=true;one('output',box).textContent=''});
+  });
   all('[data-ep-invite]').forEach(button=>button.onclick=()=>{
+    if(!window.PWA?.hasRole('dis'))return;
     if(!inviteCode)inviteCode='CW-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
     const box=one('.ep-code',button.closest('article'));
     box.hidden=false;one('output',box).textContent=inviteCode;

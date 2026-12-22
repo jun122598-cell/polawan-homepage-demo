@@ -33,20 +33,23 @@ const state={signedIn:false,profile:{name:'极光',bio:'社区创作者',avatar:
     {id:'initial1',type:'互动',title:'阿青设计 评论了你的帖子',text:'先确认海报要放在哪里，这个问题很实用。',hash:'#forum/post/u1734567890012/comments',read:false,time:Date.now()-49*60000},
     {id:'initial5',type:'系统',title:'欢迎来到 PolaWan',text:'你可以在社区分享创作经验、发布需求，也可以在消息中心查看大家的回应。',hash:'',read:!newAccount,time:newAccount?Date.now():Date.now()-3100*60000}
   ],
-  dis:{stage:'需补充',subject:'个人',network:'本地零售与文创行业',history:[['资料退回','请补充主要服务的客户类型和推广渠道，并说明如何触达客户。',Date.now()-720000],['提交申请','分销伙伴 · 个人',Date.now()-85700000]]}
+  dis:{stage:'未开通',history:[]}
 };
 state.real=!newAccount;
 state.dev={stage:'已通过',history:[['认证通过','开发者伙伴身份已开通。',Date.now()-2800*60000],['提交申请','开发者伙伴 · 个人',Date.now()-86400000*3]]};
 if(newAccount){
  state.profile={...state.profile,name:'星云',bio:''};
  state.dev={stage:'未开通',history:[]};
- state.dis={stage:'未开通',history:[]};
  state.messages=state.messages.filter(m=>m.type==='系统');
 }
 // Only the explicit, newly-created account starts with the registration completed.
 const storedAccount=accountData(newAccount);
 if(storedAccount)Object.assign(state,storedAccount);
 else if(newAccount){state.signedIn=true;state.registeredAt=Date.now()}
+// Retire only the old sample rejection. Preserve submitted applications and decisions.
+const sampleRejection=state.dis.stage==='需补充'&&state.dis.network==='本地零售与文创行业'&&
+ state.dis.history?.length===2&&state.dis.history[0][1]==='请补充主要服务的客户类型和推广渠道，并说明如何触达客户。';
+if(sampleRejection)state.dis={stage:'未开通',history:[]};
 state.profile.avatar=photoOf(state.profile);
 const verified=()=>logged()&&state.real;
 const hasRole=role=>verified()&&state[role].stage==='已通过';
@@ -54,7 +57,7 @@ const accountLabel=newAccount?'新注册账号':'常用账号';
 const roleLabels={dev:'开发者伙伴',dis:'分销伙伴'};
 const logged=()=>!!state.signedIn, isPage=id=>/^(?:messages|account)(?:\/|$)/.test(id);
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}};
-if(newAccount&&!storedAccount?.profile)save();
+if(sampleRejection||(newAccount&&!storedAccount?.profile))save();
 const date=t=>new Date(t).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 const since=t=>{const n=Math.round((Date.now()-t)/60000);return n<1?'刚刚':n<60?n+' 分钟前':n<1440?Math.floor(n/60)+' 小时前':date(t)};
 // Retain previous account records without counting retired fixtures or self-replies in the inbox.
@@ -77,6 +80,7 @@ function show(title,body,extra='',masthead=''){
   modal.className='pa-modal '+extra;
   modal.innerHTML=masthead+'<div class="pa-modal-head"><h2 tabindex="-1" autofocus id="pa-title">'+title+'</h2>'+btn('close',i('x',17),'pa-icon','aria-label="关闭"')+'</div>'+body;
   if(!modal.open)modal.showModal();
+  else {modal.scrollTop=0;modal.querySelector('#pa-title').focus({preventScroll:true})}
 }
 function auth(fn){
   if(logged()){fn?.();return true}
@@ -107,6 +111,9 @@ function loginOther(){
   other.signedIn=true;
   try{localStorage.setItem(accountKey(!newAccount),JSON.stringify(other))}
   catch{modal.querySelector('.pa-note').textContent='请允许浏览器保存登录状态后重试';return}
+  // Alternate sign-in reloads the page. Restore just the original invite button once.
+  const index=modal.querySelector('.pa-login-alt')?.dataset.invite;
+  if(index)try{sessionStorage.setItem('pw-resume-invite',index)}catch{}
   location.replace(location.pathname+(params.size?'?'+params:'')+location.hash);
 }
 function hide(){
@@ -242,7 +249,7 @@ function row(title,detail,url,act){
  return '<div class="pa-row"><div><strong>'+title+'</strong><p>'+detail+'</p></div>'+(url?link(url,act+arrow):'')+'</div>'
 }
 function profile(){
- const roleRow=k=>row(roleLabels[k],state[k].stage==='需补充'?'需补充 · 合作渠道说明':state[k].stage,'#account/identity/'+k,roleAction(state[k].stage));
+ const roleRow=k=>row(roleLabels[k],esc(state[k].stage),'#account/identity/'+k,roleAction(k));
  return avatarHero()+'<div class="pa-cols"><section class="pa-sheet"><div class="pa-between"><h2>基本资料</h2>'+link('#account/edit',i('pen-line',16)+'编辑资料','pa-soft')+'</div>'+
  row('社区昵称',esc(state.profile.name))+row('个人简介',esc(state.profile.bio||'暂未填写'))+
  '<div class="pa-row"><div><strong>万大圣账号</strong><p>'+accountLabel+'</p></div>'+btn('switch','切换账号'+arrow)+'</div></section>'+
@@ -338,17 +345,22 @@ function setupAvatar(form){
  };
  form.readAvatar=()=>photo?canvas.toDataURL('image/webp',.93):img.getAttribute('src');
 }
-function roleAction(stage){
+function roleAction(k){
+ const stage=state[k].stage;
+ if(k==='dis'&&stage==='未开通')return '去申请';
+ if(k==='dis'&&stage==='需补充')return '重新提交';
  return ({'未开通':'去开通','需补充':'补充资料','审核中':'查看进度'})[stage]||'认证记录'
 }
 function identity(){
  function role(k){
   const dev=k==='dev', {stage,history}=state[k], inactive=stage==='未开通';
-  const note=inactive?(verified()?'已实名认证，确认协议即可开通。':'首次开通时需验证个人信息。'):history[0][1];
+  const note=!inactive?history[0][1]:dev?
+   (verified()?'已实名认证，确认协议即可开通。':'首次开通时需验证个人信息。'):
+   (verified()?'已实名认证，可直接提交申请。':'完成实名认证后，向 PolaWan 提交申请。');
   return '<article class="pa-role"><div class="pa-between"><span class="pa-symbol">'+i(dev?'code':'users',26)+'</span><span class="pa-tag '+(stage==='需补充'?'pa-amber':inactive?'pa-inactive':'')+'">'+stage+'</span></div>'+
    '<h3>'+roleLabels[k]+'</h3><p>'+(dev?'提交插件，查看调用情况。':'推荐企业客户，查看推广及佣金记录。')+'</p>'+
    '<div class="pa-reason">'+esc(note)+'</div>'+
-   '<div class="pa-between"><small>'+(inactive?'':date(history[0][2])+' 更新')+'</small>'+link('#account/identity/'+k,roleAction(stage),inactive||stage==='需补充'?'pa-main':'pa-soft')+'</div></article>'
+   '<div class="pa-between"><small>'+(inactive?'':date(history[0][2])+' 更新')+'</small>'+link('#account/identity/'+k,roleAction(k),inactive||stage==='需补充'?'pa-main':'pa-soft')+'</div></article>'
  }
  return '<section class="pa-sheet"><h1>身份认证</h1><div class="pa-row"><span class="pa-symbol">'+i('shield',25)+'</span><div><strong>实名认证</strong><p>万大圣账号 · '+accountLabel+'</p></div>'+
  (verified()?link(pages.real.route,i('check',15)+'已通过'+arrow,'pa-tag'):link(pages.real.route,'去认证','pa-main'))+'</div></section><div class="pa-cols">'+role('dev')+role('dis')+'</div>'+
@@ -372,24 +384,24 @@ function realRecord(){
  show('实名认证',realInfo()+row('账号类型',accountLabel)+row('认证方式','万大圣个人实名认证')+'<div class="pa-end">'+btn('close','知道了','pa-main')+'</div>')
 }
 function verification(role,next){
- const needs=!verified(),name=roleLabels[role],title=role?'开通'+name:'验证个人信息';
- const text=role?(role==='dev'?'提交插件，查看调用情况。':'通过专属邀请码推荐客户，查看推广佣金。'):'完成万大圣实名认证后，发布需求和开通伙伴身份无需重复验证。';
- const action=role?(needs?'验证并开通':'确认开通'):'验证并完成';
- const agreement=role?name:'实名认证服务';
+ const dis=role==='dis',needs=!verified(),name=roleLabels[role];
+ const title=dis?'分销伙伴认证':role?'开通'+name:'验证个人信息';
+ const text=dis?'请填写与身份证一致的姓名和证件号码。':role?'提交插件，查看调用情况。':'完成万大圣实名认证后，发布需求和开通伙伴身份无需重复验证。';
+ const action=dis?'下一步':role?(needs?'验证并开通':'确认开通'):'验证并完成';
+ const agreement=role==='dev'?name:'实名认证服务';
  const input=(key,label,placeholder,length,attrs='')=>`<div class="pa-field">
    <label for="pa-${key}">${label}</label>
    <div class="pa-inline"><input id="pa-${key}" name="${key}" maxlength="${length}" autocomplete="off" placeholder="${placeholder}" aria-describedby="err-${key}" ${attrs} required>
    ${key==='otp'?btn('code','获取验证码'):''}</div><p class="pa-error" role="alert" id="err-${key}"></p></div>`;
- show(title,`<p class="pa-intro">${text}</p>
-  <form id="pa-verify" autocomplete="off" novalidate>
-   ${needs?`<div class="pa-prefill">${i('shield',18)}<span>无需填写真实身份信息</span>${btn('fill','使用预填资料')}</div>
-    ${input('realName','真实姓名','点击上方按钮预填',20,'readonly')}
-    ${input('documentNo','身份证号','仅使用预填资料',18,'readonly')}
-    ${input('otp','短信验证码 <small>'+accountLabel+'</small>','点击获取后自动填入',6,'readonly')}`:realInfo()}
+ show(title,(dis?disSteps(false):'')+`<p class="pa-intro">${text}</p>
+  <form id="pa-verify" method="dialog" autocomplete="off" novalidate>
+   ${needs?`${input('realName','真实姓名','请输入姓名',50)}
+    ${input('documentNo','身份证号','请输入 18 位身份证号',18,'spellcheck="false" autocapitalize="characters"')}
+    ${dis?'':input('otp','短信验证码 <small>'+accountLabel+'</small>','点击获取后自动填入',6,'readonly')}`:realInfo()}
    <div><div class="pa-consent"><input type="checkbox" name="agree" aria-describedby="err-agree" id="pa-agree" required>
     <div><label for="pa-agree">我已阅读并同意</label>${btn('terms','《'+agreement+'协议》','pa-link','aria-expanded="false" aria-controls="pa-terms"')}</div></div>
     <p class="pa-error" role="alert" id="err-agree"></p>
-    <p id="pa-terms" hidden>${role?(role==='dev'?'仅提交有权发布的插件，确保接口和定价信息真实、准确。':'通过本人专属邀请码推荐客户，按实际成交记录结算佣金。'):''}实名认证用于确认账号归属。本页不向服务器提交姓名、证件号或验证码。</p></div>
+    <p id="pa-terms" hidden>${role==='dev'?'仅提交有权发布的插件，确保接口和定价信息真实、准确。':''}实名认证用于核验账号持有人身份。</p></div>
    <div class="pa-end">${btn('close','取消','pa-soft')}<button type="submit" class="pa-main">${action}</button></div>
   </form>`,'pa-verification');
  const form=modal.querySelector('#pa-verify'),f=form.elements;
@@ -399,15 +411,13 @@ function verification(role,next){
  };
  form.oninput=e=>{
   if(e.target===f.otp)f.otp.value=f.otp.value.replace(/\D/g,'');
-  if(e.target===f.documentNo)f.documentNo.value=f.documentNo.value.toUpperCase();
+  if(e.target===f.documentNo)f.documentNo.value=f.documentNo.value.replace(/x/g,'X');
   error(e.target)
  };
- // Synthetic local fixture only. No personal data is needed for this interaction.
- const id='POLAWAN-SAMPLE-001';
  let code='',until=0;
  function send(){
   const button=form.querySelector('[data-pa=code]');
-  if(button.disabled)return;
+  if(!button||button.disabled)return;
   code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
   f.otp.value=code;error(f.otp);
   until=Date.now()+60000;
@@ -422,11 +432,7 @@ function verification(role,next){
  }
  form.onclick=e=>{
   const button=e.target.closest('[data-pa]'),act=button?.dataset.pa;
-  if(act==='fill'){
-   f.realName.value='虚拟用户';f.documentNo.value=id;
-   error(f.realName);error(f.documentNo);
-   if(!code)send();else {f.otp.value=code;error(f.otp)}
-  }else if(act==='code')send();
+  if(act==='code')send();
   else if(act==='terms'){
    const terms=form.querySelector('#pa-terms');
    terms.hidden=!terms.hidden;button.setAttribute('aria-expanded',String(!terms.hidden))
@@ -436,16 +442,21 @@ function verification(role,next){
   e.preventDefault();
   if(needs){
    const person=f.realName.value.trim();
-   error(f.realName,/^[\u3400-\u9fffA-Za-z· ]{2,20}$/.test(person)?'':'请先使用上方的预填资料');
-   error(f.documentNo,f.documentNo.value===id?'':'请先使用上方的预填资料');
-   error(f.otp,!code?'请先获取验证码':code!==f.otp.value?'验证码不正确，请重新输入':'');
+   error(f.realName,/^\p{L}[\p{L} ·.‧'-]*\p{L}$/u.test(person)?'':'请输入正确的姓名');
+   error(f.documentNo,/^\d{17}[\dX]$/.test(f.documentNo.value)?'':'请输入 18 位身份证号，末位可以是 X');
+   if(f.otp)error(f.otp,!code?'请先获取验证码':code!==f.otp.value?'验证码不正确，请重新输入':'');
   }
   error(f.agree,f.agree.checked?'':'请先阅读并同意协议');
   const invalid=form.querySelector('[aria-invalid="true"]');
   if(invalid){invalid.focus();return}
+  if(!logged()){closeView();return}
   state.real=true;
+  if(dis){
+   if(!save()){state.real=false;error(f.agree,'无法保存实名状态，请检查浏览器存储后重试。');return}
+   form.reset();refreshIdentity();distributionApplication();return
+  }
   const msg=role?name+'已开通':'实名认证已完成';
-  if(role)state[role]={stage:'已通过',history:[['确认开通',name+'身份已开通。',Date.now()]]};
+  if(role==='dev')state.dev={stage:'已通过',history:[['确认开通',name+'身份已开通。',Date.now()]]};
   // Never save the form fields or verification code.
   save();header();
   closeView();
@@ -454,19 +465,65 @@ function verification(role,next){
   next?.();
  }
 }
+function disSteps(ready){
+ return '<div class="pa-dis-steps" aria-label="分销伙伴认证步骤">'+
+  '<span '+(ready?'':'aria-current="step"')+'><b>'+(ready?i('check',15):'1')+'</b>实名认证</span>'+
+  '<span '+(ready?'aria-current="step"':'')+'><b>2</b>提交申请</span></div>'
+}
+function refreshIdentity(){
+ header();
+ const panel=root.querySelector('.pa-content');
+ if(panel&&current.startsWith('account'))panel.innerHTML=current.startsWith('account/identity')?identity():profile()
+}
+function distributionApplication(){
+ const previous=state.dis;
+ if(!verified())return verification('dis');
+ if(previous.stage==='审核中'||previous.stage==='已通过')return record(false);
+ const returned=previous.stage==='需补充';
+ show('分销伙伴认证',disSteps(true)+`
+  <form id="pa-dis-apply">
+   <div class="pa-dis-user">${pcard()}<div><strong>${esc(state.profile.name)}</strong><small>万大圣账号</small></div>
+    <span>${i('shield',16)}已实名认证</span></div>
+   ${returned?'<p class="pa-dis-return">退回原因　'+esc(previous.history[0]?.[1])+'</p>':''}
+   <p>使用当前账号的实名信息申请分销伙伴。PolaWan 审核通过后，即可生成专属邀请码。</p>
+   <div class="pa-dis-agreement">提交即表示同意${btn('terms','《分销伙伴协议》','pa-link','aria-expanded="false" aria-controls="pa-terms"')}
+    <p id="pa-terms" hidden>实名信息用于核验分销伙伴身份。通过本人专属邀请码推荐客户，按实际成交记录结算佣金。</p>
+   </div>
+   <p class="pa-error" role="alert"></p>
+   <div class="pa-end">${btn('close','取消','pa-soft')}<button class="pa-main" type="submit">${returned?'重新提交':'提交申请'}</button></div>
+  </form>`,'pa-verification');
+ const form=modal.querySelector('#pa-dis-apply');
+ form.querySelector('[data-pa=terms]').onclick=e=>{
+  const terms=form.querySelector('#pa-terms');
+  terms.hidden=!terms.hidden;e.currentTarget.setAttribute('aria-expanded',String(!terms.hidden))
+ };
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!form.isConnected)return;
+  if(!logged()){closeView();return}
+  if(!verified()||state.dis.stage!==previous.stage)return distributionApplication();
+  const entry=[returned?'重新提交':'提交申请','已使用实名信息提交，等待 PolaWan 审核。',Date.now()];
+  state.dis={...previous,stage:'审核中',subject:'个人',history:[entry,...previous.history]};
+  if(!save()){
+   state.dis=previous;
+   form.querySelector('.pa-error').textContent='未能保存申请，请检查浏览器存储后重试。';return
+  }
+  refreshIdentity();record(false)
+ }
+}
 function record(dev){
- const history=(dev?state.dev:state.dis).history;
- const amend=!dev&&state.dis.stage==='需补充';
- show(dev?'开发者伙伴认证':'分销伙伴认证','<ol class="pa-record">'+history.map(([title,desc,time])=>'<li><strong>'+title+'</strong><small>'+date(time)+'</small><p>'+esc(desc)+'</p></li>').join('')+'</ol>'+
- (amend?'<form id="pa-resubmit"><label>合作渠道说明<textarea required rows="4" maxlength="360" name="network" placeholder="填写客户类型、推广渠道及触达方式">'+esc(state.dis.network)+'</textarea></label><p class="pa-error" role="status"></p><div class="pa-end">'+btn('close','取消','pa-soft')+'<button class="pa-main">重新提交</button></div></form>':
- '<div class="pa-end">'+(dev?link('https://dev-developer.callwan.cn/','进入工作台','pa-main'):btn('close','知道了','pa-main'))+'</div>'))
+ const role=dev?state.dev:state.dis;
+ const pending=!dev&&role.stage==='审核中';
+ const status=pending?'<div class="pa-verified pa-dis-status">'+i('shield',26)+'<div><strong>审核中</strong><p>审核通过后，即可生成专属邀请码。</p></div></div>':'';
+ show(dev?'开发者伙伴认证':'分销伙伴认证',status+'<ol class="pa-record">'+role.history.map(([title,desc,time])=>'<li><strong>'+esc(title)+'</strong><small>'+date(time)+'</small><p>'+esc(desc)+'</p></li>').join('')+'</ol>'+
+ '<div class="pa-end">'+(dev?link('https://dev-developer.callwan.cn/','进入工作台','pa-main'):btn('close','知道了','pa-main'))+'</div>')
 }
 function distribution(){
- const orders=newAccount?[]:[['林间日常','¥12,600.00','待结算'],['阿哲测评','¥8,400.00','已结算'],['周末去哪儿','¥6,900.00','待结算']];
+ const orders=Array.isArray(state.dis.orders)?state.dis.orders:[];
  return '<section class="pa-sheet"><div class="pa-between"><h1>我的分销记录</h1>'+link('#account','返回基本资料'+arrow)+'</div>'+
   (orders.length?'<p class="pa-fund-note">客户使用你的邀请码注册后，成交记录会显示在这里。推广佣金按月结算。</p>'+
    '<table class="pa-fund-orders"><thead><tr><th>客户</th><th>成交金额</th><th>结算状态</th></tr></thead><tbody>'+
-    orders.map(([name,amount,status])=>'<tr><th scope="row">'+name+'</th><td>'+amount+'</td><td><span class="pa-tag'+(status==='待结算'?' pa-amber':'')+'">'+status+'</span></td></tr>').join('')+
+    orders.map(([name,amount,status])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+esc(amount)+'</td><td><span class="pa-tag'+(status==='待结算'?' pa-amber':'')+'">'+esc(status)+'</span></td></tr>').join('')+
    '</tbody></table>':'<div class="pa-finished pa-fund-empty">'+i('users',30)+'<strong>暂无分销记录</strong><small>通过专属邀请码注册的客户成交后，可在这里查看结算状态。</small></div>')+'</section>';
 }
 function messages(){
@@ -509,8 +566,9 @@ function route(id){
  if('#'+id===pages.real.route)verified()?realRecord():verify();
  if(/^account\/identity\/(dev|dis)$/.test(id)){
   const role=id.split('/').pop();
-  if(state[role].stage==='未开通')verification(role);
-  else record(role==='dev');
+  if(role==='dis')distributionApplication();
+  else if(state.dev.stage==='未开通')verification('dev');
+  else record(true);
  }
  if(sales&&!showSales)requireRole('dis',()=>{location.hash='#account/distribution'});
 }
@@ -619,19 +677,15 @@ modal.addEventListener('submit',e=>{
   if(!save()){state.profile=prev;err.textContent='当前存储空间不足，未保存修改。';return}
   closeView();header();window.PWCommunity.repaint();route('account');tip('资料已更新');
  }
- if(f.id==='pa-resubmit'){
-  const v=f.network.value.trim();if(v.length<6||v===state.dis.network){err.textContent='请补充客户类型、推广渠道和触达方式。';return}
-  state.dis.stage='审核中';state.dis.network=v;
-  state.dis.history.unshift(['重新提交','资料已提交，正在审核。',Date.now()],['补充合作渠道',v,Date.now()]);
-  closeView();save();header();
-  if(isPage(current))route(current);tip('已重新提交，可在身份认证中查看进度')
- }
 });
 document.addEventListener('click',e=>{
  const target=e.composedPath().find(n=>n.matches?.('a[href^="#"],[data-ep-invite]'));
  if(!target)return;
  if(target.matches('[data-ep-invite]')&&!hasRole('dis')){
-   e.preventDefault();e.stopImmediatePropagation();requireRole('dis',()=>target.click());return
+   e.preventDefault();e.stopImmediatePropagation();requireRole('dis',()=>target.click());
+   const alternate=modal.querySelector('.pa-login-alt');
+   if(alternate)alternate.dataset.invite=String([...document.querySelectorAll('[data-ep-invite]')].indexOf(target));
+   return
  }
  if(target.hash==='#account/distribution'&&!hasRole('dis')){
    e.preventDefault();e.stopImmediatePropagation();requireRole('dis',()=>{location.hash=target.hash});return
@@ -645,9 +699,17 @@ function verify(next){auth(()=>verified()?next?.():verification(null,next))}
 function requireRole(role,next){
  auth(()=>{
    if(hasRole(role))return next?.();
-   if(state[role].stage==='未开通')verification(role,next);
-   else record(role==='dev');
+   if(role==='dis')return distributionApplication();
+   if(state.dev.stage==='未开通')verification('dev',next);
+   else record(true);
  })
 }
+document.addEventListener('DOMContentLoaded',()=>{
+ let index;
+ try{index=sessionStorage.getItem('pw-resume-invite');sessionStorage.removeItem('pw-resume-invite')}catch{return}
+ if(index!==null&&logged()&&!document.getElementById('ecosystem').hidden){
+  document.querySelectorAll('[data-ep-invite]')[index]?.click()
+ }
+},{once:true});
 header();
 })();

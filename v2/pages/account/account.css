@@ -221,12 +221,11 @@ body:has(.pa-modal[open]){overflow:hidden}
 .pa-modal .pa-choose{display:flex;color:inherit;text-decoration:none}
 .pa-modal .pa-choose:hover{color:var(--pa)}
 .pa-modal .pa-intro{margin:8px 0 0;color:var(--dim);font-size:14px}
-.pa-verified,.pa-prefill{display:flex;align-items:center;gap:12px;background:#f0f5ff;padding:16px;border-radius:10px}
+.pa-verified{display:flex;align-items:center;gap:12px;background:#f0f5ff;padding:16px;border-radius:10px}
 .pa-verified p{font-size:13px;color:var(--dim);margin:2px 0 0}
 .pa-modal-head+.pa-verified{margin-top:20px}
-.pa-prefill{color:#3c537a;font-size:13px;padding:11px 13px;gap:7px}
 .pa-verification .pa-link{color:var(--pa);font-size:14px;white-space:nowrap;align-items:center}
-.pa-verification :is(.pa-inline,.pa-prefill) .pa-link{margin-left:auto;height:auto}
+.pa-verification .pa-inline .pa-link{margin-left:auto;height:auto}
 .pa-verification .pa-inline{display:flex;align-items:center;gap:14px;margin-top:6px}
 .pa-verification .pa-inline input{min-width:0}
 .pa-verification .pa-inline button{min-width:92px;justify-content:center}
@@ -244,8 +243,8 @@ body:has(.pa-modal[open]){overflow:hidden}
  .pa-quick>div{gap:9px;margin-top:15px}
  .pa-shortcut{font-size:13px;padding:14px 9px;gap:6px;justify-content:center}
  .pa-shortcut svg:first-child{width:17px}
- .pa-shortcut svg:last-child,.pa-prefill svg{display:none}
- .pa-verification :is(.pa-prefill,.pa-link,.pa-consent){font-size:13px}
+ .pa-shortcut svg:last-child{display:none}
+ .pa-verification :is(.pa-link,.pa-consent){font-size:13px}
  .pa-verification .pa-inline{gap:6px}
 }
 @media(max-width:760px){
@@ -274,4 +273,32 @@ body:has(.pa-modal[open]){overflow:hidden}
 @media(max-width:680px){
  .pa-fund-orders :is(th,td){padding-inline:4px;font-size:14px}
  .pa-fund-orders .pa-tag{padding-inline:6px}
+}
+
+/* Distribution uses verified identity before the separate PolaWan review. */
+.pa-dis-steps,.pa-dis-steps span,.pa-dis-steps b,.pa-dis-user,.pa-dis-user>span{display:flex;align-items:center}
+.pa-dis-steps{margin:20px 0;gap:16px;font-size:14px;font-weight:500;color:var(--dim)}
+.pa-dis-steps::before{content:"";flex:1;height:1px;background:#dce3f4;order:1}
+.pa-dis-steps span{gap:8px}
+.pa-dis-steps span:last-child{order:2}
+.pa-dis-steps b{width:24px;height:24px;border-radius:50%;background:#f1f4fa;justify-content:center;font-size:13px}
+.pa-dis-steps [aria-current],.pa-dis-steps svg,.pa-dis-status>svg{color:var(--pa)}
+.pa-dis-steps [aria-current] b{background:var(--pa);color:white}
+.pa-dis-steps b:has(svg){background:#e9efff}
+.pa-dis-user{gap:12px;padding:16px;border-radius:12px;background:linear-gradient(106deg,#eff6ff,#f2f3ff)}
+.pa-dis-user .pa-face{width:44px;height:44px;flex:none}
+.pa-dis-user div{min-width:0}
+.pa-dis-user strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600;font-size:16px}
+.pa-dis-user small{color:var(--dim);font-size:13px}
+.pa-dis-user>span{margin-left:auto;flex:none;font-size:13px;color:var(--pa);gap:4px}
+#pa-dis-apply>p:not(.pa-error){color:#44516b;line-height:1.75}
+#pa-dis-apply .pa-dis-return{font-size:14px;color:#935617}
+.pa-dis-agreement,.pa-dis-agreement .pa-link{font-size:13px}
+.pa-dis-agreement{color:var(--dim)}
+.pa-dis-agreement .pa-link{display:inline}
+#pa-dis-apply .pa-end{margin-top:4px}
+@media(max-width:420px){
+ .pa-dis-steps{gap:9px}
+ .pa-dis-user{padding:13px 11px;gap:8px}
+ .pa-dis-user .pa-face{width:38px;height:38px}
 }
