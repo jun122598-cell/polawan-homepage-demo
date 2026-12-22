@@ -1654,6 +1654,8 @@ function showRefs(n){
    }catch{failed()}
  });
 }
+// 直接定位到官网现有联系入口。链接不携带需求内容或用户信息。
+const teamContact='https://www.polawan.com/#partners:~:text=%E8%81%94%E7%B3%BB%E5%B9%B3%E5%8F%B0%E5%9B%A2%E9%98%9F';
 function renderDetail(n){
  const {pwFrom:from='',pwBid:targetId='',pwRequestOrigin:origin=''}=history.state||{};
  const labels={'#messages':'消息中心','#forum':'交流论坛','#community':'社区','#requests':'需求广场',
@@ -1665,7 +1667,8 @@ function renderDetail(n){
  const bids=visibleBids(n),can=isOpen(n),mine=own(n),has=answered(n);
  const commands=mine?
    (editable(n)?cta('editNeed',ic('pen-line',17)+'修改后重新提交','primary'):'')+
-   (canRequestChange(n)?cta('requestChange',ic('pen-line',17)+'申请修改','primary')+cta('closeNeed','关闭需求','hub-secondary'):'')+
+   (canRequestChange(n)?'<a href="'+teamContact+'" class="primary rq-support" aria-describedby="rq-guidance" rel="noreferrer">'+ic('messages-square',17)+'联系客服</a>'+
+     '<small id="rq-guidance">修改需求请在官网选择「联系平台团队」。</small>'+cta('closeNeed','关闭需求','hub-secondary'):'')+
    (removable(n)?cta('removeNeed','删除需求','m-quiet'):''):
    can?cta('offer',ic('send',17)+(has?'修改应答':'我来应答'),'primary')+(has?cta('withdraw','撤回应答','m-quiet'):''):'';
  const live=published(n);
@@ -1692,41 +1695,6 @@ function renderDetail(n){
  market.querySelector('h1').focus({preventScroll:true});
  if(target&&target.getBoundingClientRect().bottom>innerHeight-12)target.scrollIntoView({block:'center',behavior:'instant'});
  if(live)document.dispatchEvent(new CustomEvent('pw:request-detail',{detail:{id:n.id,root:market,targetId}}));
-}
-// 仅协助整理申请。原型不发送工单、不直接更改已通过的内容或展示状态。
-function requestChange(n,contact=false){
- if(!n||!canRequestChange(n)||active!==n.id||location.hash!==needHash(n.id))return;
- const subject='<div class="rq-subject">'+ic('file',18)+'<strong>'+txt(n.title)+'</strong></div>';
- if(!contact){
-   modal('申请修改','<div class="m-confirm rq-contact">'+subject+
-     '<p>已发布的需求需由平台协助修改。如需调整需求内容、预算或交付方式，请联系客服。</p>'+
-     '<div class="m-actions">'+cta('cancel','取消','hub-secondary')+cta('contactSupport','联系客服','primary')+'</div></div>');
-   return;
- }
- modal('联系客服','<div class="m-confirm rq-contact">'+subject+
-   '<label for="rq-note">修改说明</label><textarea id="rq-note" rows="4" maxlength="500" placeholder="请说明要修改的内容和修改后的要求。请勿填写隐私信息。"></textarea>'+
-   '<p role="status" id="rq-result">演示版暂未接入客服。复制申请内容后，请通过平台客服渠道发送。</p>'+
-   '<div class="m-actions">'+cta('cancel','取消','hub-secondary')+cta('copyChange','复制申请内容','primary')+'</div></div>');
- const input=$('#rq-note');
- input.focus();
- input.oninput=()=>{input.setCustomValidity('');$('#rq-copy')?.remove();$('#rq-result').textContent='申请内容仅用于复制，不会自动发送。'};
-}
-async function copyChange(n){
- const input=$('#rq-note'),result=$('#rq-result');
- if(!n||!canRequestChange(n)||!dialog.open||!input||active!==n.id)return;
- const note=input.value.trim();
- if(!note){input.setCustomValidity('请填写修改说明');input.reportValidity();return}
- const content=['申请修改需求《'+n.title+'》','需求编号  '+n.id,'修改说明  '+note].join('\n');
- try{
-   await navigator.clipboard.writeText(content);
-   result.textContent='已复制，请将申请内容发送给平台客服。';
- }catch{
-   const copy=document.createElement('textarea');
-   copy.readOnly=true;copy.rows=5;copy.value=content;copy.setAttribute('aria-label','待复制的申请内容');
-   $('#rq-copy')?.remove();copy.id='rq-copy';result.after(copy);
-   copy.focus();copy.select();
-   result.textContent='请手动复制下方申请内容，再发给平台客服。';
- }
 }
 function confirmNeed(n,op){
  const withdraw=op==='withdraw',remove=op==='removeNeed';
@@ -2126,9 +2094,6 @@ root.addEventListener('click',e=>{
   case 'detail':if(n)openRequest(n.id);break;
   case 'offer':if(n)offer(n);break;
   case 'editNeed':if(n)compose(n);break;
-  case 'requestChange':requestChange(n);break;
-  case 'contactSupport':requestChange(n,true);break;
-  case 'copyChange':copyChange(n);break;
   case 'download':downloadFile(n,+btn.dataset.ix,+btn.dataset.file);break;
   case 'attach':$('#m-bid [type=file]')?.click();break;
   case 'detach':staged.splice(+btn.dataset.i,1);showFiles();break;

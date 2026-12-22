@@ -158,14 +158,10 @@
  #market .m-item:has(.stage1,.stage2) .m-foot{flex-wrap:wrap}
  #market .m-item:has(.stage1,.stage2) .m-ops{margin-left:auto}
 }
-#dialog:has(.rq-contact){width:min(472px,calc(100vw - 32px));max-height:90dvh}
-.rq-contact .rq-subject{display:flex;align-items:center;gap:10px;background:#f1f5ff;padding:13px 15px;color:#213761;border-radius:10px;overflow-wrap:anywhere}
-.rq-subject svg{flex:none;color:var(--blue)}
-.rq-subject strong{font-size:15px;line-height:1.6;font-weight:500}
-#details .rq-contact p{font-size:15px;color:#46546b;line-height:1.75;margin:16px 0 0}
-#details .rq-contact label{display:block;margin:17px 0 8px;font-weight:500;font-size:15px}
-#details .rq-contact textarea{display:block;resize:vertical;line-height:1.6;background:white;padding:12px;margin:0;border:1px solid #d9e1f2;font-family:inherit;font-size:15px}
-#details .rq-contact textarea:focus{outline:2px solid #dce7ff;border-color:#4b79ed}
-#details #rq-result{font-size:13px;color:#556783;margin:9px 0}
-#dialog .rq-contact .m-actions{justify-content:flex-end;gap:10px}
-@media(max-width:540px){#details .rq-contact textarea{font-size:16px}}
+#market .pn-actions .rq-support{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;white-space:nowrap;text-decoration:none}
+#market #rq-guidance{display:block;font-size:13px;line-height:1.6;text-align:center;color:#5d6b83;margin:-2px auto 3px;text-wrap:pretty}
+@container hub (max-width:850px){
+ #market .pn-actions:has(.rq-support){flex-wrap:wrap}
+ #market .pn-actions .rq-support{height:38px;flex:1 1 0;min-width:116px;padding:0 10px;font-size:14px}
+ #market #rq-guidance{order:2;flex:0 0 100%;margin:1px 0 0;font-size:12px}
+}
