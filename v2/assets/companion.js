@@ -144,23 +144,25 @@ const questions=[
 ];
 const enlarge='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>';
 const shrink='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M19 10h-5V5m0 5 7-7M5 14h5v5m0-5-7 7"/></svg>';
-const tool=(act,label,svg)=>'<button data-ai="'+act+'" title="'+label+'" aria-label="'+label+'">'+svg+'</button>';
+const tool=(act,label,svg)=>'<button data-ai="'+act+'" type="button" aria-label="'+label+'">'+svg+'</button>';
 
 const glyph=path=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+path+'"/></svg>';
 const addChat=glyph('M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2ZM12 7v7m-3.5-3.5h7');
 const panelIcon=glyph('M5 3.5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM9 4v16');
+const recentIcon=glyph('M3 4v5h5M3.5 9a9 9 0 1 1 .7 7.3M12 7.5V12l3 2');
+const dockIcon=glyph('M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V6A1.5 1.5 0 0 1 4 4.5ZM15 5v14');
+const plusIcon=glyph('M4 12h16M12 4v16');
 const pauseIcon=glyph('M9 7v10m6-10v10');
 const trashIcon=glyph('M4 6h16M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6');
 const chat=mount('aside','pw-copilot',
   '<div class="pw-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整助手宽度"></div>'+
-  '<button data-ai="shade" hidden tabindex="-1" aria-label="收起历史会话"></button>'+
-  '<div class="pw-history" id="pw-ai-history" hidden>'+
-    '<div class="pw-ai-brand">'+star+'PolaWan Copilot'+tool('fold','收起历史会话',panelIcon)+'</div>'+
+  '<div class="pw-history" id="pw-ai-history" role="region" aria-label="历史会话" hidden>'+
+    '<div class="pw-ai-brand"><span></span>'+tool('fold','关闭历史会话',icon('x',18))+'</div>'+
     '<button class="pw-create" data-ai="new">'+addChat+'新建会话</button>'+
     '<div class="pw-thread-list"></div></div>'+
   '<div class="pw-ai-stage">'+
-    '<div class="pw-ai-bar">'+tool('history','历史会话',panelIcon)+
-      '<b></b>'+tool('new','新建会话',addChat)+tool('expand','展开助手',enlarge)+tool('close','关闭助手',icon('x',20))+'</div>'+
+    '<div class="pw-ai-bar"><b></b>'+tool('new','新建会话',plusIcon)+tool('history','历史会话',recentIcon)+
+      tool('dock','窗口吸附',dockIcon)+tool('expand','展开助手',enlarge)+tool('close','关闭助手',icon('x',18))+'</div>'+
     '<div class="pw-ai-room"><div class="pw-ai-welcome"><div class="pw-ai-comet">'+star+'<i></i><i></i></div>'+
       '<h2>今天想了解什么？</h2><p>我可以帮你挑选产品，找到办事入口。</p></div>'+
       '<div class="pw-ai-questions">'+questions.map(([glyph,q],index)=>'<button data-ai="prompt" data-preset="'+index+'"><i>'+icon(glyph,19)+'</i><span>'+q+'</span>'+icon('chevron-right',17)+'</button>').join('')+'</div>'+
@@ -176,6 +178,9 @@ const expand=ai('[data-ai=expand]'),grip=ai('.pw-grip'),rail=ai('.pw-history'),h
 const questionRow=ai('.pw-ai-questions'),bottom=ai('.pw-ai-bottom'),mobile=matchMedia('(max-width:760px)');
 const chatOpen=()=>!chat.hidden;
 const wide=()=>chat.classList.contains('pw-full');
+const dock=ai('[data-ai=dock]'),fold=ai('[data-ai=fold]'),bar=ai('.pw-ai-bar'),brand=ai('.pw-ai-brand');
+const floating=()=>chat.classList.contains('pw-floating');
+let detached=false,position=null;
 historyButton.setAttribute('aria-controls',rail.id);
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let hintTimer,hintIndex=0;
@@ -288,26 +293,52 @@ function threadName(t){
   const q=t.turns[0].q;
   return ['CallWan 与 MaaSWan 对比','企业认证办理入口','营销工具与需求发布'][questions.findIndex(item=>item[1]===q)]||q;
 }
+function recentTime(start){
+  const now=new Date(),date=new Date(start);
+  const day=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());
+  const days=(day(now)-day(date))/86400000;
+  if(days<=0)return now-start<60000?'刚刚':'今天';
+  if(days===1)return '昨天';
+  if(days<=7)return '7 天内';
+  if(days<=30)return '30 天内';
+  return (date.getFullYear()===now.getFullYear()?'':date.getFullYear()+'/')+(date.getMonth()+1)+'/'+date.getDate();
+}
 function listThreads(){
+  const full=wide(),limit=20;
   const row=t=>{
     const title=escapeText(threadName(t));
     if(pendingDelete===t.id)return '<div class="pw-confirm">删除此会话？<button data-ai="keep">取消</button><button data-ai="delete" data-id="'+t.id+'">删除</button></div>';
-    const badge=running(t)?'<i class="pw-spin" aria-label="进行中"></i>':last(t).pausedAt!=null?'<small>已暂停</small>':'';
-    return '<div class="pw-thread'+(t===current?' chosen':'')+'"><button data-ai="thread" data-id="'+t.id+'" title="'+title+'" aria-current="'+(t===current)+'">'+icon('message-circle',16)+'<span>'+title+'</span>'+badge+'</button>'+
+    const turn=last(t);
+    const badge=running(t)?'<small><i class="pw-spin"></i>进行中</small>':turn.pausedAt!=null?'<small>已暂停</small>':full?'':'<small>'+recentTime(turn.start)+'</small>';
+    return '<div class="pw-thread'+(t===current?' chosen':'')+'"><button data-ai="thread" data-id="'+t.id+'" title="'+title+'" aria-current="'+(t===current)+'">'+
+      (full?icon('message-circle',16):'')+'<span>'+title+'</span>'+badge+'</button>'+
       '<button data-ai="remove" data-id="'+t.id+'" aria-label="删除会话" title="删除会话">'+trashIcon+'</button></div>';
   };
-  const active=threads.filter(running),other=threads.filter(t=>!running(t));
-  ai('.pw-thread-list').innerHTML=(active.length?'<h3>正在进行 <span>'+active.length+'</span></h3>'+active.map(row).join(''):'')+
-    '<h3>历史会话</h3>'+(other.map(row).join('')||'<div class="pw-no-history">'+icon('messages-square',24)+'<span>暂无历史会话</span></div>');
+  const active=threads.filter(running);
+  const empty='<div class="pw-no-history">'+icon('messages-square',28)+'<span>暂无历史会话</span></div>';
+  const list=ai('.pw-thread-list');
+  if(full){
+    list.innerHTML=(active.length?'<h3>正在进行 <span>'+active.length+'</span></h3>'+active.map(row).join(''):'')+
+      '<h3>历史会话</h3>'+(threads.filter(t=>!running(t)).map(row).join('')||empty);
+  }else{
+    list.innerHTML=threads.length?threads.slice(0,limit).map(row).join('')+
+      '<p class="pw-recent-note">仅显示最近 '+limit+' 条对话</p>':empty;
+  }
   historyButton.classList.toggle('has-tasks',!!active.length);
 }
 function setHistory(show){
   rail.hidden=!show;
-  ai('[data-ai=shade]').hidden=!show||wide();
+  pendingDelete=null;
   historyButton.setAttribute('aria-expanded',String(show));
   chat.classList.toggle('pw-with-history',show);
   ai('.pw-ai-stage').inert=show&&!wide();
-  if(show)listThreads();
+  if(show){
+    ai('.pw-ai-brand > span').innerHTML=wide()?star+'PolaWan Copilot':'历史会话';
+    fold.innerHTML=wide()?panelIcon:icon('x',18);
+    fold.setAttribute('aria-label',wide()?'收起历史会话':'关闭历史会话');
+    listThreads();
+    ai('.pw-thread-list').scrollTop=0;
+  }
 }
 function layout(){
   const isLanding=!current;
@@ -317,23 +348,53 @@ function layout(){
   }else if(bottom.parentNode===room)ai('.pw-ai-stage').append(bottom);
   ai('.pw-ai-bar b').textContent=current?threadName(current):wide()?'':'PolaWan Copilot';
 }
-function setExpanded(big){
-  chat.classList.toggle('pw-full',big&&!mobile.matches);
-  document.body.classList.toggle('pw-chat-side',chatOpen()&&!wide());
-  expand.innerHTML=wide()?shrink:enlarge;
-  expand.title=wide()?'还原为侧栏':'展开助手';expand.setAttribute('aria-label',expand.title);
-  expand.setAttribute('aria-pressed',String(wide()));
-  setHistory(wide());layout();
+// A floating chat stays below the site navigation; resizing never strands its title bar.
+function moveWindow(x,y){
+  const maxX=document.documentElement.clientWidth-chat.offsetWidth;
+  const maxY=window.innerHeight-chat.offsetHeight;
+  const top=Math.max(0,Math.ceil(header.getBoundingClientRect().bottom));
+  position={x:clamp(Math.round(x),0,maxX),y:clamp(Math.round(y),top,maxY)};
+  chat.style.setProperty('--pw-float-x',position.x+'px');
+  chat.style.setProperty('--pw-float-y',position.y+'px');
 }
 function headerPosition(){
-  if(chatOpen())chat.style.setProperty('--pw-nav-end',Math.max(0,Math.round(header.getBoundingClientRect().bottom))+'px');
+  if(!chatOpen())return;
+  chat.style.setProperty('--pw-nav-end',Math.max(0,Math.ceil(header.getBoundingClientRect().bottom))+'px');
+  if(floating())moveWindow(position?.x??innerWidth-chat.offsetWidth-32,position?.y??innerHeight-chat.offsetHeight-34);
+}
+function placeWindow(){
+  const free=detached&&!wide()&&!mobile.matches;
+  chat.classList.toggle('pw-floating',free);
+  document.body.classList.toggle('pw-chat-side',chatOpen()&&!wide()&&!free);
+  dock.setAttribute('aria-pressed',String(!free));
+  dock.setAttribute('aria-description',free?'吸附到右侧':'取消吸附后，拖动标题栏移动窗口');
+  dock.dataset.tip=free?'吸附到右侧':'窗口吸附';
+  expand.setAttribute('aria-label',wide()?(detached?'还原为浮窗':'还原为侧栏'):'展开助手');
+  for(const title of [ai('.pw-ai-bar b'),ai('.pw-ai-brand > span')]){
+    if(free){
+      title.tabIndex=0;
+      title.setAttribute('title','拖动或按方向键移动窗口');
+    }else{
+      title.removeAttribute('tabindex');
+      title.removeAttribute('title');
+    }
+  }
+  headerPosition();
+}
+function setExpanded(big){
+  chat.classList.toggle('pw-full',big&&!mobile.matches);
+  expand.innerHTML=wide()?shrink:enlarge;
+  expand.setAttribute('aria-pressed',String(wide()));
+  historyButton.innerHTML=wide()?panelIcon:recentIcon;
+  ai('.pw-ai-bar [data-ai=new]').innerHTML=wide()?addChat:plusIcon;
+  placeWindow();setHistory(wide());layout();
 }
 function showChat(big=false){
   if(sheet.open||chatOpen())return;
   chat.hidden=false;
   trigger.setAttribute('aria-expanded','true');
   document.body.classList.add('pw-chat-active');
-  setExpanded(big);updateWidth();headerPosition();render();
+  updateWidth();setExpanded(big);render();
   ai('[data-ai=close]').focus({preventScroll:true});
 }
 function hideChat(focus=true){
@@ -505,13 +566,17 @@ chat.addEventListener('click',e=>{
   const id=Number(button.dataset.id);
   switch(button.dataset.ai){
     case 'new':selectThread(null);break;
+    case 'dock':detached=!detached;placeWindow();break;
     case 'expand':setExpanded(!wide());if(current)scrollEnd();break;
     case 'close':hideChat();break;
     case 'history':setHistory(true);ai('[data-ai=fold]').focus();break;
-    case 'fold':case 'shade':setHistory(false);historyButton.focus();break;
+    case 'fold':setHistory(false);historyButton.focus();break;
     case 'prompt':submit(questions[+button.dataset.preset][1]);break;
     case 'option':submit(el('b',button).textContent,+button.dataset.pick);break;
-    case 'thread':selectThread(threads.find(t=>t.id===id));break;
+    case 'thread':
+      if(!wide()&&id===current?.id){setHistory(false);historyButton.focus()}
+      else selectThread(threads.find(t=>t.id===id));
+      break;
     case 'remove':pendingDelete=id;listThreads();break;
     case 'keep':pendingDelete=null;listThreads();break;
     case 'delete':
@@ -545,7 +610,7 @@ window.addEventListener('pw:authchange',()=>{
 });
 
 const clamp=(value,min,max)=>Math.max(min,Math.min(value,max));
-let moved=false,customWidth=460;
+let customWidth=460;
 function updateWidth(value=customWidth){
   customWidth=clamp(value,360,Math.max(460,Math.min(820,innerWidth*.72)));
   document.body.style.setProperty('--pw-chat-width',customWidth+'px');
@@ -553,20 +618,30 @@ function updateWidth(value=customWidth){
   grip.setAttribute('aria-valuemin','360');
   grip.setAttribute('aria-valuemax',Math.max(460,Math.round(Math.min(820,innerWidth*.72))));
 }
-function draggable(node,drag){
+function draggable(node,drag,enabled=()=>true){
   node.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!e.isPrimary)return;
-    const r=node.getBoundingClientRect(),x=e.clientX,y=e.clientY;
-    moved=false;
+    if(e.button!==0||!e.isPrimary||e.target.closest('button')||!enabled())return;
+    const x=e.clientX,y=e.clientY,start=position;
     node.setPointerCapture(e.pointerId);
     node.onpointermove=next=>{
-      if(!moved&&Math.hypot(next.clientX-x,next.clientY-y)<5)return;
-      moved=true;drag(next,r,x,y);
+      if(next.pointerId!==e.pointerId||!enabled())return;
+      drag(next,start,next.clientX-x,next.clientY-y);
     };
     node.onlostpointercapture=()=>{node.onpointermove=null};
   });
 }
 draggable(grip,e=>updateWidth(innerWidth-e.clientX));
+for(const handle of [bar,brand]){
+  draggable(handle,(_,start,dx,dy)=>moveWindow(start.x+dx,start.y+dy),floating);
+  handle.addEventListener('keydown',e=>{
+    if(!floating()||e.target.closest('button'))return;
+    const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(!delta)return;
+    e.preventDefault();
+    const step=e.shiftKey?40:10;
+    moveWindow(position.x+delta[0]*step,position.y+delta[1]*step);
+  });
+}
 trigger.addEventListener('click',()=>chatOpen()?hideChat():showChat());
 grip.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -576,7 +651,7 @@ grip.addEventListener('keydown',e=>{
 new ResizeObserver(headerPosition).observe(header);
 window.addEventListener('resize',()=>{
   if(mobile.matches&&wide())setExpanded(false);
-  headerPosition();updateWidth();
+  updateWidth();if(chatOpen())placeWindow();
 });
 loadThreads();
 if(requested==='checkin')openReward();
