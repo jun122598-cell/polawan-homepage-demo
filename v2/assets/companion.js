@@ -360,10 +360,10 @@ function moveWindow(x,y){
 function headerPosition(){
   if(!chatOpen())return;
   chat.style.setProperty('--pw-nav-end',Math.max(0,Math.ceil(header.getBoundingClientRect().bottom))+'px');
-  if(floating())moveWindow(position?.x??innerWidth-chat.offsetWidth-32,position?.y??innerHeight-chat.offsetHeight-34);
+  if(floating())moveWindow(position?.x??innerWidth-chat.offsetWidth-(mobile.matches?20:32),position?.y??innerHeight-chat.offsetHeight-34);
 }
 function placeWindow(){
-  const free=detached&&!wide()&&!mobile.matches;
+  const free=detached&&!wide();
   chat.classList.toggle('pw-floating',free);
   document.body.classList.toggle('pw-chat-side',chatOpen()&&!wide()&&!free);
   dock.setAttribute('aria-pressed',String(!free));

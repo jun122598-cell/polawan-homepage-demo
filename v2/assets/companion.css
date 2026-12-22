@@ -376,9 +376,12 @@ body.pw-chat-active header.nav{position:sticky;top:0;z-index:32}
  .navin #pw-account .account{font-size:12px;padding:6px 9px;white-space:nowrap}
  #pw-copilot-toggle{height:32px;font-size:12px;gap:4px;padding:0 7px 0 4px}
  #pw-copilot-toggle .pw-north{width:22px;height:22px}
- #pw-copilot .pw-grip,#pw-copilot :is([data-ai=expand],[data-ai=dock]){display:none}
+ #pw-copilot .pw-grip,#pw-copilot [data-ai=expand]{display:none}
  #pw-copilot{width:100%;border:0}
- html:has(#pw-copilot:not([hidden])){overflow:hidden}
+ #pw-copilot.pw-floating{
+  width:min(460px,100vw - 40px);height:min(620px,100dvh - var(--pw-nav-end) - 88px)
+ }
+ html:has(#pw-copilot:not([hidden],.pw-floating)){overflow:hidden}
  #pw-copilot textarea,#pw-copilot .pw-custom input{font-size:16px}
  .pw-ai-room{padding:20px 16px}
  .pw-ai-bottom{padding-inline:16px}
