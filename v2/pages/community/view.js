@@ -11,6 +11,7 @@
 <section class="paper topics" hidden><h3>热门话题</h3><div id="topics"></div></section>
 </aside>
 <div class="content">
+<div id="community-fallback" hidden></div>
 <section class="hero sky-banner aurora" id="community-home"><img class="poster" src="./assets/community/banner.webp" alt="" hidden><canvas class="sky-field" aria-hidden="true"></canvas><div class="intro">
 <h1><img class="heroWord" src="./assets/community/polawan-wordmark.svg" width="202" height="37" alt="PolaWan"> 社区<img class="heroMark" src="./assets/community/inspiration.png" width="84" height="75" alt=""></h1>
 <p>发现 AI 产品，<span>交流实战经验，</span><span>分享你的作品</span></p>
@@ -57,7 +58,6 @@
 <div class="floating"><button data-act="top" id="topper" hidden aria-label="回到顶部"><i data-icon="arrow-up"></i></button></div>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="row"><h3 id="dialog-title"></h3><button aria-label="关闭" data-act="close"><i data-icon="x"></i></button></div><div id="details"></div></dialog>
 <div class="paper" id="authorPreview" hidden></div>
-<div id="toast" role="status" hidden></div>
 `;
   const {glyphs} = window.PWCommunity;
   glyphs['arrow-left']='<path d="M20 12H4m7-7-7 7 7 7"/>';

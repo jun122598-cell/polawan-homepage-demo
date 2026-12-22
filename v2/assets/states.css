@@ -1,0 +1,80 @@
+/* State surfaces • defined once for the portal, community, account and assistant. */
+:root{
+ --pw-state-title:#191c22;--pw-state-description:#68738a;--pw-state-brand:#2852ff;--pw-state-violet:#7245ff;
+ --pw-state-surface:#fff;--pw-state-canvas:#f5f7fb;--pw-state-gap-art:12px;--pw-state-gap-text:6px;--pw-state-gap-action:20px;
+ --pw-state-radius:16px;--pw-state-radius-button:8px;--pw-state-info:var(--pw-state-brand);
+ --pw-state-success:#12866f;--pw-state-warning:#b46b12;--pw-state-error:#c04434;
+ --pw-state-gradient:linear-gradient(110deg,var(--pw-state-brand),var(--pw-state-violet))
+}
+.pw-state,.pw-state *,.pw-toast,.pw-connect,.pw-feedback{box-sizing:border-box}
+.pw-state{
+ --art:144px;--heading:18px;--line-height:26px;--body-text:14px;--leading:22px;--action-h:36px;--action-font:14px;--pad-x:16px;
+ width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ margin:0;text-align:center;padding:28px 20px;isolation:isolate;font:400 var(--body-text)/var(--leading) var(--face);color:var(--pw-state-title)
+}
+.pw-state--panel{border-radius:var(--pw-state-radius);background:var(--pw-state-surface);min-height:300px}
+.pw-state--inline{
+ --art:112px;--heading:16px;--line-height:24px;--pw-state-gap-art:10px;--pw-state-gap-action:16px;
+ padding:24px 12px;min-height:220px
+}
+.pw-state--mini{
+ --art:72px;--heading:14px;--line-height:22px;--body-text:13px;--leading:20px;--action-h:32px;--action-font:13px;--pad-x:12px;
+ --pw-state-gap-art:6px;--pw-state-gap-text:4px;--pw-state-gap-action:12px;padding:16px 8px
+}
+.pw-state--page{
+ --art:216px;--heading:28px;--line-height:40px;--body-text:16px;--leading:26px;--action-h:44px;--action-font:15px;--pad-x:24px;
+ --pw-state-gap-art:24px;--pw-state-gap-text:10px;--pw-state-gap-action:28px;
+ min-height:calc(100svh - 138px);padding:48px 18px 9vh
+}
+:is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state img.pw-state__art{display:block;margin:0 auto var(--pw-state-gap-art);object-fit:contain;max-width:100%;width:var(--art);height:auto;aspect-ratio:1.5;flex:none;border-radius:0;box-shadow:none;background:none}
+:is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__title{width:auto;max-width:100%;margin:0;padding:0;color:var(--pw-state-title);font:600 var(--heading)/var(--line-height) var(--face);letter-spacing:0;overflow-wrap:anywhere;text-wrap:balance;text-align:center}
+:is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state p.pw-state__desc{width:auto;max-width:min(100%,32em);padding:0;margin:var(--pw-state-gap-text) 0 0;color:var(--pw-state-description);font:400 var(--body-text)/var(--leading) var(--face);letter-spacing:0;text-align:center;overflow-wrap:anywhere;text-wrap:pretty}
+.pw-state__slot{max-width:100%;margin-top:16px}
+.pw-state__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:var(--pw-state-gap-action) 0 0;gap:10px;max-width:100%}
+/* Scope button overrides above host dialog and toolbar rules without changing their other controls. */
+:is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__actions>:is(button,a){
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;max-width:100%;min-width:0;min-height:var(--action-h);height:auto;
+ padding:6px var(--pad-x);margin:0;border:none;border-radius:var(--pw-state-radius-button);background:var(--pw-state-gradient);color:#fff;box-shadow:0 4px 12px #3957e51c;
+ cursor:pointer;text-align:center;text-decoration:none;font:500 var(--action-font)/1.45 var(--face);transition:box-shadow .16s,transform .16s,filter .16s
+}
+:is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__actions>:is(button,a):nth-child(n+2){background:#eef3ff;color:#234ce6;box-shadow:none}
+:is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__actions>:is(button,a):hover{filter:brightness(1.05);box-shadow:0 6px 16px #3752cc26;transform:translateY(-1px)}
+.pw-state__actions :focus-visible,.pw-toast button:focus-visible,.pw-connect button:focus-visible{outline:2px solid var(--pw-state-brand);outline-offset:3px}
+.pw-state[data-pw-state="loading"] .pw-state__art{animation:pw-state-hover 2.4s ease-in-out infinite}
+@keyframes pw-state-hover{0%,100%{transform:translateY(1px)}50%{transform:translateY(-6px)}}
+#pw-exception{background:radial-gradient(ellipse 66% 65% at 50% 2%,#edf5ff,transparent),#fafbfe}
+#pw-exception .pw-state--page{min-height:calc(100svh - 65px)}
+.pw-toast,.pw-connect{
+ position:fixed;z-index:4000;inset:auto 0 36px;display:flex;align-items:center;justify-content:center;gap:12px;
+ width:fit-content;min-width:0;max-width:min(480px,calc(100% - 32px));margin:auto;padding:12px 14px 12px 18px;
+ color:var(--pw-state-title);font:400 14px/22px var(--face);background:#fff;border:1px solid #e6ebf6;border-radius:12px;
+ box-shadow:0 5px 22px #1c387a14,0 15px 44px #172c6321;animation:pw-notice-in .18s ease-out
+}
+.pw-connect{inset:calc(77px + env(safe-area-inset-top)) 0 auto}
+.pw-connect,.pw-issue-sample{display:flex;align-items:center;justify-content:center;gap:9px;max-width:calc(100% - 24px);min-height:46px;padding:6px 16px;border:1px solid #e8ecf4;border-radius:10px;background:#fff;box-shadow:0 3px 14px #00000012;font:500 14px/20px var(--face);color:var(--pw-state-title)}
+.pw-connect svg,.pw-issue-sample svg{flex:none}
+.pw-connect button:disabled,.pw-issue-sample button:disabled{opacity:.55;cursor:wait}
+.pw-connect button:hover,.pw-issue-sample button:hover{text-decoration:underline;text-underline-offset:3px}
+@keyframes pw-notice-in{from{transform:translateY(6px);opacity:0}}
+.pw-feedback{display:inline-flex;gap:9px;align-items:center;min-width:0;font:400 14px/22px var(--face);color:var(--pw-state-title);text-align:left;overflow-wrap:anywhere}
+.pw-feedback svg{flex:none;color:var(--pw-state-info)}
+.pw-feedback[data-tone=warning] svg{color:var(--pw-state-warning)}
+.pw-feedback[data-tone=success] svg{color:var(--pw-state-success)}
+.pw-feedback[data-tone=error] svg{color:var(--pw-state-error)}
+:is(.pw-toast,.pw-connect) button{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;padding:0;flex:none;color:#71819a;background:none;border:0;font:500 14px var(--face);cursor:pointer}
+.pw-connect button,.pw-issue-sample button,:is(.pw-toast,.pw-connect) button:hover{color:var(--pw-state-brand)}
+body .pa-modal .pa-error:not(:empty),body #community-root .pw-field-error:not(:empty),body #community-root #postHint.pw-field-error:not(:empty),body #m-form .re-error:not(:empty),.pw-field-error:not(:empty){
+ color:var(--pw-state-error);font:400 13px/20px var(--face);text-align:left;overflow-wrap:anywhere
+}
+body :is(#m-form,#community-root,.pa-verification,.pa-modal,#pw-gallery) :is(input,textarea,select)[aria-invalid=true]{
+ border-color:#d76658;box-shadow:0 0 0 3px #c0443410;outline:0
+}
+.pw-field-error:empty{display:none}
+@media(max-width:680px){
+ .pw-state--page{--art:176px;--heading:24px;--line-height:34px;--body-text:15px;--leading:24px;--pw-state-gap-art:16px;--pw-state-gap-action:22px}
+ .pw-state--panel{min-height:270px;--art:128px}
+ #pw-exception .pw-state--page{min-height:calc(100svh - 110px)}
+ .pw-toast{bottom:max(22px,env(safe-area-inset-bottom))}
+ .pw-connect{top:calc(14px + env(safe-area-inset-top))}
+}
+@media(prefers-reduced-motion:reduce){.pw-state[data-pw-state="loading"] .pw-state__art,.pw-toast,.pw-connect{animation:none}.pw-state .pw-state__actions>:is(button,a){transition:none}}

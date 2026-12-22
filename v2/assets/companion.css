@@ -272,8 +272,8 @@ body.pw-chat-active header.nav{position:sticky;top:0;z-index:32}
 #pw-copilot .pw-create{height:42px;gap:9px;background:#eaf0ff;border:1px solid #d4e1ff;border-radius:10px;color:#2755fa;justify-content:flex-start;font-weight:500;font-size:14px;padding:0 13px;flex:none}
 #pw-copilot .pw-create:hover{background:#e1eaff}
 .pw-thread-list{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;min-height:0;padding:2px;margin:-2px}
-#pw-copilot .pw-thread-list h3{font-size:12px;color:#77849b;margin:8px 10px 10px;font-weight:400}
-#pw-copilot .pw-thread-list h3:not(:first-child){margin-top:24px}
+#pw-copilot .pw-thread-list>h3{font-size:12px;color:#77849b;margin:8px 10px 10px;font-weight:400}
+#pw-copilot .pw-thread-list>h3:not(:first-child){margin-top:24px}
 .pw-thread-list h3 span{color:#3659ff;padding-left:4px}
 .pw-thread{position:relative;border-radius:10px;margin-bottom:5px}
 .pw-thread:hover{background:#edf1fa}
@@ -290,7 +290,6 @@ body.pw-chat-active header.nav{position:sticky;top:0;z-index:32}
 .pw-confirm{display:flex;gap:10px;align-items:center;padding:10px;font-size:13px;background:#fff;border-radius:9px}
 #pw-copilot [data-ai=keep]{margin-left:auto;color:#667790}
 #pw-copilot [data-ai=delete]{color:#2755fa}
-.pw-no-history{display:grid;justify-items:center;gap:8px;color:#91a0bc;font-size:13px;padding-top:24px}
 #pw-copilot:not(.pw-full) .pw-history{
  position:absolute;inset:0;width:100%;border:0;padding:0;gap:0;z-index:3;background:white;
  animation:pw-history-in .2s cubic-bezier(.18,.8,.38,1)
@@ -303,7 +302,7 @@ body.pw-chat-active header.nav{position:sticky;top:0;z-index:32}
 #pw-copilot:not(.pw-full) [data-ai=thread]{height:48px;padding-left:13px;gap:16px}
 #pw-copilot:not(.pw-full) [data-ai=remove]{top:10px}
 #pw-copilot .pw-thread-list .pw-recent-note{font-size:12px;line-height:20px;color:#828da1;text-align:center;padding:10px 0}
-#pw-copilot:not(.pw-full) .pw-no-history{padding-top:clamp(32px,20vh,200px);color:#76839b;font-size:14px;gap:14px}
+#pw-copilot:not(.pw-full) .pw-thread-list:has(>.pw-state:only-child){display:grid;align-items:center}
 @keyframes pw-history-in{from{opacity:.35;transform:translateY(-5px)}}
 @media(hover:none){
  #pw-copilot [data-ai=remove]{pointer-events:auto;opacity:1}

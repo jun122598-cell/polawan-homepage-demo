@@ -52,10 +52,7 @@
 .qs-card b{font-size:17px}
 .qs-card small{display:block;margin-top:3px;font-size:14px;color:#677692}
 .qs-card>svg{color:#7786a5}
-.qs-empty{padding:56px 18px 48px;text-align:center}
-.qs-empty>svg{margin:0 auto 16px;color:var(--blue)}
-.qs-empty p{margin:6px 0 22px;color:var(--muted)}
-.qs-empty .qs-group{justify-content:center}
+#feed .pw-state__slot .qs-group{justify-content:center}
 @media(min-width:761px) and (max-width:1150px){
  .navin:has(#query){gap:16px}
  .navin:has(#query) .userlinks,.navin:has(#query) nav{gap:14px}
@@ -72,7 +69,6 @@
  .qs-tabs button span{font-size:12px}
  .qs-card b{font-size:16px}
  .qs-card small{font-size:13px}
- .qs-empty{padding:36px 12px}
  body:has(#community-root.has-results:not([hidden])) #pw-gift,body:has(#pw-suggestions:not([hidden])) #pw-gift{display:none}
 }
 @media(max-width:355px){.qs-tabs{padding-inline:10px}.qs-tabs button{font-size:13px}}

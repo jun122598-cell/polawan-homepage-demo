@@ -70,7 +70,7 @@
           </div>
         </div>
         <div class="re-footer">
-          <div role="alert" class="re-error" hidden></div>
+          <div role="alert" class="re-error pw-field-error" hidden></div>
           <small>${symbol('lock')} 应答仅双方可见，平台不提供在线支付</small>
           <button type="button" id="re-cancel">取消</button>
           <button type="submit" class="primary">${submitText}</button>

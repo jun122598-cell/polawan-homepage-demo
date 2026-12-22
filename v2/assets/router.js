@@ -3,6 +3,8 @@
   const {one}=window.PWUI;
   const home=one('#home'), inside=one('#inside'), ecosystem=one('#ecosystem');
   const workStage=one('#pw-stage');
+  const exception=one('#pw-exception'),gallery=one('#pw-gallery');
+  const errors={'403':'forbidden','404':'missing','500':'failed','503':'maintenance',offline:'offline'};
   function showRoute() {
     const raw=location.hash.slice(1).replace(/^[/]/,'')||'top';
     const aliases={'account/personal':'account','account/personal/profile':'account','account/personal/profile/verification':'account/identity/real',
@@ -28,7 +30,28 @@
     window.PWHome.selectSection(id);
     const mainRoute=board||id==='workbench/briefs'
       ? '#workbench' : epPage ? '#ecosystem' : internal ? '#'+id : '#top';
-    const community=window.PWShell.select(id,mainRoute);
+    const isLibrary=/^states(?:\/|$)/.test(id);
+    const account=/^(?:account(?:\/(?:edit|distribution|identity(?:\/(?:real|dev|dis))?))?|messages(?:\/requests)?)$/.test(id);
+    const valid=board||internal||epPage||account||id==='compare'||home.contains(document.getElementById(id))
+      ||/^(?:community|shop|products|forum|requests)(?:\/|$)|^[pfvdu]\d+$/.test(id);
+    const standalone=isLibrary||!valid;
+    const community=window.PWShell.select(standalone?'pw-state-view':id,standalone?'':mainRoute);
+    exception.hidden=valid||isLibrary;
+    gallery.hidden=!isLibrary;
+    if(!isLibrary)window.PWGallery?.leave();
+    if(standalone){
+      home.hidden=true;
+      document.querySelector('body>footer').hidden=true;
+      if(isLibrary)window.PWGallery.show(id);
+      else{
+        const kind=Object.hasOwn(errors,id)?errors[id]:'missing';
+        const content=window.PWState.preset(kind);
+        if(kind==='failed'||kind==='offline')content.secondary={label:'返回首页',href:'#top'};
+        exception.innerHTML='<div class="wrap">'+window.PWState.block(kind,{...content,size:'page'})+'</div>';
+        document.title=content.title+' · PolaWan';
+      }
+      window.scrollTo({top:0,behavior:'instant'});window.PWHome.refresh();return
+    }
     home.hidden=board||internal||epPage||community;
     if(board) {
       window.scrollTo({top:0,behavior:'instant'});

@@ -135,7 +135,7 @@ html:has(#composer[open]){overflow:hidden}
 }
 
 /* 个人主页中的内容管理与互动记录 */
-.postManage,.activityLine,.activitySource,.activitySource .author,.activitySymbol,.profileEmpty,.profileIllustration,.profileIllustration span{display:flex;align-items:center}
+.postManage,.activityLine,.activitySource,.activitySource .author,.activitySymbol{display:flex;align-items:center}
 .postManage{gap:20px;flex:none}
 .postManage button,.replyRemove,.activityAction{min-height:34px;font-size:14px;white-space:nowrap;color:var(--muted)}
 .postManage button:first-child,.postManage button:hover,.activityAction:hover,.replyRemove:hover{color:var(--blue)}
@@ -158,15 +158,6 @@ html:has(#composer[open]){overflow:hidden}
 .activitySource .author svg{width:14px}
 .activitySource b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:3px;font-size:15px}
 .activitySource>svg{color:#8793a9}
-.profileEmpty{flex-direction:column;justify-content:center;gap:9px;padding:44px 20px 48px;text-align:center}
-.profileEmpty h3{font-size:19px;line-height:28px}
-.profileEmpty p{color:var(--muted);font-size:14px;line-height:23px}
-.profileEmpty .primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;height:40px;padding:0 20px;font-size:14px}
-.profileIllustration{position:relative;justify-content:center;width:132px;height:94px;margin-bottom:6px;background:radial-gradient(ellipse,#e8f2ff,transparent 72%)}
-.profileIllustration i,.profileIllustration span{position:absolute;border-radius:16px;width:64px;height:58px;box-shadow:0 7px 16px #526aec19}
-.profileIllustration i{transform:rotate(-14deg) translate(-8px,-6px);background:linear-gradient(145deg,#8dcaff,#6b7df9)}
-.profileIllustration span{justify-content:center;transform:rotate(7deg) translate(4px,3px);background:linear-gradient(150deg,#fff,#e9efff);border:2px solid white;color:#476bfc}
-.profileIllustration>svg{position:absolute;top:2px;right:12px;fill:#aacfff;color:#86a1ff}
 @media(max-width:760px){
  .postManage{gap:13px}
  .postManage button,.activityAction{font-size:13px}
@@ -180,8 +171,6 @@ html:has(#composer[open]){overflow:hidden}
  .activityLine strong{font-size:15px}
  .activitySource{margin-left:0;width:100%;gap:9px;padding:11px}
  .activitySource b{font-size:14px}
- .profileEmpty{padding:30px 20px 36px}
- .profileEmpty p{max-width:19em}
  .memberView .actions{flex-wrap:wrap;gap:10px 14px}
  .memberView .actions button{white-space:nowrap}
 }

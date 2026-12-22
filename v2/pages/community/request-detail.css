@@ -46,7 +46,6 @@
 .pn-offer .m-download:hover{background:#eaf0ff}
 .pn-target-bid .pn-head h3{color:var(--blue)}
 .pn-target-bid .pn-monogram{box-shadow:0 0 0 2px #fff,0 0 0 4px #d7e3ff}
-.pn-answers .pn-empty{margin:0;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:15px}
 @media(max-width:1449px){.pn-detail-page{grid-template-columns:minmax(0,1fr) 302px}}
 @media(max-width:1250px){.pn-detail-page{grid-template-columns:minmax(0,1fr) 274px}}
 @container hub (max-width:850px){

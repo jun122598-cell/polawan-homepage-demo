@@ -70,11 +70,11 @@ const points=()=>window.PWCommunity.points?.();
 const link=(url,txt,cl='pa-link')=>'<a class="'+cl+'" href="'+url+'"'+(/^https?:/i.test(url)?' target="_blank" rel="noopener"':'')+'>'+txt+'</a>';
 const btn=(act,txt,cl='pa-link',args='')=>'<button type="button" class="'+cl+'" data-pa="'+act+'" '+args+'>'+txt+'</button>';
 const arrow=i('chevron-right',16);
-const modal=document.createElement('dialog'), toast=document.createElement('div');
-modal.className='pa-modal';modal.setAttribute('aria-labelledby','pa-title');toast.className='pa-toast';toast.hidden=true;toast.setAttribute('role','status');
-document.body.append(modal,toast);
-let tmr,popTimer,afterLogin,preview='',pinned='',current='',category='全部',onlyUnread=false;
-function tip(message,ms=2300){toast.textContent=message;toast.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>toast.hidden=true,ms)}
+const modal=document.createElement('dialog');
+modal.className='pa-modal';modal.setAttribute('aria-labelledby','pa-title');
+document.body.append(modal);
+let popTimer,afterLogin,preview='',pinned='',current='',category='全部',onlyUnread=false;
+function tip(message,ms=2300){window.PWState.toast(message,undefined,ms)}
 function show(title,body,extra='',masthead=''){
   hide();
   modal.className='pa-modal '+extra;
@@ -158,7 +158,7 @@ function brief({balance,signed,reward,giftClaimed}){
 function bell(){
   const list=unread();
   return '<div class="pa-mini-head"><strong>未读消息</strong>'+(list.length?btn('all','全部已读'):'')+'</div>'+
-    (list.length?list.slice(0,5).map(m=>btn('read-'+esc(m.id),'<b>'+esc(m.title)+'</b><small>'+m.type+' · '+since(m.time)+'</small>','pa-brief')).join(''):'<p class="pa-finished">'+i('checks',25)+'已读完全部消息</p>')+
+    (list.length?list.slice(0,5).map(m=>btn('read-'+esc(m.id),'<b>'+esc(m.title)+'</b><small>'+m.type+' · '+since(m.time)+'</small>','pa-brief')).join(''):window.PWState.block('messages',{size:'mini',title:'没有未读消息',description:'收到新消息时会在这里提醒你。'}))+
     link('#messages','进入消息中心 '+i('arrow-right',15),'pa-mini-bottom')
 }
 function header(){
@@ -524,7 +524,32 @@ function distribution(){
   (orders.length?'<p class="pa-fund-note">客户使用你的邀请码注册后，成交记录会显示在这里。推广佣金按月结算。</p>'+
    '<table class="pa-fund-orders"><thead><tr><th>客户</th><th>成交金额</th><th>结算状态</th></tr></thead><tbody>'+
     orders.map(([name,amount,status])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+esc(amount)+'</td><td><span class="pa-tag'+(status==='待结算'?' pa-amber':'')+'">'+esc(status)+'</span></td></tr>').join('')+
-   '</tbody></table>':'<div class="pa-finished pa-fund-empty">'+i('users',30)+'<strong>暂无分销记录</strong><small>通过专属邀请码注册的客户成交后，可在这里查看结算状态。</small></div>')+'</section>';
+   '</tbody></table>':window.PWState.block('empty',{
+    size:'inline',title:'暂无分销记录',description:'受邀客户成交后，你可以在这里查看成交金额和结算状态。',
+    action:{label:'去邀请客户',href:'#ep-partner-dis'}
+   }))+'</section>';
+}
+function emptyInbox(hasRead){
+ const hints={
+  全部:'你会在这里收到系统通知、互动提醒和积分变动消息。',
+  系统:'账号和服务的重要通知会显示在这里。',
+  互动:'有人回复或点赞你的帖子时，你会收到提醒。',
+  需求:'开发者应答你发布的需求后，你会收到提醒。',
+  积分:'获得或使用积分后，你可以在这里查看变动通知。'
+ };
+ const readOnly=onlyUnread&&hasRead;
+ return window.PWState.block('messages',{
+  size:'inline',
+  title:readOnly?'没有未读消息':'暂无'+(category==='全部'?'':category)+'消息',
+  description:readOnly?'当前消息都已读完，可以回看之前的通知。':hints[category],
+  action:readOnly?btn('show-read','查看已读消息','pa-main'):inbox().length?btn('show-all','查看全部消息','pa-main'):undefined
+ })
+}
+function selectInbox(next,unreadOnly){
+ category=next;onlyUnread=unreadOnly;
+ current=category==='需求'?'messages/requests':'messages';
+ history.replaceState({...history.state,pwInbox:{category,onlyUnread}},'','#'+current);
+ messages()
 }
 function messages(){
  const all=inbox().filter(m=>category==='全部'||category===m.type);
@@ -534,7 +559,7 @@ function messages(){
  const cnt=unread().filter(m=>!k||m.type===g).length;
  return btn('category'+k,i(glyph[g]||'rows-3',20)+'<span>'+g+'<span class="pn-msg-word">消息</span></span>'+(cnt?'<em>'+cnt+'</em>':''),'pa-nav'+(g===category?' is-on':''))
  }).join('')+'</aside><div class="pa-sheet pa-inbox"><div class="pa-between"><h1>'+category+'消息</h1><div class="pa-inbox-ops"><label><input type="checkbox" '+(onlyUnread?'checked':'')+' id="pa-unread">只看未读</label>'+btn('all',i('checks')+(category==='全部'?'全部已读':'本类全部已读'),'pa-soft',all.some(m=>!m.read)?'':'disabled')+'</div></div>'+
- (list.length?list.map(m=>'<article class="pa-msg '+(m.read?'is-read':'')+'"><span class="pa-symbol">'+i(glyph[m.type]||'bell',21)+'</span><button data-pa="read-'+esc(m.id)+'" class="pa-msg-content"><strong>'+esc(m.title)+'</strong><p>'+esc(m.text)+'</p><small>'+date(m.time)+'</small></button>'+(m.read?'<small>已读</small>':btn('mark-'+esc(m.id),'标为已读'))+'</article>').join(''):'<div class="pa-finished">'+i('checks',26)+(onlyUnread?'没有未读消息':'暂无'+(category==='全部'?'':category)+'消息')+'</div>')+'</div></div>'
+ (list.length?list.map(m=>'<article class="pa-msg '+(m.read?'is-read':'')+'"><span class="pa-symbol">'+i(glyph[m.type]||'bell',21)+'</span><button data-pa="read-'+esc(m.id)+'" class="pa-msg-content"><strong>'+esc(m.title)+'</strong><p>'+esc(m.text)+'</p><small>'+date(m.time)+'</small></button>'+(m.read?'<small>已读</small>':btn('mark-'+esc(m.id),'标为已读'))+'</article>').join(''):emptyInbox(all.length>0))+'</div></div>'
 }
 function route(id){
  hide();if(modal.open){modal.close();modal.replaceChildren()}
@@ -544,7 +569,11 @@ function route(id){
  root.hidden=false;
  window.scrollTo({top:0,behavior:'instant'});
  if(!logged()){
-   root.innerHTML='<div class="pa-blank">'+btn('enter','登录 / 注册','pa-main')+'</div>';
+   root.innerHTML='<div class="wrap">'+window.PWState.block('login',{
+    size:'page',title:inboxPage()?'登录后查看消息':'登录后查看个人设置',
+    description:inboxPage()?'查看与你有关的通知和互动。':'管理个人资料和身份认证。',
+    action:btn('enter','登录 / 注册','pa-main')
+   })+'</div>';
    auth();return;
  }
  if(inboxPage()){
@@ -645,12 +674,9 @@ document.addEventListener('click',e=>{
    if(window.PWCheckinUI)window.PWCheckinUI.open();
    else if(window.PWCommunity.sign()&&document.getElementById('community-root').hidden)tip('签到成功，已获得 '+points().reward+' 积分')
   }else if(a==='close')closeView();
-  else if(a.startsWith('category')){
-    category=groups[+a.slice(8)];
-    current=category==='需求'?'messages/requests':'messages';
-    history.replaceState({...history.state,pwInbox:{category,onlyUnread}},'','#'+current);
-    messages();
-  }
+  else if(a==='show-read')selectInbox(category,false);
+  else if(a==='show-all')selectInbox('全部',false);
+  else if(a.startsWith('category'))selectInbox(groups[+a.slice(8)],onlyUnread);
   else if(a.startsWith('read-'))read(a.slice(5),true);
   else if(a.startsWith('mark-'))read(a.slice(5),false);
   else if(a==='all'){
@@ -664,7 +690,7 @@ box.addEventListener('focusin',e=>{const host=e.target.closest('.pa-host');if(ho
 box.addEventListener('focusout',()=>setTimeout(()=>{if(!box.contains(document.activeElement)&&!box.matches(':hover'))hide()},0));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 document.addEventListener('pw:points',header);
-root.addEventListener('change',e=>{if(e.target.id==='pa-unread'){onlyUnread=e.target.checked;history.replaceState({...history.state,pwInbox:{category,onlyUnread}},'');messages()}});
+root.addEventListener('change',e=>{if(e.target.id==='pa-unread')selectInbox(category,e.target.checked)});
 modal.addEventListener('cancel',e=>{e.preventDefault();closeView()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeView()}});
 modal.addEventListener('submit',e=>{

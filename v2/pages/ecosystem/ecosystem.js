@@ -473,12 +473,19 @@
   function lookup() {
     const query = normalize(field.value);
     if (!query) {
-      output.textContent = '请输入伙伴名称或服务内容。';
+      output.innerHTML = '<span class="pw-field-error" role="alert">请输入伙伴名称或服务内容。</span>';
+      field.setAttribute('aria-invalid','true');
       field.focus();
       return;
     }
     const matches = directory.filter(row => row.some(value => normalize(value).includes(query)));
-    output.textContent = matches.length ? '找到 ' + matches.length + ' 位合作伙伴' : '未找到匹配的伙伴，请换个关键词再试。';
+    field.removeAttribute('aria-invalid');
+    if(!matches.length){
+      output.innerHTML=window.PWState.block('search',{size:'inline',title:'没有找到相关伙伴',description:'换个名称或服务关键词试试。',action:'<button type="button" data-reset-query>重新搜索</button>'});
+      output.querySelector('[data-reset-query]').onclick=()=>{field.value='';output.replaceChildren();field.focus()};
+      return;
+    }
+    output.textContent='找到 '+matches.length+' 位合作伙伴';
     if (matches.length) {
       const list = document.createElement('ul');
       for (const [name, type, service] of matches) {
@@ -498,7 +505,7 @@
     event.preventDefault();
     lookup();
   });
-  field.addEventListener('input', () => output.replaceChildren());
+  field.addEventListener('input', () => {field.removeAttribute('aria-invalid');output.replaceChildren()});
   help.querySelectorAll('[data-ep-q]').forEach(button => {
     button.addEventListener('click', () => {
       field.value = button.dataset.epQ;

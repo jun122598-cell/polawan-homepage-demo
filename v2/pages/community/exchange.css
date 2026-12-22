@@ -7,7 +7,6 @@
 .hub-secondary:hover{background:#e2ebff}
 .hub-header .hub-secondary{height:42px;font-size:15px;background:white;box-shadow:inset 0 0 0 1px #dfe6f7}
 .hub-header .hub-secondary:hover{background:#fafdff;box-shadow:inset 0 0 0 1px #98b2fa}
-.hub-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:50px 12px;gap:18px;color:var(--muted)}
 .hub-stats{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0}
 .hub-stat,.hub-symbol,.hub-account-label,.mall-rating,.mall-rating span,.task-line,.l-row,.m-meta,.m-meta span,.m-tags,.m-tools,.m-selects,.m-actions,.m-summary,.m-foot,.m-heading,.m-flow,#m-tabs{display:flex;align-items:center}
 .hub-stat{gap:16px;padding-left:clamp(16px,3.2cqw,36px);position:relative}
@@ -180,10 +179,6 @@ html:has(#dialog[open] .pc-modal){overflow:hidden}
 .pc-filter .inline{gap:8px}
 .pc-filter small,.pc-rule p{color:var(--muted);font-size:14px}
 .pc-filter button[aria-pressed=true]{background:#edf3ff;color:var(--blue)}
-.pc-no-entries{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:32px 0 42px}
-.pc-no-entries>span{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#edf3ff;color:var(--blue);margin-bottom:8px}
-.pc-no-entries>b{font-size:16px}
-#shop-records .pc-no-entries small{color:var(--muted);font-size:14px;line-height:1.6;text-wrap:balance}
 .pc-entry b{overflow-wrap:anywhere}
 .pc-delta{flex:none;text-align:right;font-variant-numeric:tabular-nums}
 .pc-delta strong{font-size:19px;line-height:24px}

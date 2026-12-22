@@ -115,5 +115,5 @@ html:has(#dialog[open] #pw-review){overflow:hidden}
  .mall-goods{grid-template-columns:1fr}
 }
 /* 访客视角仅展示公开点评，私有操作仅在本人点评容器中提供。 */
-#feed > .pr-comment .pr-manage,#feed > .hub-empty > a[href="#products"]{display:none}
+#feed > .pr-comment .pr-manage{display:none}
 #feed > .pr-comment+.pr-comment{margin-top:16px}

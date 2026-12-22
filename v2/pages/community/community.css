@@ -1,18 +1,18 @@
 /* 社区只在对应路由启用，共用布局由站点外壳提供。 */
-@import url("./base.css");
+@import url("./base.css?rev=e8ef4735e6d7");
 @import url("./sky.css");
 @import url("./native.css");
 @import url("./square.css");
 @import url("./gradient.css");
 @import url("./ranking.css");
-@import url("./exchange.css");
-@import url("./forum.css");
+@import url("./exchange.css?rev=9703ff771db1");
+@import url("./forum.css?rev=3aeaa66f06a1");
 @import url("./requests.css");
-@import url("./request-detail.css");
-@import url("./ratings.css");
+@import url("./request-detail.css?rev=88ebc4569607");
+@import url("./ratings.css?rev=d7a97aaa2921");
 @import url("./product-detail.css");
 @import url("./product-invite.css");
-@import url("./search.css");
+@import url("./search.css?rev=3e37b63f9fcf");
 @import url("./request-square.css");
 @import url("./request-threads.css");
 @import url("./request-editor.css");

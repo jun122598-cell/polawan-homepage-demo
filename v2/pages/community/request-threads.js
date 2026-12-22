@@ -32,8 +32,12 @@
    const privacy=mine?'每份应答和留言仅你与该应答人可见':'应答和留言仅你与需求发布者可见';
    const intro='<div class="rt-intro">'+title+
      (shown.length?'<div class="rt-privacy">'+lock+privacy+'</div>':'')+'</div>';
-   const empty=mine?(open?'还没有收到应答。有新应答时，消息中心会通知你。':'这条需求关闭前没有收到应答。'):
-     (open?'提交应答后，你可以与发布者私下留言。其他人看不到你的方案和附件。':'这条需求已关闭，不再接受应答。');
+   const empty=()=>{
+     const title=mine?'暂无应答':open?'提交应答后可私下沟通':'需求已关闭';
+     const description=mine?(open?'有新应答时，消息中心会通知你。':'这条需求关闭前没有收到应答。'):
+       (open?'只有你和发布者能查看你的方案、附件和留言。':'这条需求不再接受应答。');
+     return window.PWState.block('messages',{size:'mini',title,description})
+   };
 
    const offers=shown.map((b,i)=>{
      const key=keyOf(b), id='rt-thread-'+i, expanded=selected===b;
@@ -47,7 +51,7 @@
      const thread=messages.map(m=>message(peer,m.text,m.at,m.side===self).outerHTML).join('');
      const compose=open?'<form class="rt-form"><textarea rows="1" required maxlength="'+limit+'" aria-label="'+prompt+'" placeholder="'+prompt+'…"></textarea>'+
        '<small class="rt-limit" hidden></small><button type="submit" disabled>'+ic('send',15)+'发送</button></form>'+
-       '<div class="rt-error" role="status"></div>':'<div class="rt-readonly">需求已关闭，留言仅供查看</div>';
+       '<div class="rt-error pw-field-error" role="status"></div>':'<div class="rt-readonly">需求已关闭，留言仅供查看</div>';
      const toggle='<button class="rt-toggle" type="button" aria-controls="'+id+'" aria-expanded="'+expanded+'">'+ic('message-circle',16)+
        '双方留言<span class="rt-count"'+(messages.length?'':' hidden')+'>'+messages.length+'</span>'+ic('chevron-down',14)+'</button>';
      return '<article class="pn-offer'+(b===focus?' pn-target-bid':'')+'" data-bid="'+txt(key)+'">'+
@@ -59,7 +63,7 @@
    }).join('');
 
    return '<section class="paper pn-answers" aria-labelledby="pn-replies">'+intro+
-     (offers||'<p class="pn-empty">'+empty+'</p>')+'</section>';
+     (offers||empty())+'</section>';
  }
 
  // 监听器仅绑定在本次渲染的子节点上。折叠时保留各自的未发送内容。

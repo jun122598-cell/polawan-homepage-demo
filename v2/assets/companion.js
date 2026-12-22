@@ -274,6 +274,7 @@ const elapsed=t=>t.pausedAt??Math.max(0,Date.now()-t.start);
 const isBusy=t=>t&&elapsed(t)<processMs;
 const last=t=>t?.turns.at(-1);
 const running=t=>isBusy(last(t))&&last(t).pausedAt==null;
+const offline=()=>location.protocol!=='file:'&&window.PWState.isOffline();
 const stateKey=()=> 'pw-copilot-history-'+(read().loggedIn?read().account:'guest');
 let current=null,threads=[],tickTimer,pendingDelete=null;
 function loadThreads(){
@@ -282,6 +283,7 @@ function loadThreads(){
     const saved=JSON.parse(localStorage.getItem(stateKey()));
     if(Array.isArray(saved)){
       threads=saved.filter(t=>Number.isSafeInteger(t.id)&&Array.isArray(t.turns)&&t.turns.length&&t.turns.every(v=>typeof v.q==='string'&&Number.isFinite(v.start)));
+      syncConnection();
       return;
     }
   }catch{}
@@ -290,6 +292,31 @@ function loadThreads(){
 function save(){
   try{localStorage.setItem(stateKey(),JSON.stringify(threads))}catch{}
 }
+// Only network holds resume automatically. A user pause has no networkHold flag.
+function syncConnection(){
+  const disconnected=offline();
+  let changed=false;
+  for(const thread of threads){
+    const turn=last(thread);
+    if(disconnected&&running(thread)){
+      turn.pausedAt=Math.min(processMs-1,elapsed(turn));
+      turn.networkHold=true;
+    }else if(!disconnected&&turn?.networkHold){
+      turn.start=Date.now()-turn.pausedAt;
+      delete turn.networkHold;delete turn.pausedAt;
+    }else continue;
+    changed=true;
+  }
+  if(!changed)return;
+  save();
+  if(!chatOpen())return;
+  clearTimeout(tickTimer);
+  // Keep drafts, custom answer fields and the selected conversation intact.
+  if(running(current)||log.querySelector('.is-running'))render(false);
+  else {listThreads();schedule()}
+}
+window.addEventListener('offline',syncConnection);
+window.addEventListener('pw:reconnected',syncConnection);
 function threadName(t){
   const q=t.turns[0].q;
   return ['CallWan 与 MaaSWan 对比','企业认证办理入口','营销工具与需求发布'][questions.findIndex(item=>item[1]===q)]||q;
@@ -310,20 +337,24 @@ function listThreads(){
     const title=escapeText(threadName(t));
     if(pendingDelete===t.id)return '<div class="pw-confirm">删除此会话？<button data-ai="keep">取消</button><button data-ai="delete" data-id="'+t.id+'">删除</button></div>';
     const turn=last(t);
-    const badge=running(t)?'<small><i class="pw-spin"></i>进行中</small>':turn.pausedAt!=null?'<small>已暂停</small>':full?'':'<small>'+recentTime(turn.start)+'</small>';
+    const badge=running(t)?'<small><i class="pw-spin"></i>进行中</small>':turn.networkHold?'<small>等待网络</small>':turn.pausedAt!=null?'<small>已暂停</small>':full?'':'<small>'+recentTime(turn.start)+'</small>';
     return '<div class="pw-thread'+(t===current?' chosen':'')+'"><button data-ai="thread" data-id="'+t.id+'" title="'+title+'" aria-current="'+(t===current)+'">'+
       (full?icon('message-circle',16):'')+'<span>'+title+'</span>'+badge+'</button>'+
       '<button data-ai="remove" data-id="'+t.id+'" aria-label="删除会话" title="删除会话">'+trashIcon+'</button></div>';
   };
   const active=threads.filter(running);
-  const empty='<div class="pw-no-history">'+icon('messages-square',28)+'<span>暂无历史会话</span></div>';
+  const empty=()=>window.PWState.block('messages',{
+    size:'mini',title:'暂无历史会话',
+    description:active.length?'当前会话结束后会显示在这里。':'发送消息后，可在这里继续之前的会话。',
+    action:full||field.value?undefined:'<button type="button" data-ai="new">新建会话</button>'
+  });
   const list=ai('.pw-thread-list');
   if(full){
     list.innerHTML=(active.length?'<h3>正在进行 <span>'+active.length+'</span></h3>'+active.map(row).join(''):'')+
-      '<h3>历史会话</h3>'+(threads.filter(t=>!running(t)).map(row).join('')||empty);
+      '<h3>历史会话</h3>'+(threads.filter(t=>!running(t)).map(row).join('')||empty());
   }else{
     list.innerHTML=threads.length?threads.slice(0,limit).map(row).join('')+
-      '<p class="pw-recent-note">仅显示最近 '+limit+' 条对话</p>':empty;
+      '<p class="pw-recent-note">仅显示最近 '+limit+' 条对话</p>':empty();
   }
   historyButton.classList.toggle('has-tasks',!!active.length);
 }
@@ -408,12 +439,12 @@ function hideChat(focus=true){
 function controls(){
   const t=last(current),count=current?.turns.length||0;
   const busy=isBusy(t),ended=count>=10&&!busy;
-  const mode=busy?(t.pausedAt!=null?'继续生成':'暂停生成'):'发送';
+  const mode=t?.networkHold?'等待网络恢复':busy?(t.pausedAt!=null?'继续生成':'暂停生成'):'发送';
   if(send.title!==mode){
     send.title=mode;send.setAttribute('aria-label',mode);
     send.innerHTML=!busy?icon('arrow-up',20):t.pausedAt!=null?glyph('M8 5l11 7-11 7Z'):pauseIcon;
   }
-  send.disabled=!busy&&(ended||!field.value.trim());
+  send.disabled=!!t?.networkHold||(!busy&&(ended||!field.value.trim()));
   field.disabled=ended;
   ai('.pw-composer').hidden=ended;
   ai('.pw-ai-limit').innerHTML=ended?'已达 10 轮，<button data-ai="new">新建会话</button>继续提问':count?'本次对话 '+count+' / 10 轮':'每次对话最多 10 轮';
@@ -435,7 +466,7 @@ function paintRecord(node,t){
   if(isNew){
     node.dataset.phase=phase;
     node.classList.toggle('pw-processing',phase<3&&!paused);
-    el('summary b',node).textContent=phase===3?'处理记录':paused?'已暂停':'正在思考';
+    el('summary b',node).textContent=phase===3?'处理记录':t.networkHold?'等待网络恢复':paused?'已暂停':'正在思考';
   }
   el('summary span',node).textContent=phase+' / 3 步 · '+seconds(dt);
   node.querySelectorAll('.pw-steps details').forEach((step,i)=>{
@@ -444,7 +475,7 @@ function paintRecord(node,t){
     if(isNew){
       step.open=i===phase;
       step.dataset.state=i<phase?'done':i>phase?'wait':paused?'paused':'active';
-      badge.innerHTML=i<phase?icon('check',13)+'已完成':i>phase?'等待':paused?'已暂停':'<i class="pw-spin"></i>进行中 <time></time>';
+      badge.innerHTML=i<phase?icon('check',13)+'已完成':i>phase?'等待':t.networkHold?'等待网络':paused?'已暂停':'<i class="pw-spin"></i>进行中 <time></time>';
     }
     const timer=el('time',badge);
     if(timer)timer.textContent=seconds(dt-i*stageMs);
@@ -523,6 +554,7 @@ function selectThread(t){
 function submit(raw,pick){
   const q=raw.trim(),prev=last(current);
   if(!q||current?.turns.length>=10||isBusy(prev))return;
+  if(offline()){window.PWState.network();return}
   if(!current)current={id:Date.now(),turns:[]};
   const turn={q,start:Date.now(),final:current.turns.length===9};
   if(pick!=null){
@@ -540,6 +572,7 @@ function submit(raw,pick){
 function toggleProgress(){
   const t=last(current);
   if(!isBusy(t))return;
+  if(t.pausedAt!=null&&offline()){window.PWState.network();return}
   if(t.pausedAt==null)t.pausedAt=Math.min(processMs-1,elapsed(t));
   else{t.start=Date.now()-t.pausedAt;delete t.pausedAt}
   save();render();
