@@ -253,3 +253,25 @@ html:has(#dialog[open] .pc-modal){overflow:hidden}
  .rules-link{font-size:13px}
  .rules-link svg{display:none}
 }
+
+/* 访客可先浏览商品和公开任务，登录后原位切换为积分账户。 */
+.shop-guest{display:flex;padding-block:24px}
+.shop-guest .hub-account-label{font-size:clamp(21px,2.6cqw,25px);line-height:1.35;font-weight:600}
+.shop-guest p{margin-top:6px;color:#465f89;font-size:15px;line-height:1.55;text-wrap:balance}
+.shop-guest-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:17px}
+.shop-guest-actions .primary{height:39px;padding:0 19px;font-size:14px}
+.shop-guest-actions .rules-link{color:#324f89}
+.shop-guest-actions .rules-link:hover{color:var(--blue)}
+.shop-guest img{right:3%;width:37%;height:100%;top:0}
+.mall-goods .mall-info{position:relative}
+.mall-goods .mall-info h3 a::after{content:"";position:absolute;inset:0}
+.mall-goods .mall-price button{position:relative}
+@container hub (max-width:590px){
+ .shop-guest{padding:18px}
+ .shop-guest .hub-account-label{font-size:20px;gap:6px}
+ .shop-guest .hub-account-label svg{width:20px}
+ .shop-guest p{font-size:13px;max-width:60cqw}
+ .shop-guest img{right:-4%;top:0;width:49%;height:75%}
+ .shop-guest-actions{margin-top:12px;gap:14px}
+ .shop-guest-actions .primary{height:35px;padding:0 15px;font-size:13px}
+}

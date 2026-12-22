@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const root=document.getElementById('community-root');
-const {icon,products,drawProducts,modelMarks,applySkin}=window.PWCommunity;
+const {icon,products,drawProducts,modelMarks,applySkin,productLogo}=window.PWCommunity;
 const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
 const query=document.getElementById('query');
 const examples={leads:'./assets/cw-leads.png',consult:'./assets/cw-consult.png',retain:'./assets/cw-retain.png'};
@@ -163,7 +163,7 @@ if(!newAccount&&!state.profileRecordsV1){
  }
  if(!state.productReviews?.callwan&&!state.hubV1?.ledger?.some(e=>e.key==='review-callwan')){
    state.productReviews??={};
-   state.productReviews.callwan={date:now-30*hour,score:9,ratings:[9,9,10,8,9],
+   state.productReviews.callwan={date:now-30*hour,scale:5,score:5,ratings:[5,5,5,4],
     text:'给咖啡店做冬季上新海报时，我用同一张杯子照片生成了灯箱和外卖店铺的横幅。两个尺寸的光线很接近，选好底图后只调整了一次标题位置。',
     strength:'换画幅时能保留原图的构图和色调。',gap:'希望可以把常用的品牌色存起来，下次直接选。'};
  }
@@ -208,7 +208,7 @@ function sideNav(){
 }
 function drawReviews(){
  const top=[...products].sort((a,b)=>Number(b.score)-Number(a.score));
- $('#reviews').innerHTML=top.map((p,i)=>'<a class="review" href="#'+p.link+'"><span class="rankno">0'+(i+1)+'</span><img src="'+p.icon+'" alt=""><span class="reviewName"><strong>'+p.name+'</strong><small>'+p.reviews+' 条评价</small></span><span class="reviewScore">'+icon('star',15)+p.score+'</span></a>').join('')
+ $('#reviews').innerHTML=top.map((p,i)=>'<a class="review" href="#'+p.link+'"><span class="rankno">0'+(i+1)+'</span>'+productLogo(p)+'<span class="reviewName"><strong>'+p.name+'</strong><small>'+p.reviews+' 条评价</small></span><span class="reviewScore">'+icon('star',15)+p.score+'</span></a>').join('')
 }
 function userLine(i,meta=users[i][1],badge=false){return '<div class="person">'+btn('person',i,avatar(i)+'<span>'+author(i,badge)+'<small>'+meta+'</small></span>','personName')+follow(i)+'</div>'}
 const heads=['CallWan 海报技能更新','节日海报，先把文案拿掉','门店要货单如何自动汇总？','MaaSWan 四款模型实测','如何区分测试和正式用量？','转交线索时，请保留客户原话','半日游路线的实地复盘','海外评论里，哪些值得先回？','把评论里的采购线索整理成表','表格识别别漏掉空白行'];
@@ -762,15 +762,14 @@ const finder=(()=>{
     rows+=option(mark(title,word),()=>local(value),kind,icon('search',16));
    }
   }
-  for(const p of items)rows+=option(mark(p.name,word)+' · '+mark(p.title,word),()=>direct(word,()=>{remember();location.hash='#'+p.link}),'产品','<img src="'+p.icon+'" alt="">');
+  for(const p of items)rows+=option(mark(p.name,word)+' · '+mark(p.title,word),()=>direct(word,()=>visit('#'+p.link)),'产品',productLogo(p));
   for(const i of people.slice(0,2))rows+=option(mark(personName(i),word),()=>direct(word,()=>visit('#community/user/'+i)),'用户',avatar(i));
   if(mode!==3)for(const n of needs.slice(0,1))rows+=option(mark(n.title,word),()=>direct(word,()=>hub.openRequest(n.id)),'需求',icon('clipboard-list',16));
-  if(mode!==4)for(const g of goods.slice(0,1))rows+=option(mark(g.title,word),()=>direct(word,()=>openGood(g.href)),'商品',icon('shopping-bag',16));
+  if(mode!==4)for(const g of goods.slice(0,1))rows+=option(mark(g.title,word),()=>direct(word,()=>openGood(g.href)),'商品',g.product?productLogo(g.product):icon('shopping-bag',16));
   for(const p of records.slice(0,Math.max(1,6-choices.length)))rows+=option(mark(p.title||p.body,word),()=>direct(word,()=>openThread(p.id)),'帖子',icon('message-circle',16));
   return rows;
  }
  function openGood(hash){
-  if(!signed())return window.PWA.auth(()=>visit(hash));
   visit(hash);
  }
  function show(){
@@ -802,9 +801,6 @@ const finder=(()=>{
   else visit(target);
  }
  function local(word){
-  if(mode===4&&!signed()){
-   close();query.blur();window.PWA.auth(()=>{if(active&&mode===4)local(word)});return
-  }
   save(word);close();query.blur();
   if(mode===3&&!$('#m-list'))visit('#requests');
   query.value=applied=word;
@@ -843,10 +839,10 @@ const finder=(()=>{
   $('#listTitle').textContent='“'+term+'” 的搜索结果';
   $('#filters').innerHTML=btn('backFeed',base(),icon('arrow-left',16)+'返回','more');
   const tabs='<div class="paper qs-tabs" role="group" aria-label="搜索结果分类">'+Object.entries(groups).map(([k,[label,n]])=>btn('facet',k,label+'<span>'+n+'</span>','forumTab','aria-pressed="'+(facet===k)+'"')).join('')+'</div>';
-  const productCards=include('products')?items.map(p=>'<a class="qs-card" href="#'+p.link+'"><img src="'+p.icon+'" alt=""><span><b>'+mark(p.name,term)+'</b><small>'+mark(p.title+' · '+p.desc,term)+'</small></span>'+icon('arrow-up-right',18)+'</a>').join(''):'';
+  const productCards=include('products')?items.map(p=>'<a class="qs-card" href="#'+p.link+'">'+productLogo(p)+'<span><b>'+mark(p.name,term)+'</b><small>'+mark(p.title+' · '+p.desc,term)+'</small></span>'+icon('arrow-up-right',18)+'</a>').join(''):'';
   const personCards=include('people')?people.map(i=>btn('person',i,avatar(i)+'<span><b>'+mark(personName(i),term)+'</b><small>'+users[i][1]+'</small></span>'+icon('chevron-right',18),'qs-card')).join(''):'';
   const moreCards=(k,label,glyph,rows)=>!include(k)?'':rows.map(r=>btn('searchHit',r.href,
-   '<span class="qs-symbol">'+icon(glyph,21)+'</span><span><b>'+mark(r.title,term)+'</b><small>'+label+' · '+mark(r.note,term)+'</small></span><em>'+txt(r.price)+'</em>'+icon('chevron-right',18),'qs-card qs-entry')).join('');
+   (r.product?productLogo(r.product):'<span class="qs-symbol">'+icon(glyph,21)+'</span>')+'<span><b>'+mark(r.title,term)+'</b><small>'+label+' · '+mark(r.note,term)+'</small></span><em>'+txt(r.price)+'</em>'+icon('chevron-right',18),'qs-card qs-entry')).join('');
   const cards=productCards+personCards+moreCards('needs','需求','clipboard-list',needs)+moreCards('goods','商品','shopping-bag',goods);
   const empty='<div class="paper qs-empty">'+icon('search',32)+'<h3>没有找到相关'+(facet==='all'?'内容':groups[facet][0])+'</h3><p>换个关键词，或试试大家在搜的内容</p><div class="qs-group">'+popular[mode].slice(0,3).map(t=>btn('keyword',t,txt(t),'qs-tag')).join('')+'</div></div>';
   feedList.innerHTML=tabs+(cards?'<div class="paper qs-hits">'+cards+'</div>':'')+listing.slice(0,limit).map(article).join('')+(!groups[facet][1]?empty:'');
@@ -961,7 +957,7 @@ async function onCommunityAction(e){
  case 'find':query.focus();break;
  case 'keyword':finder.commit(id);break;
  case 'facet':finder.setFacet(id);break;
- case 'searchHit':if(id.startsWith('#shop/buy/'))finder.openGood(id);else if(id.startsWith('#requests/detail/'))hub.openRequest(decodeURIComponent(id.split('/')[2]));break;
+ case 'searchHit':if(id.startsWith('#shop/buy/')||id.startsWith('#products/detail/'))finder.openGood(id);else if(id.startsWith('#requests/detail/'))hub.openRequest(decodeURIComponent(id.split('/')[2]));break;
  case 'compose':compose(mode===3?'需求发布':'');break;
  case 'ask':compose('需求发布');break;
  case 'remove':clearMedia();renderImages();break;
@@ -1001,9 +997,15 @@ async function onCommunityAction(e){
  }
 }
 root.addEventListener('click',onCommunityAction);
+root.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#products/detail/"]');
+ if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ if(link.hash!==location.hash)visit(link.hash);
+ else window.scrollTo({top:0,behavior:'instant'});
+});
 // Only explicit page navigation changes the route. Filters and replies stay in place.
 function navigate(id){
- if(Number(id)===4&&!signed())return window.PWA.auth(()=>navigate(4));
  const hash=sections.find(item=>item.mode===Number(id)).route;
  if(location.hash===hash)fromHash();
  else {remember();location.hash=hash}
@@ -1070,9 +1072,10 @@ function fromHash(){
  }
  if(mode===1){
    window.scrollTo(0,0);
-   productRank?.open(anchor,product)
+   productRank?.open(anchor,product);
+   if(restore)window.scrollTo({top:snapshot.y,behavior:'instant'})
  }
- else if(mode>=3){window.scrollTo(0,0);hub?.open(anchor,product)}
+ else if(mode>=3){window.scrollTo(0,0);hub?.open(anchor,product);if(shop&&restore)window.scrollTo({top:snapshot.y,behavior:'instant'})}
  else window.scrollTo({top:restore?snapshot.y:0,behavior:'instant'});
 }
 
@@ -1085,12 +1088,36 @@ const covers=Array.from(templates.querySelectorAll('a'));
 // 产品排行和筛选
 const productRank=(() => {
  const area=$('#productRanking'), board=$('#pr-list');
- const seed=[[1,0,10,"2 小时前","同一副雪镜要出竖版海报和店铺横幅。我固定了产品图和标题，只改画面比例，两版的雪道背景还能接得上。"],[2,1,9,"4 小时前","把同一批工单分别交给 DeepSeek 和 Qwen 做分类，换模型只改了一处参数。希望以后能把两次调用的用量放在一起看。"],[3,1,10,"昨天","之前每接一个模型都要重新写请求。现在用同一套接口跑摘要和校对，调试时能直接查到哪次调用出了问题。"],[6,0,9,"昨天","我用同一份产品资料做了中英文两版图文，型号和规格都保留了。英文标题有点长，发布前又删了几个词。"],[5,0,9,"2 天前","拍完一条半日游线路，把沿途照片和时间表交给 CallWan，就能先排好视频顺序。换个开头还能再剪一版。"],[4,1,9,"3 天前","给客服和销售分别建了密钥，月底核对模型用量方便了很多。按项目筛选以后，测试时的调用也能单独看。"]];
+ const seed=[[1,0,5,"2 小时前","同一副雪镜要出竖版海报和店铺横幅。我固定了产品图和标题，只改画面比例，两版的雪道背景还能接得上。"],[2,1,4,"4 小时前","把同一批工单分别交给 DeepSeek 和 Qwen 做分类，换模型只改了一处参数。希望以后能把两次调用的用量放在一起看。"],[3,1,5,"昨天","之前每接一个模型都要重新写请求。现在用同一套接口跑摘要和校对，调试时能直接查到哪次调用出了问题。"],[6,0,4,"昨天","我用同一份产品资料做了中英文两版图文，型号和规格都保留了。英文标题有点长，发布前又删了几个词。"],[5,0,5,"2 天前","拍完一条半日游线路，把沿途照片和时间表交给 CallWan，就能先排好视频顺序。换个开头还能再剪一版。"],[4,1,5,"3 天前","给客服和销售分别建了密钥，月底核对模型用量方便了很多。按项目筛选以后，测试时的调用也能单独看。"]];
  const labels=products.map(p=>p.name.toLowerCase());
  const canInvite=i=>labels[i]==='callwan';
- const base=products.map(p=>({sum:Number(p.score)*p.reviews,count:p.reviews}));
+ let detail=-1;
+ const stars=(value,size=16)=>'<span class="pc-stars" aria-label="'+value+' 星">'+
+  [1,2,3,4,5].map(n=>{
+   const glyph=icon('star',size);
+   if(n>value&&n-1<value){
+     const percent=Math.round(100*(value-n+1));
+     return '<span class="pc-fraction">'+glyph+'<span class="lit" style="--filled:'+percent+'%">'+glyph+'</span></span>'
+   }
+   return '<span class="'+(n<=value?'lit':'')+'">'+glyph+'</span>'
+  }).join('')+'</span>';
+ const scoreText=value=>value.toFixed(2).replace(/(\.\d)0$/,'$1');
  const myReviewsPage={route:'#products/reviews'};
  const mine=state.productReviews||={};
+ // Preserve text and original reward history when upgrading ten-point reviews.
+ const asStars=n=>n?Math.min(5,Math.max(1,Math.round(n/2))):0;
+ for(const entry of Object.values(mine)){
+   if(entry&&entry.scale!==5){
+     entry.score=asStars(entry.score);
+     entry.ratings=(entry.ratings||[entry.score*2]).map(asStars);
+     entry.scale=5;
+   }
+ }
+ function distribution(i){
+   const bins=products[i].stars.slice(),vote=mine[labels[i]];
+   if(vote?.score)bins[vote.score-1]++;
+   return bins;
+ }
 
  const branch='<path d="M15 36C6 31 3 19 10 8 M13 32Q10 23 4 24Q6 31 13 32Z M9 26Q8 18 1 16Q2 24 9 26Z M7 19Q10 11 5 8Q2 14 7 19Z M8 12Q15 7 13 2Q7 5 8 12Z M8 21Q15 18 15 13Q9 14 8 21Z M11 28Q18 25 17 20Q12 22 11 28Z"/>';
  const laurel='<svg width="19" height="38" viewBox="0 0 19 38" fill="currentColor" stroke="currentColor" stroke-width=".65" stroke-linejoin="round">'+branch+'</svg>';
@@ -1099,8 +1126,8 @@ const productRank=(() => {
 
  function sync(){
    products.forEach((p,i)=>{
-    const vote=mine[labels[i]], total=base[i].count+Number(!!vote);
-    p.score=((base[i].sum+(vote?.score||0))/total).toFixed(1);p.reviews=total;
+    const bins=distribution(i),total=bins.reduce((n,v)=>n+v,0);
+    p.score=scoreText(bins.reduce((n,v,k)=>n+(k+1)*v,0)/total);p.reviews=total;
     const card=covers[i];
     const tile=$('#pair')?.querySelectorAll('a')[i];
     if(tile?.querySelector('.rating strong')){tile.querySelector('.rating strong').textContent=p.score;tile.querySelector('.rating span').textContent=total+' 条评价';tile.setAttribute('aria-label',p.name+'，'+p.title+'，评分 '+p.score+'，'+total+' 条评价')}
@@ -1123,35 +1150,97 @@ const productRank=(() => {
     mark.className='pr-place';mark.innerHTML=laurel+'<b>0'+(idx+1)+'</b>'+laurel;
     scene.querySelectorAll('[id]').forEach(node=>{const id=node.id;node.id='pr-'+id;scene.querySelectorAll('[fill="url(#'+id+')"]').forEach(z=>z.setAttribute('fill','url(#pr-'+id+')'))});
     item.append(scene);
-    item.insertAdjacentHTML('beforeend','<div class="pr-bottom"><div class="pr-score">'+star+'<strong>'+p.score+'</strong><span>'+p.reviews+' 条评价</span></div>'+
-     (canInvite(i)?'<button disabled type="button" class="pr-invite">'+icon('share-2',16)+'邀请注册</button>':'')+
-     '<button data-pr="write" data-index="'+i+'" type="button" class="primary">'+icon('pen-line',16)+(current(i)&&signedIn()?'修改点评':'写点评')+'</button></div>');
+    item.insertAdjacentHTML('beforeend','<div class="pr-bottom"><a class="pr-score" href="#'+p.link+'" aria-label="查看 '+p.name+' 详情">'+star+'<strong>'+p.score+'</strong><span>'+p.reviews+' 条评价</span></a>'+actions(i)+'</div>');
     board.append(item)
   });
  }
- const dims=['总体','功能','易用性','服务','性价比'];
+ const dims=['总体','功能表现','易用性','服务支持'];
+ const impressions=['很糟糕','较差','一般','满意','超预期'];
  const current=i=>mine[labels[i]];
- const signedIn=()=>window.PWA?.logged()??true;
- const prompts=[
-  ['例如，你用 CallWan 制作了什么内容？成品能直接用吗？','海报改尺寸时能保留主图','竖版标题的边距还可以优化'],
-  ['例如，你接入了哪些模型？切换和调试体验如何？','换模型时只需要改一个参数','希望能对比两次调用的费用']
- ];
+ const signedIn=()=>window.PWA?.logged()??false;
+ const prompts=['用 CallWan 做了哪些营销内容？说说出图效果或制作体验…','用 MaaSWan 接入了哪些模型？说说调试和调用体验…'];
+ function invite(){
+   window.PWA.auth(()=>window.PWCommunity.inviteCallWan({
+     modal,dialog,icon,account:newAccount?'new':'partner',ledger:state.hubV1?.ledger||[]
+   }))
+ }
+ function actions(i){
+   return (canInvite(i)?'<button type="button" class="pr-invite" data-pr="invite" data-index="0">'+icon('share-2',16)+'邀请注册</button>':'')+
+    '<button data-pr="write" data-index="'+i+'" type="button" class="primary">'+icon('pen-line',16)+(current(i)&&signedIn()?'修改点评':'写点评')+'</button>'
+ }
+ function renderDetail(i){
+   const p=products[i],holder=$('#pr-detail');
+   const intro=i?'用统一接口接入 DeepSeek、Qwen 等模型，比较输出效果，跟踪每个项目的调用与用量。':
+     '从一份产品资料出发，制作海报和营销视频，发现有购买意向的客户。';
+   const bins=distribution(i);
+   const distributionHTML=bins.slice().reverse().map((count,k)=>
+     '<div><span>'+(5-k)+' 星</span><progress max="'+p.reviews+'" value="'+count+'" aria-label="'+(5-k)+' 星，'+count+' 条"></progress><span>'+count+'</span></div>'
+   ).join('');
+   const code=new URLSearchParams(location.search).get('invite');
+   const joining=canInvite(i)&&!signedIn()&&/^PW[A-Z2-9]{6}$/.test(code||'');
+   document.title=p.name+' · 产品详情 · PolaWan 社区';
+   holder.innerHTML='<div class="returnStrip">'+btn('backFeed','#products',icon('arrow-left',16)+'返回','threadBack')+'</div>'+
+    (joining?'<div class="pd-join paper">'+icon('gift',21)+'<span>好友邀请你体验 CallWan<small>邀请码 '+code+'</small></span><button type="button" class="primary" data-pr="join" data-index="0">登录 / 注册</button></div>':'')+
+    '<article class="paper pd-card"><div class="pd-hero '+(i?'pd-models':'pd-marketing')+'">'+
+     '<div class="pd-copy"><div class="pd-title"><span class="pd-symbol"></span><h1>'+p.name+'</h1></div>'+
+      '<h2>'+p.title+'</h2><p>'+intro+'</p><div class="pd-actions">'+actions(i)+'</div></div>'+
+     '<div class="pd-sample '+(i?'np-maas':'np-call')+'" aria-hidden="true"></div></div>'+
+     '<div class="pd-feedback"><div class="pd-avg"><h3>综合评分</h3><div><strong>'+p.score+'</strong>'+stars(Number(p.score),19)+'</div><small>共 '+p.reviews+' 条评价</small></div>'+
+     '<div class="pd-distribution">'+distributionHTML+'</div></div></article>';
+   const cover=covers[i].cloneNode(true);
+   cover.querySelectorAll('[id]').forEach(el=>{
+     const id=el.id;el.id='pd-'+id;
+     cover.querySelectorAll('[fill="url(#'+id+')"]').forEach(a=>a.setAttribute('fill','url(#pd-'+id+')'));
+   });
+   holder.querySelector('.pd-symbol').append(cover.querySelector('.np-mark svg'));
+   holder.querySelector('.pd-sample').append(cover.querySelector('.np-field'),cover.querySelector('.np-view'));
+ }
  function editorFor(i){
-   const data=current(i), p=products[i], example=prompts[i];
-   const rates=dims.map((label,k)=>{
-     const score=data?.ratings?.[k]??(k===0?data?.score:0);
-     return '<div class="pr-dimension" role="radiogroup" aria-label="'+label+'评分"><span>'+label+'</span>'+
-       Array.from({length:10},(_,n)=>'<label><input type="radio" required name="rating'+k+'" aria-label="'+label+' '+(n+1)+' 分" value="'+(n+1)+'" '+(n+1===score?'checked':'')+'><span>'+(n+1)+'</span></label>').join('')+'</div>'
-   }).join('');
-   const hint=data||hub.reviewed(labels[i])?'每个产品可发布一条点评':'首次点评可得 20 积分';
+   const data=current(i),p=products[i];
+   const rate=(label,k)=>{
+     const selected=data?.ratings?.[k]??(k===0?data?.score:0);
+     return '<div class="pr-rate '+(k?'pr-subrate':'pr-overall')+'" role="radiogroup" aria-label="'+label+'评分">'+
+       (k?'<span>'+label+'</span>':'')+
+       impressions.map((desc,n)=>'<label class="'+(n<selected?'is-lit':'')+'">'+
+         '<input type="radio" name="rating'+k+'" value="'+(n+1)+'" aria-label="'+label+' '+(n+1)+' 星，'+desc+'" '+(!k?'required ':'')+(n+1===selected?'checked':'')+'>'+
+         '<span>'+icon('star',k?21:26)+'</span>'+(k?'':'<em>'+desc+'</em>')+'</label>').join('')+'</div>'
+   };
+   const hint=data||hub.reviewed(labels[i])?'':'<span>'+icon('gift',15)+'首次点评 +20 积分</span>';
+   const text=[data?.text,data?.strength&&'优点：'+data.strength,data?.gap&&'不足：'+data.gap].filter(Boolean).join('\n');
+   const limit=Math.max(1000,text.length);
    modal(data?'修改点评':'写点评',
-    '<form id="pw-review" data-index="'+i+'"><div class="pr-target"><img src="'+p.icon+'" alt=""><div><b>'+p.name+'</b><small>'+p.title+'</small></div><span>'+hint+'</span></div>'+
-    '<div class="row pr-caption"><b>使用评分</b><small>1 分最低，10 分最高</small></div><div class="pr-dimensions">'+rates+'</div>'+
-    '<label class="pr-body"><span>使用体验</span><textarea required rows="3" name="experience" maxlength="1000" placeholder="'+example[0]+'">'+txt(data?.text||'')+'</textarea></label>'+
-    '<div class="pr-aspects"><label>优点<small>选填</small><input type="text" name="strength" maxlength="120" placeholder="'+example[1]+'" value="'+txt(data?.strength||'')+'"></label>'+
-    '<label>不足<small>选填</small><input type="text" name="gap" maxlength="120" placeholder="'+example[2]+'" value="'+txt(data?.gap||'')+'"></label></div>'+
-    '<div class="m-actions"><button type="button" data-act="close" class="hub-secondary">取消</button><button class="primary" type="submit">'+(data?'保存修改':'发布点评')+'</button></div></form>');
-   dialog.scrollTop=0
+    '<form id="pw-review" data-index="'+i+'" novalidate><div class="pr-target">'+productLogo(p)+'<div><b>'+p.name+'</b><small>'+p.title+'</small></div>'+hint+'</div>'+
+    rate('总体',0)+
+    '<div class="pr-break"><span>分项评分</span><small>选填</small><button type="button" class="pr-reset">清空</button></div>'+
+    '<div class="pr-dimensions">'+dims.slice(1).map((label,k)=>rate(label,k+1)).join('')+'</div>'+
+    '<div class="pr-body"><textarea required rows="3" aria-label="使用体验" name="experience" maxlength="'+limit+'" placeholder="'+prompts[i]+'">'+txt(text)+'</textarea><small></small></div>'+
+    '<div class="pr-foot"><span role="alert"></span><button type="button" data-act="close" class="hub-secondary">取消</button><button class="primary" type="submit">'+(data?'保存修改':'发布点评')+'</button></div></form>');
+   dialog.scrollTop=0;
+   const form=$('#pw-review'),body=form.elements.experience;
+   const updateCount=()=>{form.querySelector('.pr-body small').textContent=body.value.length+' / '+limit};
+   const resetButton=form.querySelector('.pr-reset');
+   const syncReset=()=>{resetButton.hidden=!form.querySelector('.pr-subrate input:checked')};
+   const clearError=()=>{form.querySelector('[role=alert]').textContent='';body.removeAttribute('aria-invalid')};
+   updateCount();syncReset();
+   body.oninput=()=>{updateCount();clearError()};
+   form.querySelectorAll('.pr-rate').forEach(row=>{
+     const labels=Array.from(row.querySelectorAll('label'));
+     const paint=n=>labels.forEach((el,k)=>{
+       el.classList.toggle('is-lit',k<n);
+       el.classList.toggle('is-choice',k+1===n);
+     });
+     const restore=()=>paint(Number(row.querySelector('input:checked')?.value||0));
+     restore();
+     labels.forEach((el,k)=>{el.onpointerenter=e=>{if(e.pointerType==='mouse')paint(k+1)}});
+     row.onpointerleave=restore;
+     row.onchange=()=>{restore();syncReset();clearError()};
+   });
+   resetButton.onclick=()=>{
+     form.querySelectorAll('.pr-subrate input:checked').forEach(input=>{
+       input.checked=false;input.dispatchEvent(new Event('change',{bubbles:true}))
+     });
+     form.querySelector('.pr-subrate input').focus({preventScroll:true});
+   }
  }
  function remove(i){
     modal('删除点评','<section class="pr-delete"><p>确定删除对 '+products[i].name+' 的点评吗？删除后，产品评分和评价数会同步更新。</p>'+
@@ -1168,10 +1257,11 @@ const productRank=(() => {
    }
    dialog.close();
    sync();renderRanking();
-   if(entry&&mode===1&&scoped!==-2){
+   if(entry&&mode===1&&detail===-1&&scoped!==-2){
      finder.close();query.value=needle='';finder.sync();scoped=-1;
      if(location.hash.startsWith('#products/'))history.replaceState(history.state,'','#products')
    }
+   if(mode===1&&detail>=0){needle=query.value='';finder.sync();renderDetail(detail)}
    comments();
    const container=$('.pr-mine');if(container)container.innerHTML=myReviews();
    document.dispatchEvent(new Event('pw:reviews'));
@@ -1181,19 +1271,24 @@ const productRank=(() => {
    const f=e.target;if(f.id!=='pw-review')return;
    e.preventDefault();
    const i=Number(f.dataset.index),values=new FormData(f),text=values.get('experience').trim();
+   const error=f.querySelector('[role=alert]');
+   if(!values.has('rating0')){
+     error.textContent='请选择总体星级';f.elements.rating0[0].focus();return
+   }
    if(!text){
-     f.elements.experience.setCustomValidity('请输入使用体验');
-     f.elements.experience.reportValidity();
-     f.elements.experience.oninput=()=>f.elements.experience.setCustomValidity('');
-     return
+     error.textContent='请填写使用体验';
+     f.elements.experience.setAttribute('aria-invalid','true');f.elements.experience.focus();return
    }
    const ratings=dims.map((_,k)=>Number(values.get('rating'+k)));
-   if(!ratings.every(s=>s>=1&&s<=10))return;
-   save(i,{score:ratings[0],ratings,text,strength:values.get('strength').trim(),gap:values.get('gap').trim(),date:Date.now()})
+   if(!ratings[0]||!ratings.every(s=>Number.isInteger(s)&&s>=0&&s<=5))return;
+   save(i,{scale:5,score:ratings[0],ratings,text,date:Date.now()})
  });
  root.addEventListener('click',e=>{
    const b=e.target.closest('[data-pr]');if(!b)return;
    const i=Number(b.dataset.index);
+   if(!products[i])return;
+   if(b.dataset.pr==='invite'){if(canInvite(i))invite();return}
+   if(b.dataset.pr==='join'){window.PWA.auth();return}
    window.PWA.auth(()=>{
      if(b.dataset.pr==='write')editorFor(i);
      else if(b.dataset.pr==='remove'&&current(i))remove(i);
@@ -1205,11 +1300,10 @@ const productRank=(() => {
    return [...own,...seed]
  }
  function review([u,i,s,t,body,data]){
-   const meta=data?.ratings?'<div class="pr-dim-summary">'+dims.slice(1).map((d,k)=>'<span>'+d+' <b>'+data.ratings[k+1]+'</b></span>').join('')+'</div>':'';
    const lines=[['优点',data?.strength],['不足',data?.gap]].filter(x=>x[1]).map(([key,val])=>'<p class="pr-extra"><b>'+key+'</b>'+txt(val)+'</p>').join('');
    const manage=u===7?'<div class="pr-manage"><button type="button" data-pr="write" data-index="'+i+'">'+icon('pen-line',15)+'修改点评</button><button type="button" data-pr="remove" data-index="'+i+'">删除</button></div>':'';
    return '<article class="paper pr-comment"><div class="row">'+btn('person',u,avatar(u)+'<span>'+author(u)+'<small>'+txt(t)+'</small></span>','personName')+
-    '<div class="pr-value"><span>'+products[i].name+'</span>'+star+'<b>'+s+' 分</b></div></div>'+meta+'<p>'+txt(body)+'</p>'+lines+manage+'</article>'
+    '<div class="pr-value">'+(detail===i&&mode===1?'':'<a href="#'+products[i].link+'">'+products[i].name+'</a>')+stars(s)+'</div></div><p>'+txt(body)+'</p>'+lines+manage+'</article>'
  }
  function noReviews(own){return profileEmpty('reviews',own)}
  function byUser(i){
@@ -1226,6 +1320,7 @@ const productRank=(() => {
  }
  function comments(){
    const filters=[['全部',-1],...products.map((p,i)=>[p.name,i]),['我的点评',-2]];
+   $('#pr-filters').hidden=detail>=0;
    $('#pr-filters').innerHTML=filters.map(([t,k])=>'<button data-rank="filter" data-product="'+k+'" class="chip" aria-pressed="'+(scoped===k)+'">'+t+'</button>').join('');
    const rows=matchingReviews(needle);
    $('#pr-comments').innerHTML=rows.map(review).join('')||(scoped===-2&&!needle?noReviews(true):'<div class="paper empty">没有符合条件的点评</div>');
@@ -1241,6 +1336,14 @@ const productRank=(() => {
    if(index===-2)window.PWA.auth(show);else show()
  });
  function open(anchor,slug){
+   detail=anchor==='detail'?labels.indexOf(slug):-1;
+   board.hidden=detail>=0;
+   $('#pr-detail').hidden=detail===-1;
+   $('#pr-detail').replaceChildren();
+   $('#pr-heading h2').textContent=detail>=0?'用户点评':'最新点评';
+   if(detail>=0){
+     needle='';scoped=detail;renderDetail(detail);comments();return
+   }
    needle='';scoped=anchor==='comments'?labels.indexOf(slug):anchor==='reviews'?-2:-1;
    if(scoped===-2&&!signedIn()){
      scoped=-1;comments();
@@ -1252,7 +1355,16 @@ const productRank=(() => {
    else if(anchor)history.replaceState(history.state,'','#products')
  }
  sync();renderRanking();
- return {open,myReviews,byUser,suggest,search(value){needle=value.toLowerCase();comments();if(needle)go('#pr-heading');else go('#productRanking')}};
+ window.addEventListener('pw:authchange',()=>{
+   if(!signedIn()&&dialog.querySelector('#pw-review,.cw-invite,.pr-delete')){
+     dialog.close();$('#details').replaceChildren();
+   }
+   if(active&&mode===1){
+     if(detail>=0)renderDetail(detail);else renderRanking();
+     comments();
+   }
+ });
+ return {open,invite,myReviews,byUser,suggest,search(value){needle=value.toLowerCase();comments();if(needle)go('#pr-heading');else go('#productRanking')}};
 })();
 
 // 需求、积分与兑换
@@ -1825,6 +1937,11 @@ function panelButton(name,variant='more'){
  return cta(name,symbol+panels[name].title+(variant==='more'?ic('chevron-right',16):''),variant,'aria-haspopup="dialog" aria-controls="dialog"')
 }
 function account(){
+ if(!logged())return '<section class="hub-balance shop-account shop-guest" id="shop/points" tabindex="-1" aria-label="我的积分">'+
+   '<div class="shop-wallet"><h2 class="hub-account-label">'+ic('coins',24)+'我的积分</h2>'+
+   '<p>签到、发帖、写点评，赚积分兑换 AI 服务</p>'+
+   '<div class="shop-guest-actions">'+cta('loginShop','登录查看积分','primary','aria-haspopup="dialog"')+panelButton('rules','rules-link')+'</div></div>'+
+   '<img src="./assets/community/points-art.svg" alt=""></section>';
  const total=db.ledger.reduce((s,e)=>{s[e.delta>0?0:1]+=Math.abs(e.delta);return s},[0,0]);
  return '<section class="hub-balance shop-account" id="shop/points" tabindex="-1" aria-label="我的积分">'+
  '<div class="shop-wallet"><div class="wallet-head"><h2 class="hub-account-label">'+ic('coins',21)+'我的积分</h2>'+panelButton('rules','rules-link')+'</div>'+
@@ -1834,8 +1951,23 @@ function account(){
 }
 // 共享商城弹窗，兼容原有直达链接，并保留底页的筛选和滚动位置。
 let pointsDialog=null;
+// 登录后继续原操作。切换或注册账号会刷新页面，先保留目标，取消时还原浏览位置。
+function accessShop(hash,next){
+ if(logged())return next();
+ const back=location.hash===hash?'#shop':location.hash;
+ const restore=()=>{if(location.hash===hash)history.replaceState(history.state,'',back)};
+ history.replaceState(history.state,'',hash);
+ window.PWA.auth(()=>{
+   if(location.hash!==hash)return;
+   restore();next()
+ });
+ document.querySelector('.pa-login[open]')?.addEventListener('close',()=>{
+   if(!logged())restore()
+ },{once:true})
+}
 function openPointsDialog(name){
  const hash=panels[name].route;
+ if(name!=='rules'&&!logged())return accessShop(hash,()=>openPointsDialog(name));
  const previous=location.hash===hash||location.hash.startsWith('#shop/buy')?'#shop':location.hash;
  pointsDialog={hash,previous,name};
  if(location.hash!==hash)history.replaceState(history.state,'',hash);
@@ -1863,14 +1995,14 @@ const taskList=()=>[
  ['clipboard-list','发布需求','首次审核通过并公开后获得积分',10,'request','去发布'],
  ['star','产品点评','首次点评每款产品可获 20 积分',20,'review','去点评'],
  ['calendar','报名活动','同一场活动仅奖励一次',30,'event','暂无活动'],
- ['users','邀请注册','邀请好友注册 CallWan，每满 3 人额外获得 100 积分',50,'invite','暂未开放']
+ ['users','邀请注册','邀请好友注册 CallWan，每满 3 人额外获得 100 积分',50,'invite','去邀请']
 ];
 function tasks(){
  const items=matchingTasks(needle).slice(0,moreTasks||needle?undefined:4);
  if(!items.length)return '';
  const expand=needle?'':cta('tasks',(moreTasks?'收起任务':'全部任务')+ic('chevron-down',16),'more shop-toggle','aria-expanded="'+moreTasks+'" aria-controls="task-list"');
  return '<section id="earn-tasks"><div class="row hd"><h2>赚积分</h2>'+expand+'</div><div id="task-list" class="paper task-list">'+items.map(([mark,title,note,v,a,verb])=>{
-   const done=a==='review'?goods.every(g=>reviewed(g.slug)):db.ledger.some(e=>e.key===a),locked=['event','invite'].includes(a);
+   const done=logged()&&(a==='review'?goods.every(g=>reviewed(g.slug)):db.ledger.some(e=>e.key===a)),locked=a==='event';
    return '<div class="task-line"><span class="hub-symbol">'+ic(mark,23)+'</span><div class="task-desc"><b>'+title+'</b><small>'+(done?(a==='gift'?'礼包已到账':a==='review'?'两款产品的首次点评奖励均已领取':'今天已签到，明天再来'):note)+'</small></div><span class="task-points">+'+units(v)+' 积分</span>'+(locked?'<span class="pc-later">'+verb+'</span>':cta('task',done?(a==='gift'?'已领取':a==='review'?'已完成':'已签到'):verb,'hub-secondary','data-key="'+a+'" '+(done?'disabled':'')))+'</div>'
  }).join('')+'</div></section>'
 }
@@ -1893,7 +2025,7 @@ function ledger(){
 }
 function rules(){
  const groups=[
- ['coins','如何获得积分','每日签到可得 '+checkinReward+' 积分，新人礼包可领取 1,000 积分，每人限领一次。','每发布一篇帖子或一条需求可得 10 积分。'],
+ ['coins','如何获得积分','每日签到可得 '+checkinReward+' 积分，新人礼包可领取 1,000 积分，每人限领一次。','每发布一篇帖子可得 10 积分，需求首次审核通过并公开后可得 10 积分。'],
  ['users','点评、活动与邀请','每个产品首次点评可得 20 积分，修改或删除后再点评不重复奖励。报名活动可得 30 积分，同一场活动限一次。','每邀请一位好友注册 CallWan 可得 50 积分，每满 3 人额外获得 100 积分。'],
  ['wallet','积分收支与兑换','收入和支出从启用积分明细时开始统计，历史余额结转不计入收入。','1 积分兑换 1 次 CallWan 营销内容生成服务，10 积分兑换 1 元 MaaSWan 模型调用体验额度。']
  ];
@@ -1907,11 +2039,12 @@ db.modelStock??=999;
 let chosen=0;
 const matchingTasks=word=>taskList().filter(t=>matcher(word)(...t.slice(1,4)));
 const matchesGood=(item,word=needle)=>matcher(word)(item.label,item.title,item.desc,item.tags);
+const productDetail=item=>'#products/detail/'+item.slug;
 function mallProduct(){
  const cards=goods.map((item,i)=>{
    if(needle&&!matchesGood(item))return '';
    const stock=db[item.stock];
-   return '<article class="paper mall-product"><div class="mall-cover" data-product="'+i+'"></div><div class="mall-info"><div class="mall-rating"><span>'+item.label+'</span><span>'+ic('star',16)+products[i].score+'</span></div><h3>'+item.title+'</h3><p>'+item.desc+'</p><div class="row mall-price"><div><div><strong>'+item.cost+'</strong> 积分 <span>/ 份</span></div><small>每份含 1 '+item.unit+(stock<=100?' · 剩余 '+stock+' 份':'')+'</small></div>'+cta('buy',stock?'立即兑换':'补货中','primary','data-index="'+i+'" id="mall-buy'+(i?'-maas':'')+'" '+(stock?'':'disabled'))+'</div></div></article>'
+   return '<article class="paper mall-product"><div class="mall-cover" data-product="'+i+'"></div><div class="mall-info"><div class="mall-rating"><span>'+item.label+'</span><span>'+ic('star',16)+products[i].score+'</span></div><h3><a href="'+productDetail(item)+'">'+item.title+'</a></h3><p>'+item.desc+'</p><div class="row mall-price"><div><div><strong>'+item.cost+'</strong> 积分 <span>/ 份</span></div><small>每份含 1 '+item.unit+(stock<=100?' · 剩余 '+stock+' 份':'')+'</small></div>'+cta('buy',stock?'立即兑换':'补货中','primary','data-index="'+i+'" id="mall-buy'+(i?'-maas':'')+'" '+(stock?'':'disabled'))+'</div></div></article>'
  }).join('');
  return cards?'<section><div class="row hd"><h2>积分兑换</h2>'+panelButton('records')+'</div><div class="mall-goods">'+cards+'</div></section>':''
 }
@@ -1930,11 +2063,23 @@ function showMall(){
    const i=Number(wrap.dataset.product),template=covers[i].cloneNode(true);
    template.querySelectorAll('[id]').forEach(n=>{const old=n.id;n.id='mall-'+old;template.querySelectorAll('[fill="url(#'+old+')"]').forEach(el=>el.setAttribute('fill','url(#mall-'+old+')'))});
    template.querySelector('.rating').remove();
-   template.setAttribute('aria-label','查看 '+products[i].name+' '+products[i].title);
+   template.setAttribute('href',productDetail(goods[i]));
+   template.setAttribute('aria-label','查看 '+products[i].name+' 产品详情');
    wrap.append(template)
  })
 }
+window.addEventListener('pw:authchange',()=>{
+ if(!logged()){
+   if(dialog.querySelector('#shop-ledger,#shop-records,.hub-buy')){
+     dialog.close();$('#details').replaceChildren()
+   }
+   mall.replaceChildren()
+ }
+ if(mode===4&&!root.hidden)showMall()
+});
 function buy(i=0){
+ if(!logged())return accessShop('#shop/buy/'+goods[i].slug,()=>buy(i));
+ if(location.hash.startsWith('#shop/buy/'))history.replaceState(history.state,'','#shop');
  chosen=i;
  const item=goods[i];
  if(state.points<item.cost){
@@ -2025,6 +2170,7 @@ function rewardReview(key,name){
  return true
 }
 function redeem(){
+ if(!logged())return;
  const count=quote();if(!count)return;
  const item=goods[chosen],amount=count+' '+item.unit,cost=item.cost*count;
  if(!storeChange(()=>{db[item.stock]-=count;award('redeem-'+Date.now(),item.title,-cost,amount+' · 已到账')}))return;
@@ -2038,10 +2184,6 @@ function open(anchor,product){
  if(mode===3)enterMarket(anchor,product);
  if(mode===4){
    flow='all';moreTasks=anchor==='tasks';
-   if(!window.PWA.logged()) {
-     mall.innerHTML='<div class="paper hub-empty">登录后可查看积分和兑换记录'+cta('loginShop','登录 / 注册','primary')+'</div>';
-     return
-   }
    showMall();
    if(anchor==='points')mall.querySelector('.shop-account').focus({preventScroll:true});
    if(Object.hasOwn(panels,anchor))openPointsDialog(anchor);
@@ -2057,7 +2199,7 @@ function suggest(word){
 function search(value){
  needle=value.toLowerCase();
  if(mode===3){listNeeds();go(needle?'.m-tools':'#market')}
- if(mode===4&&window.PWA.logged()){showMall();go('#mall')}
+ if(mode===4){showMall();go('#mall')}
 }
 function revealList(){
  const tools=$('.m-tools'),top=parseFloat(getComputedStyle(tools).top)||0;
@@ -2106,9 +2248,11 @@ root.addEventListener('click',e=>{
    dialog.querySelector('[data-hub=flow][aria-pressed=true]').focus({preventScroll:true});
    break;
   case 'task':{
-   if(key==='forum'){location.hash='forum/new';return}
-   if(key==='request'){location.hash='requests/new';return}
-   if(key==='review'){location.hash='products';return}
+   if(key==='invite'){productRank.invite();return}
+   if(key==='forum'||key==='request'||key==='review'){
+     const route={forum:'#forum/new',request:'#requests/new',review:'#products'}[key];
+     window.PWA.auth(()=>{location.hash=route});return
+   }
    if(key==='gift')window.PWA.auth(()=>window.PWCheckinUI?window.PWCheckinUI.openGift():claim(key));
    if(key.startsWith('sign-'))window.PWA.auth(()=>window.PWCheckinUI?window.PWCheckinUI.open():sign());
    break
@@ -2120,8 +2264,10 @@ root.addEventListener('click',e=>{
   }
   case 'rules':case 'ledger':case 'records':openPointsDialog(op);break;
   case 'viewRecords':openPointsDialog('records');break;
-  case 'loginShop':window.PWA.auth(()=>open(location.hash.split('/')[1]));break;
-  case 'buy':window.PWA.auth(()=>buy(Number(btn.dataset.index)));break;
+  case 'loginShop':
+   window.PWA.auth(()=>requestAnimationFrame(()=>mall.querySelector('.shop-account')?.focus({preventScroll:true})));
+   break;
+  case 'buy':buy(Number(btn.dataset.index));break;
   case 'earn':{
     dialog.close();needle=query.value='';finder.sync();
     if(location.hash==='#shop/tasks')open('tasks');else location.hash='shop/tasks';
@@ -2136,7 +2282,7 @@ function matches(test){
  const needs=allNeeds().filter(published).filter(n=>test(n.title,n.description,ownerLabel(n),cats[n.cat],n.delivery))
   .map(n=>({id:n.id,title:n.title,note:cats[n.cat]+' · '+ownerLabel(n),price:budget(n),href:needHash(n.id)}));
  const available=goods.filter(g=>test(g.title,g.label,g.desc,g.tags))
-  .map(g=>({title:g.title,note:g.label,price:g.cost+' 积分',href:'#shop/buy/'+g.slug}));
+  .map(g=>({title:g.title,note:g.label,price:g.cost+' 积分',href:productDetail(g),product:products.find(p=>'#'+p.link===productDetail(g))}));
  return {needs,goods:available};
 }
 return {open,openRequest,seedReplies,search,suggest,matches,posted,compose,points,sign,reviewed,rewardReview};

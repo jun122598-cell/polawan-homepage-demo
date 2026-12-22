@@ -16,7 +16,8 @@
 <p>发现 AI 产品，<span>交流实战经验，</span><span>分享你的作品</span></p>
 <button type="button" class="primary" data-act="compose" hidden><i data-icon="pen-line"></i>发布帖子</button>
 <button type="button" class="sky-compose" data-act="compose" aria-label="发布帖子"><i data-icon="pen-line"></i><span class="sky-cues" aria-hidden="true"><span>最近用 AI 做了什么？</span><span>分享一个好用的提示词</span><span>聊聊你遇到的难题</span></span><span class="sky-action">发布帖子<i data-icon="arrow-up-right"></i></span></button></div></section>
-<section id="productRanking" aria-label="产品排行，按社区评分排序，满分 10 分" hidden>
+<section id="productRanking" aria-label="产品排行，按社区评分排序，满分 5 星" hidden>
+  <div id="pr-detail" hidden></div>
   <div class="pr-board native-pair" id="pr-list"></div>
 
   <div class="row hd" id="pr-heading"><h2>最新点评</h2><div class="filters" id="pr-filters" aria-label="按产品筛选点评" role="group"></div></div>
@@ -70,19 +71,26 @@
     GLM: './assets/model-glm.svg', Kimi: './assets/model-kimi.svg'
   };
   const models=Object.keys(modelMarks);
+  const brandMarks=["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"1375 240 96 96\"><defs><linearGradient id=\"cBrand\"><stop stop-color=\"#0042eb\"/><stop offset=\"1\" stop-color=\"#a85efc\"/></linearGradient></defs><path d=\"M 1401.335938 288.289062 C 1401.335938 270.320312 1408.996094 255.121094 1423.863281 250.09375 C 1420.46875 248.945312 1416.867188 248.324219 1413.128906 248.324219 C 1393.023438 248.324219 1376.722656 266.21875 1376.722656 288.289062 C 1376.722656 310.363281 1393.023438 328.253906 1413.128906 328.253906 C 1416.867188 328.253906 1420.46875 327.636719 1423.863281 326.488281 C 1408.996094 321.457031 1401.335938 306.261719 1401.335938 288.289062 \" fill=\"#002059\"/><path d=\"M 1423.863281 250.09375 C 1434.667969 253.75 1440.160156 264.363281 1444.085938 275.925781 L 1468.722656 275.925781 C 1463.566406 260.726562 1450.238281 248.324219 1434.597656 248.324219 C 1430.859375 248.324219 1427.257812 248.945312 1423.863281 250.09375  M 1444.296875 300.046875 C 1440.476562 311.902344 1434.859375 322.765625 1423.863281 326.488281 C 1427.257812 327.636719 1430.859375 328.253906 1434.597656 328.253906 C 1450.445312 328.253906 1463.917969 315.5625 1468.921875 300.046875 Z M 1444.296875 300.046875 \" fill=\"url(#cBrand)\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"34\" height=\"34\" viewBox=\"-1 -21 122 122\"><path fill=\"#002059\" d=\"M48.34 0 L28.97 0 L0 79.88 L14.64 79.88 L38.66 13.66 L49.93 44.73 L57.24 24.55 L48.34 0 M91.26 0 L71.89 0 L42.92 79.88 L57.55 79.88 L81.57 13.66 L105.6 79.88 L120.23 79.88 L91.26 0\"/><path fill=\"#a461ff\" d=\"M68.16 79.87 L94.99 79.87 L81.57 44.34 Z\"/></svg>"];
   const productArt=[
     {icon:'./assets/community/callwan.webp',scene:'./assets/community/callwan-scene.webp'},
     {icon:'./assets/community/maaswan.webp',scene:'./assets/community/maaswan-scene.webp'}
   ];
   let cardSequence=0;
   const products=[
- {name:'CallWan',title:'AI 营销大师',desc:'海报创作、营销视频、智能获客',score:'9.6',reviews:128,link:'studio'},
- {name:'MaaSWan',title:'一站式大模型服务平台',desc:'多模型接入、调用与用量管理',score:'9.5',reviews:96,link:'models'}
-].map((product,i)=>({...product,...productArt[i]}));
+ {name:'CallWan',title:'AI 营销大师',desc:'海报创作、营销视频、智能获客',score:'4.8',reviews:128,link:'products/detail/callwan',stars:[0,1,2,19,106]},
+ {name:'MaaSWan',title:'一站式大模型服务平台',desc:'多模型接入、调用与用量管理',score:'4.75',reviews:96,link:'products/detail/maaswan',stars:[0,1,2,17,76]}
+].map((product,i)=>({...product,...productArt[i],logo:brandMarks[i]}));
+
+function productLogo(p){
+ if(!p.logo)return '<img class="product-logo" src="'+p.icon+'" alt="">';
+ const logo=p.logo.replaceAll('cBrand','pw-logo-'+(++cardSequence));
+ return '<span class="product-logo" aria-hidden="true">'+logo+'</span>'
+}
 
 function drawNative(pair){
  const uid='pw-community-'+(++cardSequence);
- const marks=["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"1375 240 96 96\"><defs><linearGradient id=\"cBrand\"><stop stop-color=\"#0042eb\"/><stop offset=\"1\" stop-color=\"#a85efc\"/></linearGradient></defs><path d=\"M 1401.335938 288.289062 C 1401.335938 270.320312 1408.996094 255.121094 1423.863281 250.09375 C 1420.46875 248.945312 1416.867188 248.324219 1413.128906 248.324219 C 1393.023438 248.324219 1376.722656 266.21875 1376.722656 288.289062 C 1376.722656 310.363281 1393.023438 328.253906 1413.128906 328.253906 C 1416.867188 328.253906 1420.46875 327.636719 1423.863281 326.488281 C 1408.996094 321.457031 1401.335938 306.261719 1401.335938 288.289062 \" fill=\"#002059\"/><path d=\"M 1423.863281 250.09375 C 1434.667969 253.75 1440.160156 264.363281 1444.085938 275.925781 L 1468.722656 275.925781 C 1463.566406 260.726562 1450.238281 248.324219 1434.597656 248.324219 C 1430.859375 248.324219 1427.257812 248.945312 1423.863281 250.09375  M 1444.296875 300.046875 C 1440.476562 311.902344 1434.859375 322.765625 1423.863281 326.488281 C 1427.257812 327.636719 1430.859375 328.253906 1434.597656 328.253906 C 1450.445312 328.253906 1463.917969 315.5625 1468.921875 300.046875 Z M 1444.296875 300.046875 \" fill=\"url(#cBrand)\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"34\" height=\"34\" viewBox=\"-1 -21 122 122\"><path fill=\"#002059\" d=\"M48.34 0 L28.97 0 L0 79.88 L14.64 79.88 L38.66 13.66 L49.93 44.73 L57.24 24.55 L48.34 0 M91.26 0 L71.89 0 L42.92 79.88 L57.55 79.88 L81.57 13.66 L105.6 79.88 L120.23 79.88 L91.26 0\"/><path fill=\"#a461ff\" d=\"M68.16 79.87 L94.99 79.87 L81.57 44.34 Z\"/></svg>"].map(s=>s.replaceAll('cBrand',uid));
+ const marks=brandMarks.map(s=>s.replaceAll('cBrand',uid));
  const lines=[
   '<i>from</i> openai <i>import</i> <em>OpenAI</em>',
   'ask = {<s>"role"</s>:<s>"user"</s>,<s>"content"</s>:<s>"你好"</s>}',
@@ -142,8 +150,8 @@ function drawSquare(pair){
     link.replaceWith(card);
     const score=link.querySelector('.rating');
     link.className='xp-link';
-    link.setAttribute('aria-label','立即体验 '+p.name+'，'+p.title+'，评分 '+p.score+'，'+p.reviews+' 条评价');
-    link.innerHTML='<span class="xp-info"><span class="xp-name">'+p.name+'</span><span class="xp-desc">'+p.title+'</span></span><span class="xp-go">立即体验'+icon('arrow-right',15)+'</span>';
+    link.setAttribute('aria-label','查看详情 '+p.name+'，'+p.title+'，评分 '+p.score+'，'+p.reviews+' 条评价');
+    link.innerHTML='<span class="xp-info"><span class="xp-name">'+p.name+'</span><span class="xp-desc">'+p.title+'</span></span><span class="xp-go">查看详情'+icon('arrow-right',15)+'</span>';
     link.querySelector('.xp-info').append(score);
     card.append(scene,link);
 
@@ -419,5 +427,5 @@ function drawProducts(pair, variant='classic', light=false){
     root.classList.toggle('gradient-cards',light);
     drawProducts(root.querySelector('#pair'),cards,light);
   }
-  Object.assign(window.PWCommunity,{applySkin,drawProducts,banner,icon,products,modelMarks});
+  Object.assign(window.PWCommunity,{applySkin,drawProducts,banner,icon,products,modelMarks,productLogo});
 })();

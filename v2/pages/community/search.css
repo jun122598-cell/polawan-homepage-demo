@@ -25,8 +25,8 @@
 .qs-tag{min-width:0;max-width:100%;font-size:14px;padding:6px 12px;background:#f4f6fb;border-radius:8px;color:#43506a}
 .qs-tag>span,.qs-row>span:not(.avatar){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .qs-row{display:flex;text-align:left;align-items:center;justify-content:flex-start;gap:12px;padding:11px 10px;min-height:44px;width:100%;border-radius:8px}
-.qs-row>img,.qs-row>.avatar{width:24px;height:24px;flex:none;font-size:12px}
-.qs-row>img{border-radius:6px}
+.qs-row>.product-logo,.qs-row>.avatar{width:24px;height:24px;flex:none;font-size:12px}
+.qs-row>.product-logo{border-radius:6px}
 .qs-row>.avatar svg{width:16px}
 .qs-row>svg{margin:0 4px;color:#7283a5}
 .qs-row>small{font-size:12px;margin-left:auto;flex:none}
@@ -48,8 +48,7 @@
 .qs-hits{padding:0 var(--pad)}
 .qs-card{display:flex;align-items:center;justify-content:flex-start;gap:14px;text-align:left;padding:18px 0;width:100%;color:var(--ink)}
 .qs-card+.qs-card{border-top:1px solid var(--line)}
-.qs-card>img{border-radius:12px;width:44px;height:44px}
-.qs-card>span:not(.avatar){flex:1;min-width:0;overflow-wrap:anywhere}
+.qs-card>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
 .qs-card b{font-size:17px}
 .qs-card small{display:block;margin-top:3px;font-size:14px;color:#677692}
 .qs-card>svg{color:#7786a5}
@@ -80,15 +79,14 @@
 
 /* 搜索结果沿用社区的卡片与分栏间距。 */
 .qs-entry .qs-symbol{display:grid;place-items:center;background:#edf2ff;color:var(--blue);border-radius:12px;width:44px;height:44px;flex:none}
-.qs-entry>span:nth-child(2){min-width:0;flex:1}
 .qs-entry em{font-size:14px;color:var(--blue);font-style:normal;white-space:nowrap}
 .qs-entry:hover b,.qs-entry:focus-visible b{color:var(--blue)}
 .qs-tabs{scrollbar-width:thin}
 @media(max-width:760px){
  .qs-tabs{justify-content:flex-start;gap:20px}
- .qs-entry{gap:10px}
+ .qs-card{gap:10px}
  .qs-entry em{font-size:12px}
- .qs-entry .qs-symbol{max-width:32px;height:32px;border-radius:9px}
+ .qs-card>.product-logo,.qs-entry .qs-symbol{width:32px;height:32px;border-radius:9px}
  .qs-entry>svg{display:none}
  #pw-suggestions{width:calc(100vw - 32px)}
 }

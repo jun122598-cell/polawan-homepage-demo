@@ -13,10 +13,10 @@
 .pr-bottom{min-height:80px;padding:16px 26px;gap:20px;white-space:nowrap}
 .pr-score,.pr-value{gap:6px;color:var(--accent,var(--blue))}
 .pr-score{margin-right:auto}
-.pr-score svg,.pr-value svg{fill:currentColor}
+.pr-score svg{fill:currentColor}
 .pr-score strong{font:600 26px/1.25 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}
 .pr-score span{margin-left:4px;font-size:14px;color:#68738a}
-.pr-invite{font-size:14px;gap:6px;color:#45526a;height:38px}
+.pr-invite{font-size:14px;gap:6px;color:#45526a;height:38px;white-space:nowrap}
 .pr-bottom button:disabled{opacity:1;cursor:default;transform:none}
 .pr-bottom .pr-invite:disabled{color:#45526a}
 .pr-bottom .primary:disabled{box-shadow:0 4px 12px #315bff24}
@@ -25,7 +25,7 @@
 #pr-comments{display:grid;gap:16px}
 .pr-comment{padding:24px var(--pad)}
 .pr-value{font-size:15px;white-space:nowrap}
-.pr-value span{font-size:13px;color:#375bcd;background:#eff4ff;padding:4px 10px;border-radius:6px;margin-right:8px}
+
 .pr-value b{font-weight:600}
 .pr-comment p{margin:12px 0 0 56px;color:#495368;font-size:16px;line-height:28px;white-space:pre-wrap;overflow-wrap:anywhere}
 @container product (max-width:475px){
@@ -49,7 +49,7 @@
  .pr-board{grid-template-columns:1fr}
  .pr-comment{padding:18px var(--pad)}.pr-comment p{margin-left:0;font-size:15px;line-height:25px}
  .pr-comment .personName{gap:8px}.pr-comment .avatar{width:36px;height:36px}
- .pr-value{font-size:13px;gap:3px}.pr-value span{padding:3px 6px;font-size:12px;margin-right:4px}
+ .pr-value{font-size:13px;gap:3px}
  .pr-value svg{width:15px}#pr-comments{gap:12px}
 }
 @container ranking (max-width:365px){

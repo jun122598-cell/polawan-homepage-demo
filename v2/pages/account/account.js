@@ -555,7 +555,8 @@ function login(){
 }
 function logout(){
  suppressCards();state.signedIn=false;save();hide();header();window.PWCommunity.repaint();
- if(current==='community')window.PWCommunity.route();else location.hash='#community';
+ if(current==='community'||current==='shop')window.PWCommunity.route();
+ else location.hash=current.startsWith('shop/')?'#shop':'#community';
  window.dispatchEvent(new Event('pw:authchange'));
  tip('已退出登录')
 }
@@ -635,7 +636,7 @@ document.addEventListener('click',e=>{
  if(target.hash==='#account/distribution'&&!hasRole('dis')){
    e.preventDefault();e.stopImmediatePropagation();requireRole('dis',()=>{location.hash=target.hash});return
  }
- if(!logged()&&/^#(?:account|shop|messages)(?:\/|$)/.test(target.hash)){
+ if(!logged()&&/^#(?:account|messages)(?:\/|$)/.test(target.hash)){
    e.preventDefault();e.stopImmediatePropagation();auth(()=>{location.hash=target.hash});
  }
 },true);

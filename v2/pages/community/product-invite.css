@@ -1,0 +1,84 @@
+/* CallWan invitation, hosted by the shared community dialog. */
+html:has(#dialog[open] .cw-invite) { overflow:hidden }
+#dialog[open]:has(.cw-invite) {
+  width:min(496px,100vw - 32px);
+  max-height:calc(100dvh - 32px);
+  padding:clamp(18px,5vw,28px);
+  overscroll-behavior:contain;
+}
+#dialog:has(.cw-invite) > .row h3 { font-size:clamp(18px,4.9vw,22px) }
+#dialog:has(.cw-invite) > .row button {
+  height:32px;
+  width:32px;
+  flex:none;
+  margin:-2px -6px -2px 0;
+  border-radius:8px;
+  color:var(--muted);
+}
+#dialog:has(.cw-invite) > .row button:hover { background:#f3f6ff;color:var(--blue) }
+#dialog:has(.cw-invite) #details { margin-top:7px }
+#details .cw-invite p { font-size:14px;color:#616d84;margin:0 }
+.cw-invite b { color:var(--blue);font-weight:600 }
+.cw-ticket {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-content:center;
+  gap:5px;
+  margin:22px 0;
+  min-height:122px;
+  padding-inline:24px;
+  overflow:hidden;
+  border-radius:12px;
+  color:#4f638a;
+  font-size:14px;
+  background:
+    radial-gradient(ellipse 54% 120% at 80% -12%,#bef0ff,transparent),
+    radial-gradient(ellipse 70% 135% at 97% 86%,#c0c5ff,transparent),
+    linear-gradient(112deg,#eff6ff,#deebff 63%,#e1e2ff);
+}
+.cw-ticket::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:url("../../assets/community/points-art.svg") 108% 50% / 57% auto no-repeat;
+}
+.cw-ticket div { display:flex;align-items:center;gap:8px }
+.cw-ticket strong {
+  font:600 28px/1.25 "SF Mono",Menlo,Consolas,monospace;
+  color:#172d5a;
+  letter-spacing:.055em;
+  user-select:all;
+}
+.cw-ticket button { width:30px;height:30px;border-radius:7px;color:var(--blue) }
+.cw-ticket button:hover { background:#ffffffad }
+.cw-progress { display:flex;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;font-size:14px }
+.cw-progress span + span { color:var(--muted) }
+.cw-steps { display:flex;gap:6px;margin:11px 0 26px }
+.cw-steps span { flex:1;background:#e9eef8;height:5px;border-radius:4px }
+.cw-steps .earned { background:var(--brand) }
+.cw-invite .primary { width:100%;height:46px }
+.cw-invite small { display:block;margin-top:14px;color:var(--muted) }
+.cw-invite input { margin:6px 0 0;padding:10px 12px;font-size:14px }
+.cw-invite:has(input[hidden]) small {
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+@media(max-width:500px) {
+  .cw-ticket { min-height:108px;padding-inline:16px;margin:18px 0;font-size:13px }
+  .cw-ticket strong { font-size:clamp(17px,5.3vw,25px) }
+  .cw-ticket div { gap:3px }
+  .cw-ticket::before { background-size:54% auto;background-position:109% 50% }
+  .cw-progress { font-size:13px }
+  .cw-steps { margin-bottom:22px }
+}
+@media(max-width:355px) {
+  .cw-ticket { min-height:96px;padding-inline:12px }
+  .cw-ticket::before { background-size:48% auto;background-position:109% 50% }
+  .cw-progress { font-size:12px;column-gap:5px }
+}
