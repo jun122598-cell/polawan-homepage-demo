@@ -21,10 +21,25 @@
   if (skin) communityStyles.push(skin);
   const search = header.querySelector('.search');
   let revision = 0;
-  const ready = link => new Promise(resolve=>{
+  // A failed core script can finish before a later listener is installed.
+  if(!window.PWState){
+    const boot=document.getElementById('pw-boot');
+    boot.innerHTML='<div class="pw-state pw-state--page" role="alert"><h1 class="pw-state__title">页面加载失败</h1><p class="pw-state__desc">请检查网络连接后重试。</p><div class="pw-state__actions"><button type="button">重新加载</button></div></div>';
+    boot.querySelector('button').onclick=()=>location.reload();
+    return
+  }
+  const ready = link => new Promise((resolve,reject)=>{
     if(link.sheet) { resolve(); return; }
-    link.addEventListener('load',resolve,{once:true});
-    link.addEventListener('error',resolve,{once:true});
+    const cleanup=()=>{
+      clearTimeout(deadline);
+      link.removeEventListener('load',loaded);
+      link.removeEventListener('error',failed);
+    };
+    const loaded=()=>{cleanup();resolve()};
+    const failed=()=>{cleanup();reject(new Error('Stylesheet unavailable'))};
+    const deadline=setTimeout(failed,15000);
+    link.addEventListener('load',loaded);
+    link.addEventListener('error',failed);
   });
   function select(id,navHash) {
     const ticket = ++revision;
@@ -46,11 +61,19 @@
     });
     window.PWA.route(id);
     if(standalone&&!personal){
+      const target=compare?comparison:communityRoot;
+      const waiting=setTimeout(()=>{
+        if(ticket===revision&&!target.hasChildNodes())target.innerHTML=window.PWState.block('loading',{size:'inline',description:''})
+      },200);
       Promise.all(communityStyles.map(ready)).then(()=>{
         if(ticket!==revision)return;
         if(compare) window.showComparison();
         else window.PWCommunity.route();
-      });
+      }).catch(error=>{
+        if(ticket!==revision)return;
+        console.error(error);
+        target.innerHTML=window.PWState.block('failed',{...window.PWState.preset('failed'),size:'page',secondary:{label:'返回首页',href:'#top'}})
+      }).finally(()=>clearTimeout(waiting));
     }
     return standalone;
   }

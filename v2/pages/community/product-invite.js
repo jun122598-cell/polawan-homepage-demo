@@ -75,7 +75,7 @@
       const success = await copy(isCode ? code : link, field);
       if (!area.isConnected || !dialog.open) return;
       if (!success) {
-        status.textContent = '请手动复制下方' + (isCode ? '邀请码' : '链接');
+        status.innerHTML = window.PWState.feedback('请手动复制下方' + (isCode ? '邀请码' : '链接'), 'warning');
         field.select();
         return;
       }
@@ -83,7 +83,7 @@
       button.focus({preventScroll:true});
       codeButton.innerHTML = isCode ? check : copyIcon;
       linkButton.innerHTML = isCode ? linkIcon + '复制邀请链接' : check + '邀请链接已复制';
-      status.textContent = isCode ? '邀请码已复制' : '邀请链接已复制';
+      window.PWState.toast(isCode ? '邀请码已复制' : '邀请链接已复制', 'success');
       reset = setTimeout(restore, 2000);
     });
     dialog.scrollTop = 0;

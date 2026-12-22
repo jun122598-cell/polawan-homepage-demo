@@ -43,6 +43,24 @@
    if(Object.hasOwn(motionStamps,key))img.src=artURL(key)
   }
  });
+ const boot=document.getElementById('pw-boot');
+ if(boot){
+  boot.innerHTML='<div class="pw-wait"><img src="'+artURL('loading')+'" class="pw-state__art" width="112" height="75" alt="">正在加载</div>';
+  document.addEventListener('readystatechange',()=>{
+   if(!boot.isConnected)return;
+   const offline=isOffline();
+   boot.innerHTML=block(offline?'offline':'failed',{
+    size:'page',title:offline?'网络连接已断开':'页面加载失败',
+    description:offline?'请检查网络连接后重试。':'请重新加载页面，或稍后再试。',
+    action:{command:'retry',label:'重新加载'}
+   });
+   boot.setAttribute('role','alert')
+  },{once:true})
+ }
+ // A missing illustration must not hide the message or the recovery action.
+ document.addEventListener('error',e=>{
+  if(e.target.matches?.('img.pw-state__art, img.ps-detail-art'))e.target.hidden=true
+ },true);
  function block(key,opts={}){
   const kind=Object.hasOwn(catalog,key)?key:'empty';
   const size=sizes.includes(opts.size)?opts.size:'panel';

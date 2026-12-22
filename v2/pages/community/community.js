@@ -198,6 +198,22 @@ function notice(s){
  if($('#composer')?.open)return postHint(s,true);
  window.PWState.toast(s)
 }
+function clearInvalid(el){
+ const id=el.getAttribute('aria-describedby');
+ if(!id?.startsWith('err-'))return;
+ el.form.querySelector('#'+id)?.remove();
+ el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')
+}
+function invalid(el,msg){
+ clearInvalid(el);
+ const warning=document.createElement('span');
+ warning.id='err-'+(el.form.dataset.parent||el.form.id)+'-'+el.name;
+ warning.className='pw-field-error';warning.setAttribute('role','alert');
+ el.after(warning);warning.textContent=msg;
+ el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',warning.id);
+ el.focus()
+}
+root.addEventListener('input',e=>{if(e.target.matches('#editor [aria-invalid],.comments [aria-invalid],#m-bid [aria-invalid]'))clearInvalid(e.target)});
 const stateBlock=(kind,options)=>window.PWState.block(kind,options);
 function modal(title,html){$('#dialog h3').textContent=title;$('#details').innerHTML=html;if(!dialog.open)dialog.showModal()}
 function btn(a,id,content,cls='',attr=''){return '<button type="button" class="'+cls+'" data-act="'+a+'" data-id="'+txt(id)+'" '+attr+'>'+content+'</button>'}
@@ -273,28 +289,44 @@ new MutationObserver(changes=>{
 function resetClip(v){
  if(v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);
  v.controls=false;v.nextElementSibling.hidden=false;
+ v.parentElement.querySelector('.pw-state')?.remove();
  v.removeAttribute('src');v.load()
 }
+function clipStatus(v,kind){
+ const wrap=v.parentElement,failed=kind==='failed';
+ if(failed)resetClip(v);
+ v.nextElementSibling.hidden=true;
+ wrap.insertAdjacentHTML('beforeend',stateBlock(kind,{size:'mini',description:'',
+   title:failed?'视频播放失败':'正在加载视频',
+   action:failed?'<button type="button" data-replay>重新播放</button>':null
+ }));
+}
 postFeed.addEventListener('click',async e=>{
- const button=e.target.closest('.clipCover');if(!button)return;
- const v=button.previousElementSibling;
- button.hidden=true;
+ const button=e.target.closest('.clipCover,[data-replay]');if(!button)return;
+ const v=button.closest('.postClip').querySelector('video');
+ v.parentElement.querySelector('.pw-state')?.remove();
+ clipStatus(v,'loading');
  try{
   if(v.dataset.src)v.src=v.dataset.src;
   else{
    const id=v.closest('article').id,file=await videoFile(post(id)?.fileKey||id);
    if(!v.isConnected)return;
-   if(!file){button.hidden=false;notice('找不到视频文件');return}
+   if(!file)return clipStatus(v,'failed');
    v.src=URL.createObjectURL(file);
   }
   v.controls=true;
   if(e.detail===0)v.focus({preventScroll:true});
-  await v.play()
+  await v.play();
+  v.parentElement.querySelector('[data-pw-state="loading"]')?.remove()
  }catch(error){
-  if(!v.isConnected||error.name==='AbortError')return;
-  resetClip(v);notice('视频未能播放，请点击封面重试')
+  if(!v.isConnected||!v.parentElement.querySelector('[data-pw-state="loading"]'))return;
+  if(error.name==='AbortError')resetClip(v);
+  else clipStatus(v,'failed')
  }
 });
+postFeed.addEventListener('error',e=>{
+ if(e.target.matches('video[src]'))clipStatus(e.target,'failed')
+},true);
 postFeed.addEventListener('play',e=>{
  if(e.target.tagName!=='VIDEO')return;
  postFeed.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})
@@ -303,9 +335,7 @@ postFeed.addEventListener('ended',e=>{
  if(e.target.tagName==='VIDEO')resetClip(e.target)
 },true);
 function photos(p){
- if(p.album){
-   return '<div class="album a'+p.album+'">'+Array.from({length:p.album},(_,i)=>btn('gallery',p.id,'<img alt="图片 '+(i+1)+'">','','data-image="'+i+'"')).join('')+'</div>';
- }
+ if(p.album)return '<div class="postAlbum"></div>';
  if(p.clip)return clipPlayer(p);
  if(p.media==='winter')return '<div class="triptych">'+['镜片反光','雪道腾跃','雪镜特写'].map((cap,i)=>btn('photo',i,'<img src="./assets/community/winter.webp" alt="'+cap+'">','pos'+i)).join('')+'</div>';
  if(p.media==='models')return '<div class="models">'+['DeepSeek','Qwen','GLM','Kimi'].map(s=>'<span><img alt="" src="'+modelMarks[s]+'">'+s+'</span>').join('')+'</div>';
@@ -320,7 +350,7 @@ function comments(p){
    return '<div class="reply">'+btn('person',i,avatar(i),'','aria-label="查看'+users[i][0]+'的主页"')+
      '<div class="replyBody"><div class="row">'+author(i)+remove+'</div><p>'+txt(s)+'</p></div></div>';
  }).join('');
- return '<div class="comments" '+(visible?'':'hidden')+'><form data-parent="'+p.id+'" '+(editing?'':'hidden')+'><textarea aria-label="评论内容" placeholder="分享你的看法…" rows="2" maxlength="500" required>'+txt(commentDrafts[p.id]||'')+'</textarea><button class="primary">发表评论</button></form>'+rows+'</div>'
+ return '<div class="comments" '+(visible?'':'hidden')+'><form novalidate data-parent="'+p.id+'" '+(editing?'':'hidden')+'><div class="commentField"><textarea name="reply" aria-label="评论内容" placeholder="分享你的看法…" rows="2" maxlength="500" required>'+txt(commentDrafts[p.id]||'')+'</textarea></div><button class="primary">发表评论</button></form>'+rows+'</div>'
 }
 function removeReply(p,index){
  const list=state.replies[p?.id];
@@ -522,6 +552,7 @@ async function compose(kind='',target=null){
  if(kind==='需求发布'){location.hash='requests/new';return}
  if(target&&!owner(target.user))return;
  const item=target||state.draft;
+ editor.querySelectorAll('[aria-invalid=true]').forEach(clearInvalid);
  if(target||editing)clearMedia();
  editing=target;
  field.title.value=item.title||'';
@@ -541,7 +572,7 @@ async function compose(kind='',target=null){
    const version=attachmentVersion;
    const album=await getAlbum(target);
    if(version!==attachmentVersion)return;
-   if(!album.length){uploadButton.disabled=false;return notice('图片暂时无法读取，请重新选择')}
+   if(!album.length){uploadButton.disabled=false;return notice('原图暂时无法读取。保存文字会保留原图，也可重新选择附件。')}
    images=album.slice();renderImages();uploadButton.disabled=false;
  }else if(target.image){images=[target.image];renderImages()}
 }
@@ -576,22 +607,61 @@ function addRemove(label){
 const galleryStore=new Map([[campaign.albumKey,campaignImages]]);
 async function getAlbum(p){
  if(!p?.album)return [];
- if(!galleryStore.has(p.albumKey))galleryStore.set(p.albumKey,videoFile(p.albumKey).then(items=>items||[]).catch(()=>[]));
- return galleryStore.get(p.albumKey);
+ if(galleryStore.has(p.albumKey))return galleryStore.get(p.albumKey);
+ const items=await videoFile(p.albumKey).catch(()=>null);
+ if(!Array.isArray(items)||items.length!==p.album||!items.every(src=>typeof src==='string'&&src))return [];
+ galleryStore.set(p.albumKey,items);
+ return items;
 }
-new MutationObserver(async mutations=>{
+async function mountAlbum(box,p){
+ if(!box.isConnected||!p?.album)return;
+ if(!galleryStore.has(p.albumKey))box.innerHTML=stateBlock('loading',{size:'mini',title:'正在读取图片',description:''});
+ const items=await getAlbum(p);
+ if(!box.isConnected)return;
+ if(!items.length){
+   box.innerHTML=stateBlock('failed',{size:'mini',title:'图片读取失败',description:'请检查浏览器是否允许访问本地存储。',action:btn('retryAlbum',p.id,'重新读取')});
+   return
+ }
+ box.innerHTML='<div class="album a'+items.length+'">'+items.map((_,i)=>btn('gallery',p.id,'<img alt="图片 '+(i+1)+'">','','data-image="'+i+'"')).join('')+'</div>';
+ box.querySelectorAll('img').forEach((img,i)=>img.src=items[i]);
+}
+new MutationObserver(mutations=>{
  for(const event of mutations)for(const node of event.addedNodes){
    if(!node.matches?.('article'))continue;
-   const p=post(node.id);
-   if(!p?.album)continue;
-   const items=await getAlbum(p);
-   const box=node.querySelector('.album');
-   if(!box||!node.isConnected)continue;
-   box.querySelectorAll('img').forEach((img,i)=>{
-     if(items[i])img.src=items[i];
-   });
+   const box=node.querySelector('.postAlbum');
+   if(box)mountAlbum(box,post(node.id));
  }
 }).observe(postFeed,{childList:true});
+// Keep the rest of a gallery usable when a single image fails.
+function thumbnailError(img,retry){
+ const button=img.parentElement;
+ if(!button||button.classList.contains('imgRetry'))return;
+ const label=button.getAttribute('aria-label');
+ button.classList.add('imgRetry');button.disabled=false;img.hidden=true;
+ button.setAttribute('aria-label','图片加载失败，点击重试');
+ button.insertAdjacentHTML('beforeend',window.PWState.feedback('重试','warning'));
+ button.addEventListener('click',e=>{
+   e.stopPropagation();
+   button.classList.remove('imgRetry');button.querySelector('.pw-feedback').remove();
+   if(label)button.setAttribute('aria-label',label);else button.removeAttribute('aria-label');
+   img.hidden=false;retry()
+ },{once:true})
+}
+postFeed.addEventListener('error',e=>{
+ const img=e.target;
+ if(img.matches('[data-act="gallery"]>img,[data-act="photo"]>img'))thumbnailError(img,()=>img.src=img.src)
+},true);
+function resetZoom(){
+ const failed=dialog.querySelector('.zoom[hidden]');
+ if(failed){failed.hidden=false;dialog.querySelector('.zoom + .pw-state')?.remove()}
+}
+dialog.addEventListener('error',e=>{
+ const img=e.target,zoom=img.closest('.zoom');
+ if(!zoom||zoom.hidden)return;
+ zoom.hidden=true;
+ zoom.insertAdjacentHTML('afterend',stateBlock('failed',{size:'inline',title:'图片加载失败',description:'',action:'<button type="button">重新加载</button>'}));
+ zoom.nextElementSibling.querySelector('button').onclick=()=>{resetZoom();img.src=img.src}
+},true);
 async function gallery(id,i){
  const items=await getAlbum(post(id));
  if(!items.length)return notice('图片暂时无法读取');
@@ -599,6 +669,7 @@ async function gallery(id,i){
  const title='查看图片　'+(j+1)+' / '+items.length;
  const nav=dialog.querySelector('.albumNav');
  if(dialog.open&&nav){
+   resetZoom();
    $('#dialog-title').textContent=title;
    $('.albumLarge').src=items[j];
    nav.firstElementChild.dataset.image=j-1;
@@ -686,10 +757,13 @@ function deleteMine(p){
 editor.onsubmit=async e=>{
  e.preventDefault();if(uploadButton.disabled||!signed())return;
  const title=field.title.value.trim(),body=field.content.value.trim();
- if(!body||!title)return notice('请填写标题和正文');
+ if(!title)return invalid(field.title,'请输入帖子标题');
+ if(!body)return invalid(field.content,'请输入帖子内容');
  const previous=editing;
+ // An unavailable album is not a request to delete the original attachments.
+ const keepMedia=retainedClip||(previous?.album&&!images.length&&!selectedVideo&&!galleryStore.has(previous.albumKey));
  const p={id:'u'+Date.now(),user:7,time:new Date().toLocaleDateString('zh-CN'),likes:0,views:0,replies:[],...previous,title,body,kind:field.kind.value,topic:topics.find(t=>(title+body).includes(t))||''};
- if(!retainedClip)for(const k of ['image','album','albumKey','clip','fileKey','poster','duration'])delete p[k];
+ if(!keepMedia)for(const k of ['image','album','albumKey','clip','fileKey','poster','duration'])delete p[k];
  if(selectedVideo||images.length||p.media!=='models')delete p.media;
  editor.inert=true;uploadButton.disabled=true;
  try{
@@ -706,8 +780,8 @@ editor.onsubmit=async e=>{
  finally{editor.inert=false;uploadButton.disabled=false}
  const before=state.custom;
  state.custom=previous?before.map(it=>it.id===p.id?p:it):[p,...before];
- if(!persist()){state.custom=before;if(!retainedClip)discardMedia(p);return}
- if(previous&&!retainedClip)discardMedia(previous);
+ if(!persist()){state.custom=before;if(!keepMedia)discardMedia(p);return}
+ if(previous&&!keepMedia)discardMedia(previous);
  editor.reset();clearMedia();draft();setComposer(false);editing=null;
  if(!previous)hub?.posted(p);
  if(threadId===p.id)update();else openThread(p.id);
@@ -715,7 +789,9 @@ editor.onsubmit=async e=>{
 };
 $('#feed').oninput=e=>{if(e.target.matches('.comments textarea'))commentDrafts[e.target.form.dataset.parent]=e.target.value};
 $('#feed').onsubmit=e=>{
- e.preventDefault();const f=e.target;if(!f.dataset.parent)return;if(!signed())return window.PWA.auth(()=>{if(f.isConnected)f.requestSubmit();else if(post(f.dataset.parent)){openComments.add(f.dataset.parent);feed();$('#'+f.dataset.parent+' .comments form')?.requestSubmit()}});const id=f.dataset.parent,s=f.querySelector('textarea').value.trim();if(!s)return notice('请填写评论');
+ e.preventDefault();const f=e.target;if(!f.dataset.parent)return;if(!signed())return window.PWA.auth(()=>{if(f.isConnected)f.requestSubmit();else if(post(f.dataset.parent)){openComments.add(f.dataset.parent);feed();$('#'+f.dataset.parent+' .comments form')?.requestSubmit()}});
+ const id=f.dataset.parent,s=f.elements.reply.value.trim();
+ if(!s)return invalid(f.elements.reply,'请输入评论内容');
  const prev=state.lastReply[id];state.lastReply[id]=Date.now();
  (state.replies[id]??=[]).push([7,s,state.lastReply[id]]);if(!persist()){state.replies[id].pop();state.lastReply[id]=prev;return}
  delete commentDrafts[id];openComments.delete(id);shownReplies.add(id);
@@ -976,6 +1052,7 @@ async function onCommunityAction(e){
    [images[i],images[j]]=[images[j],images[i]];renderImages();break;
  }
  case 'gallery':gallery(id,Number(b.dataset.image));break;
+ case 'retryAlbum':mountAlbum(b.closest('.postAlbum'),p);break;
  case 'top':window.scrollTo({top:0,behavior:'smooth'});break;
  case 'find':query.focus();query.select();break;
  case 'signInToView':window.PWA.auth(fromHash);break;
@@ -1020,7 +1097,15 @@ async function onCommunityAction(e){
    const shareText=direct?url.href:p.title+'\n'+p.body,label=direct?'帖子链接':'帖子内容';
    try{await navigator.clipboard.writeText(shareText);notice(label+'已复制')}
    catch{modal('分享帖子','<textarea readonly rows="4" aria-label="分享帖子">'+txt(shareText)+'</textarea>'+btn('copy','','复制'+label,'primary'));$('#details textarea').select()}break}
- case 'copy':$('#details textarea').select();if(document.execCommand('copy')){dialog.close();notice('已复制')}break;
+ case 'copy':{
+   const field=$('#details textarea');
+   field.focus();field.select();
+   let copied=false;
+   try{copied=document.execCommand('copy')}catch{}
+   if(copied){dialog.close();notice('已复制')}
+   else window.PWState.toast('未能自动复制，请手动复制已选内容','warning');
+   break
+ }
  case 'photo':modal(p?'查看图片':['镜片反光','雪道腾跃','雪镜特写'][i],p?'<img class="zoom" alt="帖子图片" src="'+txt(p.image)+'">':'<div class="zoom pos'+i+'"><img src="./assets/community/winter.webp" alt="雪镜海报"></div>');break
  }
 }
@@ -1735,14 +1820,6 @@ function compose(n){
  active=n?.id||'';
  window.PWRequestEditor.open(n,{modal,dialog,ic,txt,cats,deliveryModes,day,inDays,readImage,save:fields=>saveRequest(n,fields)})
 }
-function invalid(el,msg){
- const warning=el.form.querySelector('.m-warning');
- warning.textContent=msg;
- el.setAttribute('aria-invalid','true');el.focus();
- el.addEventListener('input',()=>{
-   el.removeAttribute('aria-invalid');if(warning.textContent===msg)warning.textContent='';
- },{once:true});
-}
 function updateNeed(n){
  const i=db.requests.findIndex(x=>x.id===n.id);
  if(i>=0)db.requests[i]=n;else db.requests.unshift(n);
@@ -1825,9 +1902,9 @@ function referenceStrip(n){
  return '<div class="rq-refs"><h3>参考图片</h3><div>'+n.refs.map((f,i)=>cta('previewRef','<img alt="'+txt(f.name)+'">','','aria-label="放大参考图 '+(i+1)+'" data-i="'+i+'" disabled')).join('')+'</div></div>';
 }
 function showRefs(n){
- all('.rq-refs img').forEach(async(img,i)=>{
+ all('.rq-refs img').forEach(async function load(img,i){
    const ref=n.refs[i],button=img.parentNode;
-   const failed=()=>{button.textContent='图片不可用'};
+   const failed=()=>thumbnailError(img,()=>{button.disabled=true;load(img,i)});
    try{
      if(ref.src){img.onload=()=>button.disabled=false;img.onerror=failed;img.src=ref.src;return}
      const blob=await readImage(ref);
@@ -1939,7 +2016,7 @@ async function downloadFile(n,i,j){
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click();
    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  }catch{
-   const el=$('.pn-answers');if(el){let error=el.querySelector('.m-warning');if(!error){error=document.createElement('p');error.className='m-warning pw-field-error';error.setAttribute('role','alert');el.append(error)}error.textContent='附件暂时无法读取，请重新上传。'}
+   if(logged()&&!root.hidden&&!market.hidden&&active===n.id)window.PWState.toast('附件暂时无法读取，请稍后重试','error')
  }
 }
 let staged=[];
@@ -1957,7 +2034,7 @@ function offer(n){
  active=n.id;
  const mine=myBid(n);
  staged=[...(mine?.files||[])];
- modal(mine?'修改应答':'我来应答','<form id="m-bid" class="hub-form"><h3>'+txt(n.title)+'</h3><p class="m-muted">你的方案、报价和附件仅你与发布者可见。应答后可与对方单独留言。</p>'+
+ modal(mine?'修改应答':'我来应答','<form id="m-bid" class="hub-form" novalidate><h3>'+txt(n.title)+'</h3><p class="m-muted">你的方案、报价和附件仅你与发布者可见。应答后可与对方单独留言。</p>'+
  '<div class="m-fields"><label class="m-wide">方案说明<textarea required name="note" rows="5" minlength="10" maxlength="1000" placeholder="介绍相关经验、实施思路和交付内容，至少 10 个字"></textarea></label>'+
  '<label>报价（元，选填）<input name="price" type="number" min="1" max="999999999" placeholder="可后续沟通"></label><label>工期（天，选填）<input name="days" type="number" min="1" max="3650" placeholder="预计用时"></label></div>'+
  '<div class="m-upload">'+cta('attach',ic('clip',16)+'添加附件','hub-secondary','id="m-attach"')+'<small>图片、PDF、Office、TXT 或 ZIP，最多 3 个，单个 10 MB</small><input type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip"></div>'+
@@ -1984,6 +2061,8 @@ async function bid(n,f){
  if(!logged()||!n||!isOpen(n)||own(n)||f.matches('[aria-busy="true"]'))return;
  const prev=myBid(n),v=Object.fromEntries(new FormData(f)),added=staged.filter(f=>f.file);
  if(Array.from(v.note.trim()).length<10)return invalid(f.elements.note,'方案说明至少 10 个字');
+ if(!f.elements.price.validity.valid)return invalid(f.elements.price,'请输入 1 至 999999999 元的整数报价');
+ if(!f.elements.days.validity.valid)return invalid(f.elements.days,'工期应为 1 至 3650 天的整数');
  const b={name:'我',price:+v.price,duration:+v.days,note:v.note.trim(),files:staged.map(({key,name,size})=>({key,name,size}))};
  const warning=f.querySelector('.m-warning');
  f.setAttribute('aria-busy','true');

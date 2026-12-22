@@ -133,6 +133,8 @@ body:has(.pa-modal[open]){overflow:hidden}
 .pa-upload{min-width:0}
 .pa-upload>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 15px}
 .pa-upload small{display:block;margin-top:7px;line-height:1.55}
+.pa-modal .pa-wait{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;color:var(--pa)}
+.pa-wait .pw-state__art{width:24px;height:24px;object-fit:cover;flex:none;margin:-4px}
 .pa-modal .pa-upload .pa-soft{min-height:34px;padding:6px 14px}
 .pa-modal .pa-reset{font-size:13px;color:#5b6984;padding:6px 0}
 .pa-modal .pa-reset:hover{color:var(--pa)}
@@ -185,7 +187,7 @@ body:has(.pa-modal[open]){overflow:hidden}
 .pa-login-alt{display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;line-height:22px;margin:15px 0 22px}
 .pa-login .pa-alternate{color:var(--pa);font-weight:500;max-width:100%;overflow-wrap:anywhere;min-height:24px}
 .pa-login .pa-alternate:hover,.pa-legal a:hover{text-decoration:underline}
-.pa-login-alt span{border-left:1px solid #dfe4ee;color:var(--dim);font-size:13px;padding-left:12px;line-height:14px}
+.pa-login-alt>span{border-left:1px solid #dfe4ee;color:var(--dim);font-size:13px;padding-left:12px;line-height:14px}
 .pa-legal{display:flex;gap:7px;justify-content:center;align-items:flex-start;font-size:13px;line-height:20px;color:#596580}
 .pa-legal input[type=checkbox]{flex:none;width:15px;height:15px;margin:2px 0 0;accent-color:var(--pa);cursor:pointer}
 .pa-login .pa-legal label{display:inline;cursor:pointer}
@@ -199,7 +201,7 @@ body:has(.pa-modal[open]){overflow:hidden}
  .pa-login .pa-legal{font-size:12px;gap:5px}
  .pa-login-id{padding:12px;gap:10px}
  .pa-login-alt{gap:9px;margin:13px 0 18px}
- .pa-login-alt span{padding-left:9px;font-size:12px}
+ .pa-login-alt>span{padding-left:9px;font-size:12px}
 }
 @media(min-width:1560px){.pa-grid{gap:28px}.pa-content,.pa-cols{gap:24px}.pa-row{padding-block:26px}}
 @media(max-width:1320px){.pa-grid{grid-template-columns:200px minmax(0,1fr);gap:18px}.pa-hero{padding:28px}.pa-hero>div{max-width:75%}}

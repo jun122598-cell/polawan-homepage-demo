@@ -88,4 +88,5 @@
   });
   window.addEventListener('hashchange',showRoute);
   showRoute();
+  document.getElementById('pw-boot')?.remove();
 })();

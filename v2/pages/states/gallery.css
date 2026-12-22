@@ -83,3 +83,71 @@ body:has(.pw-spec[open]){overflow:hidden}
 .ps-motion .ps-spec-actions button:hover{color:var(--pw-state-brand)}
 .ps-motion .ps-spec-actions a{font-size:13px;padding:5px 14px;min-height:32px}
 @media(max-width:450px){.pw-spec.ps-motion{padding:20px}.ps-toggle button{padding:0 14px}}
+
+/* Direct link for design and implementation review. */
+#pw-gallery:not([hidden]) ~ #pw-gift{display:none}
+.ps-manual{padding-top:26px}
+.ps-return,.ps-examples,.ps-use{display:flex;align-items:center;gap:8px}
+.ps-return{width:max-content;color:#53607a;font-size:14px;margin-bottom:9px}
+.ps-manual .ps-title{margin-bottom:22px}
+.ps-manual .ps-surface{padding:clamp(22px,2vw,36px)}
+.ps-manual h2{font:600 20px/1.45 var(--face);margin-bottom:10px}
+.ps-manual p,.ps-use,.ps-star-example{font-size:14px;line-height:1.7;color:var(--pw-state-description);margin:0}
+.ps-manual a:hover,.ps-manual button:hover{color:var(--pw-state-brand)}
+.ps-manual :is(.ps-behavior,.ps-examples) :is(a,button){color:var(--pw-state-brand);font-size:14px;font-weight:500}
+.ps-manual :is(.ps-behavior,.ps-examples) :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+.ps-guide-grid,.ps-behavior{display:grid;align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3vw,60px)}
+.ps-parameters{min-width:0}
+.ps-parameters .ps-table{margin-top:22px;font-variant-numeric:tabular-nums}
+.ps-parameters .ps-table table{font-size:14px}
+.ps-parameters .ps-table :is(td,th){padding:11px 12px}
+.ps-parameters .ps-table caption{font-size:13px;color:#68738a}
+.ps-parameters tbody tr{cursor:pointer}
+.ps-parameters tbody tr:hover{background:#f1f5ff;color:var(--pw-state-brand)}
+.ps-parameters tbody th{position:relative}
+.ps-parameters tbody th button{color:inherit;font:inherit}
+.ps-parameters .is-current th:before{content:"";background:var(--pw-state-brand);height:18px;position:absolute;top:50%;left:0;transform:translateY(-50%);border-radius:1px;width:3px}
+.ps-examples{gap:24px;margin-top:22px}
+.ps-result{min-width:0;align-self:stretch;border-radius:12px;background:#f6f8fd;display:flex;flex-direction:column;justify-content:center}
+.ps-specimen{flex:1;display:grid;place-items:center;min-height:300px;background:radial-gradient(#dce4f5 0.85px,transparent 1px) 0 0/14px 14px}
+.ps-specimen .pw-state{min-height:unset;background:transparent;padding:22px 14px}
+.ps-use{border-top:1px solid #e6ebf5;flex-wrap:wrap;padding:14px 20px;gap:3px 12px;font-size:13px}
+.ps-use strong,.ps-rule-list strong{font-weight:500;color:#2c3852;white-space:nowrap}
+.ps-use span:last-child{width:100%}
+.ps-behavior{margin-top:20px;align-items:stretch;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.ps-star-rule,.ps-rule-list>div{display:flex;align-items:center;gap:20px}
+.ps-star-rule p+p{margin-top:8px}
+.ps-star-rule a{display:inline-block;margin-top:18px}
+.ps-star-example{flex:none;text-align:center;background:linear-gradient(150deg,#f4f9ff,#f2f2ff);border-radius:12px;padding:24px clamp(10px,1.55vw,30px) 32px}
+.ps-star-example img{display:block;width:112px;margin-bottom:8px}
+.ps-rule-list>div{justify-content:space-between;font-size:15px}
+.ps-rule-list>div h2{margin:0}
+.ps-rule-list>div+div{display:grid;grid-template-columns:max-content 1fr auto;padding-block:13px;border-bottom:1px solid #edf0f6}
+.ps-rule-list>div:last-child{border-bottom:none;padding-bottom:0}
+.ps-rule-list>div:first-child{margin-bottom:6px}
+.ps-copy-field{padding:8px;width:100%;border-radius:6px;border:1px solid #cad6f5;margin:0 0 16px}
+@media(max-width:1190px){
+ .ps-guide-grid,.ps-behavior{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+ .ps-parameters .ps-table :is(td,th){padding-inline:6px}
+ .ps-star-rule,.ps-rule-list>div{gap:12px}
+ .ps-rule-list>div+div{padding-block:10px}
+}
+@media(max-width:900px){
+ .ps-guide-grid,.ps-behavior{grid-template-columns:minmax(0,1fr)}
+ .ps-specimen{min-height:258px}
+ .ps-manual .ps-surface{padding:18px}
+}
+@media(max-width:540px){
+ .ps-manual h2{font-size:18px}.ps-manual .ps-title h1{font-size:22px;line-height:32px}
+ .ps-manual .ps-title{margin-bottom:16px}.ps-manual .ps-guide{font-size:13px;gap:4px;padding:6px 8px}
+ .ps-manual .ps-surface{padding:16px 14px}
+ .ps-parameters .ps-table table{font-size:12px;white-space:normal}
+ .ps-parameters .ps-table :is(td,th){padding:10px 3px;text-align:center}
+ .ps-parameters .ps-table td{white-space:nowrap}
+ .ps-parameters .ps-table th{width:auto;white-space:nowrap}
+ .ps-parameters .ps-table thead{font-size:11px}
+ .ps-use{padding:10px 12px;font-size:12px}
+ .ps-star-example{padding:16px 4px 22px;font-size:12px}
+ .ps-star-example img{width:72px}
+ .ps-rule-list>div+div{font-size:14px;gap:9px}
+}

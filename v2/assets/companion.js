@@ -65,7 +65,7 @@ function renderReward(celebrate=false){
    '<button type="button" data-daily="later" aria-label="关闭'+(gift?'新人礼包':'签到弹窗')+'">'+icon('x',18)+'</button></div>'+
    '<div class="pw-daily-content">'+(gift?'':streakRow(signed,streak,reward))+
    '<div class="pw-available"><span>'+icon('coins',17)+'可用积分</span><strong>'+units(balance)+'</strong></div>'+
-   '<p role="alert" hidden></p>'+
+   '<p class="pw-field-error" role="alert" hidden></p>'+
    '<button class="pw-daily-main" data-daily="'+(done?'done':'claim')+'">'+(done?'完成':gift?'领取新人礼包':'立即签到')+'</button>'+
    (done?'<a href="#shop/points" data-daily="points">查看我的积分 '+icon('chevron-right',14)+'</a>':'<button class="pw-daily-skip" data-daily="skip">今天不再提醒</button>')+'</div>';
   sheet.classList.toggle('pw-daily-success',done);
@@ -274,6 +274,7 @@ const elapsed=t=>t.pausedAt??Math.max(0,Date.now()-t.start);
 const isBusy=t=>t&&elapsed(t)<processMs;
 const last=t=>t?.turns.at(-1);
 const running=t=>isBusy(last(t))&&last(t).pausedAt==null;
+const loadingStar=()=>'<img class="pw-state__art pw-ai-loading" src="'+window.PWState.artURL('loading')+'" alt="" draggable="false">';
 const offline=()=>location.protocol!=='file:'&&window.PWState.isOffline();
 const stateKey=()=> 'pw-copilot-history-'+(read().loggedIn?read().account:'guest');
 let current=null,threads=[],tickTimer,pendingDelete=null;
@@ -337,7 +338,7 @@ function listThreads(){
     const title=escapeText(threadName(t));
     if(pendingDelete===t.id)return '<div class="pw-confirm">删除此会话？<button data-ai="keep">取消</button><button data-ai="delete" data-id="'+t.id+'">删除</button></div>';
     const turn=last(t);
-    const badge=running(t)?'<small><i class="pw-spin"></i>进行中</small>':turn.networkHold?'<small>等待网络</small>':turn.pausedAt!=null?'<small>已暂停</small>':full?'':'<small>'+recentTime(turn.start)+'</small>';
+    const badge=running(t)?'<small>'+loadingStar()+'进行中</small>':turn.networkHold?'<small>等待网络</small>':turn.pausedAt!=null?'<small>已暂停</small>':full?'':'<small>'+recentTime(turn.start)+'</small>';
     return '<div class="pw-thread'+(t===current?' chosen':'')+'"><button data-ai="thread" data-id="'+t.id+'" title="'+title+'" aria-current="'+(t===current)+'">'+
       (full?icon('message-circle',16):'')+'<span>'+title+'</span>'+badge+'</button>'+
       '<button data-ai="remove" data-id="'+t.id+'" aria-label="删除会话" title="删除会话">'+trashIcon+'</button></div>';
@@ -475,7 +476,7 @@ function paintRecord(node,t){
     if(isNew){
       step.open=i===phase;
       step.dataset.state=i<phase?'done':i>phase?'wait':paused?'paused':'active';
-      badge.innerHTML=i<phase?icon('check',13)+'已完成':i>phase?'等待':t.networkHold?'等待网络':paused?'已暂停':'<i class="pw-spin"></i>进行中 <time></time>';
+      badge.innerHTML=i<phase?icon('check',13)+'已完成':i>phase?'等待':t.networkHold?'等待网络':paused?'已暂停':'进行中 <time></time>';
     }
     const timer=el('time',badge);
     if(timer)timer.textContent=seconds(dt-i*stageMs);
@@ -493,7 +494,8 @@ function message(turn){
   const more=busy?'':answer.guide?options(turn,answer.guide,turn===last(current)&&current.turns.length<10):
     '<p>'+answer.detail+'</p><div class="pw-result-links">'+answer.links.map(([label,url])=>'<a href="'+url+'"'+(url.startsWith('https://')?' target="_blank" rel="noopener"':'')+'>'+label+icon('arrow-right',14)+'</a>').join('')+'</div>';
   const content=busy||answer.guide?output+record(turn,answer)+more:record(turn,answer)+output+more;
-  return '<p class="pw-ai-user">'+escapeText(turn.q)+'</p><div class="pw-ai-reply'+(busy&&turn.pausedAt==null?' is-running':'')+'">'+star+'<div class="pw-ai-answer">'+content+'</div></div>';
+  const thinking=busy&&turn.pausedAt==null;
+  return '<p class="pw-ai-user">'+escapeText(turn.q)+'</p><div class="pw-ai-reply'+(thinking?' is-running':'')+'">'+(thinking?loadingStar():star)+'<div class="pw-ai-answer">'+content+'</div></div>';
 }
 function reveal(reply){
   if(reduce.matches)return;

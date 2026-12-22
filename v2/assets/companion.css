@@ -60,7 +60,7 @@ html:has(#pw-checkin[open]){overflow:hidden}
 #pw-checkin .pw-daily-main:hover{transform:translateY(-1px);box-shadow:0 7px 20px #374eff40}
 #pw-checkin :is(.pw-daily-skip,[data-daily=points]){display:flex;margin:14px auto 0;width:max-content;gap:2px;font-size:14px;line-height:24px;color:var(--pw-sub)}
 #pw-checkin :is(.pw-daily-skip,[data-daily=points]):hover{color:var(--pw-accent)}
-#pw-checkin [role=alert]{margin-bottom:9px;color:#865410;font-size:13px}
+#pw-checkin [role=alert]{margin-bottom:9px}
 .pw-daily-celebrate .is-today i,.pw-daily-celebrate .pw-daily-art img+img{animation:pw-pop .58s ease both}
 @keyframes pw-pop{0%{transform:scale(.7) rotate(-18deg)}55%{transform:scale(1.17) rotate(6deg)}}
 @media(max-width:585px){
@@ -329,8 +329,9 @@ body.pw-chat-active header.nav{position:sticky;top:0;z-index:32}
 .pw-ai-answer .pw-ink{animation:pw-write .28s ease both}
 @keyframes pw-write{from{opacity:.05;color:#2770ff}50%{color:#6156ed}to{opacity:1}}
 @keyframes pw-reply{from{opacity:0;transform:translateY(7px)}}
-.pw-ai-reply.is-running .pw-north{overflow:visible;animation:pw-beacon 1.6s ease infinite}
-.pw-ai-reply.is-running .pw-north:before{inset:-4px;border-radius:50%;background:conic-gradient(#386cff,transparent 32%,#6bdcfa,#b085ff,transparent 83%);mask:radial-gradient(circle,transparent 62%,#000 64%);animation-duration:1.4s}
+/* Crop the artwork's transparent padding to fit the existing 28 px reply and 14 px history slots. */
+.pw-ai-loading{display:block;object-fit:cover;flex:none;width:40px;height:40px;margin:-6px;pointer-events:none}
+.pw-thread .pw-ai-loading{width:22px;height:22px;margin:-4px}
 .pw-record{font-size:13px;line-height:1.6;color:#63728c;margin:0 0 12px}
 .pw-ai-answer>b+.pw-record{margin-top:8px}
 #pw-copilot .pw-record summary:after{content:none}
@@ -351,7 +352,6 @@ body.pw-chat-active header.nav{position:sticky;top:0;z-index:32}
 .pw-steps strong{font-weight:500;color:#283652}
 .pw-steps summary span{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12px;font-variant-numeric:tabular-nums;flex:none}
 .pw-steps [data-state=active] span{color:#295cf9}
-.pw-spin{display:inline-block;width:13px;height:13px;border-radius:50%;border:1.5px solid #c7daff;border-top-color:#364ffe;border-right-color:#4d88ff;animation:pw-shift .76s linear infinite}
 #pw-copilot .pw-steps p{margin:4px 0 10px 30px;padding:5px 12px;border-left:2px solid #e4eafb;animation:pw-reply .26s ease;color:#53627e}
 .pw-options{border:1px solid #dfe6f2;background:#ffffffec;box-shadow:0 6px 16px #56699808;border-radius:16px;padding:11px 12px 13px}
 #pw-copilot .pw-options h3{font-size:16px;line-height:24px;margin:6px 10px 9px;font-weight:500}

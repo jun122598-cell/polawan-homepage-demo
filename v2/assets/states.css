@@ -76,3 +76,9 @@ body :is(#m-form,#community-root,.pa-verification,.pa-modal,#pw-gallery) :is(inp
  .pw-connect{top:calc(14px + env(safe-area-inset-top))}
 }
 @media(prefers-reduced-motion:reduce){.pw-toast,.pw-connect{animation:none}.pw-state .pw-state__actions>:is(button,a){transition:none}}
+
+/* Dismiss as soon as the route is ready. Only slow starts show the star. */
+#pw-boot{position:fixed;inset:0;background:white;display:grid;place-items:center;overflow:auto;z-index:1200}
+#pw-boot .pw-wait{display:grid;justify-items:center;gap:10px;color:var(--pw-state-description);font:500 16px/24px var(--face);animation:pw-wait-reveal 0s .2s both}
+#pw-boot .pw-wait img{display:block;width:112px;height:75px}
+@keyframes pw-wait-reveal{from{visibility:hidden}to{visibility:visible}}

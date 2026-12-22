@@ -27,7 +27,7 @@
 <section id="market" class="hub" hidden aria-label="需求广场"></section>
 <section id="mall" class="hub" hidden aria-label="积分商城"></section>
 <dialog id="composer" aria-labelledby="composer-title">
-<form class="paper editor" id="editor"><div class="row"><h3 id="composer-title">发布帖子</h3><button data-act="closeEditor" type="button" aria-label="关闭编辑器"><i data-icon="x"></i></button></div>
+<form class="paper editor" id="editor" novalidate><div class="row"><h3 id="composer-title">发布帖子</h3><button data-act="closeEditor" type="button" aria-label="关闭编辑器"><i data-icon="x"></i></button></div>
 <input name="title" placeholder="输入帖子标题" aria-label="帖子标题" maxlength="70" required>
 <textarea placeholder="有什么经验或需求想分享？" name="content" rows="4" maxlength="2000" aria-label="帖子内容" required></textarea><div id="postHint" role="status">最多 9 张图片或 1 个视频</div><div id="attachments"></div>
 <div class="row foot"><select name="kind" aria-label="帖子分类"><option>经验分享</option><option>作品展示</option><option>问题求助</option></select>

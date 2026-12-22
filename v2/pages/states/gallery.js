@@ -40,13 +40,70 @@
  }
  function paint(){
   root.innerHTML=`<div class="wrap ps-wrap"><div class="ps-title"><h1>状态与反馈</h1>
-    <button type="button" class="ps-guide" data-spec="guide">${book}使用规范</button></div>
+    <a class="ps-guide" href="#states/guide">${book}使用规范</a></div>
     <div class="ps-tools"><nav aria-label="状态分类">${Object.entries(groups).map(([key,v])=>`<a href="#states/${key}" ${key===tab?'aria-current="page"':''}>${v}</a>`).join('')}</nav>
     ${tab==='notice'?'':'<div class="ps-modes" role="group" aria-label="控件尺寸">'+row(modes,mode,'mode')+'</div>'}</div>
     ${body()}
     ${tab==='notice'?'':`<div class="ps-paths"><strong>实际页面</strong>${sections[tab].map((href,j)=>'<a href="'+href+'">'+(tab==='empty'?['搜索无结果','项目简报','兑换记录']:['页面不存在','无权限','加载失败','网络中断','服务维护'])[j]+' ↗</a>').join('')}</div>`}
    </div>`
  }
+ const examples={
+  panel:['search','内容卡片','社区搜索、帖子和收藏列表','12 / 6 / 20'],
+  inline:['gift','弹窗与局部内容','兑换记录、会话历史','10 / 6 / 16'],
+  mini:['messages','小型容器','消息预览、侧栏与表单提示','6 / 4 / 12'],
+  page:['missing','整页异常','链接失效、权限不足或服务维护','24 / 10 / 28']
+ };
+ const guideSample=size=>{
+  const [kind,label,where,space]=examples[size];
+  return `<div class="ps-specimen">${S.block(kind,{...S.preset(kind),size})}</div>
+   <div class="ps-use"><strong>${label}</strong><span>${where}</span><span>图文 / 标题与正文 / 操作间距　${space} px</span></div>`
+ };
+ function guide(){
+  const dims=Object.entries(modes).map(([k,v])=>`<tr data-example="${k}" class="${k==='panel'?'is-current':''}">
+    <th scope="row"><button type="button" data-size="${k}" aria-pressed="${k==='panel'}">${v}</button></th>
+    ${sizes[k].map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('');
+  return `<div class="wrap ps-wrap ps-manual">
+   <a class="ps-return" href="#states"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m8 4-6 6 6 6M3 10h15"/></svg>返回</a>
+   <div class="ps-title"><h1>状态与反馈规范</h1><button class="ps-guide" type="button" data-copy-link><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m8 6 2-2a4.25 4.25 0 1 1 6 6l-2 2M6 8l-2 2a4.25 4.25 0 1 0 6 6l2-2M7 13l6-6"/></svg>复制链接</button></div>
+   <section class="ps-surface ps-guide-grid">
+    <div class="ps-parameters"><h2>缺省与异常</h2><p>标题说明发生了什么，正文给出原因或建议。优先提供一个能继续操作的按钮。</p>
+     <div class="ps-table"><table><caption>桌面端尺寸（px）</caption><thead><tr><th>场景</th><th>插图</th><th>标题 / 行高</th><th>正文 / 行高</th><th>按钮高</th></tr></thead><tbody>${dims}</tbody></table></div>
+     <nav class="ps-examples" aria-label="查看控件"><a href="#states/empty">内容缺省 ↗</a><a href="#states/errors">访问与异常 ↗</a></nav>
+    </div>
+    <div class="ps-result" aria-live="polite">${guideSample('panel')}</div>
+   </section>
+   <div class="ps-behavior">
+    <section class="ps-surface ps-star-rule">
+     <div><h2>加载中</h2><p>首屏等待超过 200 毫秒时显示单星。局部加载时保留其他内容，完成后立即收起。</p>
+     <p>四角星保持轮廓，旋转与流光每 3.6 秒循环。开启减少动态效果时显示静态星。</p>
+     <a href="#states/notice/loading">查看动效与下载 ↗</a></div>
+     <div class="ps-star-example"><img alt="" class="ps-detail-art" src="${S.artURL('loading')}">正在加载</div>
+    </section>
+    <section class="ps-surface ps-rule-list">
+     <div><h2>操作反馈</h2><a href="#states/notice">全部反馈 ↗</a></div>
+     <div><strong>轻提示</strong><p>操作结果停留 2.6 秒，错误停留 4.5 秒。悬停或聚焦时暂停。</p><button type="button" data-tip="success" aria-label="预览轻提示">预览</button></div>
+     <div><strong>表单校验</strong><p>在出错字段下方说明如何修改，保留已填写的内容。</p><a href="#states/notice" aria-label="查看表单校验">查看</a></div>
+     <div><strong>网络中断</strong><p>编辑中断网时在顶部提供重试。整页不可用时展示断网页。</p><button type="button" data-preview="offline" aria-label="预览网络中断">预览</button></div>
+    </section>
+   </div>
+   <div class="ps-paths"><strong>站内示例</strong><a href="#community/search/polawan2026xyz">搜索无结果 ↗</a><a href="#workbench/briefs">项目简报 ↗</a><a href="#shop/records">兑换记录 ↗</a><a href="#404">页面不存在 ↗</a><a href="#offline">网络中断 ↗</a></div>
+  </div>`
+ }
+ async function copyGuide(b){
+  const url=location.href;
+  try{await navigator.clipboard.writeText(url)}
+  catch{
+   const field=document.createElement('input');
+   field.value=url;field.readOnly=true;field.className='ps-copy-field';
+   field.setAttribute('aria-label','规范链接');
+   b.closest('.ps-title').after(field);field.select();
+   try{if(!document.execCommand('copy'))throw new Error()}
+   catch{S.toast('请复制已选中的规范链接','info');return}
+   field.remove();b.focus({preventScroll:true})
+  }
+  S.toast('规范链接已复制','success')
+ }
+
  function show(route){
   const [,section,variant,key]=route.split('/');
   tab=Object.hasOwn(groups,section)?section:'empty';
@@ -54,20 +111,23 @@
   selected=sets[tab]?.includes(key)?key:sets[tab]?.[0];
   document.title='状态与反馈 · PolaWan';
   if(dialog.open)dialog.close();
+  if(section==='guide'){
+   document.title='状态与反馈规范 · PolaWan';
+   root.innerHTML=guide();return
+  }
   paint();
   if(tab==='notice'&&['loading','loading-trio'].includes(variant))spec(variant)
  }
  function spec(key){
   const motion=key==='loading'||key==='loading-trio';
-  const guide=key==='guide',title=guide?'使用规范':motion?'加载动效':S.preset(key).title;
+  const title=motion?'加载动效':S.preset(key).title;
   const activeSize=motion?'inline':mode;
-  const dimensions=Object.entries(modes).map(([k,v])=>`<tr ${!guide&&activeSize===k?'class="is-current"':''}><th scope="row">${v}</th>${sizes[k].map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('');
+  const dimensions=Object.entries(modes).map(([k,v])=>`<tr ${activeSize===k?'class="is-current"':''}><th scope="row">${v}</th>${sizes[k].map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('');
   dialog.innerHTML=`<header><h2 id="pw-spec-title">${title}</h2><button type="button" aria-label="关闭">${S.closeIcon}</button></header>
-    ${guide?'':'<img class="ps-detail-art" src="'+S.artURL(key)+'" alt="">'}
-    <p>${guide?'在页面、内容卡片、弹窗与侧栏中按可用空间选择尺寸。标题说明当前状态，正文给出原因，主按钮提供下一步操作。':usage[key]}</p>
+    <img class="ps-detail-art" src="${S.artURL(key)}" alt="">
+    <p>${usage[key]}</p>
     <div class="ps-table"><table><caption>桌面端尺寸（px）</caption><thead><tr><th>场景</th><th>插图</th><th>标题 / 行高</th><th>正文 / 行高</th><th>按钮</th></tr></thead><tbody>${dimensions}</tbody></table></div>
-    ${guide?'<p>编辑过程中断网，顶部提示保留草稿。网络恢复后继续未完成的任务。校验错误跟随字段，短暂的操作结果用轻提示。</p>':
-    '<div class="ps-spec-actions"><a class="ps-primary" download="PolaWan-'+key+'.svg" href="'+S.artURL(key,true)+'">下载 SVG</a></div>'}`;
+    <div class="ps-spec-actions"><a class="ps-primary" download="PolaWan-${key}.svg" href="${S.artURL(key,true)}">下载 SVG</a></div>`;
   dialog.classList.toggle('ps-motion',motion);
   if(motion){
    const table=dialog.querySelector('.ps-table'),stage=document.createElement('div');
@@ -119,7 +179,19 @@
   root.querySelector('#ps-err').textContent=valid?'':'请填写帖子标题';return valid
  }
  root.addEventListener('click',e=>{
+  const example=e.target.closest('[data-example]');
+  if(example){
+   root.querySelectorAll('[data-example]').forEach(tr=>{
+    tr.classList.toggle('is-current',tr===example);
+    tr.querySelector('button').setAttribute('aria-pressed',String(tr===example))
+   });
+   root.querySelector('.ps-result').innerHTML=guideSample(example.dataset.example);return
+  }
   const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-copy-link')){
+   root.querySelector('.ps-copy-field')?.remove();
+   copyGuide(b);return
+  }
   const d=b.dataset;
   if(d.mode||d.key){
    mode=d.mode||mode;selected=d.key||selected;

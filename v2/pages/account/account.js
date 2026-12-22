@@ -75,6 +75,9 @@ modal.className='pa-modal';modal.setAttribute('aria-labelledby','pa-title');
 document.body.append(modal);
 let popTimer,afterLogin,preview='',pinned='',current='',category='全部',onlyUnread=false;
 function tip(message,ms=2300){window.PWState.toast(message,undefined,ms)}
+function waiting(text){
+ return '<span class="pa-wait" role="status"><img class="pw-state__art" src="'+window.PWState.artURL('loading')+'" alt="" draggable="false">'+text+'</span>'
+}
 function show(title,body,extra='',masthead=''){
   hide();
   modal.className='pa-modal '+extra;
@@ -114,6 +117,9 @@ function loginOther(){
   // Alternate sign-in reloads the page. Restore just the original invite button once.
   const index=modal.querySelector('.pa-login-alt')?.dataset.invite;
   if(index)try{sessionStorage.setItem('pw-resume-invite',index)}catch{}
+  const action=modal.querySelector('.pa-alternate');
+  action.innerHTML=waiting(action.dataset.pa==='register'?'正在注册':'正在登录');
+  action.disabled=modal.querySelector('[data-pa=login]').disabled=true;
   location.replace(location.pathname+(params.size?'?'+params:'')+location.hash);
 }
 function hide(){
@@ -275,6 +281,12 @@ function edit(){
 function setupAvatar(form){
  const select=s=>form.querySelector(s),input=select('#pa-img'),preview=select('.pa-portrait'),img=select('.pa-face');
  const adjust=select('.pa-adjust'),zoom=select('input[type=range]'),reset=select('.pa-reset'),submit=select('.pa-main'),err=select('.pa-error');
+ const hint=select('#pa-formats'),formats=hint.textContent;
+ function reading(busy){
+  submit.disabled=busy;
+  if(busy)hint.innerHTML=waiting('正在读取图片');
+  else hint.textContent=formats;
+ }
  const canvas=document.createElement('canvas');
  canvas.width=canvas.height=384;
  canvas.setAttribute('aria-label','拖动或使用方向键调整头像');
@@ -305,24 +317,27 @@ function setupAvatar(form){
  setImage(null);
  preview.onclick=select('[data-pa=pick-image]').onclick=()=>input.click();
  reset.onclick=()=>{
-  version++;submit.disabled=false;err.textContent='';
+  version++;reading(false);err.textContent='';
   img.src=defaultAvatar;setImage(null);
  };
  input.onchange=async()=>{
   const f=input.files[0];if(!f)return;
   input.value='';
   const id=++version;
-  submit.disabled=false;err.textContent='';
+  err.textContent='';
   if(!['image/png','image/webp','image/jpeg'].includes(f.type)||f.size>5*1024*1024){
+   reading(false);
    err.textContent='请选择不超过 5 MB 的 JPG、PNG 或 WebP 图片。';return
   }
-  submit.disabled=true;
-  const url=URL.createObjectURL(f),next=new Image();
+  reading(true);
+  let url;
   try{
+   const next=new Image();
+   url=URL.createObjectURL(f);
    next.src=url;await next.decode();
    if(form.isConnected&&id===version)setImage(next);
   }catch{if(id===version)err.textContent='图片无法读取，请换一张重试。'}
-  finally{URL.revokeObjectURL(url);if(id===version)submit.disabled=false}
+  finally{if(url)URL.revokeObjectURL(url);if(id===version)reading(false)}
  };
  zoom.oninput=()=>{
   const edge=extent(),delta=(lastEdge-edge)/2;
