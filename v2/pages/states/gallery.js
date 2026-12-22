@@ -7,7 +7,7 @@
  const modes={panel:'卡片',inline:'紧凑',mini:'迷你',page:'整页'};
  const usage={
   empty:'列表暂时没有内容时，指向有内容的页面。',search:'保留关键词，允许重新输入或清空筛选。',posts:'在自己的主页提供发帖入口，查看他人主页时隐藏。',saved:'区分未收藏和无权查看，提供浏览入口。',messages:'只看未读时，读完后可以回到全部消息。',gift:'在兑换记录弹窗中引导前往积分商城。',
-  login:'登录成功后继续访问原内容。',forbidden:'提供身份认证入口，不显示受限内容。',missing:'失效的地址保留顶栏，并提供可用的返回路径。',offline:'整页无法访问时显示。编辑期间断网使用顶部提示。',failed:'只替换加载失败的区域，保留其他内容和输入。',maintenance:'说明服务暂不可用，提供可用的退出路径。',loading:'星光从中心依次流向四角，3.6 秒循环。','loading-trio':'三颗星依次跃起，循环 1.8 秒。'
+  login:'登录成功后继续访问原内容。',forbidden:'提供身份认证入口，不显示受限内容。',missing:'失效的地址保留顶栏，并提供可用的返回路径。',offline:'整页无法访问时显示。编辑期间断网使用顶部提示。',failed:'只替换加载失败的区域，保留其他内容和输入。',maintenance:'说明服务暂不可用，提供可用的退出路径。',loading:'四角星轻转，蓝紫流光随之渐变，3.6 秒循环。','loading-trio':'三颗星依次跃起，循环 1.8 秒。'
  };
  const dialog=document.createElement('dialog');
  dialog.className='pw-spec';dialog.setAttribute('aria-labelledby','pw-spec-title');document.body.append(dialog);

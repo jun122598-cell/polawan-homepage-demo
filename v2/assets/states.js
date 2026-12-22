@@ -32,7 +32,7 @@
   return ''
  }
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const motionStamps={'loading':'bfe1241fe837','loading-trio':'66a099b39ab7'};
+ const motionStamps={'loading':'f93e98a2dff5','loading-trio':'66a099b39ab7'};
  const artURL=(kind,download=false)=>{
   const stamp=motionStamps[kind];
   return './assets/states/'+kind+'.svg'+(stamp?'?rev='+stamp+(reduce.matches&&!download?'#still':''):'')
