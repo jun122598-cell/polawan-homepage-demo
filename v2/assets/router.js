@@ -8,7 +8,7 @@
     const aliases={'account/personal':'account','account/personal/profile':'account','account/personal/profile/verification':'account/identity/real',
       'account/personal/points':'shop/points','account/points':'shop/points','account/notifications':'messages','account/personal/requests':'requests/mine',
       'account/personal/community':'community/user/7','account/personal/capabilities':'workbench','account/personal/partner':'account/distribution'};
-    const route=Object.hasOwn(aliases,raw)?aliases[raw]:raw.replace(/^account\/personal\/wallet\b/,'account/wallet');
+    const route=Object.hasOwn(aliases,raw)?aliases[raw]:raw.replace(/^account\/(?:personal\/)?wallet(?:[/?].*)?$/,'account');
     if(location.hash&&location.hash!=='#'+route)history.replaceState(history.state,'','#'+route);
     // Keep older bookmarks on the developer hub and normalize their URL.
     const legacyBoard=/^workbench-[abc]$/i.test(route);

@@ -7,7 +7,6 @@ const paths={
   camera:'<path d="M5 6h2l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/>',
   swap:'<path d="M3 8h17l-4-4M21 16H4l4 4"/>',
   bell:'<path d="M18 9a6 6 0 0 0-12 0c0 5-2.5 6-2.5 8h17c0-2-2.5-3-2.5-8ZM10 20a2.5 2.5 0 0 0 4 0"/>',
-  wallet:'<path d="M19 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M21 12h-5a2 2 0 0 0 0 4h5Z"/>',
   shield:'<path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m9 11 2 2 4-4"/>',
   out:'<path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/>',
   code:'<path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/>',
@@ -135,7 +134,7 @@ function markCurrent(){
     else node.removeAttribute('aria-current')
   })
 }
-const pages={real:{route:'#account/identity/real'},points:{route:'#shop/points'},wallet:{route:'#account/wallet'}};
+const pages={real:{route:'#account/identity/real'},points:{route:'#shop/points'}};
 function brief({balance,signed,reward,giftClaimed}){
   const units=n=>n.toLocaleString('zh-CN');
   const daily=btn('sign',signed?'<small class="pa-checked">'+i('check',15)+'已签到</small>':'签到 +'+reward,
@@ -228,7 +227,7 @@ window.addEventListener('storage',e=>{
  }
 });
 function rail(active){
- const items=[['#account','circle-user-round','基本资料'],['#account/identity','shield','身份认证'],[pages.wallet.route,'wallet','我的钱包']];
+ const items=[['#account','circle-user-round','基本资料'],['#account/identity','shield','身份认证']];
  const nav=items.map(([href,glyph,label],idx)=>{
    const attrs=idx===active?'class="pa-nav is-on" aria-current="page"':'class="pa-nav"';
    const dot=idx===1&&logged()&&state.dis.stage==='需补充'?'<span class="pa-dot"></span>':'';
@@ -347,13 +346,13 @@ function identity(){
   const dev=k==='dev', {stage,history}=state[k], inactive=stage==='未开通';
   const note=inactive?(verified()?'已实名认证，确认协议即可开通。':'首次开通时需验证个人信息。'):history[0][1];
   return '<article class="pa-role"><div class="pa-between"><span class="pa-symbol">'+i(dev?'code':'users',26)+'</span><span class="pa-tag '+(stage==='需补充'?'pa-amber':inactive?'pa-inactive':'')+'">'+stage+'</span></div>'+
-   '<h3>'+roleLabels[k]+'</h3><p>'+(dev?'提交插件，管理调用与收益。':'推荐企业客户，查看推广及佣金记录。')+'</p>'+
+   '<h3>'+roleLabels[k]+'</h3><p>'+(dev?'提交插件，查看调用情况。':'推荐企业客户，查看推广及佣金记录。')+'</p>'+
    '<div class="pa-reason">'+esc(note)+'</div>'+
    '<div class="pa-between"><small>'+(inactive?'':date(history[0][2])+' 更新')+'</small>'+link('#account/identity/'+k,roleAction(stage),inactive||stage==='需补充'?'pa-main':'pa-soft')+'</div></article>'
  }
  return '<section class="pa-sheet"><h1>身份认证</h1><div class="pa-row"><span class="pa-symbol">'+i('shield',25)+'</span><div><strong>实名认证</strong><p>万大圣账号 · '+accountLabel+'</p></div>'+
  (verified()?link(pages.real.route,i('check',15)+'已通过'+arrow,'pa-tag'):link(pages.real.route,'去认证','pa-main'))+'</div></section><div class="pa-cols">'+role('dev')+role('dis')+'</div>'+
- '<section class="pa-sheet"><h2>相关服务</h2>'+row('开发者工作台','管理已提交的插件，查看调用和收益。','https://dev-developer.callwan.cn/','进入工作台')+row('分销合作',hasRole('dis')?'可生成专属邀请码。':'认证通过后，可使用专属邀请码推荐客户。','#ep-partner-dis','了解合作方式')+'</section>'
+ '<section class="pa-sheet"><h2>相关服务</h2>'+row('开发者工作台','管理已提交的插件，查看调用情况。','https://dev-developer.callwan.cn/','进入工作台')+row('分销合作',hasRole('dis')?'可生成专属邀请码。':'认证通过后，可使用专属邀请码推荐客户。','#ep-partner-dis','了解合作方式')+'</section>'
 }
 function switchAccount(){
  const accountLink=(fresh,title,kind)=>{
@@ -374,7 +373,7 @@ function realRecord(){
 }
 function verification(role,next){
  const needs=!verified(),name=roleLabels[role],title=role?'开通'+name:'验证个人信息';
- const text=role?(role==='dev'?'提交插件并查看调用和结算记录。':'通过专属邀请码推荐客户，查看推广佣金。'):'完成万大圣实名认证后，发布需求和开通伙伴身份无需重复验证。';
+ const text=role?(role==='dev'?'提交插件，查看调用情况。':'通过专属邀请码推荐客户，查看推广佣金。'):'完成万大圣实名认证后，发布需求和开通伙伴身份无需重复验证。';
  const action=role?(needs?'验证并开通':'确认开通'):'验证并完成';
  const agreement=role?name:'实名认证服务';
  const input=(key,label,placeholder,length,attrs='')=>`<div class="pa-field">
@@ -462,48 +461,14 @@ function record(dev){
  (amend?'<form id="pa-resubmit"><label>合作渠道说明<textarea required rows="4" maxlength="360" name="network" placeholder="填写客户类型、推广渠道及触达方式">'+esc(state.dis.network)+'</textarea></label><p class="pa-error" role="status"></p><div class="pa-end">'+btn('close','取消','pa-soft')+'<button class="pa-main">重新提交</button></div></form>':
  '<div class="pa-end">'+(dev?link('https://dev-developer.callwan.cn/','进入工作台','pa-main'):btn('close','知道了','pa-main'))+'</div>'))
 }
-function financeGroups(){
- return [
-  {key:'balance',label:'可用余额',action:'查看入账明细',empty:'收益到账后，可在这里查看入账明细。',record:newAccount?null:{
-   id:'income',period:'11 月',amount:'¥860.00',status:'已到账',steps:['调用记录已汇总','账单已确认','收益已入账']}},
-  {key:'pending',label:'待结算',action:'查看结算进展',empty:'账单生成后，可在这里跟踪结算进度。',record:newAccount?null:{
-   id:'pending-knowledge',period:'12 月上半月',amount:'¥240.00',status:'待结算',steps:['调用记录已汇总','结算审核中','等待收益入账']}},
-  {key:'commission',label:'推广佣金',action:'查看佣金记录',empty:'推广佣金按月结算，出账后可在这里查看。'}
- ];
-}
-function financeEmpty(title,description,iconName='wallet'){
- return '<div class="pa-finished pa-fund-empty">'+i(iconName,30)+'<strong>'+title+'</strong><small>'+description+'</small></div>';
-}
-function wallet(){
- const groups=financeGroups(),base=pages.wallet.route+'/';
- const summary=groups.map(({key,label,record,action})=>link(base+key,
-  '<span>'+label+'</span><strong>'+(record?.amount||'¥0.00')+'</strong><span class="pa-link">'+action+arrow+'</span>','pa-fund-total')).join('');
- const records=groups.filter(g=>g.record).reverse().map(({key,record:r})=>link(base+key+'/'+r.id,
-  '<div><strong>企业知识助手</strong><p>'+r.period+'插件分成</p></div><b>'+r.amount+'</b><span class="pa-tag'+(key==='pending'?' pa-amber':'')+'">'+r.status+'</span>'+arrow,'pa-row pa-fund-row')).join('');
- return '<section class="pa-sheet"><div class="pa-between"><h1>我的钱包</h1>'+link('#account/distribution','我的分销记录'+arrow)+'</div>'+
-  '<div class="pa-vault pa-fund-summary">'+summary+'</div><div class="pa-between"><h2>资金流水</h2>'+link('https://dev-developer.callwan.cn/dashboard','查看业务账单'+arrow)+'</div>'+
-  (records||financeEmpty('暂无资金流水','有新的结算或入账时，记录会显示在这里。'))+'</section>';
-}
 function distribution(){
  const orders=newAccount?[]:[['林间日常','¥12,600.00','待结算'],['阿哲测评','¥8,400.00','已结算'],['周末去哪儿','¥6,900.00','待结算']];
- return '<section class="pa-sheet"><div class="pa-between"><h1>我的分销记录</h1>'+link(pages.wallet.route,'返回钱包'+arrow)+'</div>'+
+ return '<section class="pa-sheet"><div class="pa-between"><h1>我的分销记录</h1>'+link('#account','返回基本资料'+arrow)+'</div>'+
   (orders.length?'<p class="pa-fund-note">客户使用你的邀请码注册后，成交记录会显示在这里。推广佣金按月结算。</p>'+
    '<table class="pa-fund-orders"><thead><tr><th>客户</th><th>成交金额</th><th>结算状态</th></tr></thead><tbody>'+
     orders.map(([name,amount,status])=>'<tr><th scope="row">'+name+'</th><td>'+amount+'</td><td><span class="pa-tag'+(status==='待结算'?' pa-amber':'')+'">'+status+'</span></td></tr>').join('')+
-   '</tbody></table>':financeEmpty('暂无分销记录','通过专属邀请码注册的客户成交后，可在这里查看结算状态。','users'))+'</section>';
+   '</tbody></table>':'<div class="pa-finished pa-fund-empty">'+i('users',30)+'<strong>暂无分销记录</strong><small>通过专属邀请码注册的客户成交后，可在这里查看结算状态。</small></div>')+'</section>';
 }
-function financeDetail(id){
- const [,,key,recordId,...extra]=id.split('/');
- const group=financeGroups().find(g=>g.key===key),r=group?.record;
- const footer='<div class="pa-end">'+btn('close','返回钱包','pa-soft')+'</div>';
- if(!group||extra.length||(recordId&&recordId!==r?.id))return show('资金流水',financeEmpty('未找到这笔记录','请返回钱包查看当前账户的资金流水。')+footer);
- if(!r)return show(group.label,financeEmpty(key==='balance'?'暂无入账记录':'暂无'+group.label+'记录',group.empty)+footer);
- const progress=r.steps.map((step,n)=>'<li class="'+(key==='balance'||!n?'done':n===1?'now':'later')+'">'+step+'</li>').join('');
- show(key==='balance'?'入账明细':'结算明细','<div class="pa-fund-receipt"><strong>'+r.amount+'</strong><span>'+r.status+'</span><p>企业知识助手 · '+r.period+'插件分成</p></div>'+
-  '<strong>结算进展</strong><ol class="pa-record pa-fund-progress">'+progress+'</ol>'+footer);
-}
-
-
 function messages(){
  const all=inbox().filter(m=>category==='全部'||category===m.type);
  const list=onlyUnread?all.filter(m=>!m.read):all;
@@ -535,9 +500,10 @@ function route(id){
    return
  }
  const sales=id==='account/distribution';
- const active=id.includes('/identity')?1:id.startsWith('account/wallet')||sales?2:0;
- document.title=['个人设置','身份认证','我的钱包'][active]+' · PolaWan';
- const panel=sales&&hasRole('dis')?distribution:[profile,identity,wallet][active];
+ const active=id.startsWith('account/identity')?1:0;
+ const showSales=sales&&hasRole('dis');
+ document.title=(showSales?'我的分销记录':active?'身份认证':'个人设置')+' · PolaWan';
+ const panel=showSales?distribution:active?identity:profile;
  root.innerHTML='<div class="wrap pa-grid">'+rail(active)+'<div class="pa-content">'+panel()+'</div></div>';
  if(id==='account/edit')edit();
  if('#'+id===pages.real.route)verified()?realRecord():verify();
@@ -546,16 +512,13 @@ function route(id){
   if(state[role].stage==='未开通')verification(role);
   else record(role==='dev');
  }
- if(id.startsWith('account/wallet/'))financeDetail(id);
- if(sales&&!hasRole('dis'))requireRole('dis',()=>{location.hash='#account/distribution'});
+ if(sales&&!showSales)requireRole('dis',()=>{location.hash='#account/distribution'});
 }
 function closeView(){
  modal.close();modal.replaceChildren();afterLogin=null;
- if(current==='account/edit'||current.startsWith('account/identity/')){
-  current=current==='account/edit'?'account':'account/identity';
+ if(current==='account/edit'||current.startsWith('account/identity/')||(current==='account/distribution'&&!hasRole('dis'))){
+  current=current.startsWith('account/identity/')?'account/identity':'account';
   history.replaceState(history.state,'','#'+current);
- }else if(current.startsWith('account/wallet/')||current==='account/distribution'&&!hasRole('dis')){
-  current='account/wallet';history.replaceState(history.state,'','#'+current);
  }else if(!logged()&&isPage(current))location.hash='#community';
 }
 function read(id,follow){
