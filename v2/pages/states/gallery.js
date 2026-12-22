@@ -7,7 +7,7 @@
  const modes={panel:'卡片',inline:'紧凑',mini:'迷你',page:'整页'};
  const usage={
   empty:'列表暂时没有内容时，指向有内容的页面。',search:'保留关键词，允许重新输入或清空筛选。',posts:'在自己的主页提供发帖入口，查看他人主页时隐藏。',saved:'区分未收藏和无权查看，提供浏览入口。',messages:'只看未读时，读完后可以回到全部消息。',gift:'在兑换记录弹窗中引导前往积分商城。',
-  login:'登录成功后继续访问原内容。',forbidden:'提供身份认证入口，不显示受限内容。',missing:'失效的地址保留顶栏，并提供可用的返回路径。',offline:'整页无法访问时显示。编辑期间断网使用顶部提示。',failed:'只替换加载失败的区域，保留其他内容和输入。',maintenance:'说明服务暂不可用，提供可用的退出路径。',loading:'主星轻轻呼吸，小星沿轨道运行。开启减少动态效果后，显示静态星形。'
+  login:'登录成功后继续访问原内容。',forbidden:'提供身份认证入口，不显示受限内容。',missing:'失效的地址保留顶栏，并提供可用的返回路径。',offline:'整页无法访问时显示。编辑期间断网使用顶部提示。',failed:'只替换加载失败的区域，保留其他内容和输入。',maintenance:'说明服务暂不可用，提供可用的退出路径。',loading:'四角星随蓝紫渐变舒展、收拢，循环 3.6 秒。','loading-trio':'三颗星依次跃起，循环 1.8 秒。'
  };
  const dialog=document.createElement('dialog');
  dialog.className='pw-spec';dialog.setAttribute('aria-labelledby','pw-spec-title');document.body.append(dialog);
@@ -55,11 +55,12 @@
   document.title='状态与反馈 · PolaWan';
   if(dialog.open)dialog.close();
   paint();
-  if(tab==='notice'&&variant==='loading')spec('loading')
+  if(tab==='notice'&&['loading','loading-trio'].includes(variant))spec(variant)
  }
  function spec(key){
-  const guide=key==='guide',title=guide?'使用规范':S.preset(key).title;
-  const activeSize=key==='loading'?'inline':mode;
+  const motion=key==='loading'||key==='loading-trio';
+  const guide=key==='guide',title=guide?'使用规范':motion?'加载动效':S.preset(key).title;
+  const activeSize=motion?'inline':mode;
   const dimensions=Object.entries(modes).map(([k,v])=>`<tr ${!guide&&activeSize===k?'class="is-current"':''}><th scope="row">${v}</th>${sizes[k].map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('');
   dialog.innerHTML=`<header><h2 id="pw-spec-title">${title}</h2><button type="button" aria-label="关闭">${S.closeIcon}</button></header>
     ${guide?'':'<img class="ps-detail-art" src="'+S.artURL(key)+'" alt="">'}
@@ -67,7 +68,38 @@
     <div class="ps-table"><table><caption>桌面端尺寸（px）</caption><thead><tr><th>场景</th><th>插图</th><th>标题 / 行高</th><th>正文 / 行高</th><th>按钮</th></tr></thead><tbody>${dimensions}</tbody></table></div>
     ${guide?'<p>编辑过程中断网，顶部提示保留草稿。网络恢复后继续未完成的任务。校验错误跟随字段，短暂的操作结果用轻提示。</p>':
     '<div class="ps-spec-actions"><a class="ps-primary" download="PolaWan-'+key+'.svg" href="'+S.artURL(key,true)+'">下载 SVG</a></div>'}`;
-  dialog.querySelector('button').onclick=()=>dialog.close();
+  dialog.classList.toggle('ps-motion',motion);
+  if(motion){
+   const table=dialog.querySelector('.ps-table'),stage=document.createElement('div');
+   stage.className='ps-stage';
+   stage.append(dialog.querySelector('img'));
+   const caption=document.createElement('span');
+   caption.textContent='正在加载';stage.append(caption);
+   const opts=document.createElement('div');opts.className='ps-toggle';
+   opts.setAttribute('role','group');opts.setAttribute('aria-label','加载动效');
+   opts.innerHTML=row({loading:'单星变形','loading-trio':'三星交替'},key,'motion');
+   const meta=dialog.querySelector('p'),actions=dialog.querySelector('.ps-spec-actions');
+   const save=actions.querySelector('a'),toggle=document.createElement('button');
+   toggle.type='button';toggle.textContent='尺寸规范';toggle.setAttribute('aria-expanded','false');
+   table.hidden=true;actions.prepend(toggle);
+   toggle.onclick=()=>{
+    table.hidden=!table.hidden;toggle.setAttribute('aria-expanded',String(!table.hidden));
+    toggle.textContent=table.hidden?'尺寸规范':'收起规范'
+   };
+   dialog.querySelector('header').after(opts,stage);
+   opts.onclick=e=>{
+    const button=e.target.closest('[data-motion]'),next=button?.dataset.motion;
+    if(!next||next===key)return;
+    key=next;
+    opts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    stage.querySelector('img').src=S.artURL(key);
+    meta.textContent=usage[key];save.href=S.artURL(key,true);save.download='PolaWan-'+key+'.svg';
+    history.replaceState(history.state,'','#states/notice/'+key)
+   };
+   dialog.querySelector('h2').tabIndex=-1;
+   dialog.querySelector('h2').setAttribute('autofocus','')
+  }
+  dialog.querySelector('header button').onclick=()=>dialog.close();
   dialog.showModal()
  }
  function preview(key){
@@ -101,7 +133,7 @@
  root.addEventListener('input',e=>{if(e.target.id==='ps-input')validate()});
  root.addEventListener('submit',e=>{e.preventDefault();if(validate())S.toast('校验通过','success');else root.querySelector('#ps-input').focus()});
  dialog.addEventListener('close',()=>{
-  if(location.hash==='#states/notice/loading'&&!dialog.open)history.replaceState(history.state,'','#states/notice')
+  if(['#states/notice/loading','#states/notice/loading-trio'].includes(location.hash)&&!dialog.open)history.replaceState(history.state,'','#states/notice')
  });
  dialog.addEventListener('click',e=>{if(e.target===dialog&&!dialog.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentElement)){
   const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()

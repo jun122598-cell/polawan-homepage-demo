@@ -69,3 +69,17 @@ body:has(.pw-spec[open]){overflow:hidden}
  .ps-samples .pw-issue-sample{padding:5px 8px;gap:6px;font-size:13px}.ps-samples>div{gap:4px}.ps-expand{top:8px;right:8px}
 }
 @media(max-width:600px){.ps-grid{grid-template-columns:minmax(0,1fr)}.ps-grid .ps-tile:has(.pw-state--panel){min-height:270px}.ps-paths{font-size:13px;gap:8px 14px}.ps-paths strong{width:100%}}
+
+.pw-spec.ps-motion{width:min(456px,calc(100% - 32px));padding:24px 26px 20px}
+.ps-motion header h2{outline:0}
+.ps-motion .ps-stage{display:grid;justify-items:center;margin:14px 0 6px;font-size:16px;font-weight:550;line-height:24px}
+.ps-motion .ps-detail-art{width:162px;margin:0 auto 4px}
+.ps-motion p{text-align:center;color:#747f95;font-size:13px;margin:0}
+.ps-toggle{display:flex;margin:18px auto 0;padding:3px;width:fit-content;gap:3px;border-radius:10px;background:#f2f5fa}
+.ps-toggle button{height:30px;padding:0 18px;font:500 13px var(--face);color:#67748b;border-radius:7px}
+.ps-toggle button[aria-pressed="true"]{background:#fff;color:#2852ff;box-shadow:0 1px 4px #1d3b7912}
+.ps-motion .ps-spec-actions{border-top:1px solid #eef0f6;padding-top:16px;display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+.ps-motion .ps-spec-actions button{color:#5c6980;font-size:13px}
+.ps-motion .ps-spec-actions button:hover{color:var(--pw-state-brand)}
+.ps-motion .ps-spec-actions a{font-size:13px;padding:5px 14px;min-height:32px}
+@media(max-width:450px){.pw-spec.ps-motion{padding:20px}.ps-toggle button{padding:0 14px}}
