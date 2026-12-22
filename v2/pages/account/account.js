@@ -4,6 +4,8 @@
 const box=document.getElementById('pw-account'), root=document.getElementById('pw-personal');
 const icon=window.PWCommunity.icon;
 const paths={
+  camera:'<path d="M5 6h2l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/>',
+  swap:'<path d="M3 8h17l-4-4M21 16H4l4 4"/>',
   bell:'<path d="M18 9a6 6 0 0 0-12 0c0 5-2.5 6-2.5 8h17c0-2-2.5-3-2.5-8ZM10 20a2.5 2.5 0 0 0 4 0"/>',
   wallet:'<path d="M19 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M21 12h-5a2 2 0 0 0 0 4h5Z"/>',
   shield:'<path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m9 11 2 2 4-4"/>',
@@ -17,11 +19,17 @@ const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&a
 const newAccount=new URLSearchParams(location.search).get('account')==='new';
 const accountKey=fresh=>'pw-portal-id-v2'+(fresh?'-new':'');
 const key=accountKey(newAccount);
+const defaultAvatar='./assets/community/avatar-aurora.jpg';
+// Older sessions stored the previous default as if it were a user upload.
+function photoOf(profile){
+ const src=profile?.avatar;
+ return !src||src.endsWith('assets/community/lin.svg')?defaultAvatar:src;
+}
 function accountData(fresh){
  try{return JSON.parse(localStorage.getItem(accountKey(fresh))||'null')}catch{return null}
 }
 const groups=['全部','系统','互动','需求','积分'];
-const state={signedIn:false,profile:{name:'极光',bio:'社区创作者',avatar:'./assets/community/lin.svg'},
+const state={signedIn:false,profile:{name:'极光',bio:'社区创作者',avatar:defaultAvatar},
   messages:[
     {id:'initial1',type:'互动',title:'阿青设计 评论了你的帖子',text:'先确认海报要放在哪里，这个问题很实用。',hash:'#forum/post/u1734567890012/comments',read:false,time:Date.now()-49*60000},
     {id:'initial5',type:'系统',title:'欢迎来到 PolaWan',text:'你可以在社区分享创作经验、发布需求，也可以在消息中心查看大家的回应。',hash:'',read:!newAccount,time:newAccount?Date.now():Date.now()-3100*60000}
@@ -40,6 +48,7 @@ if(newAccount){
 const storedAccount=accountData(newAccount);
 if(storedAccount)Object.assign(state,storedAccount);
 else if(newAccount){state.signedIn=true;state.registeredAt=Date.now()}
+state.profile.avatar=photoOf(state.profile);
 const verified=()=>logged()&&state.real;
 const hasRole=role=>verified()&&state[role].stage==='已通过';
 const accountLabel=newAccount?'新注册账号':'常用账号';
@@ -54,7 +63,7 @@ const inbox=()=>state.messages.filter(m=>groups.includes(m.type)&&m.type!=='全�
  !['initial2','initial4'].includes(m.id)&&!(m.type==='需求'&&m.text?.includes('可在「我应答的」中查看')));
 const unread=()=>inbox().filter(m=>!m.read);
 const inboxPage=()=>current==='messages'||current==='messages/requests';
-const pcard=()=>'<img class="pa-face" src="'+esc(state.profile.avatar)+'" alt="">';
+const pcard=(profile=state.profile)=>'<img class="pa-face" src="'+esc(photoOf(profile))+'" alt="">';
 const points=()=>window.PWCommunity.points?.();
 const link=(url,txt,cl='pa-link')=>'<a class="'+cl+'" href="'+url+'">'+txt+'</a>';
 const btn=(act,txt,cl='pa-link',args='')=>'<button type="button" class="'+cl+'" data-pa="'+act+'" '+args+'>'+txt+'</button>';
@@ -64,18 +73,30 @@ modal.className='pa-modal';modal.setAttribute('aria-labelledby','pa-title');toas
 document.body.append(modal,toast);
 let tmr,popTimer,afterLogin,preview='',pinned='',current='',category='全部',onlyUnread=false;
 function tip(message,ms=2300){toast.textContent=message;toast.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>toast.hidden=true,ms)}
-function show(title,body,extra=''){
+function show(title,body,extra='',masthead=''){
   hide();
   modal.className='pa-modal '+extra;
-  modal.innerHTML='<div class="pa-modal-head"><h2 id="pa-title">'+title+'</h2>'+btn('close',i('x',21),'pa-icon','aria-label="关闭"')+'</div>'+body;
+  modal.innerHTML=masthead+'<div class="pa-modal-head"><h2 tabindex="-1" autofocus id="pa-title">'+title+'</h2>'+btn('close',i('x',17),'pa-icon','aria-label="关闭"')+'</div>'+body;
   if(!modal.open)modal.showModal();
 }
 function auth(fn){
   if(logged()){fn?.();return true}
   afterLogin=fn;
   const other=accountData(!newAccount);
-  const alternate=!newAccount&&!other?'新用户注册':'使用'+esc(other?.profile?.name||(newAccount?'极光':'星云'))+'账号登录';
-  show('登录 PolaWan','<div class="pa-login-art"></div><p>选择账号，继续访问社区与工作台</p><div class="pa-login-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>万大圣账号 · '+accountLabel+'</small></div>'+i('circle-check',22)+'</div>'+btn('login','使用此账号登录','pa-main pa-full')+btn(!newAccount&&!other?'register':'login-other',alternate,'pa-soft pa-full pa-alternate')+'<p class="pa-note">'+(!newAccount&&!other?'新用户注册后可领取 1,000 积分':'登录后可查看社区动态与身份认证进度')+'</p>','pa-login');
+  const fresh=!newAccount&&!other;
+  const alternate=fresh?'新用户注册':'切换至 '+esc(other?.profile?.name||(newAccount?'极光':'星云'));
+  const logos='<div class="pa-lockup"><img src="./assets/fig-imgPolaWan.svg" alt="PolaWan">'+i('swap',20)+
+    '<img src="./assets/wds-platform-logo.svg" alt="万大圣"></div>';
+  const terms='https://dev.polawan.com/pola/settings/agreement/page/';
+  show('登录 PolaWan',
+   '<div class="pa-login-id">'+pcard()+'<div><strong>'+esc(state.profile.name)+'</strong><small>万大圣账号 · '+accountLabel+'</small></div>'+i('circle-check',20)+'</div>'+
+   btn('login','使用万大圣登录','pa-main pa-full')+
+   '<div class="pa-login-alt">'+btn(fresh?'register':'login-other',alternate,'pa-alternate')+
+     (fresh?'<span>注册可领 1,000 积分</span>':'')+'</div>'+
+   '<div class="pa-legal"><input type="checkbox" id="pa-consent" aria-describedby="pa-consent-note"><div><label for="pa-consent">我已阅读并同意</label>'+
+   '<a target="_blank" rel="noopener" href="'+terms+'user-agreement">《用户协议》</a>和<a target="_blank" rel="noopener" href="'+terms+'privacy-policy">《隐私政策》</a></div></div>'+
+   '<p class="pa-note pa-error" role="alert" id="pa-consent-note"></p>','pa-login',logos);
+  modal.querySelector('#pa-consent').onchange=()=>{modal.querySelector('.pa-note').textContent=''};
   return false
 }
 function loginOther(){
@@ -197,15 +218,21 @@ window.addEventListener('storage',e=>{
  if(e.key!==key||!e.newValue)return;
  const other=accountData(newAccount);
  if(!other||!Array.isArray(other.messages))return;
- const previous=logged();
+ const previous=logged(),oldProfile=state.profile;
  Object.assign(state,other);
+ state.profile.avatar=photoOf(state.profile);
+ const profileChanged=['name','avatar','bio'].some(k=>oldProfile[k]!==state.profile[k]);
  if(!logged())hide();
  header();
  if(previous!==logged()){
    window.PWCommunity.repaint?.();
    if(isPage(current))route(current);
    window.dispatchEvent(new Event('pw:authchange'));
- }else if(logged()&&inboxPage())messages()
+ }else if(logged()&&inboxPage())messages();
+ else if(profileChanged){
+   window.PWCommunity.repaint?.();
+   if(logged()&&current==='account'&&!modal.open)route(current);
+ }
 });
 function rail(active){
  const items=[['#account','circle-user-round','基本资料'],['#account/identity','shield','身份认证'],[pages.wallet.route,'wallet','我的钱包']];
@@ -217,7 +244,7 @@ function rail(active){
  return '<aside class="pa-rail pa-account-rail" aria-label="个人设置"><h2>个人设置</h2>'+nav+'</aside>';
 }
 function avatarHero(){
- return '<div class="pa-hero">'+pcard()+'<div><h1>'+esc(state.profile.name)+(verified()?i('badge-check',22):'')+'</h1><p>'+esc(state.profile.bio||'社区成员')+'</p></div></div>'
+ return '<div class="pa-hero"><a class="pa-photo-link" href="#account/edit" aria-label="更换头像" title="更换头像">'+pcard()+'<span>'+i('camera',16)+'</span></a><div><h1>'+esc(state.profile.name)+(verified()?i('badge-check',22):'')+'</h1><p>'+esc(state.profile.bio||'社区成员')+'</p></div></div>'
 }
 function row(title,detail,url,act){
  return '<div class="pa-row"><div><strong>'+title+'</strong><p>'+detail+'</p></div>'+(url?link(url,act+arrow):'')+'</div>'
@@ -235,7 +262,89 @@ function profile(){
 }
 function edit(){
  const u=state.profile;
- show('编辑资料','<form id="pa-edit"><div class="pa-editor-face">'+pcard()+'<label class="pa-soft" tabindex="0">更换头像<input type="file" hidden accept="image/png,image/webp,image/jpeg" id="pa-img"></label></div><label>社区昵称<input required maxlength="16" name="nickname" value="'+esc(u.name)+'" autocomplete="off"></label><label>个人简介<textarea name="bio" maxlength="88" rows="3" placeholder="写下你感兴趣的话题">'+esc(u.bio)+'</textarea></label><p class="pa-error" role="status"></p><div class="pa-end">'+btn('close','取消','pa-soft')+'<button class="pa-main">保存资料</button></div></form>')
+ show('编辑资料','<form id="pa-edit">'+
+  '<div class="pa-editor-face"><button type="button" class="pa-portrait" aria-label="选择头像图片">'+pcard()+'</button>'+
+  '<div class="pa-upload"><div>'+btn('pick-image','上传头像','pa-soft')+btn('reset-image','恢复默认','pa-reset')+'</div>'+
+  '<small id="pa-formats">支持 JPG、PNG、WebP，最大 5 MB</small>'+
+  '<input type="file" hidden accept="image/png,image/webp,image/jpeg" id="pa-img" aria-label="头像文件"></div></div>'+
+  '<div class="pa-adjust" hidden><span>缩放</span><input type="range" min="1" max="3" step="0.01" value="1" aria-label="头像缩放"><small>拖动头像调整位置</small></div>'+
+  '<label>社区昵称<input required maxlength="16" name="nickname" value="'+esc(u.name)+'" autocomplete="off"></label>'+
+  '<label>个人简介<textarea name="bio" maxlength="88" rows="3" placeholder="写下你感兴趣的话题">'+esc(u.bio)+'</textarea></label>'+
+  '<p class="pa-error" role="status"></p><div class="pa-end">'+btn('close','取消','pa-soft')+'<button class="pa-main">保存资料</button></div></form>','pa-edit-modal');
+ setupAvatar(modal.querySelector('#pa-edit'));
+}
+function setupAvatar(form){
+ const select=s=>form.querySelector(s),input=select('#pa-img'),preview=select('.pa-portrait'),img=select('.pa-face');
+ const adjust=select('.pa-adjust'),zoom=select('input[type=range]'),reset=select('.pa-reset'),submit=select('.pa-main'),err=select('.pa-error');
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=384;
+ canvas.setAttribute('aria-label','拖动或使用方向键调整头像');
+ canvas.tabIndex=0;
+ const ctx=canvas.getContext('2d');
+ let lastEdge,photo=null,version=0,x=0,y=0,drag=null;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
+ function extent(){return Math.min(photo.naturalWidth,photo.naturalHeight)/Number(zoom.value)}
+ function paint(){
+  const edge=extent();lastEdge=edge;
+  x=clamp(x,0,photo.naturalWidth-edge);
+  y=clamp(y,0,photo.naturalHeight-edge);
+  ctx.clearRect(0,0,384,384);
+  ctx.drawImage(photo,x,y,edge,edge,0,0,384,384);
+ }
+ function setImage(next){
+  photo=next;drag=null;
+  form.classList.toggle('pa-cropping',!!photo);
+  preview.hidden=!!photo;adjust.hidden=!photo;
+  reset.hidden=!photo&&img.getAttribute('src')===defaultAvatar;
+  if(!photo){canvas.remove();return}
+  preview.after(canvas);
+  zoom.value='1';
+  x=(photo.naturalWidth-extent())/2;
+  y=(photo.naturalHeight-extent())/2;
+  paint();
+ }
+ setImage(null);
+ preview.onclick=select('[data-pa=pick-image]').onclick=()=>input.click();
+ reset.onclick=()=>{
+  version++;submit.disabled=false;err.textContent='';
+  img.src=defaultAvatar;setImage(null);
+ };
+ input.onchange=async()=>{
+  const f=input.files[0];if(!f)return;
+  input.value='';
+  const id=++version;
+  submit.disabled=false;err.textContent='';
+  if(!['image/png','image/webp','image/jpeg'].includes(f.type)||f.size>5*1024*1024){
+   err.textContent='请选择不超过 5 MB 的 JPG、PNG 或 WebP 图片。';return
+  }
+  submit.disabled=true;
+  const url=URL.createObjectURL(f),next=new Image();
+  try{
+   next.src=url;await next.decode();
+   if(form.isConnected&&id===version)setImage(next);
+  }catch{if(id===version)err.textContent='图片无法读取，请换一张重试。'}
+  finally{URL.revokeObjectURL(url);if(id===version)submit.disabled=false}
+ };
+ zoom.oninput=()=>{
+  const edge=extent(),delta=(lastEdge-edge)/2;
+  x+=delta;y+=delta;paint();
+ };
+ canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);
+  drag={x,y,startX:e.clientX,startY:e.clientY};
+ };
+ canvas.onpointermove=e=>{
+  if(!drag||!canvas.hasPointerCapture(e.pointerId))return;
+  const factor=extent()/canvas.clientWidth;
+  x=drag.x-(e.clientX-drag.startX)*factor;y=drag.y-(e.clientY-drag.startY)*factor;paint();
+ };
+ canvas.onlostpointercapture=()=>{drag=null};
+ canvas.onkeydown=e=>{
+  const d={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];
+  if(!d)return;
+  e.preventDefault();x+=d[0]*extent()/40;y+=d[1]*extent()/40;paint();
+ };
+ form.readAvatar=()=>photo?canvas.toDataURL('image/webp',.93):img.getAttribute('src');
 }
 function roleAction(stage){
  return ({'未开通':'去开通','需补充':'补充资料','审核中':'查看进度'})[stage]||'认证记录'
@@ -257,7 +366,8 @@ function switchAccount(){
  const accountLink=(fresh,title,kind)=>{
   const params=new URLSearchParams(location.search);
   if(fresh)params.set('account','new');else params.delete('account');
-  const label=i('circle-user-round',26)+'<div><strong>'+esc(fresh===newAccount?state.profile.name:title)+'</strong><p>万大圣账号 · '+kind+'</p></div>';
+  const profile=fresh===newAccount?state.profile:accountData(fresh)?.profile;
+  const label=pcard(profile||{})+'<div><strong>'+esc(profile?.name||title)+'</strong><p>万大圣账号 · '+kind+'</p></div>';
   if(fresh===newAccount)return '<div class="pa-row pa-choose">'+label+'<span class="pa-tag">当前账号</span></div>';
   return link('?'+esc(params.toString())+'#account',label+arrow,'pa-row pa-choose')
  };
@@ -503,8 +613,14 @@ document.addEventListener('click',e=>{
    else if(a==='bell'&&matchMedia('(hover:hover)').matches){hide();location.hash='#messages'}
    else {open(a);pinned=a}
   }else if(a==='enter')auth();
-  else if(a==='login')login();
-  else if(a==='register'||a==='login-other')loginOther();
+  else if(a==='login'||a==='register'||a==='login-other'){
+   const consent=modal.querySelector('#pa-consent');
+   if(consent&&!consent.checked){
+    modal.querySelector('.pa-note').textContent='请先阅读并勾选用户协议和隐私政策';
+    consent.focus();return;
+   }
+   if(a==='login')login();else loginOther();
+  }
   else if(a==='gift'){hide();window.PWCheckinUI.openGift()}
   else if(a==='logout')logout();
   else if(a==='switch')switchAccount();
@@ -536,24 +652,13 @@ document.addEventListener('pw:points',header);
 root.addEventListener('change',e=>{if(e.target.id==='pa-unread'){onlyUnread=e.target.checked;history.replaceState({...history.state,pwInbox:{category,onlyUnread}},'');messages()}});
 modal.addEventListener('cancel',e=>{e.preventDefault();closeView()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeView()}});
-modal.addEventListener('change',async e=>{
- if(e.target.id!=='pa-img')return;
- const f=e.target.files[0];if(!f)return;
- const err=modal.querySelector('.pa-error');
- try{
-  if(f.size>8*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error();
-  const bitmap=await createImageBitmap(f),size=Math.min(bitmap.width,bitmap.height),c=document.createElement('canvas');
-  c.width=c.height=192;
-  c.getContext('2d').drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,192,192);bitmap.close();
-  modal.querySelector('.pa-face').src=c.toDataURL('image/jpeg',.9);err.textContent='';
- }catch{err.textContent='请选用 8 MB 以内的 JPG、PNG 或 WebP 图片。'}
-});
 modal.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,err=f.querySelector('.pa-error');
  if(f.id==='pa-edit'){
+  if(f.querySelector('.pa-main').disabled)return;
   const name=f.nickname.value.trim();if(!name){err.textContent='请输入昵称';return}
   const prev=state.profile;
-  state.profile={name,bio:f.bio.value.trim(),avatar:f.querySelector('.pa-face').getAttribute('src')};
+  state.profile={name,bio:f.bio.value.trim(),avatar:f.readAvatar()};
   if(!save()){state.profile=prev;err.textContent='当前存储空间不足，未保存修改。';return}
   closeView();header();window.PWCommunity.repaint();route('account');tip('资料已更新');
  }

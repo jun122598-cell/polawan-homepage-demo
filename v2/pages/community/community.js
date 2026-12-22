@@ -1305,7 +1305,8 @@ function matchingNeeds(word){
 const deliveryIcon=n=>ic(modeIcon[deliveryModes.indexOf(n.delivery)]||'globe',16);
 const skillTags=n=>n.skills.map(s=>'<span>'+txt(s)+'</span>').join('');
 function portrait(name){
- const i=users.findIndex(u=>u[0]===name);
+ if(name==='我'&&signed())return avatar(7);
+ const i=users.findIndex((u,index)=>index!==7&&u[0]===name);
  return i>=0?avatar(i):'';
 }
 function requestCard(n){
