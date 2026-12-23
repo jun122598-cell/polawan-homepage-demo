@@ -75,89 +75,110 @@
 <section class="industry" id="solutions" aria-labelledby="industry-title">
   <h2 id="industry-title">各行业的 AI 营销获客方案</h2>
   <div class="industry-grid">
-  <article class="industry-card" data-cut="travel">
-    <div class="industry-picture"><img loading="lazy" src="./assets/fig-industries.jpg" alt="" data-crop="4"></div>
-    <div class="industry-film"><img loading="lazy" src="./assets/cut-travel.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
-    <a href="#tourism" aria-label="文旅推广 · 了解方案"><h3>让每一处好风景<br>都成为向往的目的地</h3><span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span></a>
-    <button class="cut-toggle" type="button" aria-label="播放文旅推广短片">▷</button>
+  <article class="industry-card industry-dali" data-cut="case-dali" data-film-src="./assets/industries/dali.mp4">
+    <div class="industry-picture">
+      <img loading="lazy" decoding="async" src="./assets/industries/dali.jpg" alt="骑行者穿过苍山脚下的金色稻田">
+      <div class="industry-film"><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
+    </div>
+    <a href="https://www.callwan.cn/wenlv" aria-label="文旅推广 · 了解方案">
+      <div class="industry-heading"><small>文旅推广</small><h3>把大理的秋色<br>写进周末攻略</h3></div>
+      <span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
+    </a>
   </article>
-  <article class="industry-card" data-cut="abroad">
-    <div class="industry-picture"><img loading="lazy" src="./assets/fig-industries.jpg" alt="" data-crop="5"></div>
-    <div class="industry-film"><img loading="lazy" src="./assets/cut-abroad.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
-    <a href="#export" aria-label="跨境贸易 · 了解方案"><h3>让AI成为你的<br>全球增长团队</h3><span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span></a>
-    <button class="cut-toggle" type="button" aria-label="播放跨境贸易短片">▷</button>
+  <article class="industry-card industry-sea" data-cut="case-sea" data-film-src="./assets/industries/ocean.mp4">
+    <div class="industry-picture">
+      <img loading="lazy" decoding="async" src="./assets/industries/ocean.webp" alt="晨光中的远洋货轮驶向大海">
+      <div class="industry-film"><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
+    </div>
+    <a href="https://www.callwan.cn/chuhai" aria-label="品牌出海 · 了解方案">
+      <div class="industry-heading"><small>品牌出海</small><h3>用当地人的语言<br>讲好产品故事</h3></div>
+      <span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
+    </a>
   </article>
-  <article class="industry-card" data-cut="create">
-    <div class="industry-picture"><img loading="lazy" src="./assets/fig-industries.jpg" alt="" data-crop="6"></div>
-    <div class="industry-film"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
-    <a href="#call-details" data-gallery-step="0" aria-label="Gemini Omni · 了解方案"><h3>Create and edit<br>videos with<br>Gemini Omni</h3><span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span></a>
-    <button class="cut-toggle" type="button" aria-label="播放创作短片">▷</button>
+  <article class="industry-card industry-shop" data-cut="case-shop" data-film-src="./assets/industries/jacket-trail.mp4">
+    <div class="industry-picture">
+      <img loading="lazy" decoding="async" src="./assets/industries/jacket-path.jpg" alt="身穿白色冲锋衣的旅人走向雪山峡谷">
+      <div class="industry-film"><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
+    </div>
+    <a href="#ecommerce" aria-label="电商 · 了解方案">
+      <div class="industry-heading"><small>电商</small><h3>把产品卖点<br>拍成上新短片</h3></div>
+      <span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
+    </a>
   </article>
-  <article class="industry-card">
-    <div class="industry-picture"><img loading="lazy" src="./assets/fig-industries.jpg" alt="" data-crop="7"></div>
-
-    <a href="#call-details" data-gallery-step="1" aria-label="服装零售 · 了解方案"><h3>让每一处好风景<br>都成为向往的目的地</h3><span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span></a>
-
+  <article class="industry-card industry-food">
+    <div class="industry-picture">
+      <img loading="lazy" decoding="async" src="./assets/industries/hotpot.webp" alt="热气腾腾的重庆九宫格火锅">
+    </div>
+    <a href="#dining" aria-label="餐饮美食 · 了解方案">
+      <div class="industry-heading"><small>餐饮美食</small><h3>用一锅烟火气<br>吸引附近的食客</h3></div>
+      <span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
+    </a>
   </article>
-  <article class="industry-card" data-cut="reply">
-    <div class="industry-picture"><img loading="lazy" src="./assets/fig-industries.jpg" alt="" data-crop="8"></div>
-    <div class="industry-film"><img loading="lazy" src="./assets/cut-reply.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
-    <a href="#call-details" data-gallery-step="2" aria-label="客户服务 · 了解方案"><h3>让每一处好风景<br>都成为向往的目的地</h3><span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span></a>
-    <button class="cut-toggle" type="button" aria-label="播放客户服务短片">▷</button>
+  <article class="industry-card industry-car" data-cut="case-car" data-film-src="./assets/industries/car.mp4">
+    <div class="industry-picture">
+      <img loading="lazy" decoding="async" src="./assets/industries/car.jpg" alt="红色轿跑的前灯与车身细节">
+      <div class="industry-film"><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
+    </div>
+    <a href="#automotive" aria-label="汽车服务 · 了解方案">
+      <div class="industry-heading"><small>汽车服务</small><h3>从在线问价<br>到预约试驾</h3></div>
+      <span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
+    </a>
   </article>
-  <article class="industry-card">
-    <div class="industry-picture"><img loading="lazy" src="./assets/fig-industries.jpg" alt="" data-crop="9"></div>
-
-    <a href="#diagnosis" aria-label="行业定制 · 聊聊你的行业"><h3>更多行业版</h3><span>聊聊你的行业<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span></a>
-
+  <article class="industry-card industry-more">
+    <div class="industry-picture">
+      <img loading="lazy" decoding="async" src="./assets/industries/earbuds.jpg" alt="银色无线耳机产品创意图">
+    </div>
+    <a href="https://www.callwan.cn/demo" aria-label="更多行业 · 聊聊你的行业">
+      <div class="industry-heading"><small>更多行业</small><h3>为你的行业<br>定制营销方案</h3></div>
+      <span>聊聊你的行业<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
+    </a>
   </article>
   </div>
 </section>
 <section id="models" class="models pw-cloud" aria-labelledby="pw-cloud-title">
   <div class="pw-sprite pw-cloud-sky" aria-hidden="true"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></div>
   <div class="pw-cloud-in">
-    <h2 id="pw-cloud-title">统一模型接入，<span>为企业 AI 应用提供底座</span></h2>
-    <a class="pw-cloud-cta" href="#model-access">前往MaasWan平台<img src="./assets/fig-img4.svg" width="14" height="14" alt=""></a>
+    <h2 id="pw-cloud-title">MaaSWan<span class="pw-cloud-comma">，</span><span>让 Agent 一次接入多种模型</span></h2>
     <div class="pw-cloud-grid">
       <div class="pw-cloud-panel pw-cloud-models">
-        <div class="pw-sprite pw-cloud-tint" aria-hidden="true"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></div>
         <div class="pw-sprite pw-cloud-wave" aria-hidden="true"><img src="./assets/fig-img5.png" alt="" loading="lazy"></div>
         <div class="pw-cloud-heading">
-          <h3>MaaSWan 统一 Token 平台</h3>
+          <h3>统一 Token 平台</h3>
           <p>多模型共享额度，低至 5 折</p>
+          <a class="pw-cloud-cta" href="https://www.maaswan.cn/">前往 MaaSWan 平台<img src="./assets/fig-img4.svg" width="14" height="14" alt=""></a>
         </div>
         <div class="pw-cloud-list">
           <a class="mcard" href="#model-access" aria-label="了解 DeepSeek 的平台接入">
-            <span class="model-symbol"><img src="./assets/model-deepseek.svg" alt=""></span><h4>DeepSeek</h4><p>DeepSeek 系列模型覆盖通用对话、复杂推理与多模态理解等场景，提供 Flash、Pro 等不</p>
+            <span class="model-symbol"><img src="./assets/model-deepseek.svg" alt=""></span><h4>DeepSeek</h4><p>复杂推理与代码生成</p>
           </a>
           <a class="mcard" href="#model-access" aria-label="了解 Qwen 的平台接入">
-            <span class="model-symbol"><img src="./assets/model-qwen.svg" alt=""></span><h4>Qwen</h4><p>通义千问</p>
+            <span class="model-symbol"><img src="./assets/model-qwen.svg" alt=""></span><h4>Qwen</h4><p>多语言对话与图文理解</p>
           </a>
           <a class="mcard" href="#model-access" aria-label="了解 GLM 的平台接入">
-            <span class="model-symbol"><img src="./assets/model-glm.svg" alt=""></span><h4>GLM</h4><p>智谱</p>
+            <span class="model-symbol"><img src="./assets/model-glm.svg" alt=""></span><h4>GLM</h4><p>工具调用与任务规划</p>
           </a>
           <a class="mcard" href="#model-access" aria-label="了解 Kimi 的平台接入">
-            <span class="model-symbol"><img src="./assets/model-kimi.svg" alt=""></span><h4>Kimi</h4><p>由月之暗面提供的Kimi系列模型的API服务。</p>
+            <span class="model-symbol"><img src="./assets/model-kimi.svg" alt=""></span><h4>Kimi</h4><p>长文档阅读与信息提取</p>
           </a>
         </div>
       </div>
       <div class="pw-cloud-panel pw-cloud-tools">
         <div class="pw-sprite access-sky"><img src="./assets/model-access.png" alt="" loading="lazy"></div>
-        <div class="pw-sprite pw-cloud-tint" aria-hidden="true"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></div>
         <div class="pw-cloud-heading">
           <h3>一个账户，调度全部模型</h3>
-          <p>助您快速开启云上实践之旅</p>
+          <p>按项目管理密钥、额度与用量</p>
+          <a class="pw-cloud-guide" href="#model-access">查看接入指南<img src="./assets/fig-img4.svg" width="14" height="14" alt=""></a>
         </div>
         <div class="pw-cloud-list">
           <a href="#model-access">
             <span class="pw-sprite pw-cloud-icon pw-api"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
-            <h4>统一接入，告别重复注册充值</h4>
-            <p>一把 Key 调用平台全部模型，统一充值与对账。</p>
+            <h4>统一接入与结算</h4>
+            <p>共用一个 API Key，集中充值和对账。</p>
           </a>
           <a href="#model-platform">
             <span class="pw-sprite pw-cloud-icon pw-usage"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
-            <h4>灵活切换，只改一个参数</h4>
-            <p>按需切换模型，无需重复接入。</p>
+            <h4>按需切换模型</h4>
+            <p>修改模型参数即可切换，无需重复接入。</p>
           </a>
         </div>
       </div>
@@ -178,38 +199,64 @@
 </section>
 
 <div class="model-tech wrap" hidden id="model-platform"><div><h3>从第一行调用开始</h3><p>保留现有工具和开发习惯。</p><a class="textlink" href="#model-access">查看接入指南 ↗</a><div class="meter-player cut-player" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt="从两次模型调用查看 Token 用量"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="cut-toggle" type="button" aria-label="播放模型用量短片">▷</button></div></div><div><details open><summary>一个账户，四个模型系列</summary><p>一把 API Key 统一接入。切换模型只改一个参数，充值和对账在同一平台完成。</p></details><details><summary>按 Token 用量计费</summary><p>逐次查看输入、输出 Token 和人民币费用，精确到小数点后四位。无月费和最低消费。</p></details><details><summary>兼容 OpenAI API</summary><p>在 SDK、LangChain、Dify 或 Cursor 中更换 base_url，即可沿用已有的调用方式。</p></details><details><summary>按项目分配密钥</summary><p>为项目、环境与成员设置独立的额度、模型和有效期，出现异常时可单独停用。</p></details></div></div>
-<section id="applications" class="applications pw-cloud" aria-labelledby="pw-app-title">
+<section id="applications" class="applications pw-cloud" aria-labelledby="pw-app-title" aria-roledescription="轮播">
   <div class="pw-cloud-in">
-    <h2 id="pw-app-title">更多企业AI应用场景 <span>敬请期待</span></h2>
-    <div class="pw-app-grid">
-      <article class="appcard pw-app-hiring">
-        <img class="scene-photo" src="./assets/app-panel-0.png" loading="lazy" alt="">
-        <h3>CallWan AI 招聘</h3>
-        <p>筛选简历，匹配候选人</p>
-      </article>
-      <article class="appcard pw-app-work">
-        <img class="scene-photo" src="./assets/app-panel-1.png" loading="lazy" alt="">
-        <h3>CallWan 灵活用工平台</h3>
-        <p>发布用工需求，匹配人选</p>
-      </article>
-      <article class="appcard pw-app-tax">
-        <img class="scene-photo" src="./assets/app-panel-2.png" loading="lazy" alt="">
-        <h3>CallWan AI 记账报税</h3>
-        <p>整理票据，协助记账报税</p>
-      </article>
-      <article class="appcard pw-app-contract">
-        <img class="scene-photo" src="./assets/app-panel-3.png" loading="lazy" alt="">
-        <h3>CallWan AI 智能合同</h3>
-        <p>审查条款，提示合同风险</p>
-      </article>
-      <article class="appcard pw-app-law">
-        <div class="pw-sprite pw-app-base"><img src="./assets/fig-img5.png" loading="lazy" alt=""></div>
-        <div class="pw-sprite pw-app-art"><img src="./assets/fig-img5.png" loading="lazy" alt=""></div>
-        <h3>CallWan AI 法务工作台</h3>
-        <p>起草文书，分析法律问题</p>
-      </article>
+    <h2 id="pw-app-title">更多企业 AI 应用<span>敬请期待</span></h2>
+    <div class="app-band">
+      <div class="app-track">
+        <button type="button" class="app-slide" data-scene="hiring" data-pos="-1" aria-label="CallWan AI 招聘">
+          <span class="app-visual" aria-hidden="true">
+            <img src="./assets/applications/ribbon.svg" alt="" loading="lazy">
+            <span class="app-word">AI 招聘</span>
+          </span>
+          <span class="app-caption">从简历中找到合适人选</span>
+        </button>
+        <button type="button" class="app-slide" data-scene="work" data-pos="0" aria-label="CallWan 灵活用工平台">
+          <span class="app-visual" aria-hidden="true">
+            <span class="app-pane"></span>
+            <span class="app-workflow">
+              <span class="app-task">
+                <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>CallWan 灵活用工</span>
+                <span class="app-schedule">周末门店排班<svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/><circle cx="12" cy="12" r="10"/></svg></span>
+              </span>
+              <span class="app-steps">
+                <span><svg viewBox="0 0 24 24"><path d="M4 13v8l6-1 11-11-6-6L4 14zm9-8 6 6M14 21h7"/></svg>发布需求</span>
+                <span><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M2 20v-1a7 7 0 0 1 11-6m1 4 3 3 5-7"/></svg>匹配人选</span>
+                <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>确认排班</span>
+              </span>
+            </span>
+          </span>
+          <span class="app-caption">灵活用工，快速匹配人选</span>
+        </button>
+        <button type="button" class="app-slide" data-scene="tax" data-pos="1" aria-label="CallWan AI 记账报税">
+          <span class="app-visual" aria-hidden="true">
+            <span class="app-word"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M7 16Q7 12 11 10L45 2Q49 1 49 5V10L14 19Q10 20 10 24V51Q7 50 7 46Z" opacity=".65"/><path d="M15 24Q15 21 18 20L52 12Q56 11 56 15V48Q56 52 52 53L20 61Q15 62 15 58Z"/><path d="m26 30 8 6 10-12m-18 15 17-4m-17 11 17-4m-8-6v14" fill="none" stroke="#2253d9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>AI 记账报税</span>
+          </span>
+          <span class="app-caption">整理票据，轻松记账报税</span>
+        </button>
+        <button type="button" class="app-slide" data-scene="contract" data-pos="2" aria-label="CallWan AI 智能合同">
+          <span class="app-visual" aria-hidden="true"><img src="./assets/applications/contract.svg" alt="" loading="lazy"></span>
+          <span class="app-caption">智能合同，审查条款与风险</span>
+        </button>
+        <button type="button" class="app-slide" data-scene="law" data-pos="-2" aria-label="CallWan AI 法务工作台">
+          <span class="app-visual" aria-hidden="true">
+            <span class="app-word"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5v48M9 18l46-6M17 54h30M4 38l9-20 10 20m18-5 10-20 9 20"/><path d="M3 38h21c-2 10-19 10-21 0Zm37-5h21c-2 10-19 10-21 0Z" fill="currentColor"/></svg>AI 法务工作台</span>
+          </span>
+          <span class="app-caption">从法律咨询到文书起草</span>
+        </button>
+      </div>
+      <div class="app-controls">
+        <button type="button" aria-label="上一个企业应用" data-shift="-1"></button>
+        <button type="button" aria-label="下一个企业应用" data-shift="1"></button>
+      </div>
+      <span class="app-announcement" role="status"></span>
     </div>
   </div>
+  <dialog class="app-detail" aria-labelledby="app-detail-title">
+    <form method="dialog"><button aria-label="关闭应用介绍" autofocus><svg viewBox="0 0 20 20"><path d="m4 4 12 12M4 16 16 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></form>
+    <div class="app-preview"></div>
+    <div class="app-description"><h3 id="app-detail-title"></h3><p></p><small>即将推出，敬请期待</small></div>
+  </dialog>
 </section>
 <section class="faq section wrap" id="faq" hidden><h2>常见问题</h2><div><details><summary>如何购买标准产品？</summary><p>可前往 CallWan 了解试用、购买与下载方式。使用 MaaSWan 的开发团队可在模型平台查看接入与用量计费。</p></details><details><summary>什么时候需要定制方案？</summary><p>如果需要对接业务系统、调整内部流程或开发专属能力，可先梳理现有系统、业务目标与预期成果。</p></details><details><summary>项目如何交付和验收？</summary><p>项目启动前，双方确认交付物、业务场景和验收标准，按约定完成部署、使用指导与验收。</p></details></div></section>
 <section class="closing-sky">
@@ -225,7 +272,7 @@
 </section>
 `;
   document.body.insertAdjacentHTML('beforeend',String.raw`
-<dialog id="film"><button id="close" aria-label="关闭品牌片">×</button><video src="./assets/callwan.mp4" controls playsinline preload="none" aria-label="CallWan 官方品牌片"></video></dialog><template id="case-covers"><img src="./assets/tourism.webp" alt=""><img src="./assets/export.webp" alt=""></template><template id="scene-assets"><span data-cut="create" data-movie="./assets/cut-create.mp4" data-cover="./assets/cut-create.jpg">一张产品照变成上新海报</span><span data-cut="prospect" data-movie="./assets/cut-prospect.mp4" data-cover="./assets/cut-prospect.jpg">从公开评论识别寄样需求</span><span data-cut="reply" data-movie="./assets/cut-reply.mp4" data-cover="./assets/cut-reply.jpg">从产品资料回答买家问题</span><span data-cut="follow" data-movie="./assets/cut-follow.mp4" data-cover="./assets/cut-follow.jpg">按签收时间安排回访</span><span data-cut="travel" data-movie="./assets/cut-travel.mp4" data-cover="./assets/cut-travel.jpg">根据三个停靠点生成半日行程</span><span data-cut="abroad" data-movie="./assets/cut-abroad.mp4" data-cover="./assets/cut-abroad.jpg">从英语询盘提取寄样事项</span><span data-cut="workflow" data-movie="./assets/cut-workflow.mp4" data-cover="./assets/cut-workflow.jpg">将门店要货清单拆为三个步骤</span><span data-cut="meter" data-movie="./assets/cut-meter.mp4" data-cover="./assets/cut-meter.jpg">从两次模型调用查看 Token 用量</span></template>
+<dialog id="film"><button id="close" aria-label="关闭品牌片">×</button><video src="./assets/callwan.mp4" controls playsinline preload="none" aria-label="CallWan 官方品牌片"></video></dialog><template id="scene-assets"><span data-cut="create" data-movie="./assets/cut-create.mp4" data-cover="./assets/cut-create.jpg">一张产品照变成上新海报</span><span data-cut="prospect" data-movie="./assets/cut-prospect.mp4" data-cover="./assets/cut-prospect.jpg">从公开评论识别寄样需求</span><span data-cut="reply" data-movie="./assets/cut-reply.mp4" data-cover="./assets/cut-reply.jpg">从产品资料回答买家问题</span><span data-cut="follow" data-movie="./assets/cut-follow.mp4" data-cover="./assets/cut-follow.jpg">按签收时间安排回访</span><span data-cut="travel" data-movie="./assets/cut-travel.mp4" data-cover="./assets/cut-travel.jpg">根据三个停靠点生成半日行程</span><span data-cut="abroad" data-movie="./assets/cut-abroad.mp4" data-cover="./assets/cut-abroad.jpg">从英语询盘提取寄样事项</span><span data-cut="workflow" data-movie="./assets/cut-workflow.mp4" data-cover="./assets/cut-workflow.jpg">将门店要货清单拆为三个步骤</span><span data-cut="meter" data-movie="./assets/cut-meter.mp4" data-cover="./assets/cut-meter.jpg">从两次模型调用查看 Token 用量</span></template>
 `);
   for (const movie of document.querySelectorAll('#home video')) {
     if (movie.querySelector('source[src]')) movie.dataset.pendingSources='1';
@@ -355,18 +402,20 @@
   function syncCut(holder, running) {
     const video = one('video', holder);
     const item = catalog.get(holder.dataset.cut);
+    const caseMovie = holder.dataset.filmSrc;
     const feature=holder===studioPlayer ? studioMedia.get(holder.dataset.cut) : null;
     if (!running) {
       if (!video.paused) video.pause();
     } else {
-      if (!video.hasAttribute('src')) video.src = feature ? feature.movie : item.dataset.movie;
+      if (!video.hasAttribute('src')) video.src = caseMovie || (feature ? feature.movie : item.dataset.movie);
       if (video.paused) video.play().catch(() => {});
     }
     const btn = one('.cut-toggle', holder);
     if (btn) {
       btn.classList.toggle('is-active',running);
       btn.textContent = running ? 'Ⅱ' : '▷';
-      btn.setAttribute('aria-label', (running ? '暂停' : '播放') + (feature ? feature.label : item.textContent));
+      const label = feature ? feature.label : item.textContent;
+      btn.setAttribute('aria-label', (running ? '暂停' : '播放') + label);
     }
   }
   function refreshCuts() {
@@ -381,7 +430,8 @@
     for (const holder of holders) {
       const rail = holder.closest('.rail');
       const wanted = preferences.get(holder) ?? (rail ? !reelsStopped : !reduce.matches);
-      const running = onPage && wanted && (inView.get(holder) || 0) >= .3
+      const threshold = holder.dataset.filmSrc ? .08 : .3;
+      const running = onPage && wanted && (inView.get(holder) || 0) >= threshold
         && (!rail || (best.get(rail)?.holder === holder && !reelsStopped && !gallery.inert));
       syncCut(holder, running);
     }
@@ -389,7 +439,7 @@
   const watchCuts = new IntersectionObserver(entries => {
     for (const e of entries) inView.set(e.target, e.intersectionRatio);
     refreshCuts();
-  }, {threshold:[0,.3,.42,.6,.85,1]});
+  }, {threshold:[0,.08,.3,.42,.6,.85,1]});
   holders.forEach(holder => {
     const video = one('video', holder);
     const rail = holder.closest('.rail');
@@ -398,11 +448,6 @@
     const btn = one('.cut-toggle', holder);
     if (btn) btn.onclick = () => {
       preferences.set(holder, video.paused);
-      if (holder.matches('.industry-card')) {
-        manualCases.add(holder);
-        clearTimeout(caseTimers.get(holder));
-        holder.classList.add('watching');
-      }
       refreshCuts();
     };
     if (rail) {
@@ -448,49 +493,94 @@
       else location.hash='call-details';
     };
   });
-  const manualCases=new WeakSet(), caseTimers=new Map();
-  const cases=all('.industry-card[data-cut]');
-  const caseObserver=new IntersectionObserver(entries=>{
-    for (const e of entries) {
-      const holder=e.target;
-      if(manualCases.has(holder) || reduce.matches)continue;
-      clearTimeout(caseTimers.get(holder));
-      if (e.intersectionRatio>=.4 && !holder.classList.contains('watching')) {
-        caseTimers.set(holder,setTimeout(()=>{
-          holder.classList.add('watching');
-          preferences.set(holder,true);
-          refreshCuts();
-        },2400));
-      }else if(!e.isIntersecting){
-        holder.classList.remove('watching');
-        preferences.set(holder,false);
-        refreshCuts();
-      }
-    }
-  },{threshold:[0,.4]});
-  function setCaseMotion(){
-    caseObserver.disconnect();
-    for(const holder of cases){
-      clearTimeout(caseTimers.get(holder));
-      manualCases.delete(holder);
-      holder.classList.remove('watching');
-      preferences.set(holder,false);
-      if (!pointer.matches && ['travel','abroad'].includes(holder.dataset.cut))caseObserver.observe(holder);
-    }
-    refreshCuts();
-  }
-  setCaseMotion();
-  pointer.addEventListener('change',setCaseMotion);
   reduce.addEventListener('change',()=>{
     holders.forEach(holder=>preferences.delete(holder));
-    setCaseMotion();
+    refreshCuts();
   });
   document.addEventListener('visibilitychange', refreshCuts);
   one('#reel-pause').addEventListener('click', refreshCuts);
   film.addEventListener('close',refreshCuts);
   film.addEventListener('toggle',refreshCuts);
-  reduce.addEventListener('change', refreshCuts);
   window.addEventListener('hashchange', () => requestAnimationFrame(refreshCuts));
+
+  function installAppGallery() {
+    const band=one('.app-band'), track=one('.app-track'), cards=all('.app-slide',track);
+    const dialog=one('.app-detail'), status=one('.app-announcement');
+    const summaries={
+      hiring:'根据岗位要求整理简历中的技能和项目经历，列出匹配项与面试时需要进一步了解的问题。',
+      work:'发布班次、地点和用工人数，按到岗时间和工作经验匹配人选，集中确认排班。',
+      tax:'从发票和收据中提取关键信息，按月归类收支，整理待核对的账目和申报材料。',
+      contract:'对照合同版本，标出付款、交付和违约条款的变化，方便逐项核对风险。',
+      law:'梳理业务咨询中的事实和待确认事项，起草法律文书，交由法务人员复核。'
+    };
+    const active=()=>one('[data-pos="0"]',track);
+    let current=1, gesture=null, suppressClick=false;
+    function place(card,pos){
+      card.dataset.pos=pos;
+      card.inert=Math.abs(pos)>1;
+      card.tabIndex=pos===0?0:-1;
+      card.setAttribute('aria-current',String(pos===0));
+    }
+    cards.forEach(card=>place(card,Number(card.dataset.pos)));
+    function shift(dir){
+      const focus=track.contains(document.activeElement);
+      const count=cards.length,half=Math.floor(count/2);
+      current=(current+dir+count)%count;
+      // Let the departing edge finish its motion while the real card wraps around.
+      const edge=cards.find(item=>Number(item.dataset.pos)===-half*dir);
+      if(!reduce.matches){
+        const copy=edge.cloneNode(true);
+        copy.setAttribute('aria-hidden','true');
+        track.append(copy);
+        place(copy,-half*dir);
+        edge.style.transition='none';
+        place(edge,(half+1)*dir);
+        void track.offsetWidth;
+        edge.style.removeProperty('transition');
+        place(copy,-(half+1)*dir);
+        setTimeout(()=>copy.remove(),600);
+      }
+      cards.forEach((card,i)=>place(card,(i-current+half+count)%count-half));
+      if(focus)active().focus({preventScroll:true});
+      status.textContent=active().getAttribute('aria-label')+'，第 '+(current+1)+' 个，共 '+count+' 个';
+    }
+    all('[data-shift]',band).forEach(button=>button.onclick=()=>shift(Number(button.dataset.shift)));
+    band.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      event.preventDefault();shift(event.key==='ArrowRight'?1:-1);
+    });
+    track.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      suppressClick=false;
+      gesture={x:e.clientX,y:e.clientY,id:e.pointerId};
+      e.target.closest('.app-slide')?.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointercancel',()=>{gesture=null});
+    track.addEventListener('pointerup',e=>{
+      if(!gesture||gesture.id!==e.pointerId)return;
+      const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+      gesture=null;
+      if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.25){
+        suppressClick=true;shift(dx>0?-1:1);
+      }
+    });
+    track.addEventListener('click',event=>{
+      const card=event.target.closest('.app-slide');
+      if(!card||(suppressClick&&event.detail))return;
+      const pos=Number(card.dataset.pos);
+      if(pos){shift(Math.sign(pos));return}
+      one('.app-preview',dialog).dataset.scene=card.dataset.scene;
+      one('.app-preview',dialog).replaceChildren(one('.app-visual',card).cloneNode(true));
+      one('#app-detail-title',dialog).textContent=card.getAttribute('aria-label');
+      one('.app-description p',dialog).textContent=summaries[card.dataset.scene];
+      dialog.showModal();
+    });
+    dialog.addEventListener('click',event=>{
+      if(event.target===dialog)dialog.close();
+    });
+    window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close()});
+  }
+  installAppGallery();
 
   function prepareHome() {
     revealTitle('#cw-title, #industry-title, #pw-cloud-title, #pw-app-title, .closing-copy h2');
@@ -498,10 +588,10 @@
     reveal('.cw-lead>.cw-actions','focus',700);
     reveal('.cw-cover','up',560);
     sequence('[data-studio-item]','up',400,400);
-    sequence('.industry-grid>.industry-card','zoom',100,400);
+    sequence('.industry-grid>.industry-card','up',80,380);
     reveal('.pw-cloud-cta','focus',600);
     reveal('.pw-cloud-grid>.pw-cloud-panel, .pw-cloud-features>a','up',400);
-    sequence('.pw-app-grid>.appcard','zoom',100,350);
+    reveal('.app-band','up',220);
     reveal('.closing-copy p','focus',400);
     reveal('.closing-copy .cw-actions','focus',700);
     reveal('.closing-sky>.valley','up',600);

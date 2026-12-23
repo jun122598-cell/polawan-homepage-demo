@@ -1,2 +1,23 @@
 .inside-wrap{min-height:70vh;padding-block:50px 84px}.back{font-size:14px;color:#575d65;display:inline-block;margin-bottom:35px}.inside-wrap h1{font-weight:500;font-size:42px;letter-spacing:-.035em;margin-bottom:14px}.inside-wrap .panel{border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:20px}.inside-wrap h2{font-size:24px}.inside-wrap p{margin:8px 0}.inside-wrap .action{margin:12px 10px 0 0}.inside-wrap input,.inside-wrap textarea,.inside-wrap select{padding:12px;border-radius:6px;border:1px solid #b2b8bd;width:100%;max-width:640px}.inside-wrap label{display:grid;gap:8px;margin:12px 0}.inside-wrap textarea{min-height:102px}.inside-wrap li{margin-top:9px}.inside-wrap .model-logo{margin:14px 18px 0 0}
-.case-cover{width:100%;height:290px;object-fit:cover;border-radius:8px;margin-top:22px}
+.plan-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(48px,7vw,124px);align-items:center}
+.plan-copy{padding:clamp(14px,2.5vw,42px) 0}
+.plan-copy h1{font-size:clamp(34px,3.4vw,60px);line-height:1.16;font-weight:600}
+.plan-copy>p{font-size:clamp(16px,1.16vw,20px);line-height:1.65;color:#49525f;text-wrap:pretty}
+.plan-copy ol{list-style:none;padding:0;margin:clamp(24px,2.5vw,46px) 0 22px;counter-reset:step}
+.plan-copy li{margin:0;position:relative;padding:clamp(14px,1.2vw,22px) 0 clamp(14px,1.2vw,22px) 44px;border-top:1px solid #e4e9f1;counter-increment:step}
+.plan-copy li:before{position:absolute;left:0;top:clamp(14px,1.2vw,22px);font:500 16px/1.65 var(--face);color:#315cff;content:counter(step,decimal-leading-zero)}
+.plan-copy h2{font-size:clamp(18px,1.2vw,22px);letter-spacing:0;line-height:1.4}
+.plan-copy li p{font-size:clamp(14px,1vw,17px);line-height:1.6;color:#515c6c;margin:5px 0 0}
+.plan-image{position:relative;overflow:hidden;align-self:stretch;border-radius:clamp(20px,2.2vw,38px);background:#f0f5fb}
+.plan-image img{position:absolute;width:100%;height:100%;object-fit:cover}
+.plan-image img[src$="hiking.jpg"]{object-position:70% top;height:136%}
+.plan-image img[src$="drive.jpg"]{object-position:60% center}
+.plan-copy .action{color:#fff;background:linear-gradient(105deg,#2958fa,#6a45fa);border-radius:8px;padding-inline:24px}
+@media(max-width:820px){
+  .plan-layout{grid-template-columns:1fr;gap:22px}
+  .plan-image{grid-row:1;aspect-ratio:1.9}
+  .plan-image img[src$="hiking.jpg"]{object-position:center 41%}
+  .plan-copy{padding:0}
+  .inside-wrap:has(.plan-layout){padding-top:20px}
+  .inside-wrap:has(.plan-layout) .back{margin-bottom:18px}
+}
