@@ -202,61 +202,56 @@
 <section id="applications" class="applications pw-cloud" aria-labelledby="pw-app-title" aria-roledescription="轮播">
   <div class="pw-cloud-in">
     <h2 id="pw-app-title">更多企业 AI 应用<span>敬请期待</span></h2>
-    <div class="app-band">
-      <div class="app-track">
-        <button type="button" class="app-slide" data-scene="hiring" data-pos="-1" aria-label="CallWan AI 招聘">
-          <span class="app-visual" aria-hidden="true">
-            <img src="./assets/applications/ribbon.svg" alt="" loading="lazy">
-            <span class="app-word">AI 招聘</span>
-          </span>
-          <span class="app-caption">从简历中找到合适人选</span>
-        </button>
-        <button type="button" class="app-slide" data-scene="work" data-pos="0" aria-label="CallWan 灵活用工平台">
-          <span class="app-visual" aria-hidden="true">
-            <span class="app-pane"></span>
-            <span class="app-workflow">
-              <span class="app-task">
-                <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>CallWan 灵活用工</span>
-                <span class="app-schedule">周末门店排班<svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/><circle cx="12" cy="12" r="10"/></svg></span>
-              </span>
-              <span class="app-steps">
-                <span><svg viewBox="0 0 24 24"><path d="M4 13v8l6-1 11-11-6-6L4 14zm9-8 6 6M14 21h7"/></svg>发布需求</span>
-                <span><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M2 20v-1a7 7 0 0 1 11-6m1 4 3 3 5-7"/></svg>匹配人选</span>
-                <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>确认排班</span>
-              </span>
+  </div>
+  <div class="app-band">
+    <div class="app-track">
+      <div role="group" aria-roledescription="应用" class="app-slide" data-scene="hiring" data-pos="-1" aria-label="CallWan AI 招聘">
+        <span class="app-visual" aria-hidden="true">
+          <img src="./assets/applications/ribbon.svg" alt="" loading="lazy">
+          <span class="app-word">AI 招聘</span>
+        </span>
+        <span class="app-caption">从简历中找到合适人选</span>
+      </div>
+      <div role="group" aria-roledescription="应用" class="app-slide" data-scene="work" data-pos="0" aria-label="CallWan 灵活用工平台">
+        <span class="app-visual" aria-hidden="true">
+          <span class="app-pane"></span>
+          <span class="app-workflow">
+            <span class="app-task">
+              <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>CallWan 灵活用工</span>
+              <span class="app-schedule">周末门店排班<svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/><circle cx="12" cy="12" r="10"/></svg></span>
+            </span>
+            <span class="app-steps">
+              <span><svg viewBox="0 0 24 24"><path d="M4 13v8l6-1 11-11-6-6L4 14zm9-8 6 6M14 21h7"/></svg>发布需求</span>
+              <span><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M2 20v-1a7 7 0 0 1 11-6m1 4 3 3 5-7"/></svg>匹配人选</span>
+              <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>确认排班</span>
             </span>
           </span>
-          <span class="app-caption">灵活用工，快速匹配人选</span>
-        </button>
-        <button type="button" class="app-slide" data-scene="tax" data-pos="1" aria-label="CallWan AI 记账报税">
-          <span class="app-visual" aria-hidden="true">
-            <span class="app-word"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M7 16Q7 12 11 10L45 2Q49 1 49 5V10L14 19Q10 20 10 24V51Q7 50 7 46Z" opacity=".65"/><path d="M15 24Q15 21 18 20L52 12Q56 11 56 15V48Q56 52 52 53L20 61Q15 62 15 58Z"/><path d="m26 30 8 6 10-12m-18 15 17-4m-17 11 17-4m-8-6v14" fill="none" stroke="#2253d9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>AI 记账报税</span>
-          </span>
-          <span class="app-caption">整理票据，轻松记账报税</span>
-        </button>
-        <button type="button" class="app-slide" data-scene="contract" data-pos="2" aria-label="CallWan AI 智能合同">
-          <span class="app-visual" aria-hidden="true"><img src="./assets/applications/contract.svg" alt="" loading="lazy"></span>
-          <span class="app-caption">智能合同，审查条款与风险</span>
-        </button>
-        <button type="button" class="app-slide" data-scene="law" data-pos="-2" aria-label="CallWan AI 法务工作台">
-          <span class="app-visual" aria-hidden="true">
-            <span class="app-word"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5v48M9 18l46-6M17 54h30M4 38l9-20 10 20m18-5 10-20 9 20"/><path d="M3 38h21c-2 10-19 10-21 0Zm37-5h21c-2 10-19 10-21 0Z" fill="currentColor"/></svg>AI 法务工作台</span>
-          </span>
-          <span class="app-caption">从法律咨询到文书起草</span>
-        </button>
+        </span>
+        <span class="app-caption">灵活用工，快速匹配人选</span>
       </div>
-      <div class="app-controls">
-        <button type="button" aria-label="上一个企业应用" data-shift="-1"></button>
-        <button type="button" aria-label="下一个企业应用" data-shift="1"></button>
+      <div role="group" aria-roledescription="应用" class="app-slide" data-scene="tax" data-pos="1" aria-label="CallWan AI 记账报税">
+        <span class="app-visual" aria-hidden="true">
+          <span class="app-word"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M7 16Q7 12 11 10L45 2Q49 1 49 5V10L14 19Q10 20 10 24V51Q7 50 7 46Z" opacity=".65"/><path d="M15 24Q15 21 18 20L52 12Q56 11 56 15V48Q56 52 52 53L20 61Q15 62 15 58Z"/><path d="m26 30 8 6 10-12m-18 15 17-4m-17 11 17-4m-8-6v14" fill="none" stroke="#2253d9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>AI 记账报税</span>
+        </span>
+        <span class="app-caption">整理票据，轻松记账报税</span>
       </div>
-      <span class="app-announcement" role="status"></span>
+      <div role="group" aria-roledescription="应用" class="app-slide" data-scene="contract" data-pos="2" aria-label="CallWan AI 智能合同">
+        <span class="app-visual" aria-hidden="true"><img src="./assets/applications/contract.svg" alt="" loading="lazy"></span>
+        <span class="app-caption">智能合同，审查条款与风险</span>
+      </div>
+      <div role="group" aria-roledescription="应用" class="app-slide" data-scene="law" data-pos="-2" aria-label="CallWan AI 法务工作台">
+        <span class="app-visual" aria-hidden="true">
+          <span class="app-word"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5v48M9 18l46-6M17 54h30M4 38l9-20 10 20m18-5 10-20 9 20"/><path d="M3 38h21c-2 10-19 10-21 0Zm37-5h21c-2 10-19 10-21 0Z" fill="currentColor"/></svg>AI 法务工作台</span>
+        </span>
+        <span class="app-caption">从法律咨询到文书起草</span>
+      </div>
     </div>
+    <div class="app-controls">
+      <button type="button" aria-label="上一个企业应用" data-shift="-1"></button>
+      <button type="button" aria-label="下一个企业应用" data-shift="1"></button>
+    </div>
+    <span class="app-announcement" role="status"></span>
   </div>
-  <dialog class="app-detail" aria-labelledby="app-detail-title">
-    <form method="dialog"><button aria-label="关闭应用介绍" autofocus><svg viewBox="0 0 20 20"><path d="m4 4 12 12M4 16 16 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></form>
-    <div class="app-preview"></div>
-    <div class="app-description"><h3 id="app-detail-title"></h3><p></p><small>即将推出，敬请期待</small></div>
-  </dialog>
 </section>
 <section class="faq section wrap" id="faq" hidden><h2>常见问题</h2><div><details><summary>如何购买标准产品？</summary><p>可前往 CallWan 了解试用、购买与下载方式。使用 MaaSWan 的开发团队可在模型平台查看接入与用量计费。</p></details><details><summary>什么时候需要定制方案？</summary><p>如果需要对接业务系统、调整内部流程或开发专属能力，可先梳理现有系统、业务目标与预期成果。</p></details><details><summary>项目如何交付和验收？</summary><p>项目启动前，双方确认交付物、业务场景和验收标准，按约定完成部署、使用指导与验收。</p></details></div></section>
 <section class="closing-sky">
@@ -505,25 +500,14 @@
 
   function installAppGallery() {
     const band=one('.app-band'), track=one('.app-track'), cards=all('.app-slide',track);
-    const dialog=one('.app-detail'), status=one('.app-announcement');
-    const summaries={
-      hiring:'根据岗位要求整理简历中的技能和项目经历，列出匹配项与面试时需要进一步了解的问题。',
-      work:'发布班次、地点和用工人数，按到岗时间和工作经验匹配人选，集中确认排班。',
-      tax:'从发票和收据中提取关键信息，按月归类收支，整理待核对的账目和申报材料。',
-      contract:'对照合同版本，标出付款、交付和违约条款的变化，方便逐项核对风险。',
-      law:'梳理业务咨询中的事实和待确认事项，起草法律文书，交由法务人员复核。'
-    };
-    const active=()=>one('[data-pos="0"]',track);
-    let current=1, gesture=null, suppressClick=false;
+    const status=one('.app-announcement');
+    let current=cards.findIndex(card=>card.dataset.pos==='0'), gesture=null;
     function place(card,pos){
       card.dataset.pos=pos;
-      card.inert=Math.abs(pos)>1;
-      card.tabIndex=pos===0?0:-1;
       card.setAttribute('aria-current',String(pos===0));
     }
     cards.forEach(card=>place(card,Number(card.dataset.pos)));
     function shift(dir){
-      const focus=track.contains(document.activeElement);
       const count=cards.length,half=Math.floor(count/2);
       current=(current+dir+count)%count;
       // Let the departing edge finish its motion while the real card wraps around.
@@ -541,8 +525,7 @@
         setTimeout(()=>copy.remove(),600);
       }
       cards.forEach((card,i)=>place(card,(i-current+half+count)%count-half));
-      if(focus)active().focus({preventScroll:true});
-      status.textContent=active().getAttribute('aria-label')+'，第 '+(current+1)+' 个，共 '+count+' 个';
+      status.textContent=cards[current].getAttribute('aria-label')+'，第 '+(current+1)+' 个，共 '+count+' 个';
     }
     all('[data-shift]',band).forEach(button=>button.onclick=()=>shift(Number(button.dataset.shift)));
     band.addEventListener('keydown',event=>{
@@ -551,9 +534,8 @@
     });
     track.addEventListener('pointerdown',e=>{
       if(!e.isPrimary||e.button!==0)return;
-      suppressClick=false;
       gesture={x:e.clientX,y:e.clientY,id:e.pointerId};
-      e.target.closest('.app-slide')?.setPointerCapture(e.pointerId);
+      track.setPointerCapture(e.pointerId);
     });
     track.addEventListener('pointercancel',()=>{gesture=null});
     track.addEventListener('pointerup',e=>{
@@ -561,24 +543,9 @@
       const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
       gesture=null;
       if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.25){
-        suppressClick=true;shift(dx>0?-1:1);
+        shift(dx>0?-1:1);
       }
     });
-    track.addEventListener('click',event=>{
-      const card=event.target.closest('.app-slide');
-      if(!card||(suppressClick&&event.detail))return;
-      const pos=Number(card.dataset.pos);
-      if(pos){shift(Math.sign(pos));return}
-      one('.app-preview',dialog).dataset.scene=card.dataset.scene;
-      one('.app-preview',dialog).replaceChildren(one('.app-visual',card).cloneNode(true));
-      one('#app-detail-title',dialog).textContent=card.getAttribute('aria-label');
-      one('.app-description p',dialog).textContent=summaries[card.dataset.scene];
-      dialog.showModal();
-    });
-    dialog.addEventListener('click',event=>{
-      if(event.target===dialog)dialog.close();
-    });
-    window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close()});
   }
   installAppGallery();
 

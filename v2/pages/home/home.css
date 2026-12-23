@@ -356,12 +356,14 @@
              radial-gradient(ellipse at 80% 88%,#c5c5ffb8,transparent 56%),
              linear-gradient(115deg,#fff,#edf5ff88 60%,#d4edff);
 }
+/* Crop the original 1613 × 420 region of the art sheet without stretching it. */
 .pw-cloud .pw-cloud-wave {
-  width:100%;height:72%;right:0;top:0;transform:scaleX(-1);
-  mask-image:linear-gradient(to left,transparent 8%,black 56%),linear-gradient(black 62%,transparent);
+  width:max(820px,100%);aspect-ratio:1613/420;
+  right:clamp(-288px,28% - 370px,-110px);top:0;transform:scaleX(-1);
+  mask-image:linear-gradient(to left,transparent 12%,black 55%),linear-gradient(black 65%,transparent 100%);
   mask-composite:intersect;
 }
-.pw-cloud .pw-cloud-wave img {width:126.97%;height:755.48%;left:0;top:-472.62%}
+.pw-cloud .pw-cloud-wave img {width:126.97%;height:auto;left:0;top:-472.62%}
 .pw-cloud-tools .access-sky {
   inset:0 0 auto;height:76%;
   mask-image:linear-gradient(black 52%,transparent 100%);
@@ -429,11 +431,13 @@
 #pw-app-title>span:not(.letter-run) {white-space:nowrap;margin-left:.4em}
 .app-band {margin-top:clamp(32px,2.9vw,56px);container-type:inline-size}
 .app-track {
-  --card:min(42.4cqw,680px);--wing:calc(var(--card)*.645);
-  --space:clamp(10px,1cqw,16px);
+  /* The center and side panels divide the entire viewport in a 620:400 ratio. */
+  --space:clamp(10px,.78cqw,16px);
+  --card:calc((100cqw - 4 * var(--space)) * 31 / 111);
+  --wing:calc((100cqw - var(--card) - 4 * var(--space)) / 4);
   --step:calc((var(--card) + var(--wing))*.5 + var(--space));
   position:relative;height:calc(var(--card)*.56452);overflow:clip;
-  touch-action:pan-y pinch-zoom;user-select:none;border-radius:12px;
+  touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;
 }
 .app-slide {
   position:absolute;top:0;left:50%;width:var(--wing);height:100%;padding:0;border-radius:12px;
@@ -441,7 +445,7 @@
   transform:translateX(-50%);isolation:isolate;
   transition:margin-left .5s cubic-bezier(.22,.65,.24,1),width .5s cubic-bezier(.22,.65,.24,1);
 }
-.app-slide:focus-visible {outline-offset:-4px}
+.app-track:active {cursor:grabbing}
 .app-slide[data-pos="-3"] {margin-left:calc(-1 * var(--step) - 2 * (var(--wing) + var(--space)))}
 .app-slide[data-pos="-2"] {margin-left:calc(-1 * var(--step) - var(--wing) - var(--space))}
 .app-slide[data-pos="-1"] {margin-left:calc(-1 * var(--step))}
@@ -459,19 +463,15 @@
 .app-word {display:flex;gap:.42em;align-items:center;transform:translateY(-25%);font-size:5.65cqw;line-height:1.25;font-weight:600;letter-spacing:-.025em}
 .app-word svg {width:1.7em;height:1.7em;filter:drop-shadow(0 3px 6px #fff4)}
 .app-caption {
-  position:absolute;bottom:7%;left:6%;width:88%;display:flex;align-items:center;justify-content:space-between;
-  font-size:clamp(14px,1.35cqw,21px);font-weight:500;line-height:1.35;white-space:nowrap;
-  transition:font-size .4s ease,opacity .28s ease;
+  position:absolute;bottom:7%;left:6%;width:88%;
+  font-size:clamp(14px,.88cqw,22px);font-weight:500;line-height:1.35;white-space:nowrap;
+  transition:font-size .4s ease;
 }
-.app-slide[inert] .app-caption {opacity:0}
-.app-slide[data-pos="0"] .app-caption {font-size:clamp(16px,1.6cqw,24px)}
-.app-controls button:before,.app-caption:after {
+.app-slide[data-pos="0"] .app-caption {font-size:clamp(16px,1.02cqw,26px)}
+.app-controls button:before {
   content:"";display:block;width:1.14em;height:1.14em;background:currentColor;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h17m-7-7 7 7-7 7' stroke='black' fill='none' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.app-caption:after {opacity:0;transition:opacity .18s,transform .25s}
-.app-slide[data-pos="0"] .app-caption:after {opacity:1;transition-delay:.18s,0s}
-.app-slide[data-pos="0"]:is(:hover,:focus-visible) .app-caption:after {transform:translateX(4px)}
 .app-controls {display:flex;justify-content:center;gap:12px;margin-top:clamp(20px,2.2vw,32px)}
 .app-controls button {
   display:grid;place-items:center;width:62px;height:36px;border:1px solid #dce2ec;color:#202631;
@@ -534,31 +534,24 @@
 [data-scene="law"] .app-visual:after {inset:65% -8% -72% -28%;transform:rotate(166deg)}
 [data-scene="law"] .app-word {font-size:4.68cqw;text-shadow:0 .5cqw 1.4cqw #2a26957d}
 
-/* Application preview */
-body:has(.app-detail[open]) {overflow:hidden}
-.app-detail {width:min(460px,calc(100% - 32px));padding:0;overflow:auto;border:none;border-radius:20px;color:#181e29;box-shadow:0 18px 64px #0616362e}
-.app-detail::backdrop {background:#14244654;backdrop-filter:blur(5px)}
-.app-detail form {position:absolute;right:12px;top:12px;z-index:1}
-.app-detail form button {width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#263550;background:#ffffffe0}
-.app-detail form svg {width:16px;height:16px}
-.app-preview {position:relative;aspect-ratio:1.95;overflow:hidden;--card:100%;color:#fff}
-.app-preview[data-scene="hiring"] {color:#161c25}
-.app-description {padding:24px 28px 28px}
-.app-description h3 {font-size:22px;line-height:1.4;letter-spacing:-.02em}
-.app-description p {color:#47546b;font-size:15px;line-height:1.8;margin:10px 0 18px}
-.app-description small {color:#64728c;font-size:13px}
+@media(max-width:1679px) {
+  .app-track {
+    --card:calc((100cqw - 2 * var(--space)) * 31 / 71);
+    --wing:calc((100cqw - var(--card) - 2 * var(--space)) / 2);
+  }
+  .app-caption {font-size:clamp(14px,1.3cqw,21px)}
+  .app-slide[data-pos="0"] .app-caption {font-size:clamp(16px,1.5cqw,24px)}
+}
 @media(max-width:900px) {
-  .app-track {--card:min(74cqw,500px)}
-  .app-slide:not([data-pos="0"]) .app-caption {opacity:0}
-  .app-slide[data-pos="0"] .app-caption {font-size:clamp(14px,3.5cqw,18px)}
+  .app-track {--card:100cqw;--wing:var(--card)}
+  .app-slide[data-pos="0"] .app-caption {font-size:clamp(15px,3.8cqw,23px)}
 }
 @media(max-width:600px) {
-  .app-track {--card:90cqw;--space:8px;min-height:176px}
   .app-workflow {transform:translateY(-9%) scale(1.28)}
   .app-steps>span {font-size:2cqw}
   .app-task>span:first-child {font-size:2.6cqw}
   .app-controls button {height:40px}
-  .app-slide,.app-track {border-radius:9px}
+  .app-slide {border-radius:9px}
 }
 
 .pw-cloud a:focus-visible {outline:3px solid #336aff;outline-offset:3px}
@@ -586,7 +579,7 @@ body:has(.app-detail[open]) {overflow:hidden}
   #pw-cloud-title .pw-cloud-comma {display:none}
   .pw-cloud-heading {padding:20px}
   .pw-cloud .pw-cloud-cta,.pw-cloud-guide {margin-top:16px}
-  .pw-cloud .pw-cloud-wave {mask-image:linear-gradient(to left,transparent,black 90%),linear-gradient(black 62%,transparent)}
+  .pw-cloud .pw-cloud-wave {mask-image:linear-gradient(to left,transparent 32%,black 64%),linear-gradient(black 68%,transparent)}
   .pw-cloud-heading h3 {font-size:clamp(19px,5.3vw,23px);line-height:1.45;margin-bottom:5px}
   .pw-cloud-grid .pw-cloud-panel p {font-size:13px;line-height:1.6}
   .pw-cloud-list > a {padding-block:18px;min-height:136px}
