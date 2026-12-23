@@ -22,7 +22,7 @@
   <div class="routing"><div class="origin"><span class="key-glyph" aria-hidden="true">⌘</span><b>API Key</b></div>
   <svg aria-hidden="true" viewBox="0 0 110 160" preserveAspectRatio="none"><g data-phase="0"><path class="wire" d="M0 80 H22 C52 80 43 17 76 17 H110"/><path class="packet" pathLength="100" d="M0 80 H22 C52 80 43 17 76 17 H110"/></g><g data-phase="1"><path class="wire" d="M0 80 H31 C59 80 47 59 80 59 H110"/><path class="packet" pathLength="100" d="M0 80 H31 C59 80 47 59 80 59 H110"/></g><g data-phase="2"><path class="wire" d="M0 80 H31 C59 80 47 101 80 101 H110"/><path class="packet" pathLength="100" d="M0 80 H31 C59 80 47 101 80 101 H110"/></g><g data-phase="3"><path class="wire" d="M0 80 H22 C52 80 43 143 76 143 H110"/><path class="packet" pathLength="100" d="M0 80 H22 C52 80 43 143 76 143 H110"/></g></svg>
   <div class="hero-logos"><span class="model-logo"><img src="./assets/deepseek.svg" alt=""><b>DeepSeek</b></span><span class="model-logo"><img src="./assets/qwen.svg" alt=""><b>Qwen</b></span><span class="model-logo"><img src="./assets/zhipu.svg" alt=""><b>GLM</b></span><span class="model-logo"><img src="./assets/kimi.svg" alt=""><b>Kimi</b></span></div></div></div>
-    <div class="spot-actions"><a href="#models">浏览模型 <span aria-hidden="true">↗</span></a><a href="#model-access">接入指南 <span aria-hidden="true">→</span></a></div>
+    <div class="spot-actions"><a href="https://www.maaswan.cn/marketplace">浏览模型 <span aria-hidden="true">↗</span></a><a href="https://www.maaswan.cn/docs/api-integration">接入指南 <span aria-hidden="true">→</span></a></div>
   </div></article><div class="scene-switch" role="group" aria-label="切换产品"><button class="hero-tab active" data-slide="0" aria-label="显示 CallWan" aria-pressed="true"><i></i></button><button class="hero-tab" data-slide="1" aria-label="显示 MaaSWan" aria-pressed="false"><i></i></button><button class="pause" aria-label="暂停轮播">Ⅱ</button></div></section>
 <div id="home-products"><section class="cw-studio" id="studio" aria-labelledby="cw-title">
   <span class="cw-crop cw-back" aria-hidden="true"><img src="./assets/fig-img5.png" alt="" loading="lazy"></span>
@@ -148,16 +148,16 @@
           <a class="pw-cloud-cta" href="https://www.maaswan.cn/">前往 MaaSWan 平台<img src="./assets/fig-img4.svg" width="14" height="14" alt=""></a>
         </div>
         <div class="pw-cloud-list">
-          <a class="mcard" href="#model-access" aria-label="了解 DeepSeek 的平台接入">
+          <a class="mcard" href="https://www.maaswan.cn/marketplace" aria-label="在模型广场查看 DeepSeek">
             <span class="model-symbol"><img src="./assets/model-deepseek.svg" alt=""></span><h4>DeepSeek</h4><p>复杂推理与代码生成</p>
           </a>
-          <a class="mcard" href="#model-access" aria-label="了解 Qwen 的平台接入">
+          <a class="mcard" href="https://www.maaswan.cn/marketplace" aria-label="在模型广场查看 Qwen">
             <span class="model-symbol"><img src="./assets/model-qwen.svg" alt=""></span><h4>Qwen</h4><p>多语言对话与图文理解</p>
           </a>
-          <a class="mcard" href="#model-access" aria-label="了解 GLM 的平台接入">
+          <a class="mcard" href="https://www.maaswan.cn/marketplace" aria-label="在模型广场查看 GLM">
             <span class="model-symbol"><img src="./assets/model-glm.svg" alt=""></span><h4>GLM</h4><p>工具调用与任务规划</p>
           </a>
-          <a class="mcard" href="#model-access" aria-label="了解 Kimi 的平台接入">
+          <a class="mcard" href="https://www.maaswan.cn/marketplace" aria-label="在模型广场查看 Kimi">
             <span class="model-symbol"><img src="./assets/model-kimi.svg" alt=""></span><h4>Kimi</h4><p>长文档阅读与信息提取</p>
           </a>
         </div>
@@ -167,7 +167,7 @@
         <div class="pw-cloud-heading">
           <h3>一个账户，调度全部模型</h3>
           <p>按项目管理密钥、额度与用量</p>
-          <a class="pw-cloud-guide" href="#model-access">查看接入指南<img src="./assets/fig-img4.svg" width="14" height="14" alt=""></a>
+          <a class="pw-cloud-guide" href="https://www.maaswan.cn/docs/api-integration">查看接入指南<img src="./assets/fig-img4.svg" width="14" height="14" alt=""></a>
         </div>
         <div class="pw-cloud-list">
           <a href="#model-access">
@@ -198,7 +198,7 @@
   </div>
 </section>
 
-<div class="model-tech wrap" hidden id="model-platform"><div><h3>从第一行调用开始</h3><p>保留现有工具和开发习惯。</p><a class="textlink" href="#model-access">查看接入指南 ↗</a><div class="meter-player cut-player" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt="从两次模型调用查看 Token 用量"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="cut-toggle" type="button" aria-label="播放模型用量短片">▷</button></div></div><div><details open><summary>一个账户，四个模型系列</summary><p>一把 API Key 统一接入。切换模型只改一个参数，充值和对账在同一平台完成。</p></details><details><summary>按 Token 用量计费</summary><p>逐次查看输入、输出 Token 和人民币费用，精确到小数点后四位。无月费和最低消费。</p></details><details><summary>兼容 OpenAI API</summary><p>在 SDK、LangChain、Dify 或 Cursor 中更换 base_url，即可沿用已有的调用方式。</p></details><details><summary>按项目分配密钥</summary><p>为项目、环境与成员设置独立的额度、模型和有效期，出现异常时可单独停用。</p></details></div></div>
+<div class="model-tech wrap" hidden id="model-platform"><div><h3>从第一行调用开始</h3><p>保留现有工具和开发习惯。</p><a class="textlink" href="https://www.maaswan.cn/docs/api-integration">查看接入指南 ↗</a><div class="meter-player cut-player" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt="从两次模型调用查看 Token 用量"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="cut-toggle" type="button" aria-label="播放模型用量短片">▷</button></div></div><div><details open><summary>一个账户，四个模型系列</summary><p>一把 API Key 统一接入。切换模型只改一个参数，充值和对账在同一平台完成。</p></details><details><summary>按 Token 用量计费</summary><p>逐次查看输入、输出 Token 和人民币费用，精确到小数点后四位。无月费和最低消费。</p></details><details><summary>兼容 OpenAI API</summary><p>在 SDK、LangChain、Dify 或 Cursor 中更换 base_url，即可沿用已有的调用方式。</p></details><details><summary>按项目分配密钥</summary><p>为项目、环境与成员设置独立的额度、模型和有效期，出现异常时可单独停用。</p></details></div></div>
 <section id="applications" class="applications pw-cloud" aria-labelledby="pw-app-title" aria-roledescription="轮播">
   <div class="pw-cloud-in">
     <h2 id="pw-app-title">更多企业 AI 应用<span>敬请期待</span></h2>
