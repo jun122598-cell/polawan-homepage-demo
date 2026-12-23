@@ -134,6 +134,8 @@ const star='<span class="pw-north" aria-hidden="true"><svg viewBox="0 0 48 48" f
 const header=el('header.nav');
 const trigger=mount('button','pw-copilot-toggle',star+'<span class="pw-ai-label">AI 助手</span>');
 el('.userlinks > a[href="#workbench"]',header).before(trigger);
+const closingTrigger=el('.closing-copy [aria-controls="pw-copilot"]');
+let chatOpener=trigger;
 trigger.setAttribute('aria-label','PolaWan AI 助手');
 trigger.setAttribute('aria-controls','pw-copilot');
 trigger.setAttribute('aria-expanded','false');
@@ -422,9 +424,11 @@ function setExpanded(big){
   ai('.pw-ai-bar [data-ai=new]').innerHTML=wide()?addChat:plusIcon;
   placeWindow();setHistory(wide());layout();
 }
-function showChat(big=false){
+function showChat(big=false,opener=trigger){
   if(sheet.open||chatOpen())return;
+  chatOpener=opener;
   chat.hidden=false;
+  closingTrigger?.setAttribute('aria-expanded','true');
   trigger.setAttribute('aria-expanded','true');
   document.body.classList.add('pw-chat-active');
   updateWidth();setExpanded(big);render();
@@ -435,7 +439,8 @@ function hideChat(focus=true){
   clearTimeout(hintTimer);clearTimeout(tickTimer);
   chat.hidden=true;trigger.setAttribute('aria-expanded','false');
   document.body.classList.remove('pw-chat-active','pw-chat-side');
-  if(focus)trigger.focus({preventScroll:true});
+  closingTrigger?.setAttribute('aria-expanded','false');
+  if(focus)chatOpener.focus({preventScroll:true});
 }
 function controls(){
   const t=last(current),count=current?.turns.length||0;
@@ -679,6 +684,12 @@ for(const handle of [bar,brand]){
   });
 }
 trigger.addEventListener('click',()=>chatOpen()?hideChat():showChat());
+closingTrigger?.addEventListener('click',()=>{
+  if(!chatOpen())showChat(false,closingTrigger);
+  if(!chatOpen())return;
+  if(!wide()&&!rail.hidden)setHistory(false);
+  (field.disabled?ai('[data-ai=new]'):field).focus({preventScroll:true});
+});
 grip.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();

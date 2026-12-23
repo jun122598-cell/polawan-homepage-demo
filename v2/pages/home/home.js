@@ -100,7 +100,7 @@
       <img loading="lazy" decoding="async" src="./assets/industries/jacket-path.jpg" alt="身穿白色冲锋衣的旅人走向雪山峡谷">
       <div class="industry-film"><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
     </div>
-    <a href="#ecommerce" aria-label="电商 · 了解方案">
+    <a href="https://www.callwan.cn/#product" aria-label="电商 · 了解方案">
       <div class="industry-heading"><small>电商</small><h3>把产品卖点<br>拍成上新短片</h3></div>
       <span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
     </a>
@@ -109,7 +109,7 @@
     <div class="industry-picture">
       <img loading="lazy" decoding="async" src="./assets/industries/hotpot.webp" alt="热气腾腾的重庆九宫格火锅">
     </div>
-    <a href="#dining" aria-label="餐饮美食 · 了解方案">
+    <a href="https://www.callwan.cn/#product" aria-label="餐饮美食 · 了解方案">
       <div class="industry-heading"><small>餐饮美食</small><h3>用一锅烟火气<br>吸引附近的食客</h3></div>
       <span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
     </a>
@@ -119,7 +119,7 @@
       <img loading="lazy" decoding="async" src="./assets/industries/car.jpg" alt="红色轿跑的前灯与车身细节">
       <div class="industry-film"><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
     </div>
-    <a href="#automotive" aria-label="汽车服务 · 了解方案">
+    <a href="https://www.callwan.cn/#product" aria-label="汽车服务 · 了解方案">
       <div class="industry-heading"><small>汽车服务</small><h3>从在线问价<br>到预约试驾</h3></div>
       <span>了解方案<img src="./assets/fig-imgActionIcon.svg" width="20" height="20" alt=""></span>
     </a>
@@ -183,16 +183,15 @@
         </div>
       </div>
       <div class="pw-cloud-features">
-        <a class="pw-cloud-meter" href="#model-platform">
+        <div class="pw-cloud-meter">
           <span class="pw-sprite pw-meter-art"><img src="./assets/token-orbit.png" alt="" loading="lazy"></span>
           <span>每一个 Token，都有账可查</span>
-        </a>
-        <a class="pw-cloud-migrate" href="#model-access">
+        </div>
+        <div class="pw-cloud-migrate">
           <span class="pw-sprite pw-migrate-art"><img src="./assets/fig-img5.png" alt="" loading="lazy"></span>
           <span class="pw-sprite pw-cloud-icon pw-code"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
-          <img class="pw-cloud-arrow" src="./assets/fig-img7.svg" width="21" height="21" alt="">
           <span>改一行代码，完成迁移</span><small>额度与权限，尽在掌控</small>
-        </a>
+        </div>
       </div>
     </div>
   </div>
@@ -259,8 +258,8 @@
     <h2>加速每一家企业的AI进化</h2>
     <p>从一个业务问题，找到 AI 转型切入点</p>
     <div class="cw-actions">
-      <a href="#trial">免费试用AI产品<img src="./assets/fig-img3.svg" width="15" height="15" alt=""></a>
-      <a href="#diagnosis">问问Copilot<img src="./assets/fig-img2.svg" width="15" height="15" alt=""></a>
+      <a href="https://www.callwan.cn/">免费试用AI产品<img src="./assets/fig-img3.svg" width="15" height="15" alt=""></a>
+      <button type="button" aria-controls="pw-copilot" aria-expanded="false">问问Copilot<img src="./assets/fig-img2.svg" width="15" height="15" alt=""></button>
     </div>
   </div>
   <div class="valley"><img src="./assets/polaris-valley.png" alt="" width="2172" height="724" loading="lazy"></div>
@@ -557,7 +556,7 @@
     sequence('[data-studio-item]','up',400,400);
     sequence('.industry-grid>.industry-card','up',80,380);
     reveal('.pw-cloud-cta','focus',600);
-    reveal('.pw-cloud-grid>.pw-cloud-panel, .pw-cloud-features>a','up',400);
+    reveal('.pw-cloud-grid>.pw-cloud-panel, .pw-cloud-features>div','up',400);
     reveal('.app-band','up',220);
     reveal('.closing-copy p','focus',400);
     reveal('.closing-copy .cw-actions','focus',700);

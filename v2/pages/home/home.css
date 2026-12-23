@@ -194,7 +194,7 @@
 }
 .cw-lead>p { margin:min(1.25vw,24px) 0 0; font:400 18px/30px var(--face); color:#555a61 }
 .cw-actions { margin-top:min(2.1875vw,42px); display:flex; gap:14px }
-.cw-actions a {
+.cw-actions :is(a,button) {
   display:inline-flex;
   justify-content:center;
   align-items:center;
@@ -215,7 +215,7 @@
   color:white;
   gap:5px;
 }
-.cw-actions a:is(:hover,:focus-visible) { transform:translateY(-2px); box-shadow:0 13px 20px #304fd12b }
+.cw-actions :is(a,button):is(:hover,:focus-visible) { transform:translateY(-2px); box-shadow:0 13px 20px #304fd12b }
 .cw-cover {
   margin:min(2.916667vw,56px) 0 0;
   aspect-ratio:844/475;
@@ -308,7 +308,7 @@
   .cw-description { max-width:none; margin-top:12px }
 }
 @media (prefers-reduced-motion:reduce) {
-  .cw-actions a,.cw-heading strong,.cw-thumb { transition:none }
+  .cw-actions :is(a,button),.cw-heading strong,.cw-thumb { transition:none }
 }
 
 /* MaaSWan / CallWan. Sprite crops use the source frame as their coordinate system. */
@@ -413,10 +413,10 @@
 .pw-cloud .pw-usage img {left:-3206.25%}
 .pw-cloud .pw-code img {left:-3325%}
 .pw-cloud-features {display:grid;gap:var(--pw-gap);grid-template-rows:repeat(2,minmax(0,1fr))}
-.pw-cloud-features a {
+.pw-cloud-features > div {
   position:relative;isolation:isolate;overflow:hidden;border-radius:16px;
   padding:var(--pw-pad);display:flex;flex-direction:column;justify-content:flex-end;
-  font-size:14px;line-height:24px;font-weight:600;transition:transform .25s,box-shadow .25s;
+  font-size:14px;line-height:24px;font-weight:600;
 }
 .pw-cloud-features .pw-cloud-meter {color:white;background:#090e1b;padding-bottom:12.8%;line-height:23px}
 .pw-cloud-meter .pw-meter-art {inset:-76.5% -3.08% -34.56% -1.185%}
@@ -425,7 +425,6 @@
 .pw-cloud-migrate .pw-migrate-art {left:-21.33%;top:-4.15%;width:131.52%;height:106.45%}
 .pw-cloud-migrate .pw-migrate-art img {left:-143.32%;top:-405.65%;width:253.47%;height:944.35%}
 .pw-cloud-migrate .pw-code {margin:0 auto auto 0;width:64px;height:64px}
-.pw-cloud-arrow {position:absolute;top:27px;right:25px;transition:transform .25s}
 .pw-cloud.applications {padding-block:clamp(54px,4.0365vw,77.5px) clamp(54px,4.2vw,81px)}
 /* Enterprise applications · keep each illustration at the expanded size as the panel slides. */
 #pw-app-title>span:not(.letter-run) {white-space:nowrap;margin-left:.4em}
@@ -557,10 +556,9 @@
 .pw-cloud a:focus-visible {outline:3px solid #336aff;outline-offset:3px}
 .pw-cloud-list a:focus-visible {outline-offset:-4px;border-radius:10px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .pw-cloud-cta:hover,.pw-cloud-features a:hover {transform:translateY(-3px);box-shadow:0 12px 24px #2946ae22}
+  .pw-cloud-cta:hover {transform:translateY(-3px);box-shadow:0 12px 24px #2946ae22}
   .pw-cloud-list a:hover {background:#ffffff82;color:#245de9}
   .pw-cloud-list a:hover > img,.pw-cloud-list a:hover .pw-cloud-icon {transform:translateY(-3px) scale(1.06)}
-  .pw-cloud-features a:hover .pw-cloud-arrow {transform:translate(2px,-2px)}
 }
 @media(max-width:1360px) {
   .pw-cloud-grid {grid-template-columns:1.5fr 1fr 1fr}
@@ -569,7 +567,7 @@
 @media(max-width:1110px) {
   .pw-cloud-grid {grid-template-columns:1.35fr 1fr}
   .pw-cloud-features {grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:auto}
-  .pw-cloud-features a {min-height:180px;aspect-ratio:422/217}
+  .pw-cloud-features > div {min-height:180px;aspect-ratio:422/217}
 }
 @media(max-width:720px) {
   .pw-cloud .pw-cloud-in > h2 {font-size:clamp(22px,7vw,32px);line-height:1.28}
@@ -584,12 +582,12 @@
   .pw-cloud-grid .pw-cloud-panel p {font-size:13px;line-height:1.6}
   .pw-cloud-list > a {padding-block:18px;min-height:136px}
   .pw-cloud-list > a > img,.pw-cloud .pw-cloud-list .pw-cloud-icon {margin-bottom:14px}
-  .pw-cloud-features a {aspect-ratio:auto;min-height:158px}
+  .pw-cloud-features > div {aspect-ratio:auto;min-height:158px}
   .pw-cloud-features .pw-code {width:48px;height:48px;margin-bottom:auto}
 }
 @media(max-width:540px) {
   .pw-cloud-features {grid-template-columns:1fr}
-  .pw-cloud-features a {width:100%;min-width:0;aspect-ratio:422/217;min-height:176px}
+  .pw-cloud-features > div {width:100%;min-width:0;aspect-ratio:422/217;min-height:176px}
   .pw-cloud-grid,.pw-cloud-features {grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -676,7 +674,7 @@
  .closing-sky h2{font-size:min(7.6vw,38px)}
  .closing-sky p{font-size:clamp(13px,3.85vw,17px);margin-top:16px}
  .closing-sky .cw-actions{gap:10px;margin-top:25px}
- .closing-sky .cw-actions a{width:min(44%,154px);font-size:13px}
+ .closing-sky .cw-actions :is(a,button){width:min(44%,154px);font-size:13px}
  .valley{margin-top:-8px}
 }
 @media(max-width:560px){
@@ -693,7 +691,7 @@
  .cw-cover{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){
- .cw-features button,.cw-actions a,.industry-film{transition:none}
+ .cw-features button,.cw-actions :is(a,button),.industry-film{transition:none}
 }
 
 /* Moodboard / December 14 */
@@ -820,10 +818,10 @@
 }
 
 /* Keep the hover shadow outside the clipped picture, and the light inside the button. */
-:is(.industry-card,.pw-cloud-panel,.pw-cloud-features a,.cw-cover,.inside-wrap .panel) {
+:is(.industry-card,.pw-cloud-panel,.cw-cover,.inside-wrap .panel) {
   transition:box-shadow .3s ease-in-out;
 }
-:is(.cw-actions a,.pw-cloud .pw-cloud-cta,.inside-wrap .action) {
+:is(.cw-actions :is(a,button),.pw-cloud .pw-cloud-cta,.inside-wrap .action) {
   position:relative;isolation:isolate;overflow:hidden;
   transition:box-shadow .3s ease-in-out,background-color .3s ease-in-out;
 }
@@ -832,11 +830,10 @@
   background:radial-gradient(circle 100px at var(--mx,-110px) var(--my,-110px),white,transparent 70%);
   mix-blend-mode:overlay;opacity:0;transition:opacity .3s ease-in-out;
 }
-.cw-actions a img,.pw-cloud-cta img,.industry-card a span img,.pw-cloud-arrow {
+.cw-actions :is(a,button) img,.pw-cloud-cta img,.industry-card a span img {
   transition:transform .3s ease-in-out;
 }
-.cw-actions a:is(:hover,:focus-visible),.pw-cloud .pw-cloud-cta:is(:hover,:focus-visible),
-.pw-cloud .pw-cloud-features a:is(:hover,:focus-visible) {
+.cw-actions :is(a,button):is(:hover,:focus-visible),.pw-cloud .pw-cloud-cta:is(:hover,:focus-visible) {
   transform:none;box-shadow:var(--lit-shadow);
 }
 .cw-actions a:first-child:is(:hover,:focus-visible),
@@ -852,7 +849,7 @@
   .pw-cloud-list > a:hover,.studio-foot a:hover {color:var(--link-blue)}
   :is(.cw-actions a:first-child,.pw-cloud .pw-cloud-cta,.inside-wrap .action):hover:after {opacity:.5}
   :is(.cw-actions a:first-child,.pw-cloud .pw-cloud-cta,.inside-wrap .action):active:after {opacity:.6}
-  :is(.cw-actions a,.pw-cloud-cta,.industry-card a span):hover img {transform:translate(2px,-2px)}
+  :is(.cw-actions :is(a,button),.pw-cloud-cta,.industry-card a span):hover img {transform:translate(2px,-2px)}
 }
 @media (prefers-reduced-motion:no-preference) {
   .await-entry:not(:focus-within) {opacity:0}
@@ -875,11 +872,9 @@
 .model-symbol img {width:40px;height:40px;object-fit:contain}
 .mcard:nth-child(2) .model-symbol img {width:20px;height:20px;mask:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJjbGlwMF8yMTQyXzYyNDkzIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTIwIDBIMFYyMEgyMFYwWiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K") center/contain no-repeat}
 .mcard:is(:hover,:focus-visible) .model-symbol {transform:translateY(-3px) scale(1.06)}
-.pw-cloud-features a {font-size:clamp(18px,1.3542vw,26px);line-height:1.25;font-weight:500}
+.pw-cloud-features > div {font-size:clamp(18px,1.3542vw,26px);line-height:1.25;font-weight:500}
 .pw-cloud-features .pw-cloud-meter {line-height:1.25;padding-bottom:clamp(20px,1.9vw,37px)}
 .pw-cloud-migrate small {font:500 14px/24px var(--face)}
-.pw-cloud-grid .pw-cloud-arrow {opacity:0}
-.pw-cloud-grid a:is(:hover,:focus-visible) .pw-cloud-arrow {opacity:1}
 .valley {width:100%}
 .valley>img {position:absolute;width:100%;height:149.88%;top:-8.97%;left:0;object-fit:cover}
 .valley:after {content:'';position:absolute;inset:0;background:
