@@ -31,47 +31,43 @@
     <p>让产品有流量，让生意有增量</p>
     <div class="cw-actions">
       <a href="https://app.callwan.cn/">下载客户端<img src="./assets/fig-img3.svg" width="15" height="15" alt=""></a>
-      <a href="https://www.callwan.cn/">了解产品详情<img src="./assets/fig-img2.svg" width="15" height="15" alt=""></a>
+      <a href="https://www.callwan.cn/#product">了解产品详情<img src="./assets/fig-img2.svg" width="15" height="15" alt=""></a>
     </div>
     <figure class="cw-crop cw-cover">
       <button type="button" class="cw-workbench" aria-expanded="false" aria-label="查看场景短片" aria-controls="scene-strip">
         <img src="./assets/callwan-poster-studio.png" alt="CallWan AI营销大师，海报视觉工作台生成「逐雪而行」滑雪装备海报" loading="lazy" width="844" height="475">
       </button>
-      <div class="gallery" id="scene-strip" aria-label="业务场景短片" inert><div class="reels"><div class="rail"><div class="rtrack"><div class="rgroup"><a class="rtile" href="#call-details" data-gallery-step="0" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>制作新品内容</span></a><a class="rtile" href="#tourism" data-gallery-step="" data-cut="travel"><img loading="lazy" src="./assets/cut-travel.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>规划景区行程</span></a><a class="rtile" href="#call-details" data-gallery-step="2" data-cut="reply"><img loading="lazy" src="./assets/cut-reply.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>接待产品咨询</span></a><a class="rtile" href="#diagnosis" data-gallery-step="" data-cut="workflow"><img loading="lazy" src="./assets/cut-workflow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>梳理业务流程</span></a></div><div class="rgroup" aria-hidden="true"><a tabindex="-1" class="rtile" href="#call-details" data-gallery-step="0" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>制作新品内容</span></a><a tabindex="-1" class="rtile" href="#tourism" data-gallery-step="" data-cut="travel"><img loading="lazy" src="./assets/cut-travel.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>规划景区行程</span></a><a tabindex="-1" class="rtile" href="#call-details" data-gallery-step="2" data-cut="reply"><img loading="lazy" src="./assets/cut-reply.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>接待产品咨询</span></a><a tabindex="-1" class="rtile" href="#diagnosis" data-gallery-step="" data-cut="workflow"><img loading="lazy" src="./assets/cut-workflow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>梳理业务流程</span></a></div><div class="rgroup" aria-hidden="true"><a tabindex="-1" class="rtile" href="#call-details" data-gallery-step="0" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>制作新品内容</span></a><a tabindex="-1" class="rtile" href="#tourism" data-gallery-step="" data-cut="travel"><img loading="lazy" src="./assets/cut-travel.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>规划景区行程</span></a><a tabindex="-1" class="rtile" href="#call-details" data-gallery-step="2" data-cut="reply"><img loading="lazy" src="./assets/cut-reply.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>接待产品咨询</span></a><a tabindex="-1" class="rtile" href="#diagnosis" data-gallery-step="" data-cut="workflow"><img loading="lazy" src="./assets/cut-workflow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>梳理业务流程</span></a></div></div></div><div class="rail reverse"><div class="rtrack"><div class="rgroup"><a class="rtile" href="#call-details" data-gallery-step="0" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>生成上新海报</span></a><a class="rtile" href="#export" data-gallery-step="" data-cut="abroad"><img loading="lazy" src="./assets/cut-abroad.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>寻找海外买家</span></a><a class="rtile" href="#call-details" data-gallery-step="3" data-cut="follow"><img loading="lazy" src="./assets/cut-follow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>安排客户回访</span></a><a class="rtile" href="#model-platform" data-gallery-step="" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>核算模型费用</span></a></div><div class="rgroup" aria-hidden="true"><a tabindex="-1" class="rtile" href="#call-details" data-gallery-step="0" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>生成上新海报</span></a><a tabindex="-1" class="rtile" href="#export" data-gallery-step="" data-cut="abroad"><img loading="lazy" src="./assets/cut-abroad.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>寻找海外买家</span></a><a tabindex="-1" class="rtile" href="#call-details" data-gallery-step="3" data-cut="follow"><img loading="lazy" src="./assets/cut-follow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>安排客户回访</span></a><a tabindex="-1" class="rtile" href="#model-platform" data-gallery-step="" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>核算模型费用</span></a></div><div class="rgroup" aria-hidden="true"><a tabindex="-1" class="rtile" href="#call-details" data-gallery-step="0" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>生成上新海报</span></a><a tabindex="-1" class="rtile" href="#export" data-gallery-step="" data-cut="abroad"><img loading="lazy" src="./assets/cut-abroad.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>寻找海外买家</span></a><a tabindex="-1" class="rtile" href="#call-details" data-gallery-step="3" data-cut="follow"><img loading="lazy" src="./assets/cut-follow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>安排客户回访</span></a><a tabindex="-1" class="rtile" href="#model-platform" data-gallery-step="" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>核算模型费用</span></a></div></div></div></div><div class="reelbuttons wrap"><button class="circle" id="reel-close" aria-label="返回海报工作台">×</button><button class="circle" id="reel-prev" aria-label="上一组场景">←</button><button class="circle" id="reel-next" aria-label="下一组场景">→</button><button class="circle" id="reel-pause" aria-label="暂停场景滚动">Ⅱ</button></div></div>
+      <div class="gallery" id="scene-strip" aria-label="业务场景短片" inert><div class="reels"><div class="rail"><div class="rtrack"><div class="rgroup"><a class="rtile" href="https://www.callwan.cn/#product" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>制作新品内容</span></a><a class="rtile" href="#tourism" data-cut="travel"><img loading="lazy" src="./assets/cut-travel.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>规划景区行程</span></a><a class="rtile" href="https://www.callwan.cn/#product" data-cut="reply"><img loading="lazy" src="./assets/cut-reply.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>接待产品咨询</span></a><a class="rtile" href="#diagnosis" data-cut="workflow"><img loading="lazy" src="./assets/cut-workflow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>梳理业务流程</span></a></div><div class="rgroup" aria-hidden="true"><a tabindex="-1" class="rtile" href="https://www.callwan.cn/#product" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>制作新品内容</span></a><a tabindex="-1" class="rtile" href="#tourism" data-cut="travel"><img loading="lazy" src="./assets/cut-travel.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>规划景区行程</span></a><a tabindex="-1" class="rtile" href="https://www.callwan.cn/#product" data-cut="reply"><img loading="lazy" src="./assets/cut-reply.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>接待产品咨询</span></a><a tabindex="-1" class="rtile" href="#diagnosis" data-cut="workflow"><img loading="lazy" src="./assets/cut-workflow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>梳理业务流程</span></a></div><div class="rgroup" aria-hidden="true"><a tabindex="-1" class="rtile" href="https://www.callwan.cn/#product" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>制作新品内容</span></a><a tabindex="-1" class="rtile" href="#tourism" data-cut="travel"><img loading="lazy" src="./assets/cut-travel.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>规划景区行程</span></a><a tabindex="-1" class="rtile" href="https://www.callwan.cn/#product" data-cut="reply"><img loading="lazy" src="./assets/cut-reply.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>接待产品咨询</span></a><a tabindex="-1" class="rtile" href="#diagnosis" data-cut="workflow"><img loading="lazy" src="./assets/cut-workflow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>梳理业务流程</span></a></div></div></div><div class="rail reverse"><div class="rtrack"><div class="rgroup"><a class="rtile" href="https://www.callwan.cn/#product" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>生成上新海报</span></a><a class="rtile" href="#export" data-cut="abroad"><img loading="lazy" src="./assets/cut-abroad.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>寻找海外买家</span></a><a class="rtile" href="https://www.callwan.cn/#product" data-cut="follow"><img loading="lazy" src="./assets/cut-follow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>安排客户回访</span></a><a class="rtile" href="#model-platform" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>核算模型费用</span></a></div><div class="rgroup" aria-hidden="true"><a tabindex="-1" class="rtile" href="https://www.callwan.cn/#product" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>生成上新海报</span></a><a tabindex="-1" class="rtile" href="#export" data-cut="abroad"><img loading="lazy" src="./assets/cut-abroad.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>寻找海外买家</span></a><a tabindex="-1" class="rtile" href="https://www.callwan.cn/#product" data-cut="follow"><img loading="lazy" src="./assets/cut-follow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>安排客户回访</span></a><a tabindex="-1" class="rtile" href="#model-platform" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>核算模型费用</span></a></div><div class="rgroup" aria-hidden="true"><a tabindex="-1" class="rtile" href="https://www.callwan.cn/#product" data-cut="create"><img loading="lazy" src="./assets/cut-create.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>生成上新海报</span></a><a tabindex="-1" class="rtile" href="#export" data-cut="abroad"><img loading="lazy" src="./assets/cut-abroad.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>寻找海外买家</span></a><a tabindex="-1" class="rtile" href="https://www.callwan.cn/#product" data-cut="follow"><img loading="lazy" src="./assets/cut-follow.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>安排客户回访</span></a><a tabindex="-1" class="rtile" href="#model-platform" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt=""><video muted playsinline loop preload="none" aria-hidden="true"></video><span>核算模型费用</span></a></div></div></div></div><div class="reelbuttons wrap"><button class="circle" id="reel-close" aria-label="返回海报工作台">×</button><button class="circle" id="reel-prev" aria-label="上一组场景">←</button><button class="circle" id="reel-next" aria-label="下一组场景">→</button><button class="circle" id="reel-pause" aria-label="暂停场景滚动">Ⅱ</button></div></div>
     </figure>
   </div>
   <div class="cw-features">
-    <button type="button" aria-controls="call-details" data-studio-item="0">
+    <a href="https://www.callwan.cn/#product" data-studio-item="0">
       <span class="cw-crop cw-icon"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
       <span class="cw-heading"><strong>多平台内容生产与分发</strong><span>智能选题 · 内容创作 · 多账号排期</span></span>
       <span class="cw-description">用产品资料生成图文、海报和短视频脚本，统一排期并发布到已接入的平台</span>
       <span class="cw-crop cw-thumb" aria-hidden="true"><img src="./assets/cw-publish.png" data-movie="./assets/cw-publish.mp4" alt="为滑雪服上新生成多平台内容并排期" width="1440" height="810" loading="lazy"></span>
-    </button>
-    <button type="button" aria-controls="call-details" data-studio-item="1">
+    </a>
+    <a href="https://www.callwan.cn/#product" data-studio-item="1">
       <span class="cw-crop cw-icon"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
       <span class="cw-heading"><strong>多渠道 AI 获客</strong><span>评论找客 · 达人合作 · GEO · DSP</span></span>
       <span class="cw-description">从公开评论里发现问价、求链接的客户，也可通过达人合作、AI 搜索和广告触达潜在买家</span>
       <span class="cw-crop cw-thumb" aria-hidden="true"><img src="./assets/cw-leads.png" data-movie="./assets/cw-leads.mp4" alt="从公开评论中识别问价和团购意向" width="1440" height="810" loading="lazy"></span>
-    </button>
-    <button type="button" aria-controls="call-details" data-studio-item="2">
+    </a>
+    <a href="https://www.callwan.cn/#product" data-studio-item="2">
       <span class="cw-crop cw-icon"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
       <span class="cw-heading"><strong>咨询与线索承接</strong><span>知识库客服 · 销售交接</span></span>
       <span class="cw-description">AI 根据产品知识库接待咨询，将符合条件的线索连同原始对话和客户需求交给销售</span>
       <span class="cw-crop cw-thumb" aria-hidden="true"><img src="./assets/cw-consult.png" data-movie="./assets/cw-consult.mp4" alt="通过知识库接待团购咨询并整理销售线索" width="1440" height="810" loading="lazy"></span>
-    </button>
-    <button type="button" aria-controls="call-details" data-studio-item="3">
+    </a>
+    <a href="https://www.callwan.cn/#product" data-studio-item="3">
       <span class="cw-crop cw-icon"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
       <span class="cw-heading"><strong>客户持续经营</strong><span>私域跟进 · 分群触达</span></span>
       <span class="cw-description">记录商机阶段和下一步动作，按客户分群持续跟进，支持转化和复购</span>
       <span class="cw-crop cw-thumb" aria-hidden="true"><img src="./assets/cw-retain.png" data-movie="./assets/cw-retain.mp4" alt="为已报价的客户设置跟进提醒并起草消息" width="1440" height="810" loading="lazy"></span>
-    </button>
+    </a>
   </div>
 </section>
 </div>
-<section class="studio section wrap" id="call-details" hidden><div class="product-heading"><span class="byline">CallWan</span><h2>从产品资料，到客户跟进。</h2><p>创作、获客、接待和经营，都在同一个营销工作台。</p></div><div class="tabs" aria-label="营销工作场景"><button type="button" data-step="0" aria-pressed="true">内容创作</button><button type="button" data-step="1" aria-pressed="false">寻找客户</button><button type="button" data-step="2" aria-pressed="false">接待咨询</button><button type="button" data-step="3" aria-pressed="false">持续经营</button></div><div class="showcase">
-<div class="stage-photo cut-player" data-cut="create"><img loading="lazy" id="stage-img" src="./assets/cw-publish.png" alt="为滑雪服上新生成多平台内容并排期"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="cut-toggle" type="button" aria-label="播放内容创作短片">▷</button></div>
-<div class="stage-copy"><span id="s-meta">智能选题 · 内容创作 · 多账号排期</span><h3 id="s-title">为新品备齐发布素材</h3><p id="s-desc">从一份产品资料生成图文、海报与短视频脚本，统一安排多账号发布时间。</p><div class="schedule"><strong id="s-caption">素材与排期</strong><div id="s-items"><span>图文笔记</span><span>品牌海报</span><span>短视频脚本</span></div></div><a class="textlink" href="#trial">试用 CallWan <span>↗</span></a></div></div>
-<div class="studio-foot"><div><a href="https://app.callwan.cn/">下载客户端 ↓</a><a href="#workbench/briefs">默认项目 ↗</a><a href="#diagnosis">新建对话 ↗</a></div><div><a href="#feedback">问题反馈</a><a href="#account">账号</a></div></div><a class="back-section" href="#studio">收起详情 ↑</a></section>
 <section class="industry" id="solutions" aria-labelledby="industry-title">
   <h2 id="industry-title">各行业的 AI 营销获客方案</h2>
   <div class="industry-grid">
@@ -355,60 +351,26 @@
   gallery.addEventListener('focusout',e=>{focusWithin=Boolean(e.relatedTarget?.closest('.rtile'));updateReels();});
   document.addEventListener('visibilitychange',()=>{syncMotion();updateReels();});
   reduce.addEventListener('change',e=>{stopped=e.matches;reelsStopped=e.matches;tracks.forEach(track=>{track.style.removeProperty("animation");track.style.removeProperty("transform");});syncMotion();updateReels();});
-  const steps = [["内容创作", "为新品备齐发布素材", "从一份产品资料生成图文、海报与短视频脚本，统一安排多账号发布时间。", "智能选题 · 内容创作 · 多账号排期", "maker", "radio", "上新海报", "素材与排期", ["图文笔记", "品牌海报", "短视频脚本"]], ["寻找客户", "找到有购买意向的人", "从公开评论识别问价与采购需求，通过达人合作、AI 搜索和广告触达潜在客户。", "评论找客 · 达人合作 · GEO / DSP", "tourism", "export", "目标市场", "线索渠道", ["公开评论", "达人合作", "搜索意向"]], ["接待咨询", "让客户问到具体答案", "基于产品知识库答复咨询，把需求和原始对话一起交给销售。", "知识库客服 · 需求归纳 · 销售交接", "interview", "radio", "产品资料", "接待流程", ["识别问题", "查询资料", "转交销售"]], ["持续经营", "约好下一次客户跟进", "记录每个商机的阶段和下一步动作，按客户分群安排回访和复购沟通。", "私域跟进 · 分群触达 · 复购经营", "workshop", "maker", "回访计划", "跟进计划", ["初次接洽", "方案确认", "复购回访"]]];
-  function step(i){
-    const s=steps[i];if(!s)return;
-    all('[data-studio-item]').forEach((b,j)=>b.setAttribute('aria-expanded',String(j===i && location.hash==='#call-details')));
-    all('[data-step]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-    one('#s-title').textContent=s[1];one('#s-desc').textContent=s[2];one('#s-meta').textContent=s[3];
-    setStudioCut(i);
-    one('#s-caption').textContent=s[7];all('#s-items span').forEach((n,j)=>n.textContent=s[8][j]);
-
-  }
-  all('[data-step]').forEach((b,i)=>b.onclick=()=>switchDetail(i));
-  all('[data-gallery-step]').forEach(a=>a.onclick=()=>{if(a.dataset.galleryStep!=='')step(Number(a.dataset.galleryStep));});
   const catalog = new Map(all('[data-cut]', one('#scene-assets').content).map(item => [item.dataset.cut, item]));
   const holders = all('#home [data-cut]');
   const inView = new Map();
   const preferences = new WeakMap();
   const focusTile = new Map();
-  const studioPlayer = one('.stage-photo');
-  const stepCuts=['create','prospect','reply','follow'];
-  const studioMedia=new Map(all('.cw-thumb img').map((img,i)=>[
-    stepCuts[i],{movie:img.dataset.movie,cover:img.src,label:img.alt}
-  ]));
-  function setStudioCut(index) {
-    const key=stepCuts[index];
-    if (studioPlayer.dataset.cut !== key) {
-      const video = one('video', studioPlayer);
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-      studioPlayer.classList.remove('playing');
-      studioPlayer.dataset.cut = key;
-      const item = studioMedia.get(key);
-      const img = one('img', studioPlayer);
-      img.src = item.cover;
-      img.alt = item.label;
-    }
-    refreshCuts();
-  }
   function syncCut(holder, running) {
     const video = one('video', holder);
     const item = catalog.get(holder.dataset.cut);
     const caseMovie = holder.dataset.filmSrc;
-    const feature=holder===studioPlayer ? studioMedia.get(holder.dataset.cut) : null;
     if (!running) {
       if (!video.paused) video.pause();
     } else {
-      if (!video.hasAttribute('src')) video.src = caseMovie || (feature ? feature.movie : item.dataset.movie);
+      if (!video.hasAttribute('src')) video.src = caseMovie || item.dataset.movie;
       if (video.paused) video.play().catch(() => {});
     }
     const btn = one('.cut-toggle', holder);
     if (btn) {
       btn.classList.toggle('is-active',running);
       btn.textContent = running ? 'Ⅱ' : '▷';
-      const label = feature ? feature.label : item.textContent;
+      const label = item.textContent;
       btn.setAttribute('aria-label', (running ? '暂停' : '播放') + label);
     }
   }
@@ -455,7 +417,7 @@
     watchCuts.observe(holder);
   });
   // The wide scene strips share the same space as the workbench cover.
-  const moreSections=all('#call-details,#model-platform,#faq');
+  const moreSections=all('#model-platform,#faq');
   // Reuse the three product questions and keep the original #faq bookmark.
   const footerFAQ=one('footer .foot-faq');
   for(const item of all('#faq details')) footerFAQ.append(item.cloneNode(true));
@@ -483,13 +445,6 @@
     if(event.key==='Escape' && !gallery.inert)closeReels.click();
   });
   film.addEventListener('toggle',updateReels);
-  all('[data-studio-item]').forEach((button,i)=>{
-    button.onclick=()=>{
-      step(i);
-      if(location.hash==='#call-details') one('#call-details').scrollIntoView();
-      else location.hash='call-details';
-    };
-  });
   reduce.addEventListener('change',()=>{
     holders.forEach(holder=>preferences.delete(holder));
     refreshCuts();
@@ -565,8 +520,8 @@
     reveal('.closing-copy .cw-actions','focus',700);
     reveal('.closing-sky>.valley','up',600);
     reveal('.footgrid');
-    revealTitle('#call-details h2, #faq h2');
-    reveal('#call-details .showcase, #model-platform, #faq details');
+    revealTitle('#faq h2');
+    reveal('#model-platform, #faq details');
   }
   // In a two-column view the workbench and the four feature films share one screen.
   function installPreviews() {
@@ -625,9 +580,9 @@
       select(best);
     }
     preview(frame,asset('poster-hover.mp4'),one('.cw-workbench img',frame).src);
-    rows.forEach((row,i)=>{
-      const media=studioMedia.get(stepCuts[i]);
-      preview(row,media.movie,media.cover);
+    rows.forEach(row=>{
+      const poster=one('.cw-thumb img',row);
+      preview(row,poster.dataset.movie,poster.src);
       row.addEventListener('pointerenter',event=>{
         if(!pointer.matches || event.pointerType==='touch')return;
         hovered=row;
@@ -674,29 +629,6 @@
     return refresh;
   }
 
-  // Keep track of the latest selection if the user switches tabs during the crossfade.
-  let switchId=0, tabMotion;
-  const detailPane=one('#call-details .showcase');
-  function switchDetail(i) {
-    const turn=++switchId;
-    const startOpacity=getComputedStyle(detailPane).opacity;
-    tabMotion?.cancel();
-    const pressed=one('[data-step][aria-pressed="true"]');
-    if(reduce.matches||!detailPane.animate||one('#call-details').hidden) {
-      step(i);return;
-    }
-    if(pressed?.dataset.step===String(i)) {step(i);return}
-    all('[data-step]').forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
-    tabMotion=detailPane.animate([{opacity:startOpacity},{opacity:0}],{duration:300,easing:'ease-out'});
-    tabMotion.onfinish=()=>{
-      if(turn!==switchId || one('#call-details').hidden)return;
-      step(i);
-      if(!reduce.matches)tabMotion=detailPane.animate([
-        {opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}
-      ],{duration:300,easing:'ease-in-out'});
-    };
-  }
-
   // Native disclosure semantics stay intact, including keyboard toggling.
   for(const box of all('#faq details, #model-platform details')){
     const label=one('summary',box);
@@ -726,10 +658,8 @@
 
 
   function selectSection(id) {
-    ++switchId;
     for (const section of moreSections) section.hidden = id !== section.id;
     footerFAQ.hidden=id==='faq';
-    all('[data-studio-item]').forEach((b,i) => b.setAttribute('aria-expanded',String(id==='call-details' && one('[data-step="'+i+'"]')?.getAttribute('aria-pressed')==='true')));
   }
   function refresh() { refreshCuts(); syncMotion(); updateReels(); }
   window.PWHome={selectSection,refresh};

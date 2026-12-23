@@ -64,11 +64,11 @@ footer a:hover{color:var(--link-blue,#195abf)}
 #pw-board.wb-full{width:100%;margin-inline:0}
 html.pw-modal{overflow:hidden}
 
-/* First paint only depends on the shell. The fixed indicator leaves navigation available. */
-#pw-boot{box-sizing:border-box;position:fixed;inset:0;background:#fff;display:grid;place-items:center;overflow:auto;z-index:26}
-.nav~#pw-boot{padding-top:65px}
-@media(max-width:680px){.nav~#pw-boot{padding-top:92px}}
-#pw-boot .pw-wait{display:grid;justify-items:center;gap:10px;color:var(--pw-state-description,#68738a);font:500 16px/24px var(--face)}
-#pw-boot:not([data-routed]) .pw-wait{animation:pw-wait-reveal 0s .2s both}
+/* Reserve the first screen only until the initial route has rendered. */
+body:has(> #pw-boot){margin:0}
+#pw-boot{box-sizing:border-box;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:#fff}
+.nav~#pw-boot{min-height:calc(100svh - 65px)}
+@media(max-width:680px){.nav~#pw-boot{min-height:calc(100svh - 92px)}}
+#pw-boot .pw-wait{display:grid;justify-items:center;gap:10px;color:var(--pw-state-description,#68738a);font:500 16px/24px var(--face);animation:pw-wait-reveal 0s .5s both}
 #pw-boot .pw-wait img:not([hidden]){display:block;width:112px;height:75px}
 @keyframes pw-wait-reveal{from{visibility:hidden}to{visibility:visible}}

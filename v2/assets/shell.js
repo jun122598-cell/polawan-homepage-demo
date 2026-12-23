@@ -94,7 +94,7 @@
       console.error(error);
       target.innerHTML=window.PWState.block('failed',{...window.PWState.preset('failed'),size:'page',secondary:{label:'返回首页',href:'#top'}})
     });
-    return {standalone,target,ready:contentReady};
+    return {standalone,ready:contentReady};
   }
   window.PWShell = {select};
 })();

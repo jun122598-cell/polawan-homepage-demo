@@ -7,7 +7,7 @@
   const errors={'403':'forbidden','404':'missing','500':'failed','503':'maintenance',offline:'offline'};
   function showRoute() {
     const raw=location.hash.slice(1).replace(/^[/]/,'')||'top';
-    const aliases={'account/personal':'account','account/personal/profile':'account','account/personal/profile/verification':'account/identity/real',
+    const aliases={'call-details':'studio','account/personal':'account','account/personal/profile':'account','account/personal/profile/verification':'account/identity/real',
       'account/personal/points':'shop/points','account/points':'shop/points','account/notifications':'messages','account/personal/requests':'requests/mine',
       'account/personal/community':'community/user/7','account/personal/capabilities':'workbench','account/personal/partner':'account/distribution'};
     const route=Object.hasOwn(aliases,raw)?aliases[raw]:raw.replace(/^account\/(?:personal\/)?wallet(?:[/?].*)?$/,'account');
@@ -35,7 +35,7 @@
     const valid=board||internal||epPage||account||id==='compare'||home.contains(document.getElementById(id))
       ||/^(?:community|shop|products|forum|requests)(?:\/|$)|^[pfvdu]\d+$/.test(id);
     const standalone=isLibrary||!valid;
-    const {standalone:community,target:communityPage,ready}=window.PWShell.select(standalone?'pw-state-view':id,standalone?'':mainRoute);
+    const {standalone:community,ready}=window.PWShell.select(standalone?'pw-state-view':id,standalone?'':mainRoute);
     exception.hidden=valid||isLibrary;
     gallery.hidden=!isLibrary;
     if(!isLibrary)window.PWGallery?.leave();
@@ -51,7 +51,7 @@
         document.title=content.title+' · PolaWan';
       }
       window.scrollTo({top:0,behavior:'instant'});window.PWHome.refresh();
-      window.PWState.pageReady(isLibrary?gallery:exception,ready);return
+      return ready;
     }
     home.hidden=board||internal||epPage||community;
     if(board) {
@@ -67,8 +67,7 @@
       else requestAnimationFrame(()=>{ if(!home.hidden) target.scrollIntoView(); });
     }
     window.PWHome.refresh();
-    const page=communityPage || (board?workStage:internal?inside:epPage?ecosystem:document.getElementById(id)||home);
-    window.PWState.pageReady(page,ready);
+    return ready;
   }
   // 头像菜单、个人设置与社区内容使用同一种详情历史记录。
   function openDetail(hash) {
@@ -90,5 +89,18 @@
     else openDetail(hash);
   });
   window.addEventListener('hashchange',showRoute);
-  showRoute();
+  // Only the initial document owns this in-flow placeholder. Never wait for media.
+  const firstRender=showRoute();
+  const boot=one('#pw-boot');
+  if(boot){
+    const finish=()=>{
+      boot.remove();
+      window.removeEventListener('hashchange',finish);
+    };
+    if(firstRender){
+      boot.dataset.started='1';
+      window.addEventListener('hashchange',finish);
+      firstRender.then(finish,finish);
+    }else finish();
+  }
 })();

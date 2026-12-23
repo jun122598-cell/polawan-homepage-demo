@@ -74,7 +74,7 @@
    </section>
    <div class="ps-behavior">
     <section class="ps-surface ps-star-rule">
-     <div><h2>加载中</h2><p>首屏等待超过 200 毫秒时显示单星。局部加载时保留其他内容，完成后立即收起。</p>
+     <div><h2>加载中</h2><p>仅首次打开或刷新时，首屏内容等待超过 500 毫秒才显示单星。站内切换直接展示内容，列表续页只在末尾提示。</p>
      <p>四角星保持轮廓，旋转与流光每 3.6 秒循环。开启减少动态效果时显示静态星。</p>
      <a href="#states/notice/loading">查看动效与下载 ↗</a></div>
      <div class="ps-star-example"><img alt="" class="ps-detail-art" src="${S.artURL('loading')}">正在加载</div>
