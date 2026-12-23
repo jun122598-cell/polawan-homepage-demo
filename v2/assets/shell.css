@@ -22,13 +22,37 @@
   .navin nav{order:3;width:100%;justify-content:space-between;gap:8px;padding:7px 0 1px;font-size:12px}
 }
 footer{padding:64px 0 22px}
-.footgrid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px}
+.footgrid{display:grid;grid-template-columns:1.6fr .85fr 1.15fr .9fr minmax(184px,1fr);gap:32px}
 .footgrid h3{font-size:15px;font-weight:400;margin-bottom:17px}
-.footgrid a:not(.brand){display:block;font-size:14px;margin:10px 0;color:#535860}
+.footgrid a:not(.brand),.foot-faq summary{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:400;line-height:20px;margin:10px 0;padding:0;color:#535860}
+.footgrid a:not(.brand){width:fit-content}
+.foot-faq summary{justify-content:flex-start;list-style:none;cursor:pointer;transition:color .3s ease-in-out}
+.foot-faq summary:before{content:"";flex:none;width:5px;height:5px;border:solid currentColor;border-width:1.3px 1.3px 0 0;transform:rotate(45deg);margin:0 5px 0 1px}
+.footgrid .foot-faq summary:after{content:none}
+.foot-faq details[open] summary:before{transform:rotate(135deg) translate(-1px,1px)}
+.foot-faq details p{padding:0 0 4px 16px;font-size:13px;line-height:1.7;color:#656b70;max-width:26em}
+.footgrid a:not(.brand):hover,.foot-faq summary:hover,.foot-faq details[open] summary{color:var(--link-blue,#195abf)}
 .footbrand p,.legal{font-size:13px;color:#656b70}
 .footbrand p{margin-top:16px}
 .legal{padding-top:20px;margin-top:50px;border-top:1px solid var(--line)}
-@media(max-width:680px){.footgrid{grid-template-columns:1fr 1fr;gap:24px}.footbrand{grid-column:span 2}}
+@media(min-width:1056px){
+  body:has(#pw-gift:not([hidden])) .foot-faq{padding-right:8px}
+}
+@media(min-width:681px) and (max-width:1055px){
+  .footgrid{gap:24px 16px}
+  body:has(#pw-gift:not([hidden])) .footgrid{padding-right:68px}
+}
+@media(max-width:900px){
+  .footgrid{grid-template-columns:1fr 1.4fr 1fr minmax(180px,1.5fr);gap:24px 16px}
+  .footbrand{grid-column:1/-1}
+}
+@media(max-width:680px){
+  .footgrid{grid-template-columns:1fr minmax(158px,1.3fr)}
+  .foot-faq{grid-column:1/-1}
+  body:has(#pw-gift:not([hidden])) .foot-faq{padding-right:68px}
+  .foot-faq details p{max-width:none}
+  .footgrid>div:nth-child(3){grid-row:2/4;grid-column:2}
+}
 
 .navin .userlinks [aria-current="page"]{color:#195abf;font-weight:500}
 

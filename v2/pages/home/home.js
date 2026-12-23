@@ -456,6 +456,9 @@
   });
   // The wide scene strips share the same space as the workbench cover.
   const moreSections=all('#call-details,#model-platform,#faq');
+  // Reuse the three product questions and keep the original #faq bookmark.
+  const footerFAQ=one('footer .foot-faq');
+  for(const item of all('#faq details')) footerFAQ.append(item.cloneNode(true));
   const frame=one('.cw-cover'), workbench=one('.cw-workbench');
   const closeReels=one('#reel-close');
   function displayReels(open) {
@@ -725,6 +728,7 @@
   function selectSection(id) {
     ++switchId;
     for (const section of moreSections) section.hidden = id !== section.id;
+    footerFAQ.hidden=id==='faq';
     all('[data-studio-item]').forEach((b,i) => b.setAttribute('aria-expanded',String(id==='call-details' && one('[data-step="'+i+'"]')?.getAttribute('aria-pressed')==='true')));
   }
   function refresh() { refreshCuts(); syncMotion(); updateReels(); }

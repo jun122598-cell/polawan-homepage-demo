@@ -5,6 +5,8 @@
 
 /* 首屏轮播独立于白底导航和短片区 */
 .hero {
+  --switch-bottom:clamp(17px,calc(100svh - 847px),53px);
+  --switch-height:35px;
   height:clamp(640px,calc(100svh - 65px),900px);
   background:#3265ea;overflow:hidden;
 }
@@ -31,8 +33,9 @@
 .models .section-head h3 {font-size:clamp(30px,3.15vw,60.48px);font-weight:500;line-height:1.22;letter-spacing:-.045em}
 .spotlight {
   --panel:648px;
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-  gap:25px;padding-top:clamp(31px,calc(100svh - 843px),57px);
+  /* Center both slides in the space above the carousel controls. */
+  position:absolute;inset:0;padding-bottom:calc(var(--switch-bottom) + var(--switch-height));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;
 }
 .spot-title {color:#fff;text-shadow:0 1px 14px #14217833}
 .hero .spot-title :is(h1,h2) {
@@ -56,7 +59,7 @@
 .spot-actions :is(a,button):hover {transform:translateY(-2px);background:#343457}
 .spot-actions > :first-child:hover {background:#eef0fc}
 .spot-actions :is(a,button)>span {font-size:16px;line-height:1}
-.scene-switch {left:50%;bottom:clamp(17px,calc(100svh - 847px),53px);padding:0 7px;gap:0;background:#201d434f;border:1px solid #ffffff50;backdrop-filter:blur(14px);height:35px}
+.scene-switch {left:50%;bottom:var(--switch-bottom);padding:0 7px;gap:0;background:#201d434f;border:1px solid #ffffff50;backdrop-filter:blur(14px);height:var(--switch-height)}
 .scene-switch .hero-tab {background:transparent;display:grid;place-items:center;padding:0 5px;height:33px;min-width:24px}
 .hero-tab i {position:relative;overflow:hidden;display:block;width:6px;height:6px;border-radius:6px;background:#ffffffab;transition:width .35s ease}
 .hero-tab.active i {width:35px;background:#ffffff5e}
@@ -85,7 +88,7 @@
 .gateway .model-logo img {filter:none;width:4.5cqw;height:4.5cqw}
 .gateway .model-logo b {font:560 2.8cqw/1.12 var(--face);color:#29283f;letter-spacing:-.02em}
 @media(min-width:681px) and (max-height:815px) {
-  .spotlight {gap:17px;padding-top:37px}
+  .spotlight {gap:17px}
   .hero .spot-title :is(h1,h2){font-size:70px;line-height:74px}
   .spot-title p {font-size:18px;margin-top:6px}
   .spot-actions {margin:0}
@@ -94,8 +97,8 @@
   .hero {height:666px}
 }
 @media(max-width:680px) {
-  .hero {height:clamp(572px,calc(100svh - 92px),588px)}
-  .spotlight {--panel:min(calc(100vw - 16px),384px);gap:0;padding:0}
+  .hero {--switch-bottom:14px;height:clamp(572px,calc(100svh - 92px),588px)}
+  .spotlight {--panel:min(calc(100vw - 16px),384px);gap:0}
   .hero .spot-title :is(h1,h2){font-size:50px;line-height:51px}
   .spot-title p {font-size:clamp(13px,3.85vw,16px);margin-top:8px;line-height:21px}
   .light-wash,[data-scene=maas] .light-wash {
@@ -116,7 +119,6 @@
   .spot-actions {margin:21px 0 0}
   .spot-actions :is(a,button) {min-height:44px;font-size:13px;padding:8px 15px;gap:8px}
   .film-stamp{top:10px;left:10px}.film-watch{bottom:10px;right:10px}
-  .scene-switch{bottom:14px}
   .gateway .model-logo b {font-size:3.2cqw}
   .console-head>span,.origin b {font-size:3.3cqw}
   .console-head small {font-size:2.7cqw}
@@ -818,7 +820,7 @@
 }
 
 /* Keep the hover shadow outside the clipped picture, and the light inside the button. */
-:is(.industry-card,.pw-cloud-panel,.cw-cover,.inside-wrap .panel) {
+:is(.industry-card,.pw-cloud-panel,.pw-cloud-features > div,.cw-cover,.inside-wrap .panel) {
   transition:box-shadow .3s ease-in-out;
 }
 :is(.cw-actions :is(a,button),.pw-cloud .pw-cloud-cta,.inside-wrap .action) {
@@ -843,7 +845,7 @@
 .industry-film {transition:opacity .3s ease-in-out}
 .pw-cloud-list > a,.tabs button {transition:background-color .3s ease-in-out,color .3s ease-in-out,border-color .3s ease-in-out}
 @media (hover:hover) and (pointer:fine) {
-  :is(.industry-card,.pw-cloud-panel,.cw-cover,.inside-wrap .panel):hover {
+  :is(.industry-card,.pw-cloud-panel,.pw-cloud-features > div,.cw-cover,.inside-wrap .panel):hover {
     box-shadow:var(--lit-shadow)
   }
   .pw-cloud-list > a:hover,.studio-foot a:hover {color:var(--link-blue)}

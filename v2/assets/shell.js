@@ -11,7 +11,32 @@
     <div id="pw-suggestions" role="listbox" aria-label="搜索建议" hidden></div></div><a href="#workbench">工作台</a><div id="pw-account"></div></div>
   </div>`;
   document.body.prepend(header);
-  document.body.insertAdjacentHTML('beforeend',`<footer hidden><div class="footgrid wrap"><div class="footbrand"><a class="brand" href="#top"><img src="./assets/fig-imgPolaWan.svg" alt="PolaWan"></a><p>加速每一家企业的 AI 进化</p></div><div><h3>产品</h3><a href="#studio">CallWan</a><a href="#models">MaaSWan</a><a href="#applications">更多企业应用</a></div><div><h3>生态与支持</h3><a href="#ecosystem">开发者生态</a><a href="#community">社区</a><a href="#compare">社区方案对比</a><a href="#faq">常见问题</a></div><div><h3>关于</h3><a href="#about">公司介绍</a><a href="#diagnosis">需求诊断</a><a href="#workbench/briefs">项目简报</a></div></div><div class="legal wrap">© PolaWan</div></footer>`);
+  document.body.insertAdjacentHTML('beforeend',`
+    <footer hidden>
+      <div class="footgrid wrap">
+        <div class="footbrand">
+          <a class="brand" href="#top"><img src="./assets/fig-imgPolaWan.svg" alt="PolaWan"></a>
+          <p>加速每一家企业的 AI 进化</p>
+        </div>
+        <div>
+          <h3>关于我们</h3>
+          <a href="https://www.wanlianyida.com/" target="_blank" rel="noopener" aria-label="公司介绍（新标签页）">公司介绍 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div>
+          <h3>产品与服务</h3>
+          <a href="#studio">CallWan AI 营销大师</a>
+          <a href="#models">MaaSWan 模型服务平台</a>
+          <a href="https://www.callwan.cn/demo">更多企业 AI 场景</a>
+        </div>
+        <div>
+          <h3>生态与支持</h3>
+          <a href="#ecosystem">开发者生态</a>
+          <a href="#community">社区</a>
+        </div>
+        <div class="foot-faq"><h3>常见问题</h3></div>
+      </div>
+      <div class="legal wrap">© PolaWan</div>
+    </footer>`);
   const communityRoot = document.getElementById('community-root');
   const comparison = document.getElementById('compare-root');
   const communityStyles = [...document.querySelectorAll('link[data-section="community"]')];
