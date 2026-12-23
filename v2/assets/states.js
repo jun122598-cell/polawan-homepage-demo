@@ -45,9 +45,11 @@
  });
  const boot=document.getElementById('pw-boot');
  if(boot){
-  boot.innerHTML='<div class="pw-wait"><img src="'+artURL('loading')+'" class="pw-state__art" width="112" height="75" alt="">正在加载</div>';
+  const star=boot.querySelector('img');
+  if(reduce.matches)star.src=artURL('loading');
+  if(star.complete&&!star.naturalWidth)star.hidden=true;
   document.addEventListener('readystatechange',()=>{
-   if(!boot.isConnected)return;
+   if(!boot.isConnected||boot.dataset.started)return;
    const offline=isOffline();
    boot.innerHTML=block(offline?'offline':'failed',{
     size:'page',title:offline?'网络连接已断开':'页面加载失败',
@@ -56,6 +58,58 @@
    });
    boot.setAttribute('role','alert')
   },{once:true})
+ }
+ // Only the current page owns the indicator. Media below the fold and videos never block it.
+ let currentPage;
+ function firstView(root,signal){
+  const images=[];
+  if(root.id==='pw-stage'){
+   const background=new Image();
+   background.src='./assets/dev-hero.jpg';
+   images.push(background)
+  }else{
+   const area=root.querySelector('.hero-scene.active,.ep-hero,.content')||root;
+   for(const img of area.querySelectorAll('img')){
+    const box=img.getBoundingClientRect();
+    if(!box.width||!box.height||box.bottom<=0||box.top>=innerHeight)continue;
+    images.push(img);
+    if(images.length===2)break
+   }
+  }
+  const pending=images.filter(img=>!img.complete);
+  if(!pending.length)return;
+  return new Promise(resolve=>{
+   // Continue with the text and actions if an optional image stalls.
+   const limit=setTimeout(resolve,2200);
+   let left=pending.length;
+   const done=()=>{if(--left===0)resolve()};
+   for(const img of pending){
+    img.addEventListener('load',done,{once:true,signal});
+    img.addEventListener('error',done,{once:true,signal})
+   }
+   signal.addEventListener('abort',()=>{clearTimeout(limit);resolve()},{once:true})
+  })
+ }
+ async function pageReady(root,ready){
+  currentPage?.abort();
+  const controller=currentPage=new AbortController();
+  const {signal}=controller;
+  const first=!boot.dataset.started;
+  boot.dataset.started='1';
+  root.setAttribute('aria-busy','true');
+  const reveal=first?null:setTimeout(()=>{boot.hidden=false},200);
+  signal.addEventListener('abort',()=>{
+   clearTimeout(reveal);
+   root.removeAttribute('aria-busy');
+   boot.hidden=true;
+   boot.dataset.routed='1'
+  },{once:true});
+  try{
+   await ready;
+   if(!signal.aborted)await firstView(root,signal)
+  }finally{
+   if(!signal.aborted){controller.abort();currentPage=null}
+  }
  }
  // A missing illustration must not hide the message or the recovery action.
  document.addEventListener('error',e=>{
@@ -204,6 +258,6 @@
    case 'back':if(history.length>1)history.back();else location.hash='top';break
   }
  });
- window.PWState={block,artURL,toast,feedback,escape,preset,sizes,kinds:Object.keys(catalog),closeIcon,network,isOffline,issue,issueBody,clearIssue,reachable};
+ window.PWState={block,artURL,pageReady,toast,feedback,escape,preset,sizes,kinds:Object.keys(catalog),closeIcon,network,isOffline,issue,issueBody,clearIssue,reachable};
  if(isOffline())network()
 })();

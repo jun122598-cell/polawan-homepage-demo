@@ -30,8 +30,8 @@
     <h2 id="cw-title">CallWan AI营销大师</h2>
     <p>让产品有流量，让生意有增量</p>
     <div class="cw-actions">
-      <a href="#download">下载客户端<img src="./assets/fig-img3.svg" width="15" height="15" alt=""></a>
-      <a href="#call-details">了解产品详情<img src="./assets/fig-img2.svg" width="15" height="15" alt=""></a>
+      <a href="https://app.callwan.cn/">下载客户端<img src="./assets/fig-img3.svg" width="15" height="15" alt=""></a>
+      <a href="https://www.callwan.cn/">了解产品详情<img src="./assets/fig-img2.svg" width="15" height="15" alt=""></a>
     </div>
     <figure class="cw-crop cw-cover">
       <button type="button" class="cw-workbench" aria-expanded="false" aria-label="查看场景短片" aria-controls="scene-strip">
@@ -71,7 +71,7 @@
 <section class="studio section wrap" id="call-details" hidden><div class="product-heading"><span class="byline">CallWan</span><h2>从产品资料，到客户跟进。</h2><p>创作、获客、接待和经营，都在同一个营销工作台。</p></div><div class="tabs" aria-label="营销工作场景"><button type="button" data-step="0" aria-pressed="true">内容创作</button><button type="button" data-step="1" aria-pressed="false">寻找客户</button><button type="button" data-step="2" aria-pressed="false">接待咨询</button><button type="button" data-step="3" aria-pressed="false">持续经营</button></div><div class="showcase">
 <div class="stage-photo cut-player" data-cut="create"><img loading="lazy" id="stage-img" src="./assets/cw-publish.png" alt="为滑雪服上新生成多平台内容并排期"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="cut-toggle" type="button" aria-label="播放内容创作短片">▷</button></div>
 <div class="stage-copy"><span id="s-meta">智能选题 · 内容创作 · 多账号排期</span><h3 id="s-title">为新品备齐发布素材</h3><p id="s-desc">从一份产品资料生成图文、海报与短视频脚本，统一安排多账号发布时间。</p><div class="schedule"><strong id="s-caption">素材与排期</strong><div id="s-items"><span>图文笔记</span><span>品牌海报</span><span>短视频脚本</span></div></div><a class="textlink" href="#trial">试用 CallWan <span>↗</span></a></div></div>
-<div class="studio-foot"><div><a href="#download">下载客户端 ↓</a><a href="#workbench/briefs">默认项目 ↗</a><a href="#diagnosis">新建对话 ↗</a></div><div><a href="#feedback">问题反馈</a><a href="#account">账号</a></div></div><a class="back-section" href="#studio">收起详情 ↑</a></section>
+<div class="studio-foot"><div><a href="https://app.callwan.cn/">下载客户端 ↓</a><a href="#workbench/briefs">默认项目 ↗</a><a href="#diagnosis">新建对话 ↗</a></div><div><a href="#feedback">问题反馈</a><a href="#account">账号</a></div></div><a class="back-section" href="#studio">收起详情 ↑</a></section>
 <section class="industry" id="solutions" aria-labelledby="industry-title">
   <h2 id="industry-title">各行业的 AI 营销获客方案</h2>
   <div class="industry-grid">

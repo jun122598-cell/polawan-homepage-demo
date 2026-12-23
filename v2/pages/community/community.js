@@ -78,7 +78,22 @@ const campaignImages=['./assets/callwan-poster-studio.png','./assets/cw-publish.
 const campaign={id:'p50',user:1,kind:'作品展示',time:'5 小时前',title:'雪镜上新，一张海报发出去之后',
  body:'海报定稿后，我们把同一组素材发到三个平台。有人问防不防水，有人想团购。我把发布、找客、接待和后续跟进的画面放在一起。',
  topic:'海报设计',likes:62,views:807,replies:[[2,'把团购咨询单独交给销售，这一步我们也在试。']],album:campaignImages.length,albumKey:'winter-campaign'};
-const timeline=discussions.flatMap(p=>{
+// p50 是上面的雪镜图集。新增帖子单独编号，保留已经分享和收藏的链接。
+const archive=[
+ ['p51',2,'经验分享','30 天前','补发的那封邮件，把订单附件换掉了','同一张订单的补发邮件里只有修改过的附件，正文只有“以这份为准”。现在我先把同一会话里的附件按时间排好，再让同事确认采用哪一份。原文件也保留着，方便回头查。','流程自动化'],
+ ['p52',5,'需求发布','31 天前','想给骑行路线做一张折起来也能看的补给图','图折好后，游客应该能在当前这一面看到下一个补给点和岔路口。沿途照片和路线草图已经备好，希望能拿着纸样实地走一遍，再确定折线的位置。','海报设计'],
+ ['p53',3,'问题求助','31 天前','会议纪要里说的“下周一”，以哪天为准？','周五的会议录音到了周一才整理。我把会议日期一起交给模型，发现引用上次会议的那段话还是会算错。大家会把原话和推算日期分开存吗？','模型接入',[[2,'我给引用的段落单独标出来源时间，无法确认的就保留原话。']]],
+ ['p54',1,'作品展示','32 天前','把一张唱片的曲目排在了海报的光圈里','用 CallWan 给黑胶唱片做了一张只有侧光的底图，曲目沿着最外圈排。印出来试着转动海报，最后一首歌正好接回第一首。','海报设计'],
+ ['p55',6,'经验分享','33 天前','客户问“还有别的颜色吗”，我先发了一张窗边照','工作室的白灯下，杏色和米白几乎分不出来。这次把两块布并排放到窗边拍，再把色卡编号写到图下。客户回信直接圈出了想要的那块。','AI 获客'],
+ ['p56',4,'需求发布','34 天前','希望从报修描述里整理出上门前要带的配件','同事出门前要翻以往工单找可能用上的配件。想按设备型号和故障现象列出历史处理记录，每个建议都能点开原工单，再由师傅确认带什么。','模型接入'],
+ ['p57',3,'经验分享','35 天前','给资料问答加了一道检查，看看引用的段落还在不在','说明书重新排版后，旧链接还能打开，页码却全变了。我把引用的原句也存下来，资料更新时先在新版里找一遍。匹配不到的回答先收起来，等编辑核对。','模型接入'],
+ ['p58',5,'问题求助','36 天前','行程里的自由活动，怎样写才不会让人误会？','有人读完介绍，以为自由活动期间也有讲解。想在路线图里标出领队离开和重新集合的位置，大家用不同颜色，还是分成两张图？','海报设计',[[1,'试试用实线表示跟团，虚线表示自行游览。打印成黑白也能看懂。']]],
+ ['p59',2,'需求发布','37 天前','想把分批到货的签收单和采购单对应起来','同一张采购单可能分几次到货，有时中途还会退回一箱。希望导入签收单后按货号列出已收、退回和待收的数量，遇到单位不一致的行留给采购确认。','流程自动化'],
+ ['p60',1,'经验分享','38 天前','做橱窗贴之前，我先拍了一张关灯的店面','白天店里的灯关着，玻璃上能照出整排树。把新海报放到这张照片上才发现，浅色标题正好落在树影最亮的地方。后来把标题移到门框旁边，隔着马路也看得清。','海报设计'],
+ ['p61',6,'需求发布','39 天前','需要整理一份按使用场景查找的寄样清单','询盘里常写“放在露台上”或“要能装进行李箱”，样品册却只按材质分类。希望把这些问法对应到适合寄出的样品，无法判断时列出还要追问的尺寸或用途。','AI 获客'],
+ ['p62',4,'问题求助','40 天前','客户撤回了试用申请，已经排好的回访还要保留吗？','目前申请和回访分在两张表，客户改了主意，值班同事却还看得到待办。想取消后续提醒，同时保留当初约定的记录，大家怎么处理？','流程自动化',[[2,'给待办加一个已取消状态，回访列表只展示仍然有效的预约。']]]
+].map(([id,user,kind,time,title,body,topic,replies=[]])=>({id,user,kind,time,title,body,topic,replies,likes:0,views:0}));
+const timeline=[...discussions,...archive].flatMap(p=>{
  const entry=p.id==='p7'?{...p,clip:'cut-travel',duration:'00:08'}:p;
  return [...videos.filter(v=>v.before===p.id),entry,...(p.id==='p3'?[campaign]:[])];
 });
@@ -334,8 +349,15 @@ postFeed.addEventListener('play',e=>{
 postFeed.addEventListener('ended',e=>{
  if(e.target.tagName==='VIDEO')resetClip(e.target)
 },true);
+function albumGrid(p,items){
+ return '<div class="album a'+items.length+'">'+items.map((src,i)=>btn('gallery',p.id,'<img alt="图片 '+(i+1)+'" src="'+txt(src)+'">','','data-image="'+i+'"')).join('')+'</div>';
+}
 function photos(p){
- if(p.album)return '<div class="postAlbum"></div>';
+ // 返回长列表时先排好已缓存的图集，再恢复滚动位置。
+ if(p.album){
+   const items=galleryStore.get(p.albumKey);
+   return '<div class="postAlbum">'+(items?albumGrid(p,items):'')+'</div>';
+ }
  if(p.clip)return clipPlayer(p);
  if(p.media==='winter')return '<div class="triptych">'+['镜片反光','雪道腾跃','雪镜特写'].map((cap,i)=>btn('photo',i,'<img src="./assets/community/winter.webp" alt="'+cap+'">','pos'+i)).join('')+'</div>';
  if(p.media==='models')return '<div class="models">'+['DeepSeek','Qwen','GLM','Kimi'].map(s=>'<span><img alt="" src="'+modelMarks[s]+'">'+s+'</span>').join('')+'</div>';
@@ -463,8 +485,9 @@ function profileView(){
    $('#feed').innerHTML=mine?'<div class="pr-mine">'+productRank.myReviews()+'</div>':productRank.byUser(i);
    return;
  }
- listing=profileTab==='saved'?state.saved.slice().reverse().map(post).filter(Boolean):profileTab==='activity'?activities():records;
- $('#feed').innerHTML=listing.slice(0,limit).map(profileTab==='activity'?activityItem:article).join('')||profileEmpty(profileTab,mine);
+ const listing=profileTab==='saved'?state.saved.slice().reverse().map(post).filter(Boolean):profileTab==='activity'?activities():records;
+ if(listing.length)showRows(feedList,listing,profileTab==='activity'?activityItem:article);
+ else feedList.innerHTML=profileEmpty(profileTab,mine);
 }
 function threadView(){
  const p=post(threadId);
@@ -472,17 +495,55 @@ function threadView(){
  $('#feed').innerHTML=p?article(p):stateBlock('missing',{title:'暂时无法查看这篇帖子',description:'帖子可能已删除，或作者更改了可见范围。',action:{label:'去逛论坛',href:'#forum'}});
 }
 const pageSize=24,feedList=$('#feed'),feedStatus=$('#feed-status');
-let limit=pageSize,listing=[];
-// 窄屏下榜单位于帖子下方，快速拖到页底也需要补齐刚刚越过的列表尾部。
+let limit=pageSize,paging=null;
+function stopPaging(){
+ if(!paging)return;
+ clearTimeout(paging.timer);
+ paging.list.removeAttribute('aria-busy');
+ paging.tail.remove();
+ paging=null;
+}
+function showRows(list,rows,render,prefix=''){
+ list.innerHTML=prefix+rows.slice(0,limit).map(render).join('');
+ if(!rows.length)return;
+ const tail=document.createElement('div');
+ tail.className='listTail';
+ list.after(tail);
+ paging={list,rows,render,tail,timer:null};
+ syncTail();
+}
+function syncTail(){
+ const {tail,rows}=paging;
+ if(limit>=rows.length){
+   tail.innerHTML='<span role="status">已显示全部</span>';
+   return;
+ }
+ tail.replaceChildren();
+ requestAnimationFrame(loadMore);
+}
+// 列表尾部进入视口再加载。窄屏的榜单位于列表下方，快速滑过尾部也需要补齐。
 function loadMore(){
- if(limit>=listing.length||feedList.getBoundingClientRect().bottom>innerHeight+320)return;
- const batch=listing.slice(limit,limit+pageSize);
- feedList.insertAdjacentHTML('beforeend',batch.map(inProfile('activity')?activityItem:article).join(''));
- limit+=batch.length;
- feedStatus.textContent='新增 '+batch.length+' 条，已显示 '+limit+' 条。';
+ const task=paging;
+ if(!active||!task||task.timer!==null||limit>=task.rows.length)return;
+ const {list,rows,render,tail}=task;
+ const bounds=tail.getBoundingClientRect();
+ if(!bounds.height||bounds.top>innerHeight-48)return;
+ list.setAttribute('aria-busy','true');
+ tail.innerHTML=stateBlock('loading',{size:'mini',title:'正在加载',description:''});
+ // 离线数据只在续页时模拟异步读取，首批及历史记录恢复均直接渲染。
+ task.timer=setTimeout(()=>{
+   if(task!==paging||!active||!tail.isConnected)return;
+   const batch=rows.slice(limit,limit+pageSize);
+   list.insertAdjacentHTML('beforeend',batch.map(render).join(''));
+   limit+=batch.length;
+   list.removeAttribute('aria-busy');
+   if(list===feedList)feedStatus.textContent='新增 '+batch.length+' 条，已显示 '+limit+' 条。';
+   task.timer=null;
+   syncTail();
+ },850);
 }
 function feed(){
- listing=[];
+ stopPaging();
  feedStatus.textContent='';
  $('#threadTop').hidden=!threadId&&profileId===null;
  if(threadId||profileId!==null){
@@ -496,11 +557,10 @@ function feed(){
  if(forum)forumControls();
  $('#feedHeading').hidden=forum&&!scoped;
  const sources=forum?forumResults():mode===3?[...forumOnly,...posts()]:posts();
- listing=sources.filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user));
+ const listing=sources.filter(p=>(filter==='全部'||p.kind===filter)&&(!topic||p.topic===topic)&&(user===null||p.user===user));
  $('#listTitle').textContent=topic?'# '+topic:user!==null?users[user][0]+'的帖子':mode===3?'需求广场':mode===2?'交流论坛':'热门讨论';
  $('#filters').innerHTML=(topic||user!==null||mode===3)?btn('clear','',icon('arrow-left',16)+'返回','more'):types.map(k=>btn('filter',k,k,'chip','aria-pressed="'+(k===filter)+'"')).join('');
- const rows=listing.slice(0,limit).map(article).join('');
- if(rows){$('#feed').innerHTML=rows;return}
+ if(listing.length)return showRows(feedList,listing,article);
  const following=forum&&!scoped&&forumTab===1;
  const filtered=scoped||filter!=='全部';
  const [title,description,action]=filtered?
@@ -517,7 +577,7 @@ function update(){
  sideNav();
  if(!$('#community-fallback').hidden){ranking();return}
  if(mode===0||mode===2)feed();
- else {listing=[];feedStatus.textContent='';feedList.replaceChildren()}
+ else {feedStatus.textContent='';feedList.replaceChildren()}
  ranking();
 }
 function toggle(arr,val){
@@ -622,14 +682,13 @@ async function mountAlbum(box,p){
    box.innerHTML=stateBlock('failed',{size:'mini',title:'图片读取失败',description:'请检查浏览器是否允许访问本地存储。',action:btn('retryAlbum',p.id,'重新读取')});
    return
  }
- box.innerHTML='<div class="album a'+items.length+'">'+items.map((_,i)=>btn('gallery',p.id,'<img alt="图片 '+(i+1)+'">','','data-image="'+i+'"')).join('')+'</div>';
- box.querySelectorAll('img').forEach((img,i)=>img.src=items[i]);
+ box.innerHTML=albumGrid(p,items);
 }
 new MutationObserver(mutations=>{
  for(const event of mutations)for(const node of event.addedNodes){
    if(!node.matches?.('article'))continue;
    const box=node.querySelector('.postAlbum');
-   if(box)mountAlbum(box,post(node.id));
+   if(box&&!box.childElementCount)mountAlbum(box,post(node.id));
  }
 }).observe(postFeed,{childList:true});
 // Keep the rest of a gallery usable when a single image fails.
@@ -928,7 +987,7 @@ const finder=(()=>{
   const groups={all:['全部',total],posts:['帖子',records.length],people:['用户',people.length],products:['产品',items.length],needs:['需求',needs.length],goods:['商品',goods.length]};
   if(!Object.hasOwn(groups,facet))facet='all';
   const include=k=>facet==='all'||k===facet;
-  listing=include('posts')?records:[];
+  const listing=include('posts')?records:[];
   $('#feedHeading').hidden=false;
   $('#listTitle').textContent='“'+term+'” 的搜索结果';
   $('#filters').innerHTML=btn('backFeed',base(),icon('arrow-left',16)+'返回','more');
@@ -944,7 +1003,7 @@ const finder=(()=>{
    slot:'<div class="qs-group">'+popular[mode].slice(0,3).map(t=>btn('keyword',t,txt(t),'qs-tag')).join('')+'</div>',
    action:total?btn('facet','all','查看全部结果'):btn('find','','重新搜索')
   });
-  feedList.innerHTML=tabs+(cards?'<div class="paper qs-hits">'+cards+'</div>':'')+listing.slice(0,limit).map(article).join('')+empty;
+  showRows(feedList,listing,article,tabs+(cards?'<div class="paper qs-hits">'+cards+'</div>':'')+empty);
   feedStatus.textContent='共找到 '+groups[facet][1]+' 条结果';
  }
  query.addEventListener('focus',show);
@@ -988,6 +1047,7 @@ dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 function rank(){navigate(1)}
 function remember(){
  if(!active)return;
+ if(mode===3)hub.rememberMarket();
  history.replaceState({...history.state,pwFeed:{hash:location.hash,forumTab,limit,filter,topic,profileTab,y:scrollY}},'');
 }
 function visit(hash){
@@ -1148,6 +1208,7 @@ function routeIssue(section,anchor,id,sub){
  return ['missing','找不到这个页面','请检查链接，或从社区首页继续浏览。',{label:'去社区首页',href:'#community'}]
 }
 function fromHash(){
+ stopPaging();
  finder.close();
  if(location.hash===oldPosts.route){
    history.replaceState(null,'','#community/user/7');
@@ -1187,7 +1248,7 @@ function fromHash(){
    const [kind,title,description,action]=issue;
    document.title=title+' · PolaWan 社区';
    for(const el of all('#community-home,#community-products,#productRanking,#market,#mall,#discussions'))el.hidden=true;
-   listing=[];feedList.replaceChildren();feedStatus.textContent='';
+   feedList.replaceChildren();feedStatus.textContent='';
    fallback.innerHTML=stateBlock(kind,{title,description,action});
    update();window.scrollTo({top:0,behavior:'instant'});return
  }
@@ -1568,7 +1629,12 @@ const seed=[
  ["n7", "企业绩效核验系统本地化部署", 4, 0, 0, 9, "人力资源中心", "对接考勤和绩效数据，核验每月指标的计算结果，保留复核记录。", ["本地部署"], 56, 1],
  ["n8", "集团风控体系与信息化建设方案", 3, 3000, 10000, -58, "集团风控部", "梳理集团风险管理流程，交付汇报材料、指标看板样稿与系统架构方案。", [], 1848, 0],
  ["n9", "集团人力资源管理系统开发", 4, 80000, 180000, -66, "人力资源中心", "统一分公司的入职流程和人员档案，接入已有的人事与薪资系统。", [], 2112, 1],
- ["n10", "职业教育全栈课程开发与教学培训", 5, 9000, 9000, -80, "职业教育中心", "为职业院校开发全栈技术课程，提供教学课件、实训项目和教师培训。", [], 2544, 1]
+ ["n10", "职业教育全栈课程开发与教学培训", 5, 9000, 9000, -80, "职业教育中心", "为职业院校开发全栈技术课程，提供教学课件、实训项目和教师培训。", [], 2544, 1],
+ ["n11", "打通工坊预约日历与材料领用单", 0, 0, 0, 19, "手作工坊", "根据已确认的课程和报名人数生成备料清单，遇到改期或取消时标出需要调整的物料，交给老师复核。", ["保留手动调整记录"], 96, 0],
+ ["n12", "把产品安装说明整理成分步图卡", 2, 0, 0, 23, "家居设计工作室", "现有安装手册和零件照片，希望按装配顺序做成手机上能逐步翻看的图卡。外观相近的螺丝需要单独标注。", ["交付可编辑文件"], 132, 0],
+ ["n13", "门店常见咨询的分类与交接培训", 5, 0, 0, 20, "零售培训组", "用已去除个人信息的咨询文本，带店员练习区分选款、到货和售后问题。希望每组都能现场完成一份交接记录。", ["提供课后练习"], 168, 0],
+ ["n14", "按借阅记录整理图书馆的补书建议", 3, 0, 0, 16, "社区图书馆", "从按书名汇总的借阅、预约和在架记录里找出读者经常排队的书。希望区分同名书的不同版本，并能回看每本书的推荐依据。", ["支持导出书单"], 192, 0],
+ ["n15", "展览讲解助手需要按展区回答问题", 1, 0, 0, 28, "策展工作室", "观众从展品旁的二维码进入后，先看到当前展区的介绍。提问涉及其他展区时，希望回答里能带上位置和展签原文。", ["展览更换后可以更新资料"], 264, 0]
 ].map(([id,title,cat,min,max,days,owner,description,requirements,hours,publicCount])=>({
  id,title,cat,min,max,deadline:inDays(days,db.stamp),owner,description,requirements,status:days>0?0:3,created:db.stamp-hours*3600000,publicCount,
  bids:id==='n3'?[
@@ -1660,7 +1726,7 @@ const answered=n=>logged()&&!!myBid(n);
 const needHash=id=>'#requests/detail/'+encodeURIComponent(id);
 const deliveryModes=['线上远程','线下到场','线上线下结合','都可以'];
 const modeIcon=['screen','pin','hybrid','globe'];
-const deliveryById={d1:0,d2:2,n3:0,n4:2,n5:1,n6:2,n7:1,n8:3,n9:0,n10:2,'pn-service':0,'pn-film':2};
+const deliveryById={d1:0,d2:2,n3:0,n4:2,n5:1,n6:2,n7:1,n8:3,n9:0,n10:2,n11:0,n12:0,n13:1,n14:0,n15:2,'pn-service':0,'pn-film':2};
 function normalizeNeed(n){
  return {delivery:deliveryModes[deliveryById[n.id]??3],refs:n.id==='n3'?[{name:'海报生成界面示例',src:'./assets/callwan-poster-studio.png'}]:[],...n};
 }
@@ -1674,11 +1740,11 @@ function toggleSave(n){
    const current=allNeeds().find(item=>item.id===n.id);
    if(!current||mode!==3)return;
    if($('.pn-detail-page'))renderDetail(current);
-   if(!saved(current))toggleSave(current);else if($('#m-list'))listNeeds();
+   if(!saved(current))toggleSave(current);else if($('#m-list'))listNeeds(limit);
  });
  const before=saved(n);
  if(!storeChange(()=>{db.savedRequests=before?db.savedRequests.filter(id=>id!==n.id):[n.id,...db.savedRequests]}))return;
- if($('#m-list'))listNeeds();
+ if($('#m-list'))listNeeds(limit);
  else if(n.id===active&&$('.pn-brief .rq-save'))$('.pn-brief .rq-save').outerHTML=bookmark(n);
  notice(before?'已取消收藏':'已加入「我的收藏」')
 }
@@ -1736,9 +1802,11 @@ function requestCard(n){
   (privateItem?'<span>仅自己可见</span>':'<span>'+ic('messages-square',16)+bidCount(n)+' 人应答</span>')+'</div>'+
   '<div class="m-ops">'+(privateItem?'':bookmark(n))+cta(n.review==='rejected'?'editNeed':'detail',label+ic('chevron-right',15),'rq-link')+'</div></div></article>'
 }
-function listNeeds(){
+function listNeeds(shown=pageSize){
+ if(mode!==3||root.hidden||!$('#m-list'))return;
+ stopPaging();
+ limit=shown;
  syncStatuses();
- if(!$('#m-list'))return;
  const found=matchingNeeds(needle),filtered=!!needle||all('.m-selects select').some(el=>el.id!=='m-sort'&&el.selectedIndex);
  const list=allNeeds(),counts=[list.filter(published).length,list.filter(own).length,list.filter(answered).length,list.filter(saved).length];
  all('#m-tabs button').forEach((el,i)=>{
@@ -1755,7 +1823,8 @@ function listNeeds(){
    ['messages','还没有提交应答','找到合适的需求并提交方案后，可在这里跟进。',cta('reset','浏览全部需求')],
    ['saved','还没有收藏需求','收藏感兴趣的需求，方便回来查看和应答。',cta('reset','浏览全部需求')]
   ][tab];
- $('#m-list').innerHTML=found.map(requestCard).join('')||stateBlock(kind,{title,description,action});
+ if(found.length)showRows($('#m-list'),found,requestCard);
+ else $('#m-list').innerHTML=stateBlock(kind,{title,description,action});
 }
 function showMarket(){
  market.innerHTML='<div id="m-overview">'+stats()+'</div><div class="paper m-tools">'+
@@ -1769,7 +1838,7 @@ function showMarket(){
 // 入口共用一个站内详情页。详情 URL 可直接分享，应答定位与返回上下文只随本条历史记录保存。
 function rememberMarket(){
  if(root.hidden||mode!==3||!$('#m-list')||!tabHashes.includes(location.hash))return;
- const back={tab,query:query.value,y:scrollY,filters:all('.m-selects select').map(x=>x.selectedIndex)};
+ const back={tab,limit,query:query.value,y:scrollY,filters:all('.m-selects select').map(x=>x.selectedIndex)};
  history.replaceState({...history.state,requestsBack:back},'');
 }
 function openRequest(id,targetId=''){
@@ -1778,7 +1847,6 @@ function openRequest(id,targetId=''){
  const source=term&&!root.hidden?'搜索结果':location.hash===hash?history.state?.pwRequestOrigin:'';
  if(dialog.open)dialog.close();
  window.PWA.suppressCards();
- rememberMarket();
  window.PWRouter.openDetail(hash);
  // 社区视图在共享样式就绪后渲染。
  history.replaceState({...history.state,pwBid:targetId||'',pwRequestOrigin:source},'');
@@ -1808,7 +1876,7 @@ function enterMarket(anchor,id){
  if(back&&back.tab===tab){
    query.value=back.query||'';finder.sync();needle=query.value.trim().toLowerCase();
    all('.m-selects select').forEach((el,i)=>el.selectedIndex=back.filters[i]||0);
-   listNeeds();
+   listNeeds(back.limit);
    window.scrollTo({top:back.y,behavior:'instant'});
  }
  if(anchor==='new'){history.replaceState(history.state,'','#requests');compose()}
@@ -1989,7 +2057,7 @@ function commitChange(n,op){
    notice('需求已删除')
  }
 }
-function refreshMarket(){ if(!$('#m-overview'))return;$('#m-overview').innerHTML=stats();listNeeds() }
+function refreshMarket(){ if(!$('#m-overview'))return;$('#m-overview').innerHTML=stats();listNeeds(limit) }
 // 附件仅保存在当前设备。下载前按当前登录身份重新查找可读应答。
 const dbFiles=(mode,run)=>new Promise((resolve,reject)=>{
  const r=indexedDB.open('pw-requests-files',1);
@@ -2457,7 +2525,7 @@ function matches(test){
   .map(g=>({title:g.title,note:g.label,price:g.cost+' 积分',href:productDetail(g),product:products.find(p=>'#'+p.link===productDetail(g))}));
  return {needs,goods:available};
 }
-return {open,openRequest,seedReplies,search,suggest,matches,posted,compose,points,sign,reviewed,rewardReview};
+return {open,openRequest,rememberMarket,seedReplies,search,suggest,matches,posted,compose,points,sign,reviewed,rewardReview};
 
 })();
 
@@ -2485,6 +2553,7 @@ function route(){
 }
 function leave(){
  if(!active)return;
+ stopPaging();
  hideAuthor();setComposer(false);
  active=false;
  finder.close();

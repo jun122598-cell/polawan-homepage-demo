@@ -76,7 +76,6 @@
     communityRoot.hidden=!isCommunity;
     comparison.hidden=!compare;
     search.hidden=!isCommunity;
-    document.body.querySelector(':scope > footer').hidden=standalone||!document.getElementById('pw-stage').hidden;
     portalStyles.forEach(link=>link.media=standalone?'not all':'all');
     communityStyles.forEach(link=>link.media=standalone?'all':'not all');
     const current=personal?'#account':standalone?'#community':navHash;
@@ -84,23 +83,18 @@
       if(a.hash===current) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
-    window.PWA.route(id);
-    if(standalone&&!personal){
-      const target=compare?comparison:communityRoot;
-      const waiting=setTimeout(()=>{
-        if(ticket===revision&&!target.hasChildNodes())target.innerHTML=window.PWState.block('loading',{size:'inline',description:''})
-      },200);
-      Promise.all(communityStyles.map(ready)).then(()=>{
-        if(ticket!==revision)return;
-        if(compare) window.showComparison();
-        else window.PWCommunity.route();
-      }).catch(error=>{
-        if(ticket!==revision)return;
-        console.error(error);
-        target.innerHTML=window.PWState.block('failed',{...window.PWState.preset('failed'),size:'page',secondary:{label:'返回首页',href:'#top'}})
-      }).finally(()=>clearTimeout(waiting));
-    }
-    return standalone;
+    const accountReady=window.PWA.route(id);
+    const target=personal?document.getElementById('pw-personal'):compare?comparison:communityRoot;
+    if(!standalone)return {standalone,ready:accountReady};
+    const contentReady=Promise.all([accountReady,...communityStyles.map(ready)]).then(()=>{
+      if(ticket!==revision||personal)return;
+      return compare?window.showComparison():window.PWCommunity.route();
+    }).catch(error=>{
+      if(ticket!==revision)return;
+      console.error(error);
+      target.innerHTML=window.PWState.block('failed',{...window.PWState.preset('failed'),size:'page',secondary:{label:'返回首页',href:'#top'}})
+    });
+    return {standalone,target,ready:contentReady};
   }
   window.PWShell = {select};
 })();

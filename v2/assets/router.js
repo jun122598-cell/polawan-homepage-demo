@@ -35,13 +35,13 @@
     const valid=board||internal||epPage||account||id==='compare'||home.contains(document.getElementById(id))
       ||/^(?:community|shop|products|forum|requests)(?:\/|$)|^[pfvdu]\d+$/.test(id);
     const standalone=isLibrary||!valid;
-    const community=window.PWShell.select(standalone?'pw-state-view':id,standalone?'':mainRoute);
+    const {standalone:community,target:communityPage,ready}=window.PWShell.select(standalone?'pw-state-view':id,standalone?'':mainRoute);
     exception.hidden=valid||isLibrary;
     gallery.hidden=!isLibrary;
     if(!isLibrary)window.PWGallery?.leave();
+    document.querySelector('body>footer').hidden=isLibrary;
     if(standalone){
       home.hidden=true;
-      document.querySelector('body>footer').hidden=true;
       if(isLibrary)window.PWGallery.show(id);
       else{
         const kind=Object.hasOwn(errors,id)?errors[id]:'missing';
@@ -50,7 +50,8 @@
         exception.innerHTML='<div class="wrap">'+window.PWState.block(kind,{...content,size:'page'})+'</div>';
         document.title=content.title+' · PolaWan';
       }
-      window.scrollTo({top:0,behavior:'instant'});window.PWHome.refresh();return
+      window.scrollTo({top:0,behavior:'instant'});window.PWHome.refresh();
+      window.PWState.pageReady(isLibrary?gallery:exception,ready);return
     }
     home.hidden=board||internal||epPage||community;
     if(board) {
@@ -66,6 +67,8 @@
       else requestAnimationFrame(()=>{ if(!home.hidden) target.scrollIntoView(); });
     }
     window.PWHome.refresh();
+    const page=communityPage || (board?workStage:internal?inside:epPage?ecosystem:document.getElementById(id)||home);
+    window.PWState.pageReady(page,ready);
   }
   // 头像菜单、个人设置与社区内容使用同一种详情历史记录。
   function openDetail(hash) {
@@ -88,5 +91,4 @@
   });
   window.addEventListener('hashchange',showRoute);
   showRoute();
-  document.getElementById('pw-boot')?.remove();
 })();

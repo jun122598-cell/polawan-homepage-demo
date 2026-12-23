@@ -135,6 +135,11 @@ dialog::backdrop{background:#0e183854;backdrop-filter:blur(4px)}dialog:has(.zoom
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 #feed-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.listTail{display:flex;justify-content:center;align-items:center;min-height:96px;overflow-anchor:none;color:var(--muted);font-size:14px;line-height:22px}
+#community-root .listTail .pw-state{--pw-state-gap-art:2px;padding:12px 8px}
+#community-root .listTail .pw-state .pw-state__title{color:var(--muted);font-weight:500}
+.listTail>span{display:flex;gap:12px;align-items:center}
+.listTail>span::before,.listTail>span::after{content:"";width:28px;height:1px;background:#d6dcea}
 @media(max-width:914px){.side{overflow-anchor:none}}
 .myPic.examplePic{display:block;max-width:100%;width:400px;margin-top:18px}
 .examplePic img{display:block;aspect-ratio:16/9;width:100%;object-fit:cover;margin:0}
