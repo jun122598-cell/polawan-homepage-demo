@@ -14,7 +14,6 @@
 .np-title svg{color:#d0d2dc;transition:transform .25s}
 .np-desc{top:52.3%;font-size:clamp(12px,2.74cqw,15px);line-height:1.47;color:#bfc1cb}
 .np-cover .rating{top:76%;display:flex;gap:6px;font-size:13px;line-height:20px}
-.np-cover .rating svg{fill:#e1e4ee;color:#e1e4ee}
 .np-cover .rating strong{font-size:16px;font-weight:500;line-height:20px}
 .np-cover .rating span{margin-left:6px;color:#bfc1cb}
 .np-view{display:block;position:absolute;top:15.74%;left:42.15%;width:54%;bottom:-8px;transition:transform .54s cubic-bezier(.2,.72,.2,1);container:workspace / inline-size}

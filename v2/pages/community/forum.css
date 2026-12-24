@@ -2,10 +2,10 @@
 #community-root.forum .content{display:block;width:100%}
 #forumHead{position:sticky;top:var(--bar);z-index:6;display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:0 16px 0 var(--pad);box-shadow:0 4px 12px #182b5f05}
 #forumHead .primary{position:static;height:38px;padding:0 16px;font-size:14px;flex:none;white-space:nowrap}
-.forum-profile{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;height:38px;padding:0 12px;border:1px solid #ccdbff;border-radius:8px;background:#edf3ff;color:#284eef;white-space:nowrap;font-size:14px;font-weight:500;transition:background-color .18s,border-color .18s}
+.forum-profile{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;height:38px;padding:0 12px;border:1px solid #ccdbff;border-radius:8px;background:#edf3ff;color:var(--pw-brand);white-space:nowrap;font-size:14px;font-weight:500;transition:background-color .18s,border-color .18s}
 .forum-portrait,.forum-portrait .avatar{display:grid;place-items:center;width:24px;height:24px;background:white;border-radius:50%}
 .forum-profile>svg{width:14px;height:14px;transition:transform .18s}
-.forum-profile:is(:hover,:focus-visible){background:#e1ebff;border-color:#9cb7ff;color:#1b42db}
+.forum-profile:is(:hover,:focus-visible){background:#e1ebff;border-color:#9cb7ff;color:var(--pw-brand)}
 .forum-profile:is(:hover,:focus-visible)>svg{transform:translateX(2px)}
 #forumTabs{display:flex;align-items:center;flex:1;min-width:0;gap:clamp(18px,1.8vw,34px);overflow-x:auto;scrollbar-width:none;padding:0;margin:0}
 #forumTabs .forumTab{height:66px;flex:none;font-size:15px}

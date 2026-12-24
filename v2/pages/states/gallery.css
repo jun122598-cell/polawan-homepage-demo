@@ -31,14 +31,14 @@
 .ps-picks button[aria-pressed=true]{background:#ecf2ff;box-shadow:none}
 .ps-paths{justify-content:flex-start;flex-wrap:wrap;color:#68738a;font-size:14px;gap:8px 22px;margin-top:22px}
 .ps-paths strong{color:#44516b;font-weight:500}
-.ps-paths a:hover,.ps-samples button:hover{color:#2852ff;text-decoration:underline;text-underline-offset:4px}
+.ps-paths a:hover,.ps-samples button:hover{color:var(--pw-brand);text-decoration:underline;text-underline-offset:4px}
 .ps-notices{display:grid;grid-template-columns:1.12fr 1fr;gap:20px}
 .ps-surface{padding:24px 28px}
 .ps-surface h2,.pw-spec h2{font:600 19px/28px var(--face)}
 .ps-samples{margin-top:12px}
 .ps-samples>div{min-height:68px;gap:10px}
 .ps-samples>div+div{border-top:1px solid #eef1f8}
-.ps-samples button{padding:0;color:#2852ff;font-size:14px;flex:none}
+.ps-samples button{padding:0;color:var(--pw-brand);font-size:14px;flex:none}
 .ps-samples .pw-issue-sample{width:fit-content;max-width:100%;gap:9px}
 .ps-load .ps-tile{box-shadow:none;min-height:auto}
 .ps-validate form{margin-top:28px}
@@ -57,7 +57,7 @@ body:has(.pw-spec[open]){overflow:hidden}
 .ps-table :is(th,td){padding:9px 7px;border-bottom:1px solid #e9edf5}
 .ps-table caption{font-weight:500;text-align:left;padding-bottom:10px}
 .ps-table thead,.ps-table .is-current{background:#f5f7fc;color:#495b7a}
-.ps-table .is-current{color:#2852ff;background:#edf3ff}
+.ps-table .is-current{color:var(--pw-brand);background:#edf3ff}
 .ps-spec-actions{justify-content:flex-end}
 @media(max-width:1150px){.ps-surface{padding:22px}.ps-grid{gap:16px}.ps-modes button{padding-inline:12px}}
 @media(max-width:900px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-notices{grid-template-columns:minmax(0,1fr)}.ps-title h1{font-size:25px}.ps-tools nav{gap:18px}}
@@ -75,14 +75,11 @@ body:has(.pw-spec[open]){overflow:hidden}
 .ps-motion .ps-stage{display:grid;justify-items:center;margin:14px 0 6px;font-size:16px;font-weight:550;line-height:24px}
 .ps-motion .ps-detail-art{width:162px;margin:0 auto 4px}
 .ps-motion p{text-align:center;color:#747f95;font-size:13px;margin:0}
-.ps-toggle{display:flex;margin:18px auto 0;padding:3px;width:fit-content;gap:3px;border-radius:10px;background:#f2f5fa}
-.ps-toggle button{height:30px;padding:0 18px;font:500 13px var(--face);color:#67748b;border-radius:7px}
-.ps-toggle button[aria-pressed="true"]{background:#fff;color:#2852ff;box-shadow:0 1px 4px #1d3b7912}
 .ps-motion .ps-spec-actions{border-top:1px solid #eef0f6;padding-top:16px;display:flex;align-items:center;justify-content:space-between;margin-top:28px}
 .ps-motion .ps-spec-actions button{color:#5c6980;font-size:13px}
 .ps-motion .ps-spec-actions button:hover{color:var(--pw-state-brand)}
 .ps-motion .ps-spec-actions a{font-size:13px;padding:5px 14px;min-height:32px}
-@media(max-width:450px){.pw-spec.ps-motion{padding:20px}.ps-toggle button{padding:0 14px}}
+@media(max-width:450px){.pw-spec.ps-motion{padding:20px}}
 
 /* Direct link for design and implementation review. */
 #pw-gallery:not([hidden]) ~ #pw-gift{display:none}

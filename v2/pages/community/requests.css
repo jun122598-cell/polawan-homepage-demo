@@ -16,13 +16,13 @@
 .m-file small{margin-left:auto;white-space:nowrap}
 .m-file button{padding:4px}
 .m-response .m-download{color:var(--blue);font-size:14px;display:flex;max-width:100%;gap:8px;padding:7px 0}
-.m-warning:not(:empty){font-size:14px;color:#29429a;margin-top:10px}
+.m-warning:not(:empty){font-size:14px;color:var(--pw-brand);margin-top:10px}
 #m-bid[aria-busy=true] button{opacity:.5;pointer-events:none}
 .m-rule{border-top:1px solid var(--line);margin-top:22px}
 .m-rule span{color:#616d84;font-size:14px}
 .m-response .row span{font-size:14px;color:var(--blue)}
 .m-response b{font-size:16px}
-.m-ok{font-size:14px;color:#2455ce;background:#eef4ff;border-radius:8px;margin-bottom:18px;padding:10px 14px}
+.m-ok{font-size:14px;color:var(--pw-success);background:#eef4ff;border-radius:8px;margin-bottom:18px;padding:10px 14px}
 .m-detail .m-actions,.m-confirm .m-actions{margin-top:24px}
 .m-heading h3 button{text-align:left}
 @container hub (max-width:520px){

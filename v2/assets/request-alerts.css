@@ -1,7 +1,7 @@
 .pn-layer{
   position:fixed;bottom:24px;z-index:299;isolation:isolate;letter-spacing:0;text-align:left;
   font:400 14px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-  color:#142039;--pn-blue:#235aff;--pn-rule:rgba(84,122,187,.13);
+  color:#142039;--pn-blue:var(--pw-brand);--pn-rule:rgba(84,122,187,.13);
 }
 .pn-layer{right:var(--pw-side);width:clamp(340px,20vw,368px);max-width:calc(100% - 32px)}
 .pn-layer *{box-sizing:border-box}
@@ -12,7 +12,7 @@
   min-width:0;gap:0;line-height:inherit;border-radius:0;transition:background .15s,color .15s
 }
 .pn-layer svg{display:block;flex:none}
-.pn-layer button:focus-visible{outline:2px solid #377aff;outline-offset:-3px}
+.pn-layer button:focus-visible{outline:2px solid var(--pw-brand);outline-offset:-3px}
 .pn-alert{
   position:relative;width:100%;padding:16px 20px 0;overflow:auto;max-height:calc(100dvh - 116px);
   border:1px solid #fff;border-radius:18px;
@@ -32,13 +32,13 @@
 .pn-layer .pn-row{display:flex;position:relative;align-items:center;gap:10px;width:100%;text-align:left;min-height:44px;padding:9px 8px;border-radius:9px;color:#26374e;font-size:14px}
 .pn-layer .pn-row+.pn-row:before{content:"";position:absolute;top:0;left:8px;right:8px;height:1px;background:var(--pn-rule)}
 .pn-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pn-count{flex:none;min-width:38px;font-size:12px;line-height:22px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums;border-radius:7px;color:#2356ef;background:#eaf1ff;padding-inline:7px}
+.pn-count{flex:none;min-width:38px;font-size:12px;line-height:22px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums;border-radius:7px;color:var(--pw-brand);background:#eaf1ff;padding-inline:7px}
 .pn-layer .pn-row svg{color:#8595b0;transition:transform .15s}
 .pn-layer .pn-row:hover{background:#ecf3ff;color:var(--pn-blue)}
 .pn-layer .pn-row:hover svg,.pn-layer .pn-foot button:hover svg{color:var(--pn-blue);transform:translateX(2px)}
 .pn-foot{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--pn-rule);min-height:49px;margin-top:4px;color:#677b97;font-size:13px}
 .pn-layer .pn-foot button{font-weight:500;gap:5px;min-height:38px;color:var(--pn-blue);border-radius:6px}
-.pn-layer .pn-foot button:hover{color:#073aca}
+.pn-layer .pn-foot button:hover{color:var(--pw-brand)}
 .pn-foot svg{transition:transform .16s}
 .pn-single .pn-foot{flex-direction:row-reverse}
 .pn-single .pn-all{color:#647794!important;font-weight:400!important}

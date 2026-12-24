@@ -11,7 +11,7 @@
 .hub-stat,.hub-symbol,.hub-account-label,.mall-rating,.mall-rating span,.task-line,.l-row,.m-meta,.m-meta span,.m-tags,.m-tools,.m-selects,.m-actions,.m-summary,.m-foot,.m-heading,.m-flow,#m-tabs{display:flex;align-items:center}
 .hub-stat{gap:16px;padding-left:clamp(16px,3.2cqw,36px);position:relative}
 .hub-stat+.hub-stat:before{content:"";position:absolute;left:0;height:40px;width:1px;background:var(--line)}
-.hub-symbol{width:46px;height:46px;border-radius:13px;background:#eaf1ff;color:#2d60f9;justify-content:center;flex-shrink:0}
+.hub-symbol{width:46px;height:46px;border-radius:13px;background:#eaf1ff;color:var(--pw-brand);justify-content:center;flex-shrink:0}
 .hub-stat:nth-child(2) .hub-symbol,.task-line:nth-child(2) .hub-symbol{background:#f1edff;color:#7951e4}
 .hub-stat:nth-child(3) .hub-symbol,.task-line:nth-child(3) .hub-symbol{background:#e5f8f7;color:#0e988c}
 .hub-stat:nth-child(4) .hub-symbol,.task-line:nth-child(4) .hub-symbol{background:#eaf4ff;color:#1877d8}
@@ -34,9 +34,6 @@
 .m-heading strong,.m-summary b{font:600 22px/30px "Helvetica Neue","PingFang SC",sans-serif;color:var(--blue);letter-spacing:-.4px;flex-shrink:0}
 .m-tags{gap:8px;margin-top:10px;flex-wrap:wrap}
 .m-tags span{font-size:13px;line-height:24px;padding:0 9px;background:#f2f5fa;color:#52617c;border-radius:5px;overflow-wrap:anywhere}
-.m-tags .stage0{background:#eaf1ff;color:#2554ff}
-.m-tags .stage1{background:#f2eeff;color:#7153cf}
-.m-tags .stage2{background:#e5f7f4;color:#107e72}
 .m-item p,.m-detail>p{color:#495368;line-height:26px;font-size:16px;white-space:pre-wrap;margin-top:12px;overflow-wrap:anywhere}
 .m-item p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .m-foot{margin-top:18px}
@@ -69,15 +66,15 @@
 
 
 .mall-product{display:grid;grid-template-columns: minmax(0,49%) minmax(0,1fr);overflow:hidden;padding:20px;gap:clamp(16px,3cqw,36px);align-items:center}
-.mall-cover{min-width:0;--ink:#152955;--secondary:#455a81;--accent:#365cf0;--ink-light:#56688a;--action:linear-gradient(105deg,#1766ed,#6047e9)}
+.mall-cover{min-width:0;--ink:#152955;--secondary:#455a81;--accent:var(--pw-brand);--ink-light:#56688a;--action:linear-gradient(105deg,#1766ed,#6047e9)}
 .mall-cover .np-cover{height:clamp(190px,41cqw,216px)}
 .mall-cover .np-mark{top:20%}.mall-cover .np-title{top:45%}.mall-cover .np-desc{top:64%}
 .mall-info{padding:0 12px 0 0;min-width:0}
 .mall-info h3{font-size:22px;line-height:32px;margin-top:12px}
 .mall-info p{margin:7px 0 0;color:#57637a;font-size:15px;line-height:25px}
 .mall-rating{gap:12px}
-.mall-rating span:first-child{font-size:13px;color:#375bcd;padding:2px 9px;background:#eff4ff;border-radius:5px}
-.mall-rating span+span{font-size:15px;font-weight:500;gap:5px;color:var(--blue)}
+.mall-rating span:first-child{font-size:13px;color:var(--pw-brand);padding:2px 9px;background:#eff4ff;border-radius:5px}
+.mall-rating span+span{font-size:15px;font-weight:500;gap:5px;color:var(--pw-warning)}
 .mall-rating svg{fill:currentColor}
 .mall-price{margin-top:20px;gap:12px;flex-wrap:wrap}
 .mall-price>div>div{color:var(--blue);font-weight:500;font-size:15px;line-height:30px}
@@ -208,7 +205,7 @@ html:has(#dialog[open] .pc-modal){overflow:hidden}
 .shop-account .hub-account-label{font-size:17px;line-height:25px;font-weight:500;gap:9px;color:#233a67}
 .shop-amount{display:flex;gap:16px;margin-top:10px;align-items:center;flex-wrap:wrap}
 .pc-balance{font:600 clamp(38px,4.6cqw,48px)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1.5px;color:#142952}
-.shop-amount .more{color:#3156bc;gap:2px}
+.shop-amount .more{color:var(--pw-brand);gap:2px}
 .shop-totals{display:flex;justify-content:space-evenly;font-size:14px;color:#4b6082;border-left:1px solid #ffffffbf}
 .shop-totals span{display:grid;gap:10px}
 .shop-totals b{font:500 clamp(21px,2.4cqw,28px)/1.2 "Helvetica Neue",Arial,sans-serif;color:#1d3664}

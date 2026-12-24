@@ -1,6 +1,6 @@
 /* 开发者生态 */
 .ep {--ep-grad:linear-gradient(43.82deg,#2450ff 0%,#7f49ff 100%)}
-.ep {--ep-blue:#1366ec;--ep-muted:#595f6b;color:#191c21;background:#fff;font-size:16px}
+.ep {--ep-blue:var(--pw-brand);--ep-muted:#595f6b;color:#191c21;background:#fff;font-size:16px}
 .ep :is(h1,h2,h3){font-weight:600;letter-spacing:0;margin:0}
 .ep h2 {font-size:34px;line-height:1.5}
 .ep h3 {font-size:20px;line-height:1.5}
@@ -39,7 +39,7 @@
 .ep-roles article[data-ep-row="dis"] {background:linear-gradient(90deg,#f6f9ff,#f4f8ff 43%,#dcecff 80%,#dbe6ff)}
 .ep-role-head {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ep-role-head h3 {font-size:clamp(22px,1.36vw,26px);line-height:38px}
-.ep-role-head small {font-size:13px;line-height:22px;color:#395fa1;background:#e6eeff;border-radius:4px;padding:0 8px}
+.ep-role-head small {font-size:13px;line-height:22px;color:var(--pw-brand);background:#e6eeff;border-radius:4px;padding:0 8px}
 .ep-roles p {font-size:clamp(14px,.85vw,16px);line-height:1.75;margin:16px 0 28px;color:#505a6b;max-width:min(98%,386px);text-wrap:wrap}
 .ep-role-links {gap:10px clamp(16px,1.25vw,24px)}
 .ep-roles .ep-role-links .ep-primary{font-size:15px;height:42px;min-width:148px;padding-inline:18px;font-weight:500}
@@ -348,7 +348,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
   color:#767e8e;
   transition:border-color .2s,box-shadow .2s;
 }
-.ep-help .ep-help-field:focus-within {border-color:#2865ff;box-shadow:0 0 0 3px #2865ff1a;color:#2865ff}
+.ep-help .ep-help-field:focus-within {border-color:var(--pw-brand);box-shadow:0 0 0 3px #2865ff1a;color:var(--pw-brand)}
 .ep-help .ep-help-field svg {flex:none}
 .ep-help .ep-help-field input {
   width:100%;
@@ -365,15 +365,15 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 .ep-help form .ep-primary {background:#091221;min-width:0;width:clamp(88px, 7.4vw, 142px);height:48px;justify-content:center;padding-inline:12px}
 .ep-help .ep-help-quick {display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;margin-top:12px}
 .ep-help .ep-help-quick button {font-size:14px;color:#555d6a;line-height:30px;padding:0;transition:color .2s}
-.ep-help .ep-help-quick button:hover,.ep-help .ep-help-quick button:focus-visible {color:#1366ec}
+.ep-help .ep-help-quick button:hover,.ep-help .ep-help-quick button:focus-visible {color:var(--pw-brand)}
 .ep-help .ep-help-results:not(:empty) {margin-top:18px;color:#4d5663;font-size:14px;line-height:1.65}
 .ep-help .ep-help-results ul {list-style:none;padding:0;margin:8px 0;max-height:260px;overflow:auto;scrollbar-width:thin}
 .ep-help .ep-help-results li {display:flex;flex-wrap:wrap;gap:3px 14px;padding:12px 0;border-bottom:1px solid #e5e8ef}
 .ep-help .ep-help-results strong {font-weight:600;color:#17191d}
 .ep-help .ep-help-results small {display:block;margin-top:6px;font-size:13px;color:#646c79}
 .ep-help .ep-help-community {margin-top:clamp(32px, 2.5vw, 48px);border-top:1px solid #e3e6eb;padding-top:clamp(30px, 2.3vw, 44px)}
-.ep-help a {color:#1366ec;font-weight:500}
-.ep-help a:hover {color:#0a4bbe;text-decoration:underline;text-underline-offset:4px}
+.ep-help a {color:var(--pw-brand);font-weight:500}
+.ep-help a:hover {color:var(--pw-brand);text-decoration:underline;text-underline-offset:4px}
 .ep-help .ep-help-community a {display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:16px;line-height:28px}
 .ep-help .ep-help-community svg {transition:transform .25s ease}
 .ep-help .ep-help-community a:hover svg {transform:translateX(3px)}
@@ -403,7 +403,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
   transition:background-size .24s ease;
 }
 .ep-help details[open] summary::after {content:'';background-size:100% 1.5px,1.5px 0}
-.ep-help summary:hover,.ep-help details[open] summary {color:#1366ec}
+.ep-help summary:hover,.ep-help details[open] summary {color:var(--pw-brand)}
 .ep-help details p {margin:0;padding:0 30px 22px 0}
 @media(max-width:840px){
   .ep-help {grid-template-columns:minmax(0,1fr);gap:46px;padding-block:46px}
@@ -463,7 +463,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 .ep-paper dl>div:first-child dt {background:#111214;color:white;box-shadow:none}
 .ep-paper dd {flex:1;max-width:calc(100% - 116px);margin:0;font-size:14px;line-height:21px;color:#485268}
 .ep-rule {cursor:pointer}
-.ep-rule:has(:focus-visible) {outline:3px solid #4378fa;outline-offset:3px}
+.ep-rule:has(:focus-visible) {outline:3px solid var(--pw-brand);outline-offset:3px}
 .ep-rule.on::before {opacity:1}
 .ep-rule.on .ep-art {transform:scale(1.055)}
 .ep-rule.on .ep-paper::before {inset:calc(var(--top) + var(--move)) var(--rim) var(--rim)}
@@ -531,9 +531,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 }
 .ep-partner-tabs[data-active="dis"]:before{transform:translateX(100%)}
 .ep-partner-tabs button{position:relative;height:40px;line-height:28px;padding:0 8px;border-radius:20px;font-size:clamp(15px,1.05vw,17px);font-weight:500;color:#202638;transition:color .19s}
-.ep-partner-tabs button:hover{color:#2450ff}
+.ep-partner-tabs button:hover{color:var(--pw-brand)}
 .ep-partner-tabs button[aria-selected="true"]{color:#fff}
-.ep-partner-tabs button:focus-visible{outline:2px solid #3152f5;outline-offset:3px}
+.ep-partner-tabs button:focus-visible{outline:2px solid var(--pw-brand);outline-offset:3px}
 /* Share the row so that switching partner never moves the next section. */
 .ep-billing .ep-plans{grid-template-columns:minmax(0,1fr);gap:0}
 .ep-plan {grid-area:1/1;min-width:0}
@@ -601,7 +601,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 .ep-shot:last-child svg{width:21px;height:21px;position:relative;left:-2px;top:-1px;rotate:-12deg;filter:drop-shadow(0 2px 3px #4c69e426)}
 .ep-shot:last-child svg path:first-child{stroke:#4f60f7;fill:#7789ff}
 .ep-shot:last-child svg path:last-child{stroke:#4f60f7}
-.ep-shot:is(:hover,:focus-visible) h3{color:#1366ec}
+.ep-shot:is(:hover,:focus-visible) h3{color:var(--pw-brand)}
 .ep-shot:is(:hover,:focus-visible) svg{animation:ep-symbol-pop 1.5s ease-in-out infinite}
 .ep-shot:nth-child(1):is(:hover,:focus-visible) svg path[stroke]{transform-origin:center;animation:ep-orbit 1.5s ease-in-out infinite}
 .ep-shot:nth-child(3):is(:hover,:focus-visible) svg path:not([stroke]){transform-origin:center 90%;animation:ep-bars 1.5s ease-in-out infinite}

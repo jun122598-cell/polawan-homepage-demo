@@ -53,12 +53,12 @@
 .dev-enter{
   display:inline-flex;justify-content:center;align-items:center;gap:10px;
   min-width:132px;height:46px;border-radius:9px;
-  font-size:16px;font-weight:500;color:#2853ef;background:white;
+  font-size:16px;font-weight:500;color:var(--pw-brand);background:white;
   box-shadow:0 5px 18px #163c9f29;
   transition:box-shadow .25s,color .25s;
 }
 .dev-enter svg{width:16px;height:16px;transition:transform .28s}
-.dev-enter:hover{box-shadow:0 6px 22px #0e20605c;color:#5034df}
+.dev-enter:hover{box-shadow:0 6px 22px #0e20605c;color:var(--pw-brand)}
 .dev-enter:hover svg{transform:translate(2px,-2px)}
 .dev-enter:focus-visible{outline-color:white}
 .dev-practice{

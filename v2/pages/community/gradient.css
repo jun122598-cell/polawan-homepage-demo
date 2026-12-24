@@ -4,7 +4,7 @@
 :where(.gradient-cards) .xp-pair{
   --ink:#152955;
   --secondary:#455a81;
-  --accent:#365cf0;
+  --accent:var(--pw-brand);
   --action:linear-gradient(105deg,#1766ed,#6047e9);
   --ink-light:#56688a;
 }
@@ -35,18 +35,12 @@
 :where(.gradient-cards) .np-call .np-field{background:linear-gradient(90deg,#ffffff5c 1px,transparent 1px) center top/8.76cqw 8.76cqw,linear-gradient(#ffffff5c 1px,transparent 1px) center top/8.76cqw 8.76cqw}
 :where(.gradient-cards) .np-maas .np-field{background:radial-gradient(circle,#4d5fb737 .85px,transparent 1.25px) 0 0/8px 8px}
 :where(.gradient-cards) .np-mark{box-shadow:0 3px 10px #446ec719,inset 0 0 0 1px #ffffffbf}
-:where(.gradient-cards) .np-title svg,
-:where(.gradient-cards) .np-cover .rating svg,
-:where(.gradient-cards) .xp-card .rating svg{color:var(--accent)}
-:where(.gradient-cards) .np-cover .rating svg,
-:where(.gradient-cards) .xp-card .rating svg{fill:currentColor}
+:where(.gradient-cards) .np-title svg{color:var(--accent)}
 :where(.gradient-cards) .np-desc,
 :where(.gradient-cards) .np-cover .rating span,
 :where(.gradient-cards) .xp-desc,
 :where(.gradient-cards) .xp-entry,
 :where(.gradient-cards) .xp-card .rating span{color:var(--secondary)}
-:where(.gradient-cards) .np-cover .rating strong,
-:where(.gradient-cards) .xp-card .rating strong{color:var(--ink)}
 :where(.gradient-cards) .np-sheet,
 :where(.gradient-cards) .np-console{box-shadow:0 0 0 2px #ffffff73,0 7px 26px #3457b82b}
 :where(.gradient-cards) .np-prompt,

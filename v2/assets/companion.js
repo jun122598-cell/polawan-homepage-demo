@@ -89,6 +89,7 @@ function openReward(isGift=false){
 window.PWCheckinUI={open:()=>openReward(),openGift:()=>openReward(true)};
 function remind(){
   clearTimeout(reminder);
+  if(!document.getElementById('pw-gallery')?.hidden)return;
   const r=read();
   if(!r.loggedIn||r.signed||muted===r.today||chatOpen()||document.hidden)return;
   try{if(localStorage.getItem(markKey())===r.today)return}catch{}

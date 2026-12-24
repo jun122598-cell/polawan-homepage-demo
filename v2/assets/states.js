@@ -32,18 +32,17 @@
   return ''
  }
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const motionStamps={'loading':'f93e98a2dff5','loading-trio':'66a099b39ab7'};
+ const boot=document.getElementById('pw-boot');
+ const loadingURL=boot?.querySelector('img')?.getAttribute('src')||'./assets/states/loading.svg';
  const artURL=(kind,download=false)=>{
-  const stamp=motionStamps[kind];
-  return './assets/states/'+kind+'.svg'+(stamp?'?rev='+stamp+(reduce.matches&&!download?'#still':''):'')
+  if(kind==='loading')return loadingURL+(reduce.matches&&!download?'#still':'');
+  return './assets/states/'+kind+'.svg'
  };
  reduce.addEventListener('change',()=>{
-  for(const img of document.querySelectorAll('img.pw-state__art, img.ps-detail-art')){
-   const key=img.getAttribute('src')?.split('/').pop().split('.')[0];
-   if(Object.hasOwn(motionStamps,key))img.src=artURL(key)
+  for(const img of document.querySelectorAll('img:is(.pw-state__art,.ps-detail-art)[src*="/loading.svg"]')){
+   img.src=artURL('loading')
   }
  });
- const boot=document.getElementById('pw-boot');
  if(boot){
   const star=boot.querySelector('img');
   if(reduce.matches)star.src=artURL('loading');
@@ -122,7 +121,7 @@
  };
  const issueBody=(kind,copy)=>{
   const [title,label]=issues[kind];
-  return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="#f28a07"/><path d="M8 4.2v4.5" stroke="#fff" stroke-linecap="round" stroke-width="1.5"/><circle cx="8" cy="11.3" r=".85" fill="#fff"/></svg>'+
+  return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="var(--pw-warning)"/><path d="M8 4.2v4.5" stroke="#fff" stroke-linecap="round" stroke-width="1.5"/><circle cx="8" cy="11.3" r=".85" fill="#fff"/></svg>'+
    '<span role="status" aria-atomic="true">'+escape(copy||title)+'</span><button type="button">'+label+'</button>'
  };
  const connection=document.createElement('div');

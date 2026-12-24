@@ -7,7 +7,7 @@
  const modes={panel:'卡片',inline:'紧凑',mini:'迷你',page:'整页'};
  const usage={
   empty:'列表暂时没有内容时，指向有内容的页面。',search:'保留关键词，允许重新输入或清空筛选。',posts:'在自己的主页提供发帖入口，查看他人主页时隐藏。',saved:'区分未收藏和无权查看，提供浏览入口。',messages:'只看未读时，读完后可以回到全部消息。',gift:'在兑换记录弹窗中引导前往积分商城。',
-  login:'登录成功后继续访问原内容。',forbidden:'提供身份认证入口，不显示受限内容。',missing:'失效的地址保留顶栏，并提供可用的返回路径。',offline:'整页无法访问时显示。编辑期间断网使用顶部提示。',failed:'只替换加载失败的区域，保留其他内容和输入。',maintenance:'说明服务暂不可用，提供可用的退出路径。',loading:'四角星轻转，蓝紫流光随之渐变，3.6 秒循环。','loading-trio':'三颗星依次跃起，循环 1.8 秒。'
+  login:'登录成功后继续访问原内容。',forbidden:'提供身份认证入口，不显示受限内容。',missing:'失效的地址保留顶栏，并提供可用的返回路径。',offline:'整页无法访问时显示。编辑期间断网使用顶部提示。',failed:'只替换加载失败的区域，保留其他内容和输入。',maintenance:'说明服务暂不可用，提供可用的退出路径。',loading:'四角星轻转，蓝紫流光随之渐变，3.6 秒循环。'
  };
  const dialog=document.createElement('dialog');
  dialog.className='pw-spec';dialog.setAttribute('aria-labelledby','pw-spec-title');document.body.append(dialog);
@@ -39,13 +39,13 @@
   return '<div class="ps-grid">'+keys.map(k=>entry(k)).join('')+'</div>'
  }
  function paint(){
-  root.innerHTML=`<div class="wrap ps-wrap"><div class="ps-title"><h1>状态与反馈</h1>
+  root.innerHTML=PWDocs.frame(tab,`<div class="wrap ps-wrap"><div class="ps-title"><h1>状态与反馈</h1>
     <a class="ps-guide" href="#states/guide">${book}使用规范</a></div>
     <div class="ps-tools"><nav aria-label="状态分类">${Object.entries(groups).map(([key,v])=>`<a href="#states/${key}" ${key===tab?'aria-current="page"':''}>${v}</a>`).join('')}</nav>
     ${tab==='notice'?'':'<div class="ps-modes" role="group" aria-label="控件尺寸">'+row(modes,mode,'mode')+'</div>'}</div>
     ${body()}
     ${tab==='notice'?'':`<div class="ps-paths"><strong>实际页面</strong>${sections[tab].map((href,j)=>'<a href="'+href+'">'+(tab==='empty'?['搜索无结果','项目简报','兑换记录']:['页面不存在','无权限','加载失败','网络中断','服务维护'])[j]+' ↗</a>').join('')}</div>`}
-   </div>`
+   </div>`);
  }
  const examples={
   panel:['search','内容卡片','社区搜索、帖子和收藏列表','12 / 6 / 20'],
@@ -111,16 +111,20 @@
   selected=sets[tab]?.includes(key)?key:sets[tab]?.[0];
   document.title='状态与反馈 · PolaWan';
   if(dialog.open)dialog.close();
+  if(PWDocs.has(section)){root.innerHTML=PWDocs.render(section);return}
   if(section==='guide'){
    document.title='状态与反馈规范 · PolaWan';
-   root.innerHTML=guide();return
+   root.innerHTML=PWDocs.frame('guide',guide());return
   }
   paint();
-  if(tab==='notice'&&['loading','loading-trio'].includes(variant))spec(variant)
+  if(tab==='notice'&&(variant==='loading'||variant?.startsWith('loading-'))){
+   if(variant!=='loading')history.replaceState(history.state,'','#states/notice/loading');
+   spec('loading')
+  }
  }
  function spec(key){
-  const motion=key==='loading'||key==='loading-trio';
-  const title=motion?'加载动效':S.preset(key).title;
+  const motion=key==='loading';
+  const title=motion?'加载动效 · 单星流光':S.preset(key).title;
   const activeSize=motion?'inline':mode;
   const dimensions=Object.entries(modes).map(([k,v])=>`<tr ${activeSize===k?'class="is-current"':''}><th scope="row">${v}</th>${sizes[k].map(n=>'<td>'+n+'</td>').join('')}</tr>`).join('');
   dialog.innerHTML=`<header><h2 id="pw-spec-title">${title}</h2><button type="button" aria-label="关闭">${S.closeIcon}</button></header>
@@ -135,27 +139,14 @@
    stage.append(dialog.querySelector('img'));
    const caption=document.createElement('span');
    caption.textContent='正在加载';stage.append(caption);
-   const opts=document.createElement('div');opts.className='ps-toggle';
-   opts.setAttribute('role','group');opts.setAttribute('aria-label','加载动效');
-   opts.innerHTML=row({loading:'单星流光','loading-trio':'三星交替'},key,'motion');
-   const meta=dialog.querySelector('p'),actions=dialog.querySelector('.ps-spec-actions');
-   const save=actions.querySelector('a'),toggle=document.createElement('button');
+   const actions=dialog.querySelector('.ps-spec-actions'),toggle=document.createElement('button');
    toggle.type='button';toggle.textContent='尺寸规范';toggle.setAttribute('aria-expanded','false');
    table.hidden=true;actions.prepend(toggle);
    toggle.onclick=()=>{
     table.hidden=!table.hidden;toggle.setAttribute('aria-expanded',String(!table.hidden));
     toggle.textContent=table.hidden?'尺寸规范':'收起规范'
    };
-   dialog.querySelector('header').after(opts,stage);
-   opts.onclick=e=>{
-    const button=e.target.closest('[data-motion]'),next=button?.dataset.motion;
-    if(!next||next===key)return;
-    key=next;
-    opts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    stage.querySelector('img').src=S.artURL(key);
-    meta.textContent=usage[key];save.href=S.artURL(key,true);save.download='PolaWan-'+key+'.svg';
-    history.replaceState(history.state,'','#states/notice/'+key)
-   };
+   dialog.querySelector('header').after(stage);
    dialog.querySelector('h2').tabIndex=-1;
    dialog.querySelector('h2').setAttribute('autofocus','')
   }
@@ -205,7 +196,7 @@
  root.addEventListener('input',e=>{if(e.target.id==='ps-input')validate()});
  root.addEventListener('submit',e=>{e.preventDefault();if(validate())S.toast('校验通过','success');else root.querySelector('#ps-input').focus()});
  dialog.addEventListener('close',()=>{
-  if(['#states/notice/loading','#states/notice/loading-trio'].includes(location.hash)&&!dialog.open)history.replaceState(history.state,'','#states/notice')
+  if(location.hash==='#states/notice/loading'&&!dialog.open)history.replaceState(history.state,'','#states/notice')
  });
  dialog.addEventListener('click',e=>{if(e.target===dialog&&!dialog.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentElement)){
   const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()

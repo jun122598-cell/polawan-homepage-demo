@@ -3,7 +3,7 @@
 .pr-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 .pr-card{container:product / inline-size;overflow:hidden}
 .pr-card .np-cover{border-radius:0}
-.pr-place{position:absolute;top:15%;display:flex;align-items:center;gap:1px;color:#2857ef}
+.pr-place{position:absolute;top:15%;display:flex;align-items:center;gap:1px;color:var(--pw-brand)}
 .pr-place svg:last-child{transform:scaleX(-1)}
 .pr-place b{font:italic 700 clamp(26px,5.84cqw,32px)/1 Arial,sans-serif;letter-spacing:-.045em;padding-right:2px}
 .pr-card:nth-child(2) .pr-place{color:#6952d2}
@@ -11,7 +11,7 @@
 .pr-card .np-desc{top:64%}
 .pr-bottom,.pr-value,.pr-score,.pr-link{display:flex;align-items:center}
 .pr-bottom{min-height:80px;padding:16px 26px;gap:20px;white-space:nowrap}
-.pr-score,.pr-value{gap:6px;color:var(--accent,var(--blue))}
+.pr-score,.pr-score:hover,.pr-value{gap:6px;color:var(--pw-warning)}
 .pr-score{margin-right:auto}
 .pr-score svg{fill:currentColor}
 .pr-score strong{font:600 26px/1.25 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}

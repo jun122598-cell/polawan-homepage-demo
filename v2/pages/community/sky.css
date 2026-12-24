@@ -22,7 +22,7 @@
   transition:box-shadow .3s,transform .35s cubic-bezier(.22,.8,.3,1);
 }
 .sky-compose>svg{color:#5b6382;flex-shrink:0}
-.sky-action{color:#3159e7;font-size:15px;font-weight:500;display:flex;align-items:center;gap:5px}
+.sky-action{color:var(--pw-brand);font-size:15px;font-weight:500;display:flex;align-items:center;gap:5px}
 .sky-action svg{transition:transform .28s}
 .sky-cues{position:relative;color:#6e768d;flex:1;overflow:hidden;min-width:0;height:24px}
 .sky-cues span{position:absolute;inset:0;display:block;overflow:hidden;text-overflow:ellipsis;line-height:24px;opacity:0;animation:pw-cue 12s linear infinite}
@@ -35,7 +35,7 @@
  .sky-compose:hover .sky-action svg{transform:translate(2px,-2px)}
 }
 .sky-compose:active{transform:scale(.99)}
-.sky-compose:focus-visible{outline:3px solid #486df7;outline-offset:4px}
+.sky-compose:focus-visible{outline:3px solid var(--pw-brand);outline-offset:4px}
 .sky-banner.polaris .intro{padding-left:5.2%}
 .sky-banner.polaris .intro p{max-width:42cqw}
 .sky-banner.polaris h1{font-size:clamp(23px,5cqw,50px)}

@@ -54,7 +54,7 @@ html:has(#dialog[open] .pw-re) { overflow:hidden }
   font-size:13px;
   background:#fff7ef;
 }
-#m-form .re-reason b { flex:none; font-weight:600; color:#ad4a12 }
+#m-form .re-reason b { flex:none; font-weight:600; color:var(--pw-warning) }
 #m-form .re-reason span { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere }
 #m-form .re-field { display:flex; flex-direction:column; gap:7px; min-width:0 }
 #m-form .re-field > :first-child { display:flex; align-items:center; gap:9px; color:#242d41; font-weight:500 }
@@ -76,7 +76,7 @@ html:has(#dialog[open] .pw-re) { overflow:hidden }
   transition:border-color .15s, box-shadow .15s;
 }
 #m-form :is(input:not([type=checkbox],[type=radio]),textarea,select):focus {
-  border-color:#6488ff;
+  border-color:var(--pw-brand);
   box-shadow:0 0 0 3px #315aff10;
 }
 #m-form input:disabled { background:#f5f7fb; color:#838da2; cursor:not-allowed }
@@ -109,11 +109,11 @@ html:has(#dialog[open] .pw-re) { overflow:hidden }
   transition:background .12s, border-color .12s;
 }
 #m-form .re-modes label:hover span { background:#f5f8ff; border-color:#b0c3ff }
-#m-form .re-modes input:checked + span { background:#edf3ff; border-color:#4873ff; color:#204fea; font-weight:500 }
-#m-form .re-modes input:focus-visible + span { outline:2px solid #6889ff; outline-offset:2px }
+#m-form .re-modes input:checked + span { background:#edf3ff; border-color:var(--pw-brand); color:var(--pw-brand); font-weight:500 }
+#m-form .re-modes input:focus-visible + span { outline:2px solid var(--pw-brand); outline-offset:2px }
 #m-form #re-thumbs { display:contents }
 #m-form .re-gallery { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
-#m-form #re-upload, #m-form .re-thumb [data-preview] { border-radius:9px; background:#f7f9ff; color:#365cf2; font-size:13px; height:56px }
+#m-form #re-upload, #m-form .re-thumb [data-preview] { border-radius:9px; background:#f7f9ff; color:var(--pw-brand); font-size:13px; height:56px }
 #m-form #re-upload { padding:0 20px; border:1px dashed #adc0fd; gap:8px }
 #m-form #re-upload:hover { background:#eef4ff; border-color:var(--blue) }
 #m-form .re-thumb { position:relative }
@@ -130,7 +130,7 @@ html:has(#dialog[open] .pw-re) { overflow:hidden }
   background:#384155;
   color:white;
 }
-#m-form .re-thumb [data-remove]:hover { background:#c53434 }
+#m-form .re-thumb [data-remove]:hover { background:var(--pw-error) }
 #m-form .re-preview { padding:0; border:0; width:fit-content; max-width:95vw; max-height:95dvh; border-radius:12px; background:#202332 }
 #m-form .re-preview img { display:block; max-width:95vw; max-height:95dvh; object-fit:contain }
 #m-form .re-preview button { position:absolute; right:12px; top:12px; width:38px; height:38px; border-radius:50%; background:#111a; color:white }
@@ -148,8 +148,8 @@ html:has(#dialog[open] .pw-re) { overflow:hidden }
 #m-form .re-footer button { height:40px; padding:0 22px; border-radius:9px; font-size:14px; font-weight:500 }
 #m-form #re-cancel { border:1px solid var(--re-stroke) }
 #m-form #re-cancel:hover { background:#f8faff }
-#m-form .re-error { flex-basis:100%; color:#c5302d; font-size:13px }
-#m-form [aria-invalid=true]:is(input,textarea,select) { border-color:#d95252; box-shadow:0 0 0 3px #d9525212 }
+#m-form .re-error { flex-basis:100%; color:var(--pw-error); font-size:13px }
+#m-form [aria-invalid=true]:is(input,textarea,select) { border-color:var(--pw-error); box-shadow:0 0 0 3px #d9525212 }
 
 @media (max-height:820px) and (min-width:701px) {
   #dialog[open]:has(#m-form.pw-re) { max-height:calc(100dvh - 28px) }

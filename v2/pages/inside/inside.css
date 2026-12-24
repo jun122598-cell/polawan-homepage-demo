@@ -5,7 +5,7 @@
 .plan-copy>p{font-size:clamp(16px,1.16vw,20px);line-height:1.65;color:#49525f;text-wrap:pretty}
 .plan-copy ol{list-style:none;padding:0;margin:clamp(24px,2.5vw,46px) 0 22px;counter-reset:step}
 .plan-copy li{margin:0;position:relative;padding:clamp(14px,1.2vw,22px) 0 clamp(14px,1.2vw,22px) 44px;border-top:1px solid #e4e9f1;counter-increment:step}
-.plan-copy li:before{position:absolute;left:0;top:clamp(14px,1.2vw,22px);font:500 16px/1.65 var(--face);color:#315cff;content:counter(step,decimal-leading-zero)}
+.plan-copy li:before{position:absolute;left:0;top:clamp(14px,1.2vw,22px);font:500 16px/1.65 var(--face);color:var(--pw-brand);content:counter(step,decimal-leading-zero)}
 .plan-copy h2{font-size:clamp(18px,1.2vw,22px);letter-spacing:0;line-height:1.4}
 .plan-copy li p{font-size:clamp(14px,1vw,17px);line-height:1.6;color:#515c6c;margin:5px 0 0}
 .plan-image{position:relative;overflow:hidden;align-self:stretch;border-radius:clamp(20px,2.2vw,38px);background:#f0f5fb}

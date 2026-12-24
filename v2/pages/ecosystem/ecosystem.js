@@ -38,7 +38,7 @@
   stroke-width="1.65"
   stroke-linecap="round"
   stroke-linejoin="round"
-><circle cx="12" cy="12" r="10" />  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" stroke="#1366ec" />  <path d="M2 12h20" stroke="#1366ec" /></svg></span><h3>2000+ 区域销售网络</h3></div>
+><circle cx="12" cy="12" r="10" />  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" stroke="var(--pw-brand)" />  <path d="M2 12h20" stroke="var(--pw-brand)" /></svg></span><h3>2000+ 区域销售网络</h3></div>
           <p><span>通过万联易达</span>对接本地企业客户</p>
         </a>
         <a class="ep-shot" href="#ep-partner-dev">
@@ -53,7 +53,7 @@
   stroke-width="1.65"
   stroke-linecap="round"
   stroke-linejoin="round"
-><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />  <line x1="6" x2="6.01" y1="6" y2="6" stroke="#1366ec" />  <line x1="6" x2="6.01" y1="18" y2="18" stroke="#1366ec" /></svg></span><h3>技术平台支持</h3></div>
+><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />  <line x1="6" x2="6.01" y1="6" y2="6" stroke="var(--pw-brand)" />  <line x1="6" x2="6.01" y1="18" y2="18" stroke="var(--pw-brand)" /></svg></span><h3>技术平台支持</h3></div>
           <p><span>直接调用</span>模型、知识库和工作流</p>
         </a>
         <a class="ep-shot" href="#ep-rights">
@@ -68,7 +68,7 @@
   stroke-width="1.65"
   stroke-linecap="round"
   stroke-linejoin="round"
-><path d="M12 16v5" />  <path d="M16 14v7" />  <path d="M20 10v11" />  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" stroke="#1366ec" />  <path d="M4 18v3" />  <path d="M8 14v7" /></svg></span><h3>多种收益方式</h3></div>
+><path d="M12 16v5" />  <path d="M16 14v7" />  <path d="M20 10v11" />  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" stroke="var(--pw-brand)" />  <path d="M4 18v3" />  <path d="M8 14v7" /></svg></span><h3>多种收益方式</h3></div>
           <p>按<span>成功</span>调用分成，按成交计佣</p>
         </a>
         <a class="ep-shot" href="#community">
@@ -83,7 +83,7 @@
   stroke-width="1.65"
   stroke-linecap="round"
   stroke-linejoin="round"
-><path d="m3 11 18-5v12L3 14v-3z" stroke="#1366ec" />  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg></span><h3>市场推广资源</h3></div>
+><path d="m3 11 18-5v12L3 14v-3z" stroke="var(--pw-brand)" />  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg></span><h3>市场推广资源</h3></div>
           <p>联合区域渠道和社区推广</p>
         </a>
       </div>

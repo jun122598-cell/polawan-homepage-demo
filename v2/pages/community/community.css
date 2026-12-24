@@ -1,21 +1,21 @@
 /* 社区只在对应路由启用，共用布局由站点外壳提供。 */
-@import url("./base.css?rev=ba2ec9011aec");
-@import url("./sky.css");
-@import url("./native.css");
+@import url("./base.css?rev=7b0142bc68ea");
+@import url("./sky.css?rev=b456ca409fc9");
+@import url("./native.css?rev=b17f0bb0cfb3");
 @import url("./square.css");
-@import url("./gradient.css");
-@import url("./ranking.css");
-@import url("./exchange.css?rev=9703ff771db1");
-@import url("./forum.css?rev=86bfe84f4859");
-@import url("./requests.css");
-@import url("./request-detail.css?rev=88ebc4569607");
-@import url("./ratings.css?rev=d7a97aaa2921");
-@import url("./product-detail.css");
+@import url("./gradient.css?rev=47780a917a4b");
+@import url("./ranking.css?rev=129eccf0cc4c");
+@import url("./exchange.css?rev=88e269505420");
+@import url("./forum.css?rev=d334d7d5ef3b");
+@import url("./requests.css?rev=36b5580268c3");
+@import url("./request-detail.css?rev=a15cf4fa6fd3");
+@import url("./ratings.css?rev=6769391db7f9");
+@import url("./product-detail.css?rev=c4d471689694");
 @import url("./product-invite.css");
-@import url("./search.css?rev=3e37b63f9fcf");
-@import url("./request-square.css");
-@import url("./request-threads.css");
-@import url("./request-editor.css");
+@import url("./search.css?rev=3b88187c0795");
+@import url("./request-square.css?rev=359d9c935c24");
+@import url("./request-threads.css?rev=c255834a0af5");
+@import url("./request-editor.css?rev=df52c47c5e8a");
 
 /* 定稿配色，候选方案从 skins 覆盖这三个属性。 */
 :where(#community-root) {

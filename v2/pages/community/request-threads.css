@@ -31,9 +31,9 @@
 .rt-form textarea::placeholder{color:#72819a}
 .rt-limit{flex:none;font:12px/1.5 Arial;color:var(--muted)}
 .rt-form button{flex:none;font-weight:500;min-width:76px;height:34px;color:#fff;background:var(--blue);font-size:14px;border-radius:7px}
-.rt-form button:not(:disabled):hover{background:#1643eb;color:#fff}
+.rt-form button:not(:disabled):hover{background:var(--pw-brand);color:#fff}
 .rt-form button:disabled{opacity:1;color:#5873ba;background:#eaf0ff}
-.rt-error:not(:empty){font-size:13px;color:#b23642;margin-top:10px}
+.rt-error:not(:empty){font-size:13px;color:var(--pw-error);margin-top:10px}
 @container hub (max-width:540px){
  .rt-intro{padding-bottom:12px}
  .pn-offer{--rt-offset:0px}

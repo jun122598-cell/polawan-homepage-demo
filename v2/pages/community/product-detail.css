@@ -16,7 +16,7 @@
 .pd-copy p{margin-bottom:20px;line-height:1.75;color:#495d7f;font-size:15px;max-width:430px}
 .pd-actions{margin-top:auto}
 .pd-actions .primary{order:-1}
-.pd-actions .pr-invite{color:#2946b8;padding:0 15px;border-radius:8px;background:#ffffffc9}
+.pd-actions .pr-invite{color:var(--pw-brand);padding:0 15px;border-radius:8px;background:#ffffffc9}
 .pd-actions .pr-invite:hover{color:var(--blue);background:white}
 .pd-sample{position:relative;isolation:isolate;--action:linear-gradient(105deg,#1766ed,#6047e9);--ink:#152955;--ink-light:#56688a}
 .pd-sample .np-view{right:9%;width:83%;left:auto;top:auto;height:clamp(180px,24cqw,260px);bottom:-4px}
@@ -27,7 +27,7 @@
 .pd-feedback{padding:25px clamp(22px,4cqw,48px);display:grid;grid-template-columns:40% 1fr;align-items:center}
 .pd-avg h3{font-size:16px}
 .pd-avg>div{margin:6px 0;flex-wrap:wrap;gap:4px 16px}
-.pd-avg strong{font:600 40px/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1px}
+.pd-avg strong{color:var(--pw-warning);font:600 40px/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1px}
 .pd-avg small{color:var(--muted)}
 .pc-fraction{position:relative}
 .pc-fraction .lit{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--filled)) 0 0)}
@@ -37,8 +37,8 @@
 .pd-distribution span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .pd-distribution progress{height:7px;width:100%;min-width:0;border:0;appearance:none;overflow:hidden;background:#edf1f8;border-radius:5px}
 .pd-distribution progress::-webkit-progress-bar{background:#edf1f8}
-.pd-distribution progress::-webkit-progress-value{background:var(--review-accent);border-radius:5px}
-.pd-distribution progress::-moz-progress-bar{background:var(--review-accent);border-radius:5px}
+.pd-distribution progress::-webkit-progress-value{background:var(--pw-warning);border-radius:5px}
+.pd-distribution progress::-moz-progress-bar{background:var(--pw-warning);border-radius:5px}
 @media(prefers-reduced-motion:no-preference){
  .pd-sample .np-view{animation:pd-show .48s cubic-bezier(.16,.86,.32,1) both}
  @keyframes pd-show{from{transform:translateY(18px);opacity:.3}}

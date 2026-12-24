@@ -1,10 +1,10 @@
 /* State surfaces • defined once for the portal, community, account and assistant. */
 :root{
- --pw-state-title:#191c22;--pw-state-description:#68738a;--pw-state-brand:#2852ff;--pw-state-violet:#7245ff;
+ --pw-state-title:#191c22;--pw-state-description:#68738a;--pw-state-brand:var(--pw-brand);--pw-state-violet:#7245ff;
  --pw-state-surface:#fff;--pw-state-canvas:#f5f7fb;--pw-state-gap-art:12px;--pw-state-gap-text:6px;--pw-state-gap-action:20px;
  --pw-state-radius:16px;--pw-state-radius-button:8px;--pw-state-info:var(--pw-state-brand);
- --pw-state-success:#12866f;--pw-state-warning:#b46b12;--pw-state-error:#c04434;
- --pw-state-gradient:linear-gradient(110deg,var(--pw-state-brand),var(--pw-state-violet))
+ --pw-state-success:var(--pw-success);--pw-state-warning:var(--pw-warning);--pw-state-error:var(--pw-error);
+ --pw-state-gradient:linear-gradient(110deg,#2852ff,var(--pw-state-violet))
 }
 .pw-state,.pw-state *,.pw-toast,.pw-connect,.pw-feedback{box-sizing:border-box}
 .pw-state{
@@ -37,7 +37,7 @@
  padding:6px var(--pad-x);margin:0;border:none;border-radius:var(--pw-state-radius-button);background:var(--pw-state-gradient);color:#fff;box-shadow:0 4px 12px #3957e51c;
  cursor:pointer;text-align:center;text-decoration:none;font:500 var(--action-font)/1.45 var(--face);transition:box-shadow .16s,transform .16s,filter .16s
 }
-:is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__actions>:is(button,a):nth-child(n+2){background:#eef3ff;color:#234ce6;box-shadow:none}
+:is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__actions>:is(button,a):nth-child(n+2){background:#eef3ff;color:var(--pw-brand);box-shadow:none}
 :is(body,#pw-personal,#pw-copilot,#dialog,#community-root) .pw-state .pw-state__actions>:is(button,a):hover{filter:brightness(1.05);box-shadow:0 6px 16px #3752cc26;transform:translateY(-1px)}
 .pw-state__actions :focus-visible,.pw-toast button:focus-visible,.pw-connect button:focus-visible{outline:2px solid var(--pw-state-brand);outline-offset:3px}
 #pw-exception{background:radial-gradient(ellipse 66% 65% at 50% 2%,#edf5ff,transparent),#fafbfe}
@@ -65,7 +65,7 @@ body .pa-modal .pa-error:not(:empty),body #community-root .pw-field-error:not(:e
  color:var(--pw-state-error);font:400 13px/20px var(--face);text-align:left;overflow-wrap:anywhere
 }
 body :is(#m-form,#community-root,.pa-verification,.pa-modal,#pw-gallery) :is(input,textarea,select)[aria-invalid=true]{
- border-color:#d76658;box-shadow:0 0 0 3px #c0443410;outline:0
+ border-color:var(--pw-error);box-shadow:0 0 0 3px #ef403310;outline:0
 }
 .pw-field-error:empty{display:none}
 @media(max-width:680px){

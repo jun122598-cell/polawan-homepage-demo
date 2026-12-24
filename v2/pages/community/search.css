@@ -39,7 +39,7 @@
 .has-results #filters{flex:none;width:auto;white-space:nowrap;overflow:visible}
 .has-results #filters button{color:#4b628b}
 .has-results #filters button:hover{color:var(--blue)}
-.has-results #feed mark,#pw-suggestions mark{color:#2457ec;background:transparent}
+.has-results #feed mark,#pw-suggestions mark{color:var(--pw-brand);background:transparent}
 .qs-tabs{display:flex;gap:clamp(18px,2vw,36px);align-items:center;padding:0 var(--pad);overflow:auto}
 .qs-tabs button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-width:max-content;height:58px;color:#55617a;position:relative;font-size:15px}
 .qs-tabs button span{font-size:13px;font-variant-numeric:tabular-nums}

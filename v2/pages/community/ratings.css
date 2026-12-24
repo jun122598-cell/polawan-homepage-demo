@@ -1,5 +1,4 @@
 /* Product reviews. Native radio groups support tap, hover and keyboard. */
-:where(#community-root,#pw-review,.pc-stars,.pd-distribution){--review-accent:#ed8164}
 html:has(#dialog[open] #pw-review){overflow:hidden}
 #dialog:has(#pw-review){width:min(512px,100vw - 32px);max-height:calc(100dvh - 36px);padding:26px 28px 24px;overscroll-behavior:contain}
 #dialog:has(#pw-review)>.row button{width:30px;height:30px;margin-right:-5px;border-radius:7px;color:#67738b}
@@ -21,17 +20,17 @@ html:has(#dialog[open] #pw-review){overflow:hidden}
 .pr-overall{padding:24px 0 20px;justify-content:space-between;margin-inline:-4px}
 .pr-overall label{gap:7px;flex:1}
 .pr-overall label span{height:42px;width:42px;background:#eff2f9;border-radius:11px;color:#c3cde0}
-.pr-overall label.is-lit span{background:#fff0ea;color:var(--review-accent)}
+.pr-overall label.is-lit span{background:#fff0ea;color:var(--pw-warning)}
 .pr-overall label em{font-size:13px;color:#74829a;font-style:normal}
-.pr-overall label.is-choice em{color:#ad4e34;font-weight:600}
+.pr-overall label.is-choice em{color:var(--pw-warning);font-weight:600}
 .pr-break,.pr-foot{display:flex;align-items:center;gap:8px}
 .pr-break{padding-top:15px;border-top:1px solid var(--line);font-weight:500;margin-bottom:7px}
 .pr-break small{font-size:12px;color:var(--muted)}
-.pr-break button{margin-left:auto;font-size:12px;color:#4362ce}
+.pr-break button{margin-left:auto;font-size:12px;color:var(--pw-brand)}
 .pr-dimensions{display:grid;gap:2px}
 .pr-subrate>span{font-size:14px;color:#48546c;width:28%}
 .pr-subrate label{height:34px;flex:1}
-.pr-subrate label.is-lit span,.pc-stars .lit{color:var(--review-accent)}
+.pr-subrate label.is-lit span,.pc-stars .lit{color:var(--pw-warning)}
 .pr-body{position:relative;margin-top:16px}
 #pw-review textarea{display:block;margin:0;font-size:14px;line-height:1.65;border-radius:10px;border:1px solid #e1e7f1;outline:none;padding:12px 14px 30px;background:#f8faff;min-height:112px;resize:none}
 #pw-review textarea::placeholder{color:#8793a8}
@@ -39,9 +38,9 @@ html:has(#dialog[open] #pw-review){overflow:hidden}
 .pr-body small{position:absolute;bottom:9px;right:13px;font:12px/17px Arial;color:#74819b}
 .pr-foot{margin-top:20px;justify-content:flex-end;gap:12px}
 .pr-foot button{height:40px;font-size:14px;padding-inline:21px;border-radius:8px}
-.pr-foot [role=alert]{font-size:13px;color:#b53e1b;margin-right:auto}
+.pr-foot [role=alert]{font-size:13px;color:var(--pw-error);margin-right:auto}
 .pc-stars{display:inline-flex;gap:3px;color:#d5ddec}
-.pr-value a{font-size:13px;color:#375bcd;background:#eff4ff;padding:4px 9px;border-radius:6px;margin-right:8px}
+.pr-value a{font-size:13px;color:var(--pw-brand);background:#eff4ff;padding:4px 9px;border-radius:6px;margin-right:8px}
 .pr-value a:hover{color:var(--blue);background:#e4edff}
 .pr-bottom .pr-invite:hover{color:var(--blue)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -104,7 +103,7 @@ html:has(#dialog[open] #pw-review){overflow:hidden}
 .mall-goods .mall-info h3{font-size:20px;line-height:1.45}
 .mall-goods .mall-info p{margin-bottom:auto}
 #details .mall-credit{font-size:14px}
-#details #mall-quote{border-radius:8px;padding:12px;background:#f2f6ff;color:#214bc4}
+#details #mall-quote{border-radius:8px;padding:12px;background:#f2f6ff;color:var(--pw-brand)}
 @container hub (max-width:830px){
  .mall-goods .mall-info{padding:16px}
  .mall-goods .mall-info h3{font-size:18px}

@@ -366,19 +366,24 @@ function roleAction(k){
  if(k==='dis'&&stage==='需补充')return '重新提交';
  return ({'未开通':'去开通','需补充':'补充资料','审核中':'查看进度'})[stage]||'认证记录'
 }
+function statusTag(status){
+ if(status==='已通过'||status==='已结算')return 'pa-tag pa-success';
+ if(['需补充','审核中','待结算'].includes(status))return 'pa-tag pa-amber';
+ return status==='未开通'?'pa-tag pa-inactive':'pa-tag'
+}
 function identity(){
  function role(k){
   const dev=k==='dev', {stage,history}=state[k], inactive=stage==='未开通';
   const note=!inactive?history[0][1]:dev?
    (verified()?'已实名认证，确认协议即可开通。':'首次开通时需验证个人信息。'):
    (verified()?'已实名认证，可直接提交申请。':'完成实名认证后，向 PolaWan 提交申请。');
-  return '<article class="pa-role"><div class="pa-between"><span class="pa-symbol">'+i(dev?'code':'users',26)+'</span><span class="pa-tag '+(stage==='需补充'?'pa-amber':inactive?'pa-inactive':'')+'">'+stage+'</span></div>'+
+  return '<article class="pa-role"><div class="pa-between"><span class="pa-symbol">'+i(dev?'code':'users',26)+'</span><span class="'+statusTag(stage)+'">'+stage+'</span></div>'+
    '<h3>'+roleLabels[k]+'</h3><p>'+(dev?'提交插件，查看调用情况。':'推荐企业客户，查看推广及佣金记录。')+'</p>'+
    '<div class="pa-reason">'+esc(note)+'</div>'+
    '<div class="pa-between"><small>'+(inactive?'':date(history[0][2])+' 更新')+'</small>'+link('#account/identity/'+k,roleAction(k),inactive||stage==='需补充'?'pa-main':'pa-soft')+'</div></article>'
  }
  return '<section class="pa-sheet"><h1>身份认证</h1><div class="pa-row"><span class="pa-symbol">'+i('shield',25)+'</span><div><strong>实名认证</strong><p>万大圣账号 · '+accountLabel+'</p></div>'+
- (verified()?link(pages.real.route,i('check',15)+'已通过'+arrow,'pa-tag'):link(pages.real.route,'去认证','pa-main'))+'</div></section><div class="pa-cols">'+role('dev')+role('dis')+'</div>'+
+ (verified()?link(pages.real.route,i('check',15)+'已通过'+arrow,statusTag('已通过')):link(pages.real.route,'去认证','pa-main'))+'</div></section><div class="pa-cols">'+role('dev')+role('dis')+'</div>'+
  '<section class="pa-sheet"><h2>相关服务</h2>'+row('开发者工作台','管理已提交的插件，查看调用情况。','https://dev-developer.callwan.cn/','进入工作台')+row('分销合作',hasRole('dis')?'可生成专属邀请码。':'认证通过后，可使用专属邀请码推荐客户。','#ep-partner-dis','了解合作方式')+'</section>'
 }
 function switchAccount(){
@@ -538,7 +543,7 @@ function distribution(){
  return '<section class="pa-sheet"><div class="pa-between"><h1>我的分销记录</h1>'+link('#account','返回基本资料'+arrow)+'</div>'+
   (orders.length?'<p class="pa-fund-note">客户使用你的邀请码注册后，成交记录会显示在这里。推广佣金按月结算。</p>'+
    '<table class="pa-fund-orders"><thead><tr><th>客户</th><th>成交金额</th><th>结算状态</th></tr></thead><tbody>'+
-    orders.map(([name,amount,status])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+esc(amount)+'</td><td><span class="pa-tag'+(status==='待结算'?' pa-amber':'')+'">'+esc(status)+'</span></td></tr>').join('')+
+    orders.map(([name,amount,status])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+esc(amount)+'</td><td><span class="'+statusTag(status)+'">'+esc(status)+'</span></td></tr>').join('')+
    '</tbody></table>':window.PWState.block('empty',{
     size:'inline',title:'暂无分销记录',description:'受邀客户成交后，你可以在这里查看成交金额和结算状态。',
     action:{label:'去邀请客户',href:'#ep-partner-dis'}
