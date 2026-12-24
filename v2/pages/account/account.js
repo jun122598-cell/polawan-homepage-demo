@@ -375,16 +375,16 @@ function identity(){
  function role(k){
   const dev=k==='dev', {stage,history}=state[k], inactive=stage==='未开通';
   const note=!inactive?history[0][1]:dev?
-   (verified()?'已实名认证，确认协议即可开通。':'首次开通时需验证个人信息。'):
-   (verified()?'已实名认证，可直接提交申请。':'完成实名认证后，向 PolaWan 提交申请。');
+   (verified()?'已实名认证，确认协议即可开通':'首次开通时需验证个人信息'):
+   (verified()?'已实名认证，可直接提交申请':'完成实名认证后，向 PolaWan 提交申请');
   return '<article class="pa-role"><div class="pa-between"><span class="pa-symbol">'+i(dev?'code':'users',26)+'</span><span class="'+statusTag(stage)+'">'+stage+'</span></div>'+
-   '<h3>'+roleLabels[k]+'</h3><p>'+(dev?'提交插件，查看调用情况。':'推荐企业客户，查看推广及佣金记录。')+'</p>'+
+   '<h3>'+roleLabels[k]+'</h3><p>'+(dev?'提交插件，查看调用情况':'推荐企业客户，查看推广及佣金记录')+'</p>'+
    '<div class="pa-reason">'+esc(note)+'</div>'+
    '<div class="pa-between"><small>'+(inactive?'':date(history[0][2])+' 更新')+'</small>'+link('#account/identity/'+k,roleAction(k),inactive||stage==='需补充'?'pa-main':'pa-soft')+'</div></article>'
  }
  return '<section class="pa-sheet"><h1>身份认证</h1><div class="pa-row"><span class="pa-symbol">'+i('shield',25)+'</span><div><strong>实名认证</strong><p>万大圣账号 · '+accountLabel+'</p></div>'+
  (verified()?link(pages.real.route,i('check',15)+'已通过'+arrow,statusTag('已通过')):link(pages.real.route,'去认证','pa-main'))+'</div></section><div class="pa-cols">'+role('dev')+role('dis')+'</div>'+
- '<section class="pa-sheet"><h2>相关服务</h2>'+row('开发者工作台','管理已提交的插件，查看调用情况。','https://dev-developer.callwan.cn/','进入工作台')+row('分销合作',hasRole('dis')?'可生成专属邀请码。':'认证通过后，可使用专属邀请码推荐客户。','#ep-partner-dis','了解合作方式')+'</section>'
+ '<section class="pa-sheet"><h2>相关服务</h2>'+row('开发者工作台','管理已提交的插件，查看调用情况','https://dev-developer.callwan.cn/','进入工作台')+row('分销合作',hasRole('dis')?'可生成专属邀请码':'认证通过后，可使用专属邀请码推荐客户','#ep-partner-dis','了解合作方式')+'</section>'
 }
 function switchAccount(){
  const accountLink=(fresh,title,kind)=>{
@@ -591,7 +591,7 @@ function route(id){
  if(!logged()){
    root.innerHTML='<div class="wrap">'+window.PWState.block('login',{
     size:'page',title:inboxPage()?'登录后查看消息':'登录后查看个人设置',
-    description:inboxPage()?'查看与你有关的通知和互动。':'管理个人资料和身份认证。',
+    description:inboxPage()?'查看与你有关的通知和互动':'管理个人资料和身份认证',
     action:btn('enter','登录 / 注册','pa-main')
    })+'</div>';
    auth();return;

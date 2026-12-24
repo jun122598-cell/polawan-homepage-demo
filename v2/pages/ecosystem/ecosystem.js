@@ -93,7 +93,7 @@
   <section class="ep-wrap ep-types" id="ep-types" aria-labelledby="ep-partner">
     <div class="ep-center">
       <h2 id="ep-partner">合作伙伴模式</h2>
-      <p>你可以提供 AI 插件，也可以为有需求的企业推荐 CallWan。</p>
+      <p>你可以提供 AI 插件，也可以为有需求的企业推荐 CallWan</p>
     </div>
     <div class="ep-roles">
       <article id="ep-partner-dev" data-ep-row="dev" aria-labelledby="ep-role-dev">
@@ -131,11 +131,11 @@
           <div class="ep-paper">
             <span aria-hidden="true" class="ep-rule-logo"><svg class="lucide lucide-activity" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /> </svg></span>
             <h4><button class="ep-activate" type="button" aria-pressed="false" aria-describedby="ep-summary-0">按量分成</button></h4>
-            <p id="ep-summary-0">仅成功调用计费，失败或超时不计费。</p>
+            <p id="ep-summary-0">仅成功调用计费，失败或超时不计费</p>
             <div class="ep-rule-meta"><b>开发者伙伴</b><span>成功调用</span></div>
             <dl>
               <div><dt><span aria-hidden="true"><svg class="lucide lucide-calculator" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg></span><strong>计算方式</strong></dt><dd>分成金额 = 成功调用金额 × 分成比例</dd></div>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg></span><strong>分成比例</strong></dt><dd>伙伴等级越高，分成比例越高。</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg></span><strong>分成比例</strong></dt><dd>伙伴等级越高，分成比例越高</dd></div>
             </dl>
           </div>
         </article>
@@ -144,11 +144,11 @@
           <div class="ep-paper">
             <span aria-hidden="true" class="ep-rule-logo"><svg class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span>
             <h4><button class="ep-activate" type="button" aria-pressed="false" aria-describedby="ep-summary-1">分成结算</button></h4>
-            <p id="ep-summary-1">在工作台查看全部调用记录，核对月度账单。</p>
+            <p id="ep-summary-1">在工作台查看全部调用记录，核对月度账单</p>
             <div class="ep-rule-meta"><b>开发者伙伴</b><span>按月出账</span></div>
             <dl>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-calculator" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg></span><strong>资金托管</strong></dt><dd>双方签订电子合同，由第三方托管资金。</dd></div>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg></span><strong>打款时间</strong></dt><dd>确认账单后，平台按月打款。</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-calculator" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg></span><strong>资金托管</strong></dt><dd>双方签订电子合同，由第三方托管资金</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg></span><strong>打款时间</strong></dt><dd>确认账单后，平台按月打款</dd></div>
             </dl>
           </div>
         </article>
@@ -157,11 +157,11 @@
           <div class="ep-paper">
             <span aria-hidden="true" class="ep-rule-logo"><svg class="lucide lucide-file-key-2" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v6" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <circle cx="4" cy="16" r="2" /> <path d="m10 10-4.5 4.5" /> <path d="m9 11 1 1" /> </svg></span>
             <h4><button class="ep-activate" type="button" aria-pressed="false" aria-describedby="ep-summary-2">买断授权</button></h4>
-            <p id="ep-summary-2">企业可按项目需求与开发者协商买断。</p>
+            <p id="ep-summary-2">企业可按项目需求与开发者协商买断</p>
             <div class="ep-rule-meta"><b>开发者伙伴</b><span>按项目议价</span></div>
             <dl>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /> </svg></span><strong>授权范围</strong></dt><dd>可约定私有化部署权或改编权。</dd></div>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg></span><strong>结算方式</strong></dt><dd>按合同约定的金额和验收条件付款。</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /> </svg></span><strong>授权范围</strong></dt><dd>可约定私有化部署权或改编权</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg></span><strong>结算方式</strong></dt><dd>按合同约定的金额和验收条件付款</dd></div>
             </dl>
           </div>
         </article>
@@ -172,11 +172,11 @@
           <div class="ep-paper">
             <span aria-hidden="true" class="ep-rule-logo"><svg class="lucide lucide-user-round-check" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 21a8 8 0 0 1 13.292-6" /> <circle cx="10" cy="8" r="5" /> <path d="m16 19 2 2 4-4" /> </svg></span>
             <h4><button class="ep-activate" type="button" aria-pressed="false" aria-describedby="ep-summary-3">客户归属</button></h4>
-            <p id="ep-summary-3">客户通过专属邀请码注册后，推荐关系生效。</p>
+            <p id="ep-summary-3">客户通过专属邀请码注册后，推荐关系生效</p>
             <div class="ep-rule-meta"><b>分销伙伴</b><span>注册绑定</span></div>
             <dl>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-link-2" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </svg></span><strong>归属查询</strong></dt><dd>在工作台查看客户归属和绑定记录。</dd></div>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-notebook-tabs" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <rect width="16" height="20" x="4" y="2" rx="2" /> <path d="M15 2v20" /> <path d="M15 7h5" /> <path d="M15 12h5" /> <path d="M15 17h5" /> </svg></span><strong>平台交付</strong></dt><dd>你负责推荐客户，平台负责售前方案和交付。</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-link-2" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </svg></span><strong>归属查询</strong></dt><dd>在工作台查看客户归属和绑定记录</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-notebook-tabs" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <rect width="16" height="20" x="4" y="2" rx="2" /> <path d="M15 2v20" /> <path d="M15 7h5" /> <path d="M15 12h5" /> <path d="M15 17h5" /> </svg></span><strong>平台交付</strong></dt><dd>你负责推荐客户，平台负责售前方案和交付</dd></div>
             </dl>
           </div>
         </article>
@@ -185,11 +185,11 @@
           <div class="ep-paper">
             <span aria-hidden="true" class="ep-rule-logo"><svg class="lucide lucide-shopping-bag" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </svg></span>
             <h4><button class="ep-activate" type="button" aria-pressed="false" aria-describedby="ep-summary-4">推广佣金</button></h4>
-            <p id="ep-summary-4">你可以在工作台查看推荐客户的成交订单。</p>
+            <p id="ep-summary-4">你可以在工作台查看推荐客户的成交订单</p>
             <div class="ep-rule-meta"><b>分销伙伴</b><span>成交计佣</span></div>
             <dl>
               <div><dt><span aria-hidden="true"><svg class="lucide lucide-badge-percent" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m15 9-6 6" /> <path d="M9 9h.01" /> <path d="M15 15h.01" /> </svg></span><strong>计算方式</strong></dt><dd>佣金 = 客户实际成交金额 × 佣金比例</dd></div>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-chart-spline" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /> </svg></span><strong>佣金比例</strong></dt><dd>伙伴等级越高，佣金比例越高。</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-chart-spline" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /> </svg></span><strong>佣金比例</strong></dt><dd>伙伴等级越高，佣金比例越高</dd></div>
             </dl>
           </div>
         </article>
@@ -198,11 +198,11 @@
           <div class="ep-paper">
             <span aria-hidden="true" class="ep-rule-logo"><svg class="lucide lucide-receipt-text" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M13 16H8" /> </svg></span>
             <h4><button class="ep-activate" type="button" aria-pressed="false" aria-describedby="ep-summary-5">佣金结算</button></h4>
-            <p id="ep-summary-5">推广佣金与插件分成的结算周期相同。</p>
+            <p id="ep-summary-5">推广佣金与插件分成的结算周期相同</p>
             <div class="ep-rule-meta"><b>分销伙伴</b><span>按月结算</span></div>
             <dl>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-file-check-2" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m3 15 2 2 4-4" /> </svg></span><strong>账单核对</strong></dt><dd>在工作台按客户和订单核对佣金明细。</dd></div>
-              <div><dt><span aria-hidden="true"><svg class="lucide lucide-repeat-2" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </svg></span><strong>退款处理</strong></dt><dd>客户退款后，按规则扣减对应佣金。</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-file-check-2" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m3 15 2 2 4-4" /> </svg></span><strong>账单核对</strong></dt><dd>在工作台按客户和订单核对佣金明细</dd></div>
+              <div><dt><span aria-hidden="true"><svg class="lucide lucide-repeat-2" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" > <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </svg></span><strong>退款处理</strong></dt><dd>客户退款后，按规则扣减对应佣金</dd></div>
             </dl>
           </div>
         </article>
@@ -213,7 +213,7 @@
   <section class="ep-wrap ep-process" id="ep-process" aria-labelledby="ep-join">
     <div class="ep-center"><h2 id="ep-join">如何加入我们</h2><p>注册并完成身份认证后，选择适合你的合作方式</p></div>
     <div class="ep-road">
-      <article><div class="ep-index">/ 01</div><h3>注册与认证</h3><p>注册 PolaWan 账号，选择个人或企业身份，完善认证资料。</p><div class="ep-art"><img class="ep-art-brand" src="./assets/fig-imgPolaWan.svg" alt=""><div class="ep-id"><span></span><i></i><i></i><b>✓</b></div></div><a class="ep-primary" href="#account/identity">身份认证 ↗</a></article>
+      <article><div class="ep-index">/ 01</div><h3>注册与认证</h3><p>注册 PolaWan 账号，选择个人或企业身份，完善认证资料</p><div class="ep-art"><img class="ep-art-brand" src="./assets/fig-imgPolaWan.svg" alt=""><div class="ep-id"><span></span><i></i><i></i><b>✓</b></div></div><a class="ep-primary" href="#account/identity">身份认证 ↗</a></article>
       <article><div class="ep-index">/ 02</div><h3>提交插件或推荐客户</h3><p>开发者提交插件，由平台审核并封装。分销伙伴邀请客户注册，由平台跟进。</p><div class="ep-art"><div class="ep-file-icon"><span>&lt;/&gt;</span></div><div class="ep-check">✓</div></div><div class="ep-actions"><a class="ep-primary" href="https://dev-developer.callwan.cn/my/plugins" target="_blank" rel="noopener">提交插件</a><button type="button" data-ep-invite>生成专属邀请码</button></div><div class="ep-code" role="status" hidden><output></output><button type="button" data-ep-copy>复制</button></div></article>
       <article><div class="ep-index">/ 03</div><h3>核对收益</h3><p>产品上架后查看成功调用记录，或在客户成交后核对佣金。账单按月结算。</p><div class="ep-art"><div class="ep-report"><i></i><i></i><i></i><i></i><i></i></div><b class="ep-yuan">¥</b></div><a class="ep-primary" href="https://dev-developer.callwan.cn/" target="_blank" rel="noopener">进入工作台 ↗</a></article>
     </div>
@@ -498,7 +498,7 @@
       output.append(list);
     }
     const note = document.createElement('small');
-    note.textContent = '伙伴信息及在售服务以平台正式发布为准。';
+    note.textContent = '伙伴信息及在售服务以平台正式发布为准';
     output.append(note);
   }
   help.querySelector('form').addEventListener('submit', event => {

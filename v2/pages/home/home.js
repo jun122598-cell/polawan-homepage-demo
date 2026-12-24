@@ -16,7 +16,7 @@
   <video class="sky motion" muted playsinline loop preload="none" aria-hidden="true"><source media="(max-width: 680px)" src="./assets/maas-mobile.mp4" type="video/mp4"><source src="./assets/maas.mp4" type="video/mp4"></video>
   <div class="light-wash"></div>
   <div class="spotlight">
-    <div class="spot-title"><h2>MaaSWan</h2><p>一把 API Key，接入四个模型系列。</p></div>
+    <div class="spot-title"><h2>MaaSWan</h2><p>一把 API Key，接入四个模型系列</p></div>
     <div class="spot-media gateway" role="img" aria-label="MaaSWan 通过同一把 API Key 接入 DeepSeek、Qwen、GLM 和 Kimi">
   <div class="console-head"><span><i></i> MaaSWan</span><small>Model API</small></div>
   <div class="routing"><div class="origin"><span class="key-glyph" aria-hidden="true">⌘</span><b>API Key</b></div>
@@ -169,12 +169,12 @@
           <a href="#model-access">
             <span class="pw-sprite pw-cloud-icon pw-api"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
             <h4>统一接入与结算</h4>
-            <p>共用一个 API Key，集中充值和对账。</p>
+            <p>共用一个 API Key，集中充值和对账</p>
           </a>
           <a href="#model-platform">
             <span class="pw-sprite pw-cloud-icon pw-usage"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></span>
             <h4>按需切换模型</h4>
-            <p>修改模型参数即可切换，无需重复接入。</p>
+            <p>修改模型参数即可切换，无需重复接入</p>
           </a>
         </div>
       </div>
@@ -193,7 +193,7 @@
   </div>
 </section>
 
-<div class="model-tech wrap" hidden id="model-platform"><div><h3>从第一行调用开始</h3><p>保留现有工具和开发习惯。</p><a class="textlink" href="https://www.maaswan.cn/docs/api-integration">查看接入指南 ↗</a><div class="meter-player cut-player" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt="从两次模型调用查看 Token 用量"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="cut-toggle" type="button" aria-label="播放模型用量短片">▷</button></div></div><div><details open><summary>一个账户，四个模型系列</summary><p>一把 API Key 统一接入。切换模型只改一个参数，充值和对账在同一平台完成。</p></details><details><summary>按 Token 用量计费</summary><p>逐次查看输入、输出 Token 和人民币费用，精确到小数点后四位。无月费和最低消费。</p></details><details><summary>兼容 OpenAI API</summary><p>在 SDK、LangChain、Dify 或 Cursor 中更换 base_url，即可沿用已有的调用方式。</p></details><details><summary>按项目分配密钥</summary><p>为项目、环境与成员设置独立的额度、模型和有效期，出现异常时可单独停用。</p></details></div></div>
+<div class="model-tech wrap" hidden id="model-platform"><div><h3>从第一行调用开始</h3><p>保留现有工具和开发习惯</p><a class="textlink" href="https://www.maaswan.cn/docs/api-integration">查看接入指南 ↗</a><div class="meter-player cut-player" data-cut="meter"><img loading="lazy" src="./assets/cut-meter.jpg" alt="从两次模型调用查看 Token 用量"><video muted playsinline loop preload="none" aria-hidden="true"></video><button class="cut-toggle" type="button" aria-label="播放模型用量短片">▷</button></div></div><div><details open><summary>一个账户，四个模型系列</summary><p>一把 API Key 统一接入。切换模型只改一个参数，充值和对账在同一平台完成。</p></details><details><summary>按 Token 用量计费</summary><p>逐次查看输入、输出 Token 和人民币费用，精确到小数点后四位。无月费和最低消费。</p></details><details><summary>兼容 OpenAI API</summary><p>在 SDK、LangChain、Dify 或 Cursor 中更换 base_url，即可沿用已有的调用方式。</p></details><details><summary>按项目分配密钥</summary><p>为项目、环境与成员设置独立的额度、模型和有效期，出现异常时可单独停用</p></details></div></div>
 <section id="applications" class="applications pw-cloud" aria-labelledby="pw-app-title" aria-roledescription="轮播">
   <div class="pw-cloud-in">
     <h2 id="pw-app-title">更多企业 AI 应用<span>敬请期待</span></h2>

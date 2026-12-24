@@ -49,9 +49,10 @@ body:has(#pw-gallery:not([hidden])) > :is(.nav,#pw-gift,.pn-layer,#pw-copilot){d
 .fd-body code{font:400 13px/20px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .fd-chip code{font-size:16px;font-weight:600;letter-spacing:.025em}
 .fd-pw-brand{background:var(--pw-brand)}
-.fd-pw-success{background:var(--pw-success);color:#08332b}
-.fd-pw-warning{background:var(--pw-warning);color:#422219}
-.fd-pw-error{background:var(--pw-error);color:#210c08}
+.fd-pw-success{background:var(--pw-success)}
+.fd-pw-warning{background:var(--pw-warning)}
+.fd-pw-error{background:var(--pw-error)}
+.fd-chip:is(.fd-pw-success,.fd-pw-warning,.fd-pw-error) :is(code,svg){filter:drop-shadow(0 1px 1px #34160038)}
 .fd-pw-state-title{background:var(--pw-state-title)}
 .fd-pw-state-description{background:var(--pw-state-description)}
 .fd-line{background:var(--line);color:var(--pw-state-title)}

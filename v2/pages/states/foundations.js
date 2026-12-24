@@ -46,11 +46,11 @@
  }
  const texts=[
   ['整页标题','28 / 40 · 600','页面暂时无法访问'],['卡片标题','18 / 26 · 600','还没有发布帖子'],
-  ['紧凑标题','16 / 24 · 600','暂无兑换记录'],['说明文字','14 / 22 · 400','你兑换的商品将显示在这里。'],
+  ['紧凑标题','16 / 24 · 600','暂无兑换记录'],['说明文字','14 / 22 · 400','你兑换的商品将显示在这里'],
   ['辅助文字','13 / 20 · 400','每个账号可领取一次']
  ];
  const views={
-  colors:['颜色','点击色块复制色值，点击下方变量名复制 CSS 引用。',()=>`
+  colors:['颜色','点击色块复制色值，点击下方变量名复制 CSS 引用',()=>`
    <div class="fd-section"><h2>品牌与语义色</h2><button class="fd-action" data-export>${icon('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',16)}下载 CSS 变量</button></div>
    ${swatches(colors.slice(0,4))}
    <div class="fd-section"><h2>中性色</h2></div>${swatches(colors.slice(4))}
@@ -62,7 +62,7 @@
    <div class="fd-section"><h2>状态与反馈</h2><span>字号 / 行高（px） · 字重</span></div>
    <div class="fd-paper fd-lines">${texts.map(([a,b,c],i)=>`<div><div>${a}<code>${b}</code></div><p class="fd-type-${i}">${c}</p></div>`).join('')}</div>
    <div class="fd-section"><h2>字体栈</h2></div><div class="fd-paper fd-font"><code>${token('face')}</code><button class="fd-action" data-token="face">${copy}复制引用</button></div>`],
-  layout:['布局与间距','底图铺满视口，导航、侧栏与正文共用左右边界。',()=>`
+  layout:['布局与间距','底图铺满视口，导航、侧栏与正文共用左右边界',()=>`
    <div class="fd-section"><h2>内容宽度</h2><span>按视口宽度切换</span></div>
    <div class="fd-paper fd-layout"><div class="fd-widths">${[390,1055,1056,1440,1920,2560].map(n=>`<button data-width="${n}" aria-pressed="${n===1440}">${n}</button>`).join('')}</div>
    <div class="fd-ruler"><div><i></i><i></i><i></i></div></div><div class="fd-readout" aria-live="polite">两侧各 80 px · 内容 1280 px</div></div>
@@ -70,7 +70,7 @@
    <div class="fd-section"><h2>圆角与阴影</h2></div>
    <div class="fd-radii">${[['按钮','8 px'],['内容卡片','16 px'],['MaaSWan 卡片','20 px'],['行业卡片','宽度的 9.25%']].map(([k,v])=>`<article class="fd-paper"><div></div><h3>${k}</h3><span>${v}</span></article>`).join('')}</div>
    <p class="fd-note">行业卡片保持 4∶5，图片和视频随容器裁切。MaaSWan 卡片共用柔和投影，配图按原比例缩放。</p>`],
-  controls:['按钮与表单','主操作、辅助操作和不可用状态各有清晰的视觉区分。',()=>`
+  controls:['按钮与表单','主操作、辅助操作和不可用状态各有清晰的视觉区分',()=>`
    <div class="fd-section"><h2>操作按钮</h2></div>
    <div class="fd-paper fd-inline"><button class="ps-primary" data-tip="success">保存修改</button><button class="fd-action" data-tip="info">取消收藏</button><button disabled class="ps-primary">提交</button><a href="#states/guide">使用规范 ↗</a></div>
    <p class="fd-note">紧凑按钮高 32 px，常规按钮高 36 px，整页主操作高 44 px。圆角 8 px。</p>
@@ -85,7 +85,7 @@
   loading:['加载中','仅使用单星流光。慢速首屏等待 500 ms 后才显示，页面切换不加全屏遮罩。',()=>`
    <div class="fd-section"><h2>单星流光</h2><button class="fd-action" data-spec="loading">${icon('M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6',16)}查看尺寸与 SVG</button></div>
    <div class="fd-paper fd-motion">${state.block('loading',{...state.preset('loading'),size:'inline'})}</div>
-   <div class="fd-section"><h2>使用方式</h2></div><div class="fd-paper fd-lines"><div><strong>首屏</strong><span>内容就绪后立即收起。快速打开时避免短暂闪现。</span></div><div><strong>局部加载</strong><span>列表追加时仅在当前区域提示，保留已加载内容。</span></div><div><strong>减少动态效果</strong><span>单次循环 3.6 秒，系统开启减少动态效果时展示静态星形。</span></div></div>`]
+   <div class="fd-section"><h2>使用方式</h2></div><div class="fd-paper fd-lines"><div><strong>首屏</strong><span>内容就绪后立即收起。快速打开时避免短暂闪现。</span></div><div><strong>局部加载</strong><span>列表追加时仅在当前区域提示，保留已加载内容</span></div><div><strong>减少动态效果</strong><span>单次循环 3.6 秒，系统开启减少动态效果时展示静态星形</span></div></div>`]
  };
  function frame(key,content){
   const [group,entries]=groups.find(([,items])=>items.some(([k])=>k===key));
