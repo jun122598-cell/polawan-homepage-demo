@@ -16,7 +16,7 @@
   <video class="sky motion" muted playsinline loop preload="none" aria-hidden="true"><source media="(max-width: 680px)" src="./assets/maas-mobile.mp4" type="video/mp4"><source src="./assets/maas.mp4" type="video/mp4"></video>
   <div class="light-wash"></div>
   <div class="spotlight">
-    <div class="spot-title"><h2>MaaSWan</h2><p>一把 API Key，接入四个模型系列</p></div>
+    <div class="spot-title"><h2>MaaSWan</h2><p>一把 API Key，调度所有大模型</p></div>
     <div class="spot-media gateway" role="img" aria-label="MaaSWan 通过同一把 API Key 接入 DeepSeek、Qwen、GLM 和 Kimi">
   <div class="console-head"><span><i></i> MaaSWan</span><small>Model API</small></div>
   <div class="routing"><div class="origin"><span class="key-glyph" aria-hidden="true">⌘</span><b>API Key</b></div>
@@ -134,7 +134,7 @@
 <section id="models" class="models pw-cloud" aria-labelledby="pw-cloud-title">
   <div class="pw-sprite pw-cloud-sky" aria-hidden="true"><img src="./assets/fig-imgAi.png" alt="" loading="lazy"></div>
   <div class="pw-cloud-in">
-    <h2 id="pw-cloud-title">MaaSWan<span class="pw-cloud-comma">，</span><span>让 Agent 一次接入多种模型</span></h2>
+    <h2 id="pw-cloud-title">MaaSWan<span class="pw-cloud-comma">，</span><span>为企业级 Agent 提供算力底座</span></h2>
     <div class="pw-cloud-grid">
       <div class="pw-cloud-panel pw-cloud-models">
         <div class="pw-sprite pw-cloud-wave" aria-hidden="true"><img src="./assets/fig-img5.png" alt="" loading="lazy"></div>
