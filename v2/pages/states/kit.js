@@ -80,7 +80,8 @@
  };
  const kitRoute=id=>id.startsWith('#')?id:id?base+'/'+id:base;
  const results=[['','组件总览','PolaWan UI'],...Object.values(docs).flatMap(([kind,links])=>links.map(([id,title])=>[id,title,kind])),...items.map(i=>[i.id,i.name,i.en,[i.tags,i.selector,i.id,i.source,i.desc].join(' ')])];
- let dark=false,active='',group='',mode='',category='',openGroups=new Set(['intro','web']),scroll=0;
+ let dark=false,active='',group='',mode='',category='',openGroups=new Set(['intro','web']),menuScroll=0;
+ const narrow=matchMedia('(max-width:900px)');
  try{dark=localStorage.getItem('pw-kit-mode')==='dark'}catch{}
  const basic=`* { box-sizing:border-box; margin:0; padding:0 }
 body { background:transparent; font-family:"PingFang SC","Microsoft YaHei",sans-serif }
@@ -133,10 +134,10 @@ a { text-decoration:none; color:inherit }
    <div id="pk-list">
     <label class="pk-query">${icon('search')}<input id="pk-filter" type="search" aria-label="搜索组件和规范" placeholder="搜索组件和规范" autocomplete="off"><kbd>${/Mac/.test(navigator.platform)?'⌘':'Ctrl '}K</kbd></label>
     <div class="pk-results" hidden></div>
-    <nav aria-label="组件库目录"><a class="pk-index" href="${base}" ${!active&&!mode?'aria-current="page"':''}>${icon('all',18)}组件总览</a>
+    <nav aria-label="组件库目录"><a class="pk-index" href="${base}">${icon('all',18)}组件总览</a>
     ${Object.entries(docs).map(([id,[name,links]])=>`<details class="pk-group" data-group="${id}" ${openGroups.has(id)?'open':''}>
       <summary>${icon(id,18)}${name}<small>${defs[id]?items.filter(i=>i.group===id).length:links.length}</small>${icon('down',14)}</summary>
-      ${links.map(([key,text,en])=>`<a href="${kitRoute(key)}" ${key===(category?'group-'+category:active)?'aria-current="page"':''}>${text}${en?'<small>'+en+'</small>':''}</a>`).join('')}
+      ${links.map(([key,text,en])=>`<a href="${kitRoute(key)}">${text}${en?'<small>'+en+'</small>':''}</a>`).join('')}
      </details>`).join('')}</nav>
    </div>
   </aside>`
@@ -296,30 +297,63 @@ a { text-decoration:none; color:inherit }
    }
   }
  },{rootMargin:'750px 0px'});
- function render(id=''){
+ // The menu owns its scroll position. Replacing the examples must not replace the menu.
+ function selectLink(href){
+  const side=$('.pk-side');
+  side.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  const link=[...side.querySelectorAll('nav a')].find(a=>a.hash===href);
+  if(!link)return;
+  const details=link.closest('details');
+  if(details)details.open=true;
+  link.setAttribute('aria-current','page');
+  revealLink()
+ }
+ function revealLink(){
+  const side=$('.pk-side'),link=side.querySelector('[aria-current]');
+  if(!link||!link.getClientRects().length)return;
+  const item=link.getBoundingClientRect(),box=side.getBoundingClientRect();
+  // Only reveal an offscreen destination (e.g. a deep link or a search result).
+  const top=narrow.matches?side.querySelector('.pk-brand').getBoundingClientRect().bottom+6:box.top+side.clientTop;
+  if(item.bottom<=top)side.scrollTop+=item.top-top;
+  else if(item.top>=box.bottom)side.scrollTop+=item.bottom-box.bottom+side.clientTop
+ }
+ function render(id='',doc=''){
   const i=lookup(id);
   category=i?.category||(id.startsWith('group-')&&Object.hasOwn(names,id.slice(6))?id.slice(6):'');
   mode=Object.hasOwn(defs,id)?id:category?byGroup[category]:'';
-  active=i||['start','develop','patterns'].includes(id)?id:'';
-  group=i?.group||mode||(active==='patterns'?'samples':active?'intro':'');
+  active=(doc||i||['start','develop','patterns'].includes(id))?id:'';
+  group=doc?'specs':i?.group||mode||(active?'intro':'');
   if(group)openGroups.add(group);
-  document.title=(i?i.name+' '+i.en:defs[mode]||results.find(r=>r[0]===active)?.[1]||'组件总览')+' · PolaWan UI';
+  if(!doc)document.title=(i?i.name+' '+i.en:defs[mode]||results.find(r=>r[0]===active)?.[1]||'组件总览')+' · PolaWan UI';
+  resizer.disconnect();viewport.disconnect();
   root.classList.add('pk-host');root.classList.toggle('pk-dark',dark);
-  root.innerHTML=`<div class="wrap pk-shell">${nav()}<div class="pk-main">${i?detail(i):active==='patterns'?samples():active?manual():overview()}</div></div>`;
-  root.querySelectorAll('.pk-show,.pk-mini').forEach(el=>{resizer.observe(el);if(el.classList.contains('pk-mini'))viewport.observe(el);else fill(el.firstElementChild)});
-  root.querySelectorAll('.pk-group').forEach(d=>d.addEventListener('toggle',()=>{
-   if(d.isConnected)d.open?openGroups.add(d.dataset.group):openGroups.delete(d.dataset.group)
-  }));
-  if(i&&location.hash===kitRoute(id)+'/code') $('.pk-example [data-pk="code"]')?.click();
-  const side=$('.pk-side'),selected=side.querySelector('[aria-current="page"]');
-  if(matchMedia('(min-width:901px)').matches){
-   side.scrollTop=scroll;
-   if(selected&&(selected.offsetTop<side.scrollTop||selected.offsetTop+48>side.scrollTop+side.clientHeight))side.scrollTop=selected.offsetTop-100;
+  if(!$('.pk-shell')){
+   root.innerHTML=`<div class="wrap pk-shell">${nav()}<div class="pk-main"></div></div>`;
+   root.querySelectorAll('.pk-group').forEach(d=>d.addEventListener('toggle',()=>{
+    if(d.isConnected)d.open?openGroups.add(d.dataset.group):openGroups.delete(d.dataset.group)
+   }));
+   const side=$('.pk-side');
+   if(!narrow.matches)side.scrollTop=menuScroll;
+   // The site router hides the gallery before leave(), when scrollTop already reads zero.
+   side.addEventListener('scroll',()=>{
+    if(!root.hidden&&(!narrow.matches||side.classList.contains('is-open')))menuScroll=side.scrollTop
+   })
+  }else if($('#pk-filter').value){
+   $('#pk-filter').value='';search('');menu(false)
   }
+  const main=$('.pk-main');
+  main.classList.toggle('pk-content',!doc);
+  main.innerHTML=doc|| (i?detail(i):active==='patterns'?samples():active?manual():overview());
+  const current=category?'group-'+category:active;
+  selectLink(mode&&!current?'':kitRoute(current));
+  main.querySelectorAll('.pk-show,.pk-mini').forEach(el=>{resizer.observe(el);if(el.classList.contains('pk-mini'))viewport.observe(el);else fill(el.firstElementChild)});
+  if(i&&location.hash===kitRoute(id)+'/code') $('.pk-example [data-pk="code"]')?.click()
  }
  function leave(){
   if(!root.classList.contains('pk-host'))return;
-  resizer.disconnect();viewport.disconnect();scroll=$('.pk-side')?.scrollTop||0;
+  resizer.disconnect();viewport.disconnect();
+  const side=$('.pk-side');
+  if(side&&!root.hidden&&(!narrow.matches||side.classList.contains('is-open')))menuScroll=side.scrollTop;
   root.replaceChildren();root.classList.remove('pk-host','pk-dark')
  }
  function search(term){
@@ -330,7 +364,10 @@ a { text-decoration:none; color:inherit }
   out.innerHTML=`<p role="status">${list.length?'找到 '+list.length+' 项':'没有找到匹配项，请换个关键词'}</p>`+list.map(([id,name,sub])=>`<a href="${kitRoute(id)}">${esc(name)}<small>${esc(sub)}</small></a>`).join('')
  }
  function menu(on){
-  $('.pk-side').classList.toggle('is-open',on);$('[data-pk="menu"]').setAttribute('aria-expanded',String(on))
+  const side=$('.pk-side');
+  if(!on&&narrow.matches&&side.classList.contains('is-open'))menuScroll=side.scrollTop;
+  side.classList.toggle('is-open',on);$('[data-pk="menu"]').setAttribute('aria-expanded',String(on));
+  if(on&&narrow.matches){side.scrollTop=menuScroll;revealLink()}
  }
  root.addEventListener('input',e=>{if(e.target.id==='pk-filter')search(e.target.value)});
  document.addEventListener('keydown',e=>{
@@ -378,5 +415,5 @@ a { text-decoration:none; color:inherit }
   }
   if(pk==='download')download(b,i,n)
  });
- window.PWKit={render,leave}
+ window.PWKit={render,leave,hasDoc:key=>docs.specs[1].some(([href])=>href==='#states/'+key)}
 })();

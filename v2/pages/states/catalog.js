@@ -52,6 +52,8 @@
     ${!editable?'<code>'+esc(v)+'</code>':color?`<input aria-label="${esc(label)}" type="color" data-prop="${id}" value="${esc(v)}">`:
     `<span><input aria-label="${esc(label)}" type="number" data-prop="${id}" min="${lo}" max="${hi}" value="${/^\d+px$/.test(v)?parseInt(v):''}" placeholder="自动"> px</span>`}</label>`
  }
+ const header=(title,description)=>`<div class="ps-title"><h1>${esc(title)}</h1><button class="ps-guide" type="button" data-copy-link>复制链接</button></div>
+   <p class="fd-lead">${esc(description)}</p>`;
  function editor(item){
    const section=styleSection(item.group);
    draft=styles.read();
@@ -94,6 +96,8 @@
    el.style.transform='scale('+scale+')';
    el.style.left=(host.clientWidth-w*scale)/2+'px'
  }
+ // A nested #top anchor also scrolls the outer handbook in Chromium.
+ const previewURL=route=>location.pathname+(route==='#top'?'':route);
  function connect(){
    frameObserver?.disconnect();
    const iframe=one('.pc-screen iframe');
@@ -104,7 +108,7 @@
    frameObserver.observe(iframe.parentElement);
    fit();
    iframe.onload=refresh;
-   iframe.src=location.pathname+i.route
+   iframe.src=previewURL(i.route)
  }
  window.addEventListener('message',e=>{
    const frame=one('.pc-screen iframe');
@@ -170,7 +174,7 @@
      one('.pc-caption').textContent='正在打开原页面…';
      const next=frame.cloneNode(false);
      next.onload=refresh;
-     next.src=location.pathname+i.route;
+     next.src=previewURL(i.route);
      frame.replaceWith(next);
      root.querySelectorAll('.pc-panel details').forEach((s,n)=>s.open=n===styleSection(i.group));
      if(i.id==='nav-mobile'||i.id==='dev-mobile'){one('#pc-size').value='390';fit()}

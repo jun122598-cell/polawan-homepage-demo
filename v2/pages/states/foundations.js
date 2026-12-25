@@ -90,9 +90,12 @@
    <div class="fd-paper fd-motion">${state.block('loading',{...state.preset('loading'),size:'inline'})}</div>
    <div class="fd-section"><h2>使用方式</h2></div><div class="fd-paper fd-lines"><div><strong>首屏</strong><span>内容就绪后立即收起。快速打开时避免短暂闪现。</span></div><div><strong>局部加载</strong><span>列表追加时仅在当前区域提示，保留已加载内容</span></div><div><strong>减少动态效果</strong><span>单次循环 3.6 秒，系统开启减少动态效果时展示静态星形</span></div></div>`]
  };
- function frame(key,content){
+ function frame(key,content,embedded=false){
   const [group,entries]=[...PWCatalog.categories,...groups].find(([,items])=>items.some(([k])=>k===key));
   const title=entries.find(([k])=>k===key)[1];
+  const main=`<div class="fd-main"><div class="fd-bar"><div><a href="#states/kit">PolaWan UI</a> <span>›</span> ${group} <span>›</span> <b>${title}</b></div><a href="#top">查看官网 ${icon('M4 12h16m-6-6 6 6-6 6',15)}</a></div>
+   ${content}</div>`;
+  if(embedded)return `<div class="fd-shell pk-doc">${main}</div>`;
   return `<div class="fd-shell">
    <aside class="fd-side">
     <div class="fd-top"><a href="#states/kit" class="fd-logo"><span>${icon('m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',21)}</span>PolaWan UI</a>
@@ -100,13 +103,12 @@
     <div id="fd-menu"><label class="fd-search">${icon('M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0')}<input type="search" aria-label="搜索规范" placeholder="搜索控件和规范" id="fd-filter"><kbd>${/Mac/.test(navigator.platform)?'⌘':'Ctrl '}K</kbd></label>
     <nav aria-label="设计规范"><div id="pw-quick-results" hidden></div>${[...PWCatalog.categories,...groups].map(([label,items])=>`<section><h2>${label}</h2>${items.map(([k,v,terms,d])=>`<a href="#states/${k}" data-terms="${terms} ${k}" ${k===key?'aria-current="page"':''}>${icon(d)}${v}</a>`).join('')}</section>`).join('')}<p hidden role="status">未找到相关规范</p></nav>
     </div></aside>
-   <div class="fd-main"><div class="fd-bar"><div><a href="#states/kit">PolaWan UI</a> <span>›</span> ${group} <span>›</span> <b>${title}</b></div><a href="#top">查看官网 ${icon('M4 12h16m-6-6 6 6-6 6',15)}</a></div>
-   ${content}</div></div>`
+   ${main}</div>`
  }
- function render(key){
+ function render(key,embedded=false){
   const [title,desc,html]=views[key];
   document.title=title+' · PolaWan UI';
-  return frame(key,`<div class="fd-body"><div class="ps-title"><h1>${title}</h1><button class="ps-guide" data-copy-link>${copy}复制链接</button></div><p class="fd-lead">${desc}</p>${html()}</div>`)
+  return frame(key,`<div class="fd-body"><div class="ps-title"><h1>${title}</h1><button class="ps-guide" data-copy-link>${copy}复制链接</button></div><p class="fd-lead">${desc}</p>${html()}</div>`,embedded)
  }
  const query=s=>root.querySelector(s);
  function menu(open){

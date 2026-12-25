@@ -139,23 +139,25 @@
   document.title='状态与反馈 · PolaWan';
   if(dialog.open)dialog.close();
   PWCatalog.leave();
-  PWKit.leave();
   if(section==='kit'){PWKit.render(variant);return}
   if(section==='components'){PWKit.render();return}
   if(Object.hasOwn(PWCatalogData.groups,section)){
    const item=PWCatalogData.items.find(v=>v.id===variant&&v.group===section);
    PWKit.render(item?.id||'group-'+section);return
   }
-  if(PWCatalog.has(section)){
-   root.innerHTML=PWDocs.frame(section,PWCatalog.render(section,variant));
-   PWCatalog.connect();
+  if(PWKit.hasDoc(section)){
+   let content;
+   if(section==='styles')content=PWDocs.frame(section,PWCatalog.render(section,variant),true);
+   else if(section==='guide'){
+    document.title='状态与反馈规范 · PolaWan';
+    content=PWDocs.frame(section,guide(),true)
+   }else content=PWDocs.render(section,true);
+   PWKit.render('#states/'+section,content);
+   if(section==='styles')PWCatalog.connect();
    return
   }
+  PWKit.leave();
   if(PWDocs.has(section)){root.innerHTML=PWDocs.render(section);return}
-  if(section==='guide'){
-   document.title='状态与反馈规范 · PolaWan';
-   root.innerHTML=PWDocs.frame('guide',guide());return
-  }
   paint();
   if(tab==='notice'&&(variant==='loading'||variant?.startsWith('loading-'))){
    if(variant!=='loading')history.replaceState(history.state,'','#states/notice/loading');
