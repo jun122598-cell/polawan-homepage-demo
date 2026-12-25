@@ -738,3 +738,29 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 [data-palette="3"]{--c0:#c1c9ef;--c1:#98d4dc;--tint:#4397D4}
 [data-palette="4"]{--c0:#e5bee8;--c1:#facbc8;--tint:#FE7868}
 [data-palette="5"]{--c0:#e0d8e4;--c1:#e5e5f2;--tint:#DC669A}
+
+/* 只统一开发者生态的行动按钮，保留伙伴切换、影片和查询状态控件的配色。 */
+#ecosystem :is(.ep-primary,.ep-secondary),
+#ecosystem:not([hidden]) ~ .pa-modal:is(.pa-login,.pa-verification) :is(.pa-main,.pa-soft) {
+  border-radius:var(--pw-cta-radius,999px);
+}
+
+#ecosystem .ep-primary:not(#epQBtn),
+#ecosystem:not([hidden]) ~ .pa-modal:is(.pa-login, .pa-verification) .pa-main {
+  color: #fff;
+  background: var(--pw-cta-gradient, linear-gradient(24.25392deg, #7250ff 30.597%, #2865ff 73.881%, #0c95f8 105.22%));
+}
+
+#ecosystem .ep-secondary,
+#ecosystem:not([hidden]) ~ .pa-modal.pa-verification .pa-end .pa-soft {
+  color: var(--pw-brand);
+  background: transparent;
+  border: 1px solid currentColor;
+}
+#ecosystem .ep-secondary:not(:hover) { box-shadow: none }
+#ecosystem .ep-hero.cinema .ep-secondary { color: #fff }
+
+/* 认证弹窗的取消按钮按文字自适应，给描边预留原有内边距中的 1px。 */
+#ecosystem:not([hidden]) ~ .pa-modal.pa-verification .pa-end .pa-soft {
+  padding: 9px 18px;
+}

@@ -902,3 +902,197 @@
 [data-phase="1"]{--phase:1}
 [data-phase="2"]{--phase:2}
 [data-phase="3"]{--phase:3}
+
+/* The original artwork extends below the CallWan panel. Only the
+   transition to the following title fades to white. */
+#home {
+  --pw-half-gap:var(--pw-section-half,80px);
+  --pw-title-gap:var(--pw-section-gap,56px);
+}
+#home #studio {
+  overflow:visible;
+  min-height:0;
+  padding-block-end:var(--pw-half-gap);
+}
+@media(min-width:1001px) {
+  #home #studio {padding-block-start:min(4.583333vw,88px)}
+}
+@media(min-width:1001px) and (max-height:810px) {
+  #home #studio {padding-block-start:clamp(16px,50vh - 22vw,64px)}
+}
+#studio .cw-back {
+  height:calc(100% + var(--pw-half-gap));
+}
+#studio .cw-back > img {
+  height:calc((100% - var(--pw-half-gap)) * 10.8);
+}
+#studio .cw-back::after {
+  background:linear-gradient(#fff 45%,rgba(255,255,255,.9) 60%,
+    rgba(255,255,255,.53) 76%,rgba(255,255,255,.41) 84%,
+    rgba(255,255,255,.56) 89%,rgba(255,255,255,.9) 97%,#fff 100%);
+}
+#home #solutions {
+  position:relative;
+  padding-block:var(--pw-half-gap);
+}
+#home #models {background:white;padding-block:var(--pw-half-gap)}
+#home #applications {padding-block-start:var(--pw-half-gap)}
+#solutions h2 {margin-bottom:var(--pw-title-gap)}
+#models .pw-cloud-grid, #applications .app-band {margin-top:var(--pw-title-gap)}
+/* 4096px atlas. The sky ends at x=3380. Keep a 2px sampling inset
+   from the right edge and omit the neighbouring artwork at lower left. */
+#models .pw-cloud-sky img {
+  width:calc(100% * 4096 / 930);
+  left:calc(-100% * 2448 / 930);
+  height:calc(100% * 4096 / 404);
+  top:calc(-100% * 1812 / 404);
+}
+#models .pw-cloud-sky {
+  --fade:calc(var(--pw-half-gap) * 1.7);
+  --sky-mask:linear-gradient(transparent,rgba(0,0,0,.55) calc(var(--fade) * .45),#000 var(--fade),#000 calc(100% - var(--fade)),rgba(0,0,0,.55) calc(100% - var(--fade) * .45),transparent);
+  -webkit-mask-image:var(--sky-mask);
+  mask-image:var(--sky-mask);
+}
+@media(max-width:1000px) {
+  #home {--pw-half-gap:56px;--pw-title-gap:40px}
+}
+@media(max-width:680px) {
+  #home {--pw-half-gap:42px;--pw-title-gap:32px}
+  #studio .cw-back::after {
+    background:linear-gradient(white 60%,rgba(255,255,255,.78) 76%,rgba(255,255,255,.57) calc(100% - 90px),white);
+  }
+}
+/* The homepage display type does not change between tall and short desktops. */
+@media (min-width:1001px) {
+  #home { --pw-home-title:var(--pw-section-title,64px) }
+  #home :is(#cw-title,#industry-title,#pw-cloud-title,#pw-app-title,.closing-copy h2) {
+    font-size:var(--pw-home-title);
+  }
+  #home #top .spot-title :is(h1,h2) {font-size:var(--pw-hero-title,72px);line-height:1.05}
+  #home #cw-title {line-height:1; word-break:keep-all}
+  #home #pw-cloud-title {word-break:keep-all}
+}
+@media (min-width:1001px) and (max-width:1399px) {
+  #home #cw-title {line-height:1.12;letter-spacing:-.025em}
+}
+@media (min-width:1001px) and (max-width:1359px) {
+  #home #pw-cloud-title {line-height:1.15}
+  #pw-cloud-title > .pw-cloud-comma {display:none}
+  #pw-cloud-title > span:last-child {display:block}
+}
+
+/* Home surfaces and action buttons use distinct radii. */
+#home {
+  --pw-home-radius:var(--pw-card-radius,20px);
+  --pw-button-radius:var(--pw-cta-radius,999px);
+}
+#home :is(.spot-media,.cw-cover,.cw-thumb,.cw-cover .rtile,.cw-heading > span,
+  .industry-card,.pw-cloud-panel,.pw-cloud-list,.pw-cloud-features > div,.app-slide) {
+  border-radius:var(--pw-home-radius);
+}
+body:has(> #home:not([hidden])) #film {border-radius:var(--pw-card-radius,20px)}
+#home :is(.spot-actions > a,.spot-actions > button,.cw-actions > a,.cw-actions > button,
+  .industry-card a > span,.pw-cloud-cta,.pw-cloud-guide,.app-controls button) {
+  border-radius:var(--pw-button-radius);
+}
+body:has(> :is(#home,#ecosystem):not([hidden])) :is(#pw-copilot-toggle,#pw-account .account,#pw-gift span) {
+  border-radius:var(--pw-cta-radius,999px);
+}
+#home .cw-actions > :nth-child(2) {
+  color:var(--pw-brand);
+  background:transparent;
+  border:1px solid currentColor;
+  box-shadow:none;
+}
+#home .cw-actions > :nth-child(2):is(:hover,:focus-visible) {
+  background:rgb(36 80 255 / 6%);
+  box-shadow:0 4px 14px #2450ff19;
+}
+#home .spot-actions > :first-child {
+  color:white;
+  border:1px solid rgb(255 255 255 / 92%);
+  background:rgb(7 21 50 / 24%);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+#home .spot-actions > :first-child:is(:hover,:focus-visible) {
+  background:rgb(7 21 50 / 55%);
+}
+#home .app-controls button {
+  background:transparent;
+  color:var(--pw-brand);
+  border-color:#2450ff7a;
+}
+#home .app-controls button:is(:hover,:focus-visible) {
+  border-color:currentColor;
+  background:rgb(36 80 255 / 6%);
+}
+/* Anchor the star below the actions, so the sky and the copy overlap
+   without the mountain ridge passing behind the text. */
+#home .closing-sky {
+  container-type:inline-size;
+  position:relative;
+  overflow:clip;
+  padding:0;
+}
+.closing-sky .closing-copy {padding-top:clamp(54px,4.16667vw,96px)}
+#home .closing-copy h2 {line-height:1.2}
+#home .closing-copy p {
+  color:#485772;
+  font-size:clamp(16px,1.04vw,20px);
+  line-height:1.4;
+  margin-top:12px;
+}
+#home .closing-copy .cw-actions {margin-top:28px}
+#home .valley {
+  --art-width:max(100cqw,1360px);
+  --star-gap:clamp(60px,3.9vw,88px);
+  --star-y:calc(var(--art-width) * .114);
+  margin-top:calc(var(--star-gap) - var(--star-y));
+  height:calc(var(--star-y) + clamp(165px,11.1cqw,280px));
+  min-height:0;
+  aspect-ratio:auto;
+}
+#home .valley > img {
+  left:50%;top:0;transform:translateX(-50%);
+  width:var(--art-width);max-width:none;height:auto;
+}
+#home .valley::after {
+  background:
+    linear-gradient(#fff 0%,#ffffffa6 17%,#ffffff0a 50%,#ffffff00 63%),
+    radial-gradient(ellipse 19% 47% at 74% 61%,#ffe8ba8f,transparent 80%),
+    linear-gradient(180deg,#f6fbff00 48%,#e3f4ff4a 82%,#deeeff4f);
+}
+@media(max-width:680px) {
+  #home .closing-copy p {font-size:clamp(13px,3.85vw,16px);margin-top:10px}
+  #home .closing-copy .cw-actions {margin-top:22px}
+  #home .valley {--art-width:1020px;--star-gap:46px}
+}
+
+/* The artwork keeps its aspect ratio, even when a slide is at the viewport edge. */
+.app-track {
+  --space:var(--pw-apps-gap,12px);
+  --card:620px;
+  --wing:400px;
+  height:calc(var(--card) * 35 / 62);
+}
+.app-caption {font-size:18px}
+.app-slide[data-pos="0"] .app-caption {font-size:22px}
+@media(max-width:1599px) {
+  .app-track {--card:602px;--wing:388px}
+  .app-caption {font-size:17px}
+  .app-slide[data-pos="0"] .app-caption {font-size:21px}
+}
+@media(max-width:1199px) {
+  .app-track {--card:460px;--wing:297px;--space:9px}
+  .app-caption {font-size:15px}
+  .app-slide[data-pos="0"] .app-caption {font-size:17px}
+}
+@media(max-width:680px) {
+  .app-track {--card:calc(100cqw - 64px);--wing:var(--card);--space:10px}
+  .app-slide[data-pos="0"] .app-caption {font-size:clamp(14px,3.85cqw,18px)}
+  .app-caption {font-size:14px}
+}
+.app-slide[data-pos] {
+  margin-left:calc(var(--side,0) * (var(--step) + var(--jump,0) * (var(--wing) + var(--space))));
+}

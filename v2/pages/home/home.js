@@ -31,7 +31,7 @@
     <p>让产品有流量，让生意有增量</p>
     <div class="cw-actions">
       <a href="https://app.callwan.cn/">下载客户端<img src="./assets/fig-img3.svg" width="15" height="15" alt=""></a>
-      <a href="https://www.callwan.cn/#product">了解产品详情<img src="./assets/fig-img2.svg" width="15" height="15" alt=""></a>
+      <a href="https://www.callwan.cn/#product">了解产品详情<img src="./assets/fig-img2.svg?rev=0f58f9a5c3ce" width="15" height="15" alt=""></a>
     </div>
     <figure class="cw-crop cw-cover">
       <button type="button" class="cw-workbench" aria-expanded="false" aria-label="查看场景短片" aria-controls="scene-strip">
@@ -249,13 +249,13 @@
   </div>
 </section>
 <section class="faq section wrap" id="faq" hidden><h2>常见问题</h2><div><details><summary>如何购买标准产品？</summary><p>可前往 CallWan 了解试用、购买与下载方式。使用 MaaSWan 的开发团队可在模型平台查看接入与用量计费。</p></details><details><summary>什么时候需要定制方案？</summary><p>如果需要对接业务系统、调整内部流程或开发专属能力，可先梳理现有系统、业务目标与预期成果。</p></details><details><summary>项目如何交付和验收？</summary><p>项目启动前，双方确认交付物、业务场景和验收标准，按约定完成部署、使用指导与验收。</p></details></div></section>
-<section class="closing-sky">
+<section id="closing" class="closing-sky">
   <div class="closing-copy">
     <h2>加速每一家企业的AI进化</h2>
     <p>从一个业务问题，找到 AI 转型切入点</p>
     <div class="cw-actions">
       <a href="https://www.callwan.cn/">免费试用AI产品<img src="./assets/fig-img3.svg" width="15" height="15" alt=""></a>
-      <button type="button" aria-controls="pw-copilot" aria-expanded="false">问问Copilot<img src="./assets/fig-img2.svg" width="15" height="15" alt=""></button>
+      <button type="button" aria-controls="pw-copilot" aria-expanded="false">问问Copilot<img src="./assets/fig-img2.svg?rev=0f58f9a5c3ce" width="15" height="15" alt=""></button>
     </div>
   </div>
   <div class="valley"><img src="./assets/polaris-valley.png" alt="" width="2172" height="724" loading="lazy"></div>
@@ -458,32 +458,48 @@
   function installAppGallery() {
     const band=one('.app-band'), track=one('.app-track'), cards=all('.app-slide',track);
     const status=one('.app-announcement');
+    const total=cards.length, middle=Math.floor(total/2);
     let current=cards.findIndex(card=>card.dataset.pos==='0'), gesture=null;
+    const original=cards.slice().sort((a,b)=>Number(a.dataset.pos)-Number(b.dataset.pos));
+    const ring=original.slice();
     function place(card,pos){
       card.dataset.pos=pos;
+      card.style.setProperty('--side',Math.sign(pos));
+      card.style.setProperty('--jump',Math.max(0,Math.abs(pos)-1));
       card.setAttribute('aria-current',String(pos===0));
+      // Only one copy of each application belongs in the accessibility tree.
+      if(Math.abs(pos)>middle)card.setAttribute('aria-hidden','true');
+      else card.removeAttribute('aria-hidden');
     }
-    cards.forEach(card=>place(card,Number(card.dataset.pos)));
-    function shift(dir){
-      const count=cards.length,half=Math.floor(count/2);
-      current=(current+dir+count)%count;
-      // Let the departing edge finish its motion while the real card wraps around.
-      const edge=cards.find(item=>Number(item.dataset.pos)===-half*dir);
-      if(!reduce.matches){
-        const copy=edge.cloneNode(true);
-        copy.setAttribute('aria-hidden','true');
-        track.append(copy);
-        place(copy,-half*dir);
-        edge.style.transition='none';
-        place(edge,(half+1)*dir);
-        void track.offsetWidth;
-        edge.style.removeProperty('transition');
-        place(copy,-(half+1)*dir);
-        setTimeout(()=>copy.remove(),600);
+    function copyAt(pos) {
+      const card=cards[((current+pos)%total+total)%total].cloneNode(true);
+      place(card,pos);
+      track.append(card);
+      return card;
+    }
+    original.forEach((card,i)=>place(card,i-middle));
+    function fillEdges(){
+      // Keep a complete offscreen card ready for motion beyond either edge.
+      const pitch=track.clientWidth>1199?388:Math.min(297,Math.max(1,track.clientWidth-64));
+      const half=Math.max(middle+1,Math.ceil(track.clientWidth/(2*pitch))+1);
+      while(ring.length<2*half+1){
+        const distance=(ring.length+1)/2;
+        ring.unshift(copyAt(-distance));ring.push(copyAt(distance));
       }
-      cards.forEach((card,i)=>place(card,(i-current+half+count)%count-half));
-      status.textContent=cards[current].getAttribute('aria-label')+'，第 '+(current+1)+' 个，共 '+count+' 个';
+      while(ring.length>2*half+1){ring.pop().remove();ring.shift().remove()}
     }
+    fillEdges();
+    const watcher=new ResizeObserver(fillEdges);
+    watcher.observe(track);
+    function shift(dir){
+      const half=(ring.length-1)/2;
+      current=(current+dir+total)%total;
+      if(dir===1){ring.shift().remove();ring.push(copyAt(half))}
+      else {ring.pop().remove();ring.unshift(copyAt(-half))}
+      ring.forEach((card,i)=>place(card,i-half));
+      status.textContent=ring[half].getAttribute('aria-label')+'，第 '+(current+1)+' 个，共 '+total+' 个';
+    }
+
     all('[data-shift]',band).forEach(button=>button.onclick=()=>shift(Number(button.dataset.shift)));
     band.addEventListener('keydown',event=>{
       if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
@@ -606,7 +622,7 @@
       select(null);
       for(const [trigger,video] of previews) {
         if(inline.matches && trigger!==frame)one('.cw-thumb',trigger).append(video);
-        else frame.insertBefore(video,gallery);
+        else frame.insertBefore(video, gallery);
       }
       refresh();
     }

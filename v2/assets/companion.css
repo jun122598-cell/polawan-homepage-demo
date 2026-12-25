@@ -112,7 +112,7 @@ html:has(#pw-checkin[open]){overflow:hidden}
 .navin .userlinks>a{white-space:nowrap}
 #pw-copilot-toggle{
  position:relative;isolation:isolate;flex:none;height:36px;gap:7px;white-space:nowrap;
- color:var(--pw-brand);font-size:14px;font-weight:500;padding:0 13px 0 7px;border-radius:10px;
+ color:var(--pw-brand);font-size:14px;font-weight:500;padding:0 13px 0 7px;border-radius:var(--pw-cta-radius,999px);
  border:1px solid #cfdeff;background:linear-gradient(105deg,#eefaff,#edf1ff 64%,#f2efff);
 }
 #pw-copilot-toggle:hover,#pw-copilot-toggle[aria-expanded=true]{box-shadow:0 3px 14px #4f74fc27;border-color:#97b5ff;color:var(--pw-brand)}
