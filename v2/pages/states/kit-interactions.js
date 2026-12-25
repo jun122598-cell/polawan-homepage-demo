@@ -346,3 +346,124 @@
     'co-thread': thread
   });
 })();
+
+/* Assemble the feed from the same three controls used by the individual examples.
+   Each source has its own data-part numbering, so namespace it before combining. */
+window.PWKitLoading = function (ex) {
+  const [cardWidth,,card,cardCSS] = window.PWParts['co-request-card'];
+  const [,,end,endCSS] = window.PWParts['co-list-end'];
+  const scope = (source, name) => source.replaceAll('data-part="', 'data-part="' + name + '-');
+  const html = `<section class="request-stream" aria-label="需求列表，向下滚动加载更多" tabindex="0">
+  <div class="request-items" aria-busy="false"></div>
+  <div class="request-tail"></div>
+  <span class="sr-only" role="status" aria-live="polite"></span>
+</section>
+<template id="request-card">${scope(card,'card')}</template>
+<template id="request-loading">${scope(ex.html,'load')}</template>
+<template id="request-end">${scope(end,'end')}</template>`;
+  const css = `${scope(cardCSS,'card')}
+${scope(ex.css,'load')}
+${scope(endCSS,'end')}
+.request-stream {
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  padding:12px 0 0 12px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  overflow-anchor:none;
+  scrollbar-width:thin;
+  scrollbar-color:#b3c2dd transparent;
+  border-radius:18px;
+  background:#f4f7fc;
+}
+.request-items { display:grid; gap:16px; }
+.request-tail { min-height:96px; }
+.request-items .m-heading h3, .request-items .m-heading button, .request-items .m-heading strong,
+.request-items .rq-conditions span, .request-items .m-meta, .request-items .m-meta > span { width:auto; }
+.request-items .m-heading button, .request-items .rq-link { cursor:default; }
+.request-items .rq-save[aria-pressed="true"] :is(svg,path) { color:#2450ff; fill:#2450ff; stroke:#2450ff; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }`;
+
+  function infiniteFeed() {
+    const viewport = document.querySelector('.request-stream');
+    const list = viewport.querySelector('.request-items');
+    const tail = viewport.querySelector('.request-tail');
+    const status = viewport.querySelector('[role="status"]');
+    const template = id => document.getElementById(id).content.firstElementChild.cloneNode(true);
+    const examples = [
+      ['好生意销售数据每日同步到飞书多维表','¥3,000 – 8,000','每天凌晨同步 12 家门店的销售和库存数据，遇到重复订单或同步失败时自动提醒。','企业连接器','某连锁餐饮','餐',2],
+      ['门店经营数据周报自动生成','¥2,000 – 5,000','每周一汇总 6 家门店的客流和销售额，生成图表并发送到企业微信。','数据分析','某零售品牌','零',4],
+      ['客服工单自动分类与派单','¥5,000 – 9,000','按物流、退款和售后问题分类，每天将约 400 条工单分派给对应团队。','数字员工','某电商团队','电',3],
+      ['夏季新品海报批量制作','¥1,500 – 3,000','为 12 款新品生成统一风格的推广海报，适配店铺横幅和手机端商品页。','AI 生成','某服饰品牌','衣',5],
+      ['跨境询盘自动整理到客户表','¥4,000 – 7,000','从中英文询盘中提取商品、采购量和交付日期，重复客户合并到已有记录。','企业连接器','某外贸公司','贸',1],
+      ['多仓商品库存预警看板','¥6,000 – 10,000','按仓库追踪库存与近 30 天销量，标出预计一周内售罄的商品。','数据分析','某物流企业','仓',6],
+      ['景区半日游路线生成助手','¥3,000 – 6,000','根据游客出发时间、同行人数和兴趣安排路线，排除当日闭馆的景点。','数字员工','某文旅团队','旅',2],
+      ['产品使用手册多语言排版','¥2,000 – 4,000','把已有手册整理成中英双语版本，沿用原文插图和章节编号。','定制开发','某家电品牌','家',3]
+    ];
+    const batchSize = 2;
+    let cursor = 0;
+    let busy = false;
+
+    function appendBatch() {
+      const fragment = document.createDocumentFragment();
+      for (const [title,budget,description,category,publisher,avatar,count] of examples.slice(cursor, cursor + batchSize)) {
+        const card = template('request-card');
+        card.dataset.key = 'd' + (cursor + 1);
+        card.querySelector('h3 button').textContent = title;
+        card.querySelector('strong').textContent = budget;
+        card.querySelector('p').textContent = description;
+        card.querySelector('.rq-conditions > span:last-child').textContent = category;
+        const meta = card.querySelector('.m-meta');
+        meta.querySelector('.avatar').textContent = avatar;
+        meta.querySelector('.rq-publisher').lastChild.textContent = publisher;
+        meta.children[1].textContent = (10 + cursor) + ' 小时前发布';
+        meta.lastElementChild.lastChild.textContent = count + ' 人应答';
+        card.querySelectorAll('[data-hub="detail"]').forEach(button => button.disabled = true);
+        fragment.append(card);
+        cursor++;
+      }
+      list.append(fragment);
+    }
+
+    function loadMore() {
+      if (busy || cursor >= examples.length) return;
+      const visible = viewport.getBoundingClientRect().bottom - tail.getBoundingClientRect().top;
+      if (visible < 48) return;
+      busy = true;
+      list.setAttribute('aria-busy','true');
+      status.textContent = '正在加载更多需求';
+      tail.replaceChildren(template('request-loading'));
+      setTimeout(() => {
+        // Only append below the existing rows. Never reset scrollTop or shift focus.
+        appendBatch();
+        const done = cursor === examples.length;
+        if (done) {
+          tail.replaceChildren(template('request-end'));
+          viewport.removeEventListener('scroll', loadMore);
+        } else tail.replaceChildren();
+        list.setAttribute('aria-busy','false');
+        status.textContent = '已显示 ' + cursor + ' 条需求';
+        busy = false;
+      }, 850);
+    }
+
+    list.addEventListener('click', event => {
+      const button = event.target.closest('[data-hub="bookmark"]');
+      if (!button) return;
+      const on = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(on));
+      button.setAttribute('aria-label', on ? '取消收藏需求' : '收藏需求');
+    });
+    appendBatch();
+    viewport.addEventListener('scroll', loadMore, { passive:true });
+  }
+
+  return {
+    ...ex,
+    title:'滚动加载需求',
+    hint:'在示例内向下滚动，每次自动追加 2 条，共 8 条。加载时原有内容保留，底部显示骨架屏。',
+    width:cardWidth + 32, height:416, html, css,
+    js:'(' + infiniteFeed.toString() + ')();'
+  };
+};

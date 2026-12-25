@@ -32,9 +32,10 @@
   return {title,hint:i.behavior,width,height,html,css,js,dark}
  }
  const all=catalog.map(i=>{
-  const demo=originalExample(i,i.id,i.id==='ac-prompts'?'全屏对话':'官网控件');
+  const sample=originalExample(i,i.id,i.id==='ac-prompts'?'全屏对话':'官网控件');
+  const demo=i.id==='co-loading'?PWKitLoading(sample):sample;
   const examples=i.id==='ac-prompts'?[originalExample(i,'ac-prompts-side','侧栏对话'),demo]:[demo];
-  return {...i,examples,category:i.group,group:byGroup[i.group],en:names[i.group],desc:i.use}
+  return {...i,examples,category:i.group,group:byGroup[i.group],en:names[i.group],desc:i.id==='co-loading'?'官网需求广场默认先展示 24 条。滚动至列表末尾自动追加，加载完毕后显示「已显示全部」。':i.use}
  });
  const states=PWState.kinds.map(kind=>{
   const loading=kind==='loading',id=loading?'star-loading':'state-'+kind;
@@ -195,7 +196,7 @@ a { text-decoration:none; color:inherit }
    <div class="pk-tools"><a class="pk-btn" href="${i.route}">打开原页 ${icon('up')}</a>
     <a class="pk-btn" href="${kitRoute('group-'+i.category)}">${esc(i.en)} ${icon('next',14)}</a>${i.group==='feedback'?'':'<a class="pk-btn" href="#states/styles/'+i.id+'">调整共享样式</a>'}</div>
    ${i.examples.map((ex,n)=>example(i,ex,n)).join('')}
-   <p class="pk-footnote">示例按官网尺寸独立展示。图片与字体沿用站点资源，完整业务流程请在原页体验。</p>
+   <p class="pk-footnote">复制的代码沿用官网 assets 相对路径。下载示例后可单独打开，完整业务流程请在原页体验。</p>
    <div class="pk-section"><h2>控件规范</h2><button data-copykit="props">${icon('copy',15)}复制规范</button></div>
    <div class="pk-paper pk-notes">${properties(i).map(([key,v])=>`<p><b>${key}</b>${esc(v)}</p>`).join('')}</div>
    ${i.usage?`<div class="pk-section"><h2>官网内调用</h2><button data-copykit="usage">${icon('copy',15)}复制调用</button></div><div class="pk-paper"><pre><code>${highlight(i.usage)}</code></pre></div>`:''}
@@ -210,7 +211,7 @@ a { text-decoration:none; color:inherit }
  ];
  const develop=[
   ['先看原页','根据控件详情的页面、文件和选择器定位实际实现。需要跨页面数据、服务请求或登录时，复用现有页面的业务逻辑。'],
-  ['使用代码','预览按官网已有 DOM、对应视口的样式和局部交互整理。示例使用原生 HTML、CSS 和 JavaScript。保留 assets 资源相对路径，下载后放在解压目录的 index.html 旁打开。'],
+  ['使用代码','预览按官网已有 DOM、对应视口的样式和局部交互整理。示例使用原生 HTML、CSS 和 JavaScript。复制代码时请保留 assets 相对路径。点击「下载示例」会把配图嵌入 HTML，可单独打开。'],
   ['处理等待','首屏未就绪超过 500 毫秒再显示单星。社区已知结构的区域保留骨架，追加列表在末尾直接加载，保留已读内容。']
  ];
  const guideText=()=>(active==='start'?guide:develop).map(([title,text])=>'## '+title+'\n'+text).join('\n\n');
@@ -240,10 +241,45 @@ a { text-decoration:none; color:inherit }
   f.style.width=w+'px';f.style.transform=`translate(-50%, -50%) scale(${factor})`
  }
  const resizer=new ResizeObserver(entries=>entries.forEach(({target})=>{if(target.firstElementChild)measure(target.firstElementChild)}));
+ const assetToken=/\.\/assets\/[\w.\/-]+\.(?:png|webp|jpe?g|svg)(?:\?rev=[\da-f]+)?/ig;
  function resolveAssets(html,assets){
   if(!assets)return html;
-  return html.replace(/\.\/assets\/[\w.\/-]+\.(?:png|webp|jpe?g|svg)(?:\?rev=[\da-f]+)?/ig,
+  return html.replace(assetToken,
     file=>assets[file.split('?')[0]]||file)
+ }
+ // Keep copyable paths readable. Only embed this example's local media on download.
+ async function standalone(html){
+  const assets=window.PWOfflineAssets||{};
+  const files=[...new Set(html.match(assetToken)||[])];
+  await Promise.all(files.map(async file=>{
+   const key=file.split('?')[0];
+   if(assets[key])return;
+   if(file.includes('..'))throw Error('asset');
+   const response=await fetch(file,{mode:'same-origin'});
+   if(!response.ok)throw Error('asset');
+   const image=await response.blob();
+   if(!image.type.startsWith('image/'))throw Error('media');
+   assets[key]=await new Promise((ok,fail)=>{
+    const r=new FileReader();
+    r.onload=()=>ok(r.result);r.onerror=()=>fail(r.error);
+    r.readAsDataURL(image)
+   })
+  }));
+  return resolveAssets(html,assets)
+ }
+ async function download(button,i,n){
+  button.disabled=true;button.setAttribute('aria-busy','true');
+  try{
+   const html=await standalone(source(i.examples[n]));
+   if(!button.isConnected)return;
+   const a=document.createElement('a');a.download=`polawan-${i.id}-${n+1}.html`;
+   a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }catch{
+   toast('示例素材未能加载，请稍后重试或使用组件库离线包。','error')
+  }finally{
+   button.disabled=false;button.removeAttribute('aria-busy')
+  }
  }
  function fill(f){
   const fresh=f.cloneNode(false);
@@ -340,11 +376,7 @@ a { text-decoration:none; color:inherit }
    area.querySelector('pre').hidden=pk!=='code';
    area.querySelector('[data-pk="reset"]').disabled=pk==='code'
   }
-  if(pk==='download'){
-   const a=document.createElement('a');a.download=`polawan-${i.id}-${n+1}.html`;
-   a.href=URL.createObjectURL(new Blob([resolveAssets(source(i.examples[n]),window.PWOfflineAssets)],{type:'text/html;charset=utf-8'}));
-   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-  }
+  if(pk==='download')download(b,i,n)
  });
  window.PWKit={render,leave}
 })();
