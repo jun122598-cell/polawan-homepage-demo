@@ -24,13 +24,13 @@
   --community-palette: light;
 }
 
-/* 社区卡片主操作沿用官网全圆角，保留原有选项卡、筛选器和编辑表单。 */
-#community-root #forumHead :is(.forum-profile,[data-act="compose"]),
-#community-root [data-pr="write"].primary,
-#community-root .mall-goods [data-hub="buy"],
+/* 渐变主操作共用圆角，包含弹窗和空状态。关注、标签与次操作保留各自样式。 */
+#community-root :is(button,a).primary:not(.follow),
 #community-root #market .rq-hero #m-open,
-#community-root #m-list .pw-state__actions :is([data-hub="reset"],[data-hub="new"]),
-#community-root .pw-state__actions [data-act="compose"],
+#community-root .pw-state .pw-state__actions > :is(button,a):first-child {
+  border-radius:var(--pw-community-button-radius,var(--pw-cta-radius,999px));
+}
+#community-root #forumHead .forum-profile,
 #community-root .profileEdit a[href="#account/edit"] {
   border-radius:var(--pw-cta-radius,999px);
 }

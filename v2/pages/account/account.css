@@ -303,7 +303,9 @@ body:has(.pa-modal[open]){overflow:hidden}
 }
 
 /* 资料与身份卡操作，含认证进度变化后的同一入口。 */
-#pw-personal .pa-role :is(.pa-main,.pa-soft),
+dialog.pa-modal .pa-main,
+#pw-personal .pa-main,
+#pw-personal .pa-role .pa-soft,
 #pw-personal .pa-sheet .pa-soft[href="#account/edit"] {
   border-radius:var(--pw-cta-radius,999px);
 }

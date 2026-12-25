@@ -628,6 +628,21 @@
     }
     place();
     inline.addEventListener('change',place);
+    // Start fetching before the studio scrolls into view. Playback still follows visibility.
+    const warmup=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.isIntersecting))return;
+      warmup.disconnect();
+      if(reduce.matches || navigator.connection?.saveData)return;
+      const poster=previews.get(frame);
+      poster.preload='auto';
+      const prepareFeatures=()=>{
+        if(inline.matches || reduce.matches || navigator.connection?.saveData)return;
+        for(const row of rows)previews.get(row).preload='auto';
+      };
+      if(poster.readyState>=2)prepareFeatures();
+      else poster.addEventListener('loadeddata',prepareFeatures,{once:true});
+    },{rootMargin:'100% 0px'});
+    warmup.observe(frame);
     const visibility=new IntersectionObserver(changes=>{
       for(const entry of changes) {
         ratios.set(entry.target,entry.intersectionRatio);
