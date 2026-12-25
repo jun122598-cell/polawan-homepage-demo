@@ -104,13 +104,53 @@
   S.toast('规范链接已复制','success')
  }
 
+ // Keep the component index off the critical path of the public site.
+ let catalogLoad;
+ function loadCatalog(){
+  const sources=document.getElementById('pc-scripts').content.querySelectorAll('script');
+  return Promise.all(Array.from(sources,source=>new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.async=false;
+   script.src=source.src;
+   script.onload=resolve;
+   script.onerror=reject;
+   document.head.append(script)
+  })))
+ }
  function show(route){
+  if(!window.PWKit){
+   const active=()=>!root.hidden&&location.hash.replace(/^#\/?/,'')===route;
+   const waiting=setTimeout(()=>{
+    if(active())root.innerHTML=S.block('loading',{...S.preset('loading'),size:'inline'})
+   },500);
+   catalogLoad ||= loadCatalog();
+   catalogLoad.then(()=>{
+    if(active()&&window.PWKit)show(route)
+   }).catch(()=>{
+    catalogLoad=null;
+    if(active())root.innerHTML=S.block('failed',{...S.preset('failed'),size:'page'})
+   }).finally(()=>clearTimeout(waiting));
+   return
+  }
   const [,section,variant,key]=route.split('/');
   tab=Object.hasOwn(groups,section)?section:'empty';
   mode=Object.hasOwn(modes,variant)?variant:'panel';
   selected=sets[tab]?.includes(key)?key:sets[tab]?.[0];
   document.title='状态与反馈 · PolaWan';
   if(dialog.open)dialog.close();
+  PWCatalog.leave();
+  PWKit.leave();
+  if(section==='kit'){PWKit.render(variant);return}
+  if(section==='components'){PWKit.render();return}
+  if(Object.hasOwn(PWCatalogData.groups,section)){
+   const item=PWCatalogData.items.find(v=>v.id===variant&&v.group===section);
+   PWKit.render(item?.id||'group-'+section);return
+  }
+  if(PWCatalog.has(section)){
+   root.innerHTML=PWDocs.frame(section,PWCatalog.render(section,variant));
+   PWCatalog.connect();
+   return
+  }
   if(PWDocs.has(section)){root.innerHTML=PWDocs.render(section);return}
   if(section==='guide'){
    document.title='状态与反馈规范 · PolaWan';
@@ -131,7 +171,7 @@
     <img class="ps-detail-art" src="${S.artURL(key)}" alt="">
     <p>${usage[key]}</p>
     <div class="ps-table"><table><caption>桌面端尺寸（px）</caption><thead><tr><th>场景</th><th>插图</th><th>标题 / 行高</th><th>正文 / 行高</th><th>按钮</th></tr></thead><tbody>${dimensions}</tbody></table></div>
-    <div class="ps-spec-actions"><a class="ps-primary" download="PolaWan-${key}.svg" href="${S.artURL(key,true)}">下载 SVG</a></div>`;
+    <div class="ps-spec-actions"><a href="#states/kit/${motion?'star-loading':'state-'+key}">查看代码</a><a class="ps-primary"  download="PolaWan-${key}.svg" href="${S.artURL(key,true)}">下载 SVG</a></div>`;
   dialog.classList.toggle('ps-motion',motion);
   if(motion){
    const table=dialog.querySelector('.ps-table'),stage=document.createElement('div');
@@ -201,5 +241,5 @@
  dialog.addEventListener('click',e=>{if(e.target===dialog&&!dialog.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentElement)){
   const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
  }});
- window.PWGallery={show,leave:()=>{if(dialog.open)dialog.close()}}
+ window.PWGallery={show,leave:()=>{window.PWKit?.leave();window.PWCatalog?.leave();root.querySelector(".pc-screen iframe")?.remove();if(dialog.open)dialog.close()}}
 })();

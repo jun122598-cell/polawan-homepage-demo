@@ -59,6 +59,8 @@
    <p class="fd-note">纯色操作统一使用品牌蓝。渐变按钮、渐变文字、图标和选中态沿用各自的渐变。</p>
    <div class="ps-paths"><strong>相关规范</strong><a href="#states/type">字体与排版</a><a href="#states/layout">布局与间距</a><a href="#states/loading">单星加载</a><a href="#states/empty">状态与反馈</a></div>`],
   type:['字体与排版','界面优先使用苹方，英文字体依次回退至 Helvetica Neue、Arial，中文可回退至微软雅黑。',()=>`
+   <div class="fd-section"><h2>官网首页</h2><span>桌面端 · 1001 px 起</span></div>
+   <div class="fd-paper fd-lines"><div><strong>首屏产品名</strong><span>72 px · 行高 1.05</span></div><div><strong>模块标题</strong><span>64 px · 窄屏根据可用宽度换行</span></div></div>
    <div class="fd-section"><h2>状态与反馈</h2><span>字号 / 行高（px） · 字重</span></div>
    <div class="fd-paper fd-lines">${texts.map(([a,b,c],i)=>`<div><div>${a}<code>${b}</code></div><p class="fd-type-${i}">${c}</p></div>`).join('')}</div>
    <div class="fd-section"><h2>字体栈</h2></div><div class="fd-paper fd-font"><code>${token('face')}</code><button class="fd-action" data-token="face">${copy}复制引用</button></div>`],
@@ -68,12 +70,13 @@
    <div class="fd-ruler"><div><i></i><i></i><i></i></div></div><div class="fd-readout" aria-live="polite">两侧各 80 px · 内容 1280 px</div></div>
    <p class="fd-note">小于 1056 px 时两侧各留 16 px，1056 至 1920 px 各留 80 px，超过 1920 px 后正文以 1760 px 居中。</p>
    <div class="fd-section"><h2>圆角与阴影</h2></div>
-   <div class="fd-radii">${[['按钮','8 px'],['内容卡片','16 px'],['MaaSWan 卡片','20 px'],['行业卡片','宽度的 9.25%']].map(([k,v])=>`<article class="fd-paper"><div></div><h3>${k}</h3><span>${v}</span></article>`).join('')}</div>
-   <p class="fd-note">行业卡片保持 4∶5，图片和视频随容器裁切。MaaSWan 卡片共用柔和投影，配图按原比例缩放。</p>`],
+   <div class="fd-radii">${[['官网按钮','全圆角'],['社区卡片','桌面 16 px'],['MaaSWan 卡片','20 px'],['行业卡片','20 px']].map(([k,v])=>`<article class="fd-paper"><div></div><h3>${k}</h3><span>${v}</span></article>`).join('')}</div>
+   <p class="fd-note">桌面首页主要模块间距 160 px，标题与卡片相距 56 px。行业卡片保持 4∶5，图片和视频随容器裁切。MaaSWan 卡片共用柔和投影，配图按原比例缩放。</p>`],
   controls:['按钮与表单','主操作、辅助操作和不可用状态各有清晰的视觉区分',()=>`
-   <div class="fd-section"><h2>操作按钮</h2></div>
+   <div class="ps-paths"><strong>控件实图</strong><a href="#states/actions">官网按钮</a><a href="#states/fields">表单元素</a><a href="#states/search">搜索与联想</a><a href="#states/components">全部控件</a></div>
+   <div class="fd-section"><h2>反馈操作按钮</h2></div>
    <div class="fd-paper fd-inline"><button class="ps-primary" data-tip="success">保存修改</button><button class="fd-action" data-tip="info">取消收藏</button><button disabled class="ps-primary">提交</button><a href="#states/guide">使用规范 ↗</a></div>
-   <p class="fd-note">紧凑按钮高 32 px，常规按钮高 36 px，整页主操作高 44 px。圆角 8 px。</p>
+   <p class="fd-note">紧凑按钮高 32 px，常规按钮高 36 px，整页主操作高 44 px。通用反馈按钮圆角为 8 px。首页、开发者生态、开发者中心入口、导航 AI 助手和账号卡片操作使用全圆角。社区渐变主按钮、弹窗中的「取消」和产品「邀请注册」均使用全圆角。关注、标签和筛选沿用各自样式。</p>
    <div class="fd-section"><h2>输入与校验</h2></div>
    <div class="fd-paper fd-form"><label for="fd-input">帖子标题</label><input id="fd-input" maxlength="60" placeholder="请输入帖子标题" aria-describedby="fd-hint"><p id="fd-hint" aria-live="polite">最多输入 60 个字</p><button type="button" data-validate class="ps-primary">校验标题</button></div>
    <p class="fd-note">空提交时，错误提示出现在输入框下方。修改时保留原内容，校验通过后清除报错。</p>`],
@@ -88,16 +91,16 @@
    <div class="fd-section"><h2>使用方式</h2></div><div class="fd-paper fd-lines"><div><strong>首屏</strong><span>内容就绪后立即收起。快速打开时避免短暂闪现。</span></div><div><strong>局部加载</strong><span>列表追加时仅在当前区域提示，保留已加载内容</span></div><div><strong>减少动态效果</strong><span>单次循环 3.6 秒，系统开启减少动态效果时展示静态星形</span></div></div>`]
  };
  function frame(key,content){
-  const [group,entries]=groups.find(([,items])=>items.some(([k])=>k===key));
+  const [group,entries]=[...PWCatalog.categories,...groups].find(([,items])=>items.some(([k])=>k===key));
   const title=entries.find(([k])=>k===key)[1];
   return `<div class="fd-shell">
    <aside class="fd-side">
-    <div class="fd-top"><a href="#states/colors" class="fd-logo"><span>${icon('m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',21)}</span>PolaWan UI</a>
+    <div class="fd-top"><a href="#states/kit" class="fd-logo"><span>${icon('m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',21)}</span>PolaWan UI</a>
     <button type="button" data-menu aria-expanded="false" aria-controls="fd-menu">目录 ${icon('M4 6h16M4 12h16M4 18h16')}</button></div>
-    <div id="fd-menu"><label class="fd-search">${icon('M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0')}<input type="search" aria-label="搜索规范" placeholder="搜索规范" id="fd-filter"><kbd>${/Mac/.test(navigator.platform)?'⌘':'Ctrl '}K</kbd></label>
-    <nav aria-label="设计规范">${groups.map(([label,items])=>`<section><h2>${label}</h2>${items.map(([k,v,terms,d])=>`<a href="#states/${k}" data-terms="${terms} ${k}" ${k===key?'aria-current="page"':''}>${icon(d)}${v}</a>`).join('')}</section>`).join('')}<p hidden role="status">未找到相关规范</p></nav>
+    <div id="fd-menu"><label class="fd-search">${icon('M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0')}<input type="search" aria-label="搜索规范" placeholder="搜索控件和规范" id="fd-filter"><kbd>${/Mac/.test(navigator.platform)?'⌘':'Ctrl '}K</kbd></label>
+    <nav aria-label="设计规范"><div id="pw-quick-results" hidden></div>${[...PWCatalog.categories,...groups].map(([label,items])=>`<section><h2>${label}</h2>${items.map(([k,v,terms,d])=>`<a href="#states/${k}" data-terms="${terms} ${k}" ${k===key?'aria-current="page"':''}>${icon(d)}${v}</a>`).join('')}</section>`).join('')}<p hidden role="status">未找到相关规范</p></nav>
     </div></aside>
-   <div class="fd-main"><div class="fd-bar"><div><a href="#states/colors">PolaWan UI</a> <span>›</span> ${group} <span>›</span> <b>${title}</b></div><a href="#top">查看官网 ${icon('M4 12h16m-6-6 6 6-6 6',15)}</a></div>
+   <div class="fd-main"><div class="fd-bar"><div><a href="#states/kit">PolaWan UI</a> <span>›</span> ${group} <span>›</span> <b>${title}</b></div><a href="#top">查看官网 ${icon('M4 12h16m-6-6 6 6-6 6',15)}</a></div>
    ${content}</div></div>`
  }
  function render(key){
@@ -111,7 +114,7 @@
   query('[data-menu]').setAttribute('aria-expanded',String(open))
  }
  function search(q){
-  let found=0;
+  let found=PWCatalog.sideSearch(q);
   root.querySelectorAll('#fd-menu section').forEach(section=>{
    for(const link of section.querySelectorAll('a')){
     link.hidden=!(section.querySelector('h2').textContent+' '+link.textContent+' '+link.dataset.terms).toLowerCase().includes(q.trim().toLowerCase().replace(/^#/,''));
@@ -155,6 +158,7 @@
   if(!b){if(event.target.closest('#fd-menu a'))menu(false);return}
   const d=b.dataset;
   if('menu' in d)menu(b.getAttribute('aria-expanded')!=='true');
+  if(d.pcCopy)copyText(d.pcCopy,b);
   if(d.hex||d.token)copyText(d.hex||'var(--'+d.token+')',b);
   if('export' in d)download();
   if('validate' in d){if(check())state.toast('校验通过','success');else query('#fd-input').focus()}

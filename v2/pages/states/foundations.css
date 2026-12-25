@@ -95,9 +95,10 @@ body:has(#pw-gallery:not([hidden])) > :is(.nav,#pw-gift,.pn-layer,#pw-copilot){d
 .fd-readout{text-align:center;font:500 14px/22px var(--face);color:var(--pw-brand)}
 .fd-radii article{padding:26px 14px;text-align:center}
 .fd-radii article>div{margin:0 auto 18px;width:96px;height:88px;border-radius:8px;background:var(--fd-bg);border:1px solid #dce5ff}
+.fd-radii article:first-child>div{height:42px;margin-block:23px 41px;border-radius:var(--pw-cta-radius)}
 .fd-radii article:nth-child(2)>div{border-radius:16px}
-.fd-radii article:nth-child(3)>div{border-radius:20px;background:linear-gradient(138deg,#ffffffc9,#eef6ff54 60%,#dedfff85);box-shadow:0 12px 32px -10px #203f8e27,0 2px 6px #253d7810}
-.fd-radii article:nth-child(4)>div{width:70.4px;border-radius:9.25% / 7.4%}
+.fd-radii article:nth-child(3)>div{border-radius:var(--pw-card-radius);background:linear-gradient(138deg,#ffffffc9,#eef6ff54 60%,#dedfff85);box-shadow:0 12px 32px -10px #203f8e27,0 2px 6px #253d7810}
+.fd-radii article:nth-child(4)>div{width:70.4px;border-radius:var(--pw-card-radius)}
 .fd-form label{display:block;font-size:14px;font-weight:500}
 .fd-form input{display:block;width:min(480px,100%);margin:9px 0 5px;padding:0 12px;height:44px;background:white;border:1px solid #dce2ed;border-radius:8px;outline:none}
 .fd-form input:focus{border-color:var(--pw-brand);box-shadow:0 0 0 3px #2450ff12}
