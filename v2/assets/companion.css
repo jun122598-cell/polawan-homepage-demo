@@ -240,6 +240,18 @@ body.pw-chat-active header.nav{position:sticky;top:0;z-index:32}
 .pw-full .pw-ai-questions i svg{width:16px;height:16px}
 #pw-copilot.pw-full .pw-ai-questions button>svg{display:none}
 .pw-ai-bottom{margin:0 auto;width:min(100%,878px);padding:12px 23px calc(16px + env(safe-area-inset-bottom))}
+.pw-ai-shortcuts{display:none}
+#pw-copilot.pw-landing .pw-ai-shortcuts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+#pw-copilot .pw-ai-shortcuts a{
+  min-height:36px;padding:0 12px;gap:6px;white-space:nowrap;font-size:14px;line-height:20px;font-weight:500;
+  border:1px solid #dfe6f4;border-radius:10px;background:#fff;color:#35435e;box-shadow:0 2px 6px #3457ce06;
+}
+#pw-copilot .pw-ai-shortcuts svg{color:var(--pw-accent)}
+#pw-copilot .pw-ai-shortcuts a:is(:hover,:focus-visible){border-color:#a2bbfc;color:var(--pw-brand);box-shadow:0 3px 10px #3457ce12}
+#pw-copilot .pw-ai-shortcuts a:active{background:#edf3ff;transform:translateY(1px)}
+@media(max-width:360px){
+ #pw-copilot .pw-ai-shortcuts a{font-size:13px;padding-inline:8px;gap:5px}
+}
 #pw-copilot .pw-composer{
  position:relative;isolation:isolate;display:flex;flex-direction:column;gap:13px;border:1px solid transparent;border-radius:17px;padding:14px 14px 12px 16px;
  background:linear-gradient(white,white) padding-box,linear-gradient(105deg,#bfa9ff,#92aeff 12.5%,#a0e3ef 25%,#93baff 37.5%,#bfa9ff 50%,#92aeff 62.5%,#a0e3ef 75%,#93baff 87.5%,#bfa9ff) border-box;

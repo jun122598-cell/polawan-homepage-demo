@@ -140,6 +140,10 @@ let chatOpener=trigger;
 trigger.setAttribute('aria-label','PolaWan AI 助手');
 trigger.setAttribute('aria-controls','pw-copilot');
 trigger.setAttribute('aria-expanded','false');
+const pointLinks=[
+  ['查看积分商城','#shop','shopping-bag'],
+  ['查看我的积分','#shop/points','coins']
+];
 const questions=[
   ['rows-3','帮我比较 CallWan 和 MaaSWan'],
   ['badge-check','企业认证在哪里办理？'],
@@ -170,7 +174,11 @@ const chat=mount('aside','pw-copilot',
       '<h2>今天想了解什么？</h2><p>我可以帮你挑选产品，找到办事入口。</p></div>'+
       '<div class="pw-ai-questions">'+questions.map(([glyph,q],index)=>'<button data-ai="prompt" data-preset="'+index+'"><i>'+icon(glyph,19)+'</i><span>'+q+'</span>'+icon('chevron-right',17)+'</button>').join('')+'</div>'+
       '<div class="pw-ai-log" role="log" aria-label="对话内容"></div></div>'+
-    '<div class="pw-ai-bottom"><form class="pw-composer"><div class="pw-ai-input"><textarea aria-label="输入问题" placeholder=" " rows="2" maxlength="1000"></textarea><span class="pw-ai-hint" aria-hidden="true"></span></div>'+
+    '<div class="pw-ai-bottom">'+
+      '<div class="pw-ai-shortcuts" role="group" aria-label="积分快捷入口">'+
+        pointLinks.map(([label,href,glyph])=>'<a href="'+href+'">'+icon(glyph,16)+label+'</a>').join('')+
+      '</div>'+
+      '<form class="pw-composer"><div class="pw-ai-input"><textarea aria-label="输入问题" placeholder=" " rows="2" maxlength="1000"></textarea><span class="pw-ai-hint" aria-hidden="true"></span></div>'+
       '<div class="pw-ai-actions"><span>Shift + Enter 换行</span><button type="submit" aria-label="发送" data-ai="send" disabled></button></div></form>'+
       '<div class="pw-ai-limit"></div></div>'+
   '</div>');
@@ -208,7 +216,7 @@ function match(q){
     'CallWan 可以根据产品资料制作海报、营销 PPT 和短视频。MaaSWan 通过统一接口调用多个模型，适合对比效果、开发应用。比如要做新品海报，可以从 CallWan 的「海报视觉」开始。',
     [['了解 CallWan','#call-details'],['查看可用模型','#models']]];
   if(/企业认证|企业实名/.test(q))return ['打开右上角头像菜单，选择「身份认证」。','这里可以查看实名认证和伙伴身份进度。当前可办理个人实名认证，企业主体认证暂未提供独立入口。',[identity]];
-  if(/签到|积分|兑换|等级/.test(q))return ['进入「社区 → 积分商城」，选中产品服务后点击「立即兑换」。','点右上角头像可以查看可用积分。每日签到可获得 20 积分，兑换后可以在「积分明细」里查看收支。',[['查看积分商城','#shop'],['查看我的积分','#shop/points']]];
+  if(/签到|积分|兑换|等级/.test(q))return ['进入「社区 → 积分商城」，选中产品服务后点击「立即兑换」。','点右上角头像可以查看可用积分。每日签到可获得 20 积分，兑换后可以在「积分明细」里查看收支。',pointLinks];
   if(/分销|佣金/.test(q)&&/收益|记录|账单|结算|佣金/.test(q))return ['分销伙伴可以在「我的分销记录」查看成交记录。','从「个人设置」的「基本资料」进入，未开通分销伙伴身份时可先查看认证进度。',[['我的分销记录','#account/distribution'],identity]];
   if(/钱包|收益|账单|结算/.test(q))return ['插件收益趋势可在「工作台 → 调用分析」查看。','这里还可以查看成功调用次数和调用来源。',[['调用分析','https://dev-developer.callwan.cn/dashboard']]];
   if(/插件|能力包|提交能力|开发者|合作伙伴|分销|认证/.test(q))return ['从「开发者生态」进入合作模式，选择开发者伙伴或分销伙伴。','在工作台选择「我的插件」，登录 CallWan 开发者中心后即可提交插件、上传新版本和查看审核进度。',[identity,['我的插件','https://dev-developer.callwan.cn/my/plugins']]];
