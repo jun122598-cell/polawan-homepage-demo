@@ -303,6 +303,7 @@ body:has(.pa-modal[open]){overflow:hidden}
 }
 
 /* 资料与身份卡操作，含认证进度变化后的同一入口。 */
+dialog.pa-modal .pa-end .pa-soft[data-pa="close"],
 dialog.pa-modal .pa-main,
 #pw-personal .pa-main,
 #pw-personal .pa-role .pa-soft,

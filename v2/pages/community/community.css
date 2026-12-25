@@ -24,7 +24,13 @@
   --community-palette: light;
 }
 
-/* 渐变主操作共用圆角，包含弹窗和空状态。关注、标签与次操作保留各自样式。 */
+/* 社区主操作、弹窗取消和邀请注册共用圆角，关注和标签保留原样。 */
+#community-root .pr-invite[data-pr="invite"],
+#community-root #composer .cancelPost,
+#community-root #dialog #re-cancel,
+#community-root #dialog .hub-secondary:is([data-act="close"],[data-hub="cancel"]),
+#community-root #dialog .hub-buy [data-hub="dismiss"]:has(+ #mall-confirm),
+#community-root #dialog .pw-state__actions [data-hub="dismiss"]:not(:first-child),
 #community-root :is(button,a).primary:not(.follow),
 #community-root #market .rq-hero #m-open,
 #community-root .pw-state .pw-state__actions > :is(button,a):first-child {
