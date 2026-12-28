@@ -76,7 +76,9 @@
 .pk-mini{position:relative;overflow:hidden;height:188px;border-bottom:1px solid var(--edge);background:linear-gradient(160deg,var(--paper) 0%,var(--light))}
 .pk-frame{display:block;width:100%;border:0;background:transparent}
 .pk-mini iframe{pointer-events:none;position:absolute;left:50%;top:50%;max-width:none;transform-origin:center}
-.pk-caption{padding:16px 20px 18px}
+.pk-mini iframe[data-live]{pointer-events:auto}
+.pk-caption{display:block;padding:16px 20px 18px}
+.pk-card a.pk-caption:focus-visible{outline-offset:-3px}
 :is(.pk-side,.pk-content) h2{font:600 20px/1.45 var(--face);letter-spacing:-.3px}
 .pk-caption h2{gap:9px;font-size:18px}
 .pk-caption h2 svg{color:var(--quiet);margin-left:auto}

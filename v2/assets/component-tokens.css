@@ -17,7 +17,7 @@
   --pw-apps-gap: 12px;
   --pw-toast-radius: 12px;
   --pw-state-radius: 16px;
-  --pw-state-radius-button: 8px;
+  --pw-state-radius-button: 999px;
   --pw-search-radius: 30px;
   --pw-search-bg: #f4f6fa;
   --pw-search-height: 38px;

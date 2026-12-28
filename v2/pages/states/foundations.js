@@ -73,10 +73,10 @@
    <div class="fd-radii">${[['官网按钮','全圆角'],['社区卡片','桌面 16 px'],['MaaSWan 卡片','20 px'],['行业卡片','20 px']].map(([k,v])=>`<article class="fd-paper"><div></div><h3>${k}</h3><span>${v}</span></article>`).join('')}</div>
    <p class="fd-note">桌面首页主要模块间距 160 px，标题与卡片相距 56 px。行业卡片保持 4∶5，图片和视频随容器裁切。MaaSWan 卡片共用柔和投影，配图按原比例缩放。</p>`],
   controls:['按钮与表单','主操作、辅助操作和不可用状态各有清晰的视觉区分',()=>`
-   <div class="ps-paths"><strong>控件实图</strong><a href="#states/actions">官网按钮</a><a href="#states/fields">表单元素</a><a href="#states/search">搜索与联想</a><a href="#states/components">全部控件</a></div>
+   <div class="ps-paths"><strong>交互示例</strong><a href="#states/kit/group-actions">官网按钮</a><a href="#states/kit/group-fields">表单元素</a><a href="#states/kit/group-search">搜索与联想</a><a href="#states/kit">全部控件</a></div>
    <div class="fd-section"><h2>反馈操作按钮</h2></div>
    <div class="fd-paper fd-inline"><button class="ps-primary" data-tip="success">保存修改</button><button class="fd-action" data-tip="info">取消收藏</button><button disabled class="ps-primary">提交</button><a href="#states/guide">使用规范 ↗</a></div>
-   <p class="fd-note">紧凑按钮高 32 px，常规按钮高 36 px，整页主操作高 44 px。通用反馈按钮圆角为 8 px。首页、开发者生态、开发者中心入口、导航 AI 助手和账号卡片操作使用全圆角。社区渐变主按钮、弹窗中的「取消」和产品「邀请注册」均使用全圆角。关注、标签和筛选沿用各自样式。</p>
+   <p class="fd-note">紧凑按钮高 32 px，常规按钮高 36 px，整页主操作高 44 px。主按钮、次按钮和禁用按钮统一使用全圆角。</p>
    <div class="fd-section"><h2>输入与校验</h2></div>
    <div class="fd-paper fd-form"><label for="fd-input">帖子标题</label><input id="fd-input" maxlength="60" placeholder="请输入帖子标题" aria-describedby="fd-hint"><p id="fd-hint" aria-live="polite">最多输入 60 个字</p><button type="button" data-validate class="ps-primary">校验标题</button></div>
    <p class="fd-note">空提交时，错误提示出现在输入框下方。修改时保留原内容，校验通过后清除报错。</p>`],

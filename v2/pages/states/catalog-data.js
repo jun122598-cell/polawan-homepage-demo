@@ -280,22 +280,6 @@ window.PWCatalogData = {
       "image": "./assets/ui-spec/media-cover.jpg"
     },
     {
-      "id": "media-scenes",
-      "group": "media",
-      "name": "场景短片墙",
-      "route": "#studio",
-      "selector": ".cw-cover",
-      "source": "pages/home/home.js",
-      "use": "点工作台封面后展示多条业务短片",
-      "layout": "复用封面空间，横向排列视频缩略卡",
-      "behavior": "可暂停滚动，按 Esc 或关闭键收起并将焦点交还封面",
-      "tags": "视频 卡片 场景 横向滚动",
-      "width": 613,
-      "height": 346,
-      "viewport": 1440,
-      "image": "./assets/ui-spec/media-scenes.jpg"
-    },
-    {
       "id": "media-feature-0",
       "group": "media",
       "name": "多平台内容生产与分发功能行",
@@ -1368,7 +1352,7 @@ window.PWCatalogData = {
       "width": 533,
       "height": 110,
       "use": "在伙伴查询区点击「知行智能」后显示匹配数量、伙伴类型和服务内容。",
-      "layout": "结果区距快捷词 18 px，列表最大高度 260 px。每行上下内边距 12 px，名字和说明间隔 14 px，内容过长自动换行。",
+      "layout": "结果区距快捷词 18 px，高度随结果条数自动调整。每行上下内边距 12 px，名字和说明间隔 14 px，内容过长自动换行。",
       "behavior": "结果变化会通知辅助技术。编辑查询词会清空原结果，无匹配时可点击重新搜索，清空并聚焦输入框。",
       "tags": "伙伴搜索 结果列表 关键词 空状态",
       "image": "./assets/ui-spec/dev-results.jpg"
@@ -1382,7 +1366,7 @@ window.PWCatalogData = {
       "source": "pages/ecosystem/ecosystem.css",
       "width": 628,
       "height": 509,
-      "use": "在帮助区查看插件售卖、结算、客户渠道和数据安全等问题。图中展开第二项。",
+      "use": "在帮助区查看插件售卖、结算、客户渠道和数据安全等问题。默认展开第二项。",
       "layout": "每行右侧留出 16 × 16 px 状态图标，底部分隔线为 1 px。答案下方留 22 px，屏宽不超过 840 px 时整体移至查询区下方。",
       "behavior": "点击问题或用键盘激活，标题变蓝，加号变减号。展开新问题会收起上一项，再次点击当前项可全部收起。",
       "tags": "常见问题 FAQ 折叠面板 手风琴 帮助",

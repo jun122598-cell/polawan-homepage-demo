@@ -2,7 +2,7 @@
 :root{
  --pw-state-title:#191c22;--pw-state-description:#68738a;--pw-state-brand:var(--pw-brand);--pw-state-violet:#7245ff;
  --pw-state-surface:#fff;--pw-state-canvas:#f5f7fb;--pw-state-gap-art:12px;--pw-state-gap-text:6px;--pw-state-gap-action:20px;
- --pw-state-radius:16px;--pw-state-radius-button:8px;--pw-state-info:var(--pw-state-brand);
+ --pw-state-radius:16px;--pw-state-radius-button:999px;--pw-state-info:var(--pw-state-brand);
  --pw-state-success:var(--pw-success);--pw-state-warning:var(--pw-warning);--pw-state-error:var(--pw-error);
  --pw-state-gradient:linear-gradient(110deg,#2852ff,var(--pw-state-violet))
 }

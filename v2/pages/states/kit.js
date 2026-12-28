@@ -23,11 +23,17 @@
   const js=action?'('+String(action)+')();':'';
   const sample={title,hint:i.behavior,width,height,html,css,js};
   if(id.startsWith('apps-'))return PWKitApps(sample,id);
-  if(id==='dev-features')return PWKitBenefits(sample,id);
+  if(i.group==='workbench')return PWKitCenter(sample,id);
+  if(i.group==='ecosystem'){
+   const live=id==='dev-features'?PWKitBenefits(sample,id):PWKitEco(PWKitPartners(sample,id),id);
+   if(!live.html.includes('href="#'))return live;
+   const links='if(window!==parent) ('+routeDeveloperLinks.toString()+')();';
+   return {...live,js:[live.js,links].filter(Boolean).join('\n')}
+  }
   if(id.startsWith('ac-'))return PWKitLogin(sample,id);
   if(id.startsWith('nav-'))return PWKitNavigation(sample,id);
   if(id==='action-docs')sample.css+='\n.pw-cloud-guide[data-part]{background:#233766d4;white-space:nowrap;transition:background .2s}\n.pw-cloud-guide[data-part]:is(:hover,:focus-visible){background:#142548}';
-  if(id==='dev-enter'||id==='action-industry')sample.css+='\n.stage > [data-part]{box-shadow:0 3px 14px #1a3c8a1a;transition:translate .2s}\n.stage > [data-part]:hover{translate:0 -2px}';
+  if(id==='action-industry')sample.css+='\n.stage > [data-part]{box-shadow:0 3px 14px #1a3c8a1a;transition:translate .2s}\n.stage > [data-part]:hover{translate:0 -2px}';
   if(id==='action-hero'||id.startsWith('banner-')||id.startsWith('media-'))return PWKitStudio(PWKitHero(sample,id),id);
   return sample
  }
@@ -93,7 +99,7 @@ a { text-decoration:none; color:inherit }
  function source(ex){
   const script=[ex.js,ex.flow?'if(window!==parent) ('+watchContent.toString()+')();':''].filter(Boolean).join('\n');
   const tag=(t,v)=>'<'+t+'>\n'+v+'\n</'+t+'>';
-  const style=basic+`\nbody { display:grid; place-items:center; min-height:100vh; background:transparent }
+  const style=basic+`\nbody { display:grid; ${ex.flow?'grid-template-columns:minmax(0,1fr); ':''}place-items:center; min-height:100vh; background:transparent }
 .stage { isolation:isolate; position:relative; width:${ex.flow?'min(100%, '+ex.width+'px)':ex.width+'px'}; height:${ex.flow?'auto':ex.height+'px'} }\n`+cleanCSS(ex.css);
   return ['<!doctype html>','<html lang="zh-CN">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width,initial-scale=1">',tag('title',esc(ex.title)),tag('style',style),'</head>','<body>','<div class="stage">',ex.html,'</div>',...(script?[tag('script',script)]:[]),'</body>','</html>'].join('\n')
  }
@@ -149,14 +155,19 @@ a { text-decoration:none; color:inherit }
  }
  const related=i=>items.filter(v=>v.category===i.category&&v.id!==i.id).slice(0,4);
  function frame(i,n,mini=false){
-  const ex=i.examples[n];
-  return `<iframe class="pk-frame" data-id="${i.id}" data-n="${n}" height="${ex.height+40}" title="${esc(i.name)} · ${esc(ex.title)}" sandbox="allow-scripts" referrerpolicy="no-referrer" ${mini?'tabindex="-1" inert aria-hidden="true"':''}></iframe>`
+  const live=mini&&i.examples[n].thumbnail;
+  const ex=live||i.examples[n];
+  return `<iframe class="pk-frame" data-id="${i.id}" data-n="${n}" height="${ex.height+40}" title="${esc(i.name)} · ${esc(ex.title)}" sandbox="allow-scripts${!mini&&i.group==='dev'&&ex.html.includes('target="_blank"')?' allow-popups allow-popups-to-escape-sandbox':''}" referrerpolicy="no-referrer" ${live?'data-live':mini?'tabindex="-1" inert aria-hidden="true"':''}></iframe>`
  }
  function card(i){
-  return `<article class="pk-entry"><a class="pk-card" href="${kitRoute(i.id)}">
-    <div class="pk-mini">${frame(i,0,true)}</div>
-    <div class="pk-caption"><h2>${esc(i.name)}${icon('up',17)}</h2><p>${esc(i.en)}</p></div>
-   </a><a class="pk-direct" href="${kitRoute(i.id)}/code" aria-label="${esc(i.name)} · 查看代码">${icon('code',14)} 查看代码</a></article>`
+  const miniature=`<div class="pk-mini">${frame(i,0,true)}</div>`;
+  const caption=`<h2>${esc(i.name)}${icon('up',17)}</h2><p>${esc(i.en)}</p>`;
+  const target=kitRoute(i.id);
+  // An interactive preview must not be nested in the link to its detail page.
+  const body=i.examples[0].thumbnail?
+   `<div class="pk-card">${miniature}<a class="pk-caption" href="${target}">${caption}</a></div>`:
+   `<a class="pk-card" href="${target}">${miniature}<div class="pk-caption">${caption}</div></a>`;
+  return `<article class="pk-entry">${body}<a class="pk-direct" href="${target}/code" aria-label="${esc(i.name)} · 查看代码">${icon('code',14)} 查看代码</a></article>`
  }
  function overview(){
   const shown=ordered.filter(i=>(!mode||i.group===mode)&&(!category||i.category===category));
@@ -234,11 +245,16 @@ a { text-decoration:none; color:inherit }
   ].map(([name,href,id,components])=>`<section class="pk-paper"><a href="${href}"><div class="pk-mini">${frame(lookup(id),0,true)}</div><h2>${name} ${icon('up')}</h2></a><div class="pk-tools">${components.map(id=>`<a href="${kitRoute(id)}">${lookup(id).name}</a>`).join('')}</div></section>`).join('')}</div>`
  }
  const $=sel=>root.querySelector(sel);
+ function frameExample(f){
+  const ex=lookup(f.dataset.id).examples[Number(f.dataset.n)];
+  return f.hasAttribute('data-live')?ex.thumbnail:ex
+ }
  function measure(f){
   const host=f.parentElement,mini=host.classList.contains('pk-mini');
-  const ex=lookup(f.dataset.id).examples[Number(f.dataset.n)];
+  const ex=frameExample(f);
   // Keep navigation and footer examples readable by using their responsive layouts.
-  const w=ex.flow&&!mini?Math.min(ex.width+36,Math.max(320,host.clientWidth)):ex.width+36;
+  const w=f.hasAttribute('data-live')?Math.max(260,Math.min(ex.width+36,host.clientWidth)):
+   ex.flow&&!mini?Math.min(ex.width+36,Math.max(320,host.clientWidth)):ex.width+36;
   const h=(Number(f.dataset.contentHeight)||ex.height)+40;
   if(f.height!==String(h))f.height=String(h);
   const factor=Math.min(1,host.clientWidth/w,(mini?host.clientHeight:ex.flow?h:640)/h);
@@ -291,7 +307,21 @@ a { text-decoration:none; color:inherit }
   const stage=document.querySelector('.stage');
   new ResizeObserver(()=>parent.postMessage({type:'pw-kit-height',height:Math.ceil(stage.getBoundingClientRect().height)},'*')).observe(stage,{box:'border-box'})
  }
+ function routeDeveloperLinks(){
+  document.addEventListener('click',e=>{
+   const link=e.target.closest('a[href^="#"]');
+   if(!link?.hash||e.defaultPrevented)return;
+   e.preventDefault();
+   parent.postMessage({type:'pw-kit-link',hash:link.hash},'*')
+  })
+ }
  window.addEventListener('message',e=>{
+  if(e.data?.type==='pw-kit-link'){
+   const frame=root.querySelector('.pk-show iframe[data-id^="dev-"]');
+   const hash=e.data.hash;
+   if(frame&&frame.contentWindow===e.source&&typeof hash==='string'&&/^#(?:ep-(?:dev|dis|rights|partner-dev|partner-dis)|account\/identity|community)$/.test(hash))location.hash=hash;
+   return
+  }
   if(e.data?.type==='pw-kit-studio'&&root.querySelector('.pk-show iframe[data-id="action-hero"]')?.contentWindow===e.source){
    location.hash='studio';return
   }
@@ -301,7 +331,7 @@ a { text-decoration:none; color:inherit }
   frame.dataset.contentHeight=String(e.data.height);measure(frame)
  });
  function fill(f){
-  const fresh=f.cloneNode(false),ex=lookup(f.dataset.id).examples[Number(f.dataset.n)];
+  const fresh=f.cloneNode(false),ex=frameExample(f);
   delete fresh.dataset.contentHeight;
   let html=source(ex);
   if(ex.flow)fresh.dataset.flow='';

@@ -96,11 +96,11 @@ window.PWKitBenefits = function (sample, id) {
     gallery.addEventListener('click', event => {
       const link = event.target.closest('.ep-shot');
       if (!link) return;
-      event.preventDefault();
+      if(window===parent)event.preventDefault();
       gallery.querySelector('[aria-current]')?.removeAttribute('aria-current');
       link.setAttribute('aria-current', 'location');
     });
   }
-  const hint = '悬停或按 Tab 聚焦，查看标题变色和图标动效。点击可预览选中状态。';
+  const hint = '悬停或按 Tab 聚焦，查看标题变色和图标动效。点击进入对应的伙伴、权益或社区页面。';
   return { ...sample, flow:true, html, css, js:'('+preview.toString()+')();', hint };
 };

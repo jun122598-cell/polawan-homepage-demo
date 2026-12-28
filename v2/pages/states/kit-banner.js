@@ -218,7 +218,7 @@ window.PWKitBanner = function(){
 // tracks at runtime so the exported snippet includes just one set of scenes.
 window.PWKitStudio = (sample,id) => {
   const studio=id==='banner-studio', feature=/^media-feature-[0-3]$/.test(id);
-  if(!studio && !feature && id!=='media-cover' && id!=='media-scenes')return sample;
+  if(!studio && !feature && id!=='media-cover')return sample;
   const tpl=document.createElement('template');
   tpl.innerHTML=sample.html;
   const dom=tpl.content;

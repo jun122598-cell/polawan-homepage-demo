@@ -9,7 +9,7 @@
   ["error", "错误", "#EF4033"],
   ["toast-radius", "轻提示圆角", "12px"],
   ["state-radius", "反馈面板圆角", "16px"],
-  ["state-radius-button", "反馈按钮圆角", "8px"]
+  ["state-radius-button", "反馈按钮圆角", "999px"]
  ],
  "首页与导航": [
   ["nav-height", "桌面顶栏高度", "64px"],
@@ -77,7 +77,7 @@
    'nav-height':[48,76], 'hero-title':[40,84], 'section-title':[30,72], 'section-half':[16,120],
    'search-height':[32,46], 'forum-compose-height':[30,50], 'login-button-height':[36,56]
  };
- function limits(id){ return ranges[id] || [0,id.endsWith('radius')?999:100] }
+ function limits(id){ return ranges[id] || [0,(id.endsWith('radius')||id==='state-radius-button')?999:100] }
  function valid(id,value){
    if(!props.has(id) || typeof value!=='string')return false;
    if(props.get(id).startsWith('#')) return /^#[0-9a-f]{6}$/i.test(value);
@@ -131,7 +131,6 @@
    if(!item || typeof item.selector!=='string'||item.id!==id)return;
    const one=s=>document.querySelector(s);
    if(['banner-maas','media-gateway'].includes(id))one('[data-slide="1"]')?.click();
-   if(id==='media-scenes')one('.cw-workbench')?.click();
    if(id==='nav-faq')one('footer details')?.setAttribute('open','');
    if(id==='ac-floating')one('#pw-copilot-toggle:not([aria-expanded="true"])')?.click();
    if(item.group==='search'&&['co-search-hot','co-search-empty'].includes(id))one('#query')?.focus({preventScroll:true});
