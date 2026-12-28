@@ -56,7 +56,7 @@
   type:['字体与排版','切换视口宽度，对照官网各场景的字号、行高、字重和字距。输入自己的文案即可试排。',()=>PWTypeGuide.render()],
   layout:['布局与间距','底图铺满视口，导航、正文和页脚共用左右边界。切换宽度，查看内容区与各栏如何变化。',()=>PWLayoutGuide.render()],
   controls:['按钮与表单','主操作、辅助操作和不可用状态各有清晰的视觉区分',()=>`
-   <div class="ps-paths"><strong>交互示例</strong><a href="#states/kit/group-actions">官网按钮</a><a href="#states/kit/group-fields">表单元素</a><a href="#states/kit/group-search">搜索与联想</a><a href="#states/kit">全部控件</a></div>
+   <div class="ps-paths"><strong>交互示例</strong><a href="#states/kit/button">React 按钮</a><a href="#states/kit/group-actions">官网按钮</a><a href="#states/kit/group-fields">表单元素</a><a href="#states/kit/group-search">搜索与联想</a><a href="#states/kit">全部控件</a></div>
    <div class="fd-section"><h2>反馈操作按钮</h2></div>
    <div class="fd-paper fd-inline"><button class="ps-primary" data-tip="success">保存修改</button><button class="fd-action" data-tip="info">取消收藏</button><button disabled class="ps-primary">提交</button><a href="#states/guide">使用规范 ↗</a></div>
    <p class="fd-note">紧凑按钮高 32 px，常规按钮高 36 px，整页主操作高 44 px。主按钮、次按钮和禁用按钮统一使用全圆角。</p>

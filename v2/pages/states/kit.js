@@ -83,15 +83,16 @@
   view:'M2 12Q12-3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',close:'M5 5l14 14M19 5 5 19'
  };
  const icon=(name,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
- Object.assign(paths,{web:paths.pw,forms:paths.specs,dev:paths.ui,community:paths.ext,account:paths.intro,feedback:paths.fx});
+ Object.assign(paths,{react:paths.code,web:paths.pw,forms:paths.specs,dev:paths.ui,community:paths.ext,account:paths.intro,feedback:paths.fx});
  const docs={
   intro:['快速入门',[['start','开始使用'],['develop','开发接入'],['patterns','页面样板']]],
+  react:['React 组件',[['button','按钮','PwButton'],['state-block','内容状态','StateBlock'],['message','消息提示','Message']]],
   specs:['基础规范',[['#states/colors','颜色'],['#states/type','字体与排版'],['#states/layout','布局与间距'],['#states/controls','按钮与表单'],['#states/rating','星级评分'],['#states/guide','状态与反馈'],['#states/styles','共享样式']]],
   ...Object.fromEntries(sections.map(([section,label,start,end])=>[section,[label,Object.keys(names).slice(start,end).map(key=>['group-'+key,names[key],String(items.filter(i=>i.category===key).length)])]]))
  };
  const kitRoute=id=>id.startsWith('#')?id:id?base+'/'+id:base;
- const results=[['','组件总览','PolaWan UI'],...Object.values(docs).flatMap(([kind,links])=>links.map(([id,title])=>[id,title,kind])),...items.map(i=>[i.id,i.name,i.en,[i.tags,i.selector,i.id,i.source,i.desc].join(' ')])];
- let dark=false,active='',group='',mode='',category='',openGroups=new Set(['intro','web']),menuScroll=0;
+ const results=[['','组件总览','PolaWan UI'],...Object.values(docs).flatMap(([kind,links])=>links.map(([id,title,en])=>[id,title,kind,en||'',id==='message'?'顶部 反馈 消息 通知 Toast':id==='state-block'?'状态 空 异常 加载':''])),...items.map(i=>[i.id,i.name,i.en,[i.tags,i.selector,i.id,i.source,i.desc].join(' ')])];
+ let dark=false,active='',group='',mode='',category='',openGroups=new Set(['intro','react','web']),menuScroll=0;
  const narrow=matchMedia('(max-width:900px)');
  try{dark=localStorage.getItem('pw-kit-mode')==='dark'}catch{}
  const basic=`* { box-sizing:border-box; margin:0; padding:0 }
@@ -126,7 +127,7 @@ a { text-decoration:none; color:inherit }
   if(what==='examples')return examples;
   return ['# '+i.name+' '+i.en,i.desc,examples,'## 控件规范',markdown(i),i.usage?'## 站内调用\n'+fence+'js\n'+i.usage+'\n'+fence:'',...related(i).map(v=>v.name+' · '+kitRoute(v.id))].filter(Boolean).join('\n\n')
  }
- async function copy(text){
+ async function copy(text,done){
   try{await navigator.clipboard.writeText(text)}
   catch{
    const t=document.createElement('textarea'),focused=document.activeElement;
@@ -139,7 +140,7 @@ a { text-decoration:none; color:inherit }
     root.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();t.select();return
    }
   }
-  toast('已复制到剪贴板','success')
+  if(done)done();else toast('已复制到剪贴板','success')
  }
  function nav(){
   return `<aside class="pk-side">
@@ -180,8 +181,8 @@ a { text-decoration:none; color:inherit }
   const shown=ordered.filter(i=>(!mode||i.group===mode)&&(!category||i.category===category));
   const label=names[category]||defs[mode]||'组件总览';
   return bar(label)+`<div class="pk-hero">
-   <h1>${mode?label:'PolaWan 2.0 组件库'}</h1><p>${mode?shown.length+' 项 · '+defs[mode]:catalog.length+' 项官网控件，'+states.length+' 种状态与反馈'}。查看预览、布局和对应代码。</p>
-   <div class="pk-tools"><button class="pk-btn main" data-copykit="directory">${icon('copy',16)}复制${mode?'分组':'目录'}给 AI</button>
+   <h1>${mode?label:'PolaWan 2.0 组件库'}</h1><p>${mode?shown.length+' 项 · '+defs[mode]:catalog.length+' 项官网控件，'+states.length+' 种状态与反馈'}。查看原页示例或试用可安装的 React 组件。</p>
+   <div class="pk-tools"><a class="pk-btn main" href="#states/kit/button">${icon('code')}试用 React 组件</a><button class="pk-btn" data-copykit="directory">${icon('copy',16)}复制${mode?'分组':'目录'}给 AI</button>
     <a class="pk-btn" href="${kitRoute('patterns')}">页面样板 ${icon('next',14)}</a></div>
   </div>
   <nav class="pk-tabs" aria-label="组件分类">${Object.entries({'':'全部',...defs}).map(([key,name])=>`<a href="${kitRoute(key)}" ${key===mode?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
@@ -215,6 +216,7 @@ a { text-decoration:none; color:inherit }
    <p class="pk-intro">${esc(i.desc)}</p>
    <div class="pk-tools"><a class="pk-btn" href="${i.route}">打开原页 ${icon('up')}</a>
     <a class="pk-btn" href="${kitRoute('group-'+i.category)}">${esc(i.en)} ${icon('next',14)}</a>${i.group==='feedback'?'':'<a class="pk-btn" href="#states/styles/'+i.id+'">调整共享样式</a>'}</div>
+   ${i.category==='feedback'||i.category==='actions'?'<div class="pk-tools"><a class="pk-btn main" href="#states/kit/'+(i.category==='feedback'?'state-block':'button')+'">查看 React 组件</a></div>':''}
    ${i.examples.map((ex,n)=>example(i,ex,n)).join('')}
    <p class="pk-footnote">复制的代码沿用官网 assets 相对路径。下载示例后可单独打开，完整业务流程请在原页体验。</p>
    <div class="pk-section"><h2>控件规范</h2><button data-copykit="props">${icon('copy',15)}复制规范</button></div>
@@ -230,8 +232,9 @@ a { text-decoration:none; color:inherit }
   ['查看代码','预览和代码来自同一份 HTML。使用「打开原页」进入完整业务流程；在「复制给 AI」中选择说明、代码或整页 Markdown。']
  ];
  const develop=[
+  ['使用 React 组件','按钮、内容状态和消息提示共用一个本地安装包。下载后按页面说明安装，选择 TypeScript 或 JavaScript，再复制完整示例。需要 React 和 React DOM 18.2 或 19。'],
   ['先看原页','根据控件详情的页面、文件和选择器定位实际实现。需要跨页面数据、服务请求或登录时，复用现有页面的业务逻辑。'],
-  ['使用代码','预览按官网已有 DOM、对应视口的样式和局部交互整理。示例使用原生 HTML、CSS 和 JavaScript。复制代码时请保留 assets 相对路径。点击「下载示例」会把配图嵌入 HTML，可单独打开。'],
+  ['使用原页示例','预览按官网已有 DOM、对应视口的样式和局部交互整理。示例使用原生 HTML、CSS 和 JavaScript。复制代码时请保留 assets 相对路径。点击「下载示例」会把配图嵌入 HTML，可单独打开。'],
   ['处理等待','首屏未就绪超过 500 毫秒再显示单星。社区已知结构的区域保留骨架，追加列表在末尾直接加载，保留已读内容。']
  ];
  const guideText=()=>(active==='start'?guide:develop).map(([title,text])=>'## '+title+'\n'+text).join('\n\n');
@@ -239,7 +242,7 @@ a { text-decoration:none; color:inherit }
   const start=active==='start',title=start?'开始使用':'开发接入';
   return bar(title)+`<div class="pk-title"><h1>${title}</h1><button class="pk-btn" data-copykit="intro">${icon('copy')}复制说明</button></div>
    <div class="pk-steps">${(start?guide:develop).map(([a,b])=>`<section><h2>${a}</h2><p>${b}</p></section>`).join('')}</div>
-   <div class="pk-tools"><a href="#states/colors" class="pk-btn">品牌色</a><a href="${kitRoute('action-cw')}" class="pk-btn main">试用按钮</a><a href="${kitRoute('star-loading')}" class="pk-btn">查看单星加载</a><a href="${kitRoute('patterns')}" class="pk-btn">页面样板</a></div>`
+   <div class="pk-tools"><a href="#states/colors" class="pk-btn">品牌色</a><a href="#states/kit/button" class="pk-btn main">试用按钮</a><a href="${kitRoute('star-loading')}" class="pk-btn">查看单星加载</a><a href="${kitRoute('patterns')}" class="pk-btn">页面样板</a></div>`
  }
  function samples(){
   return bar('页面样板')+`<div class="pk-title"><h1>页面样板</h1></div><p class="pk-intro">选择页面中的控件查看对应代码，也可以直接打开官网原页。</p><div class="pk-samples">${[
@@ -385,11 +388,13 @@ a { text-decoration:none; color:inherit }
   else if(item.top>=box.bottom)side.scrollTop+=item.bottom-box.bottom+side.clientTop
  }
  function render(id='',doc=''){
+  window.PWReactDocs?.unmount();
+  const component=docs.react[1].find(([route])=>route===id);
   const i=lookup(id);
   category=i?.category||(id.startsWith('group-')&&Object.hasOwn(names,id.slice(6))?id.slice(6):'');
   mode=Object.hasOwn(defs,id)?id:category?byGroup[category]:'';
-  active=(doc||i||['start','develop','patterns'].includes(id))?id:'';
-  group=doc?'specs':i?.group||mode||(active?'intro':'');
+  active=(component||doc||i||['start','develop','patterns'].includes(id))?id:'';
+  group=component?'react':doc?'specs':i?.group||mode||(active?'intro':'');
   if(group)openGroups.add(group);
   if(!doc)document.title=(i?i.name+' '+i.en:defs[mode]||results.find(r=>r[0]===active)?.[1]||'组件总览')+' · PolaWan UI';
   resizer.disconnect();viewport.disconnect();
@@ -410,13 +415,18 @@ a { text-decoration:none; color:inherit }
   }
   const main=$('.pk-main');
   main.classList.toggle('pk-content',!doc);
-  main.innerHTML=doc|| (i?detail(i):active==='patterns'?samples():active?manual():overview());
+  if(component){
+   main.classList.remove('pk-content');
+   main.innerHTML='<div class="pk-content">'+bar(component[1])+'</div><div class="pr-root"></div>';
+   PWReactDocs.mount(main.querySelector('.pr-root'),id,copy)
+  }else main.innerHTML=doc|| (i?detail(i):active==='patterns'?samples():active?manual():overview());
   const current=category?'group-'+category:active;
   selectLink(mode&&!current?'':kitRoute(current));
   main.querySelectorAll('.pk-show,.pk-mini').forEach(el=>{resizer.observe(el);if(el.classList.contains('pk-mini'))viewport.observe(el);else fill(el.firstElementChild)});
   if(i&&location.hash===kitRoute(id)+'/code') $('.pk-example [data-pk="code"]')?.click()
  }
  function leave(){
+  window.PWReactDocs?.unmount();
   if(!root.classList.contains('pk-host'))return;
   resizer.disconnect();viewport.disconnect();
   const side=$('.pk-side');

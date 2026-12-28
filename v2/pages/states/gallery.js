@@ -72,6 +72,7 @@
     </div>
     <div class="ps-result" aria-live="polite">${guideSample('panel')}</div>
    </section>
+   <div class="ps-paths"><strong>React 组件</strong><a href="#states/kit/state-block">内容状态</a><a href="#states/kit/message">消息提示</a></div>
    <div class="ps-behavior">
     <section class="ps-surface ps-star-rule">
      <div><h2>加载中</h2><p>仅首次打开或刷新时，首屏内容等待超过 500 毫秒才显示单星。站内切换直接展示内容，列表续页只在末尾提示。</p>
