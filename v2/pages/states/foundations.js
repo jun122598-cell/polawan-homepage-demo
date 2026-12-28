@@ -5,8 +5,8 @@
  const groups=[
   ['基础规范',[
    ['colors','颜色','品牌 主色 语义 成功 警告 错误 色板 变量 CSS 2450ff ef4033 00c37d ed8164','M12 3a9 9 0 0 0 0 18c1.8 0 2.4-1.3 1.6-2.8S13.4 15 16 15h1c3 0 4-2 4-4 0-4-4-8-9-8M7 11h.3M10 7.7h.3M15 8h.3M17.4 11h.3'],
-   ['type','字体与排版','字号 字重 行高 标题 正文 文本','M4 8V5h16v3M12 5v14M8 19h8'],
-   ['layout','布局与间距','边距 栅格 圆角 图片 阴影 卡片 响应式','M3 4h18v16H3zM3 9h18M9 9v11']
+   ['type','字体与排版','字号 字重 行高 字距 标题 正文 文本 字体栈 字样 试排','M4 8V5h16v3M12 5v14M8 19h8'],
+   ['layout','布局与间距','边距 栅格 圆角 图片 阴影 卡片 响应式 视口 断点 栏宽 留白','M3 4h18v16H3zM3 9h18M9 9v11']
   ]],
   ['交互组件',[
    ['controls','按钮与表单','输入框 校验 错误 提交 禁用 渐变','M5 5h14a2 2 0 0 1 2 2v6H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 18h8M15 18h6'],
@@ -44,11 +44,6 @@
  function rating(){
   return `<fieldset class="fd-stars" aria-label="总体评分">${ratingLabels.map((title,i)=>`<label><input type="radio" name="fd-rating" value="${i+1}" ${i===3?'checked':''} aria-label="${i+1} 星，${title}"><span>${star}</span><em>${title}</em></label>`).join('')}</fieldset>`
  }
- const texts=[
-  ['整页标题','28 / 40 · 600','页面暂时无法访问'],['卡片标题','18 / 26 · 600','还没有发布帖子'],
-  ['紧凑标题','16 / 24 · 600','暂无兑换记录'],['说明文字','14 / 22 · 400','你兑换的商品将显示在这里'],
-  ['辅助文字','13 / 20 · 400','每个账号可领取一次']
- ];
  const views={
   colors:['颜色','点击色块复制色值，点击下方变量名复制 CSS 引用',()=>`
    <div class="fd-section"><h2>品牌与语义色</h2><button class="fd-action" data-export>${icon('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',16)}下载 CSS 变量</button></div>
@@ -58,20 +53,8 @@
    <div class="fd-inline fd-paper"><div><button class="ps-primary" data-tip="success">保存修改</button><a href="#states/controls">按钮与表单</a></div><div>${state.feedback('已保存','success')}${state.feedback('提交失败','error')}</div><a href="#states/rating" class="fd-score">${star} 4.78</a></div>
    <p class="fd-note">纯色操作统一使用品牌蓝。渐变按钮、渐变文字、图标和选中态沿用各自的渐变。</p>
    <div class="ps-paths"><strong>相关规范</strong><a href="#states/type">字体与排版</a><a href="#states/layout">布局与间距</a><a href="#states/loading">单星加载</a><a href="#states/empty">状态与反馈</a></div>`],
-  type:['字体与排版','界面优先使用苹方，英文字体依次回退至 Helvetica Neue、Arial，中文可回退至微软雅黑。',()=>`
-   <div class="fd-section"><h2>官网首页</h2><span>桌面端 · 1001 px 起</span></div>
-   <div class="fd-paper fd-lines"><div><strong>首屏产品名</strong><span>72 px · 行高 1.05</span></div><div><strong>模块标题</strong><span>64 px · 窄屏根据可用宽度换行</span></div></div>
-   <div class="fd-section"><h2>状态与反馈</h2><span>字号 / 行高（px） · 字重</span></div>
-   <div class="fd-paper fd-lines">${texts.map(([a,b,c],i)=>`<div><div>${a}<code>${b}</code></div><p class="fd-type-${i}">${c}</p></div>`).join('')}</div>
-   <div class="fd-section"><h2>字体栈</h2></div><div class="fd-paper fd-font"><code>${token('face')}</code><button class="fd-action" data-token="face">${copy}复制引用</button></div>`],
-  layout:['布局与间距','底图铺满视口，导航、侧栏与正文共用左右边界',()=>`
-   <div class="fd-section"><h2>内容宽度</h2><span>按视口宽度切换</span></div>
-   <div class="fd-paper fd-layout"><div class="fd-widths">${[390,1055,1056,1440,1920,2560].map(n=>`<button data-width="${n}" aria-pressed="${n===1440}">${n}</button>`).join('')}</div>
-   <div class="fd-ruler"><div><i></i><i></i><i></i></div></div><div class="fd-readout" aria-live="polite">两侧各 80 px · 内容 1280 px</div></div>
-   <p class="fd-note">小于 1056 px 时两侧各留 16 px，1056 至 1920 px 各留 80 px，超过 1920 px 后正文以 1760 px 居中。</p>
-   <div class="fd-section"><h2>圆角与阴影</h2></div>
-   <div class="fd-radii">${[['官网按钮','全圆角'],['社区卡片','桌面 16 px'],['MaaSWan 卡片','20 px'],['行业卡片','20 px']].map(([k,v])=>`<article class="fd-paper"><div></div><h3>${k}</h3><span>${v}</span></article>`).join('')}</div>
-   <p class="fd-note">桌面首页主要模块间距 160 px，标题与卡片相距 56 px。行业卡片保持 4∶5，图片和视频随容器裁切。MaaSWan 卡片共用柔和投影，配图按原比例缩放。</p>`],
+  type:['字体与排版','切换视口宽度，对照官网各场景的字号、行高、字重和字距。输入自己的文案即可试排。',()=>PWTypeGuide.render()],
+  layout:['布局与间距','底图铺满视口，导航、正文和页脚共用左右边界。切换宽度，查看内容区与各栏如何变化。',()=>PWLayoutGuide.render()],
   controls:['按钮与表单','主操作、辅助操作和不可用状态各有清晰的视觉区分',()=>`
    <div class="ps-paths"><strong>交互示例</strong><a href="#states/kit/group-actions">官网按钮</a><a href="#states/kit/group-fields">表单元素</a><a href="#states/kit/group-search">搜索与联想</a><a href="#states/kit">全部控件</a></div>
    <div class="fd-section"><h2>反馈操作按钮</h2></div>
@@ -136,17 +119,17 @@
   const n=Number(query('.fd-stars :checked')?.value||0);
   query('.fd-recap').innerHTML=star.repeat(n)+'<i>'+star.repeat(5-n)+'</i>'+(n?n+' 星':'未评分')
  }
- async function copyText(value,button){
+ async function copyText(value,button,notice){
   try{await navigator.clipboard.writeText(value)}
   catch{
-   const input=document.createElement('input');
-   input.className='ps-copy-field';input.value=value;input.readOnly=true;
+   const input=document.createElement('textarea');
+   input.className='ps-copy-field';input.rows=1;input.setAttribute('aria-label','复制内容');input.value=value;input.readOnly=true;
    button.after(input);input.select();
    try{if(!document.execCommand('copy'))throw Error()}
    catch{state.toast('请复制已选中的内容','info');return}
    input.remove();button.focus({preventScroll:true})
   }
-  state.toast('已复制 '+value,'success')
+  state.toast(notice||'已复制 '+value,'success')
  }
  function download(){
   const declarations=colors.map(([id])=>'  --'+id+': '+token(id)+';');
@@ -160,17 +143,12 @@
   if(!b){if(event.target.closest('#fd-menu a'))menu(false);return}
   const d=b.dataset;
   if('menu' in d)menu(b.getAttribute('aria-expanded')!=='true');
+  if(d.fdCss)copyText(d.fdCss,b,'CSS 已复制');
   if(d.pcCopy)copyText(d.pcCopy,b);
   if(d.hex||d.token)copyText(d.hex||'var(--'+d.token+')',b);
   if('export' in d)download();
   if('validate' in d){if(check())state.toast('校验通过','success');else{query('#fd-input').focus();state.toast('请填写帖子标题','warning')}}
   if('clear' in d){root.querySelectorAll('.fd-stars input').forEach(r=>r.checked=false);score()}
-  if(d.width){
-   const w=Number(d.width),x=w<1056?16:Math.max(80,(w-1760)/2);
-   root.querySelectorAll('.fd-widths button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
-   query('.fd-ruler').style.paddingInline=100*x/w+'%';
-   query('.fd-readout').textContent='两侧各 '+x+' px · 内容 '+(w-x*2)+' px'
-  }
  });
  root.addEventListener('input',e=>{
   if(e.target.id==='fd-filter')search(e.target.value);
