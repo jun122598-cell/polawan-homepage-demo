@@ -3,7 +3,7 @@
  'use strict';
  const root=document.querySelector('#pw-gallery'),{escape:esc,toast}=PWState;
  const base='#states/kit',catalog=PWCatalogData.items,groups=PWCatalogData.groups;
- const sections=[['web','官网与导航',0,7],['forms','搜索与输入',7,11],['dev','开发者与服务',11,14],['community','社区与交易',14,19],['account','账户与助手',19,22],['feedback','状态与反馈',22,23]];
+ const sections=[['web','官网与导航',0,7],['forms','搜索与输入',7,11],['dev','开发者与服务',11,13],['community','社区与交易',13,18],['account','账户与助手',18,21],['feedback','状态与反馈',21,22]];
  const names={...groups,feedback:'状态与反馈'};
  const byGroup=Object.fromEntries(sections.flatMap(([id,,start,end])=>Object.keys(names).slice(start,end).map(key=>[key,id])));
  const defs=Object.fromEntries(sections.map(([id,name])=>[id,name]));
@@ -20,11 +20,15 @@
  function originalExample(i,id,title){
   const [width,height,html,css]=PWParts[id];
   const action=id==='action-cw'?buttonHalo:id==='co-hero'?PWKitBanner:window.PWLiveActions?.[id];
-  const dark=['action-hero','action-industry','dev-enter','action-docs','media-switch'].includes(id);
   const js=action?'('+String(action)+')();':'';
-  const sample={title,hint:i.behavior,width,height,html,css,js,dark};
+  const sample={title,hint:i.behavior,width,height,html,css,js};
+  if(id.startsWith('apps-'))return PWKitApps(sample,id);
+  if(id==='dev-features')return PWKitBenefits(sample,id);
+  if(id.startsWith('ac-'))return PWKitLogin(sample,id);
   if(id.startsWith('nav-'))return PWKitNavigation(sample,id);
-  if(id.startsWith('banner-')||id.startsWith('media-'))return PWKitStudio(PWKitHero(sample,id),id);
+  if(id==='action-docs')sample.css+='\n.pw-cloud-guide[data-part]{background:#233766d4;white-space:nowrap;transition:background .2s}\n.pw-cloud-guide[data-part]:is(:hover,:focus-visible){background:#142548}';
+  if(id==='dev-enter'||id==='action-industry')sample.css+='\n.stage > [data-part]{box-shadow:0 3px 14px #1a3c8a1a;transition:translate .2s}\n.stage > [data-part]:hover{translate:0 -2px}';
+  if(id==='action-hero'||id.startsWith('banner-')||id.startsWith('media-'))return PWKitStudio(PWKitHero(sample,id),id);
   return sample
  }
  const all=catalog.map(i=>{
@@ -89,7 +93,7 @@ a { text-decoration:none; color:inherit }
  function source(ex){
   const script=[ex.js,ex.flow?'if(window!==parent) ('+watchContent.toString()+')();':''].filter(Boolean).join('\n');
   const tag=(t,v)=>'<'+t+'>\n'+v+'\n</'+t+'>';
-  const style=basic+`\nbody { display:grid; place-items:center; min-height:100vh; background:${ex.dark?'#163ca2':'transparent'} }
+  const style=basic+`\nbody { display:grid; place-items:center; min-height:100vh; background:transparent }
 .stage { isolation:isolate; position:relative; width:${ex.flow?'min(100%, '+ex.width+'px)':ex.width+'px'}; height:${ex.flow?'auto':ex.height+'px'} }\n`+cleanCSS(ex.css);
   return ['<!doctype html>','<html lang="zh-CN">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width,initial-scale=1">',tag('title',esc(ex.title)),tag('style',style),'</head>','<body>','<div class="stage">',ex.html,'</div>',...(script?[tag('script',script)]:[]),'</body>','</html>'].join('\n')
  }
@@ -158,7 +162,7 @@ a { text-decoration:none; color:inherit }
   const shown=ordered.filter(i=>(!mode||i.group===mode)&&(!category||i.category===category));
   const label=names[category]||defs[mode]||'组件总览';
   return bar(label)+`<div class="pk-hero">
-   <h1>${mode?label:'PolaWan 2.0 组件库'}</h1><p>${mode?shown.length+' 项 · '+defs[mode]:'161 项官网控件，13 种状态与反馈'}。查看预览、布局和对应代码。</p>
+   <h1>${mode?label:'PolaWan 2.0 组件库'}</h1><p>${mode?shown.length+' 项 · '+defs[mode]:catalog.length+' 项官网控件，'+states.length+' 种状态与反馈'}。查看预览、布局和对应代码。</p>
    <div class="pk-tools"><button class="pk-btn main" data-copykit="directory">${icon('copy',16)}复制${mode?'分组':'目录'}给 AI</button>
     <a class="pk-btn" href="${kitRoute('patterns')}">页面样板 ${icon('next',14)}</a></div>
   </div>
@@ -288,6 +292,9 @@ a { text-decoration:none; color:inherit }
   new ResizeObserver(()=>parent.postMessage({type:'pw-kit-height',height:Math.ceil(stage.getBoundingClientRect().height)},'*')).observe(stage,{box:'border-box'})
  }
  window.addEventListener('message',e=>{
+  if(e.data?.type==='pw-kit-studio'&&root.querySelector('.pk-show iframe[data-id="action-hero"]')?.contentWindow===e.source){
+   location.hash='studio';return
+  }
   if(e.data?.type!=='pw-kit-height'||!Number.isSafeInteger(e.data.height)||e.data.height<1||e.data.height>5000)return;
   const frame=[...root.querySelectorAll('.pk-frame[data-flow]')].find(f=>f.contentWindow===e.source);
   if(!frame||Number(frame.dataset.contentHeight)===e.data.height)return;

@@ -24,7 +24,7 @@
   return `<div class="ps-notices">
    <section class="ps-surface ps-network"><h2>顶部异常提示</h2>
    <div class="ps-samples">${Object.entries(scenarios).map(([key,title])=>`<div><div class="pw-issue-sample" data-issue="${key}">${S.issueBody(key)}</div><button data-preview="${key}" type="button" aria-label="预览${title}">预览</button></div>`).join('')}</div></section>
-   <section class="ps-surface"><h2>操作反馈</h2><div class="ps-samples">${Object.entries(tone).map(([k,t])=>`<div>${S.feedback(t,k)}<button type="button" data-tip="${k}" aria-label="预览${t}">预览</button></div>`).join('')}</div></section>
+   <section class="ps-surface"><h2>顶部操作反馈</h2><div class="ps-samples">${Object.entries(tone).map(([k,t])=>`<div><div class="pw-issue-sample">${S.feedback(t,k)}</div><button type="button" data-tip="${k}" aria-label="预览${t}">预览</button></div>`).join('')}</div></section>
    <section class="ps-surface ps-load"><h2>内容加载</h2>${entry('loading','inline')}</section>
    <section class="ps-surface ps-validate"><h2>表单校验</h2>
     <form novalidate><label for="ps-input">帖子标题</label><input id="ps-input" required maxlength="60" placeholder="请输入标题" aria-invalid="true" aria-describedby="ps-err">
@@ -83,7 +83,7 @@
      <div><h2>操作反馈</h2><a href="#states/notice">全部反馈 ↗</a></div>
      <div><strong>轻提示</strong><p>统一在顶部居中显示。常规提示停留 2.6 秒，错误提示停留 4.5 秒。悬停或聚焦时暂停。</p><button type="button" data-tip="success" aria-label="预览轻提示">预览</button></div>
      <div><strong>表单校验</strong><p>在出错字段下方说明如何修改，保留已填写的内容。</p><a href="#states/notice" aria-label="查看表单校验">查看</a></div>
-     <div><strong>网络中断</strong><p>断网时在顶部提供重试。若同时出现轻提示，两条提示上下间隔 10 px。</p><button type="button" data-preview="offline" aria-label="预览网络中断">预览</button></div>
+     <div><strong>网络中断</strong><p>异常提示和操作反馈共用顶部居中的位置。真实断网时，操作反馈结束后恢复重试入口。</p><button type="button" data-preview="offline" aria-label="预览网络中断">预览</button></div>
     </section>
    </div>
    <div class="ps-paths"><strong>站内示例</strong><a href="#community/search/polawan2026xyz">搜索无结果 ↗</a><a href="#workbench/briefs">项目简报 ↗</a><a href="#shop/records">兑换记录 ↗</a><a href="#404">页面不存在 ↗</a><a href="#offline">网络中断 ↗</a></div>
@@ -204,7 +204,7 @@
     S.toast('网络连接正常','success')
    }else S.toast('已重试','info');
    return true
-  })
+  },undefined,true)
  }
  function validate(){
   const input=root.querySelector('#ps-input'),valid=!!input.value.trim();

@@ -103,6 +103,8 @@
  notices.append(connection,live);
  document.body.append(notices);
  function syncNotices(){
+  // One top slot. Keep a real connection issue available after a temporary message.
+  connection.hidden=!live.hidden||!connection.hasChildNodes();
   const empty=live.hidden&&connection.hidden;
   if(empty&&notices.hidePopover&&notices.matches(':popover-open'))notices.hidePopover();
   notices.hidden=empty;
@@ -116,6 +118,7 @@
  }
  function toast(message,type,ms){
   if(!message)return;
+  if(connection.dataset.preview==='true')clearIssue();
   closeToast();
   const level=type||toneOf(message);
   live.innerHTML=feedback(message,level)+'<button type="button" aria-label="关闭提示">'+closeIcon+'</button>';
@@ -141,9 +144,10 @@
   clearTimeout(transient);
   connection.hidden=true;connection.replaceChildren();syncNotices()
  }
- function issue(kind,retry,copy){
+ function issue(kind,retry,copy,preview=false){
   if(interrupted&&kind!=='offline')return;
-  clearIssue();
+  closeToast();clearIssue();
+  connection.dataset.preview=String(preview);
   connection.dataset.issue=kind;connection.innerHTML=issueBody(kind,copy);connection.hidden=false;
   syncNotices()
   const action=connection.querySelector('button');

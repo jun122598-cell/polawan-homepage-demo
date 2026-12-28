@@ -472,12 +472,42 @@ ${scope(endCSS,'end')}
 window.PWKitHero = (sample, id) => {
   const banner = id === 'banner-call' || id === 'banner-maas';
   const slides = banner || id === 'media-switch';
-  const movie = banner || id === 'media-film';
+  const actions = id === 'action-hero';
+  const movie = actions || banner || id === 'media-film';
   if (!slides && !movie && id !== 'banner-end') return sample;
   let { html, css } = sample;
   const scripts = [];
   const run = fn => scripts.push('(' + fn.toString() + ')();');
 
+  if (actions) {
+    sample={...sample,flow:true,width:720};
+    html=html.replace(/ data-part="\d+"/g,'');
+    css=`
+.spot-actions { display:flex; justify-content:center; gap:10px; align-items:center; flex-wrap:wrap }
+.spot-actions :is(a,button) {
+  display:inline-flex; align-items:center; justify-content:center; gap:14px; white-space:nowrap;
+  height:44px; padding:0 21px; border-radius:999px; border:1px solid #ffffffa3;
+  font:550 14px/1.25 "PingFang SC","Microsoft YaHei",sans-serif;
+  color:white; background:rgb(23 34 71 / 78%); backdrop-filter:blur(10px);
+  transition:background .2s,transform .2s;
+}
+.spot-actions :is(a,button):hover,.spot-actions :focus-visible { background:#222e58; transform:translateY(-2px) }
+.spot-actions span { font-size:16px; transition:transform .2s }
+.spot-actions a:hover span { transform:translate(2px,-2px) }
+.spot-actions button:hover span { transform:translateX(2px) }
+.stage:has(#film[open]) {min-height:min(400px,55vw)}
+@media(max-width:380px){ .spot-actions :is(a,button) { padding:0 10px; gap:6px; font-size:13px } }
+@media(prefers-reduced-motion:reduce){ .spot-actions * {transition:none!important} }`;
+    run(function explore(){
+      const link=document.querySelector('.spot-actions a');
+      link.addEventListener('click',event=>{
+        if(window===parent)return;
+        event.preventDefault();
+        parent.postMessage({type:'pw-kit-studio'},'*');
+      });
+    });
+  }
+  if (id==='media-switch') css+='\n.scene-switch[data-part] { background:rgb(26 37 72 / 77%) }';
   if (movie) {
     html = html.replace('<video poster="./assets/channels.jpg"', '<video src="./assets/channels.mp4" poster="./assets/channels.jpg"');
     html += `

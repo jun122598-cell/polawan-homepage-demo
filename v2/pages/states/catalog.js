@@ -22,8 +22,8 @@
     ['components','控件总览','组件库 全站 控件 搜索',paths[3]],
     ['styles','共享样式','变量 联动 导出 CSS 主题 样式 编辑','M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z']
   ]],
-  ...[['官网与导航',0,7],['搜索与输入',7,11],['开发者与服务',11,14],['社区与交易',14,19],['账户与助手',19,22]].map(([title,a,b])=>
-    [title,labels.slice(a,b).map((key,j)=>[key,groups[key],key,paths[(a+j)%paths.length]])])
+  ...[['官网与导航',0,7],['搜索与输入',7,11],['开发者与服务',11,13],['社区与交易',13,18,14],['账户与助手',18,21,19]].map(([title,a,b,iconStart=a])=>
+    [title,labels.slice(a,b).map((key,j)=>[key,groups[key],key,paths[(iconStart+j)%paths.length]])])
  ];
  const matching=q=>{
   const terms=q.trim().toLowerCase().split(/\s+/);
