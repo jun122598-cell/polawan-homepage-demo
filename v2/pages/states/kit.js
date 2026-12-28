@@ -17,19 +17,15 @@
    btn.style.setProperty('--my',(e.clientY-b.y)+'px')
   }
  }
- function slide(){
-  const all=[...document.querySelectorAll('[data-slide]')];
-  for(const b of all)b.onclick=()=>all.forEach(v=>{
-   v.setAttribute('aria-pressed',String(v===b));v.classList.toggle('active',v===b);
-   const bar=v.querySelector('i');if(bar)bar.style.background=v===b?'white':'#ffffff50'
-  })
- }
  function originalExample(i,id,title){
   const [width,height,html,css]=PWParts[id];
-  const action=id==='action-cw'?buttonHalo:id==='co-hero'?PWKitBanner:id==='media-switch'?slide:window.PWLiveActions?.[id];
+  const action=id==='action-cw'?buttonHalo:id==='co-hero'?PWKitBanner:window.PWLiveActions?.[id];
   const dark=['action-hero','action-industry','dev-enter','action-docs','media-switch'].includes(id);
   const js=action?'('+String(action)+')();':'';
-  return {title,hint:i.behavior,width,height,html,css,js,dark}
+  const sample={title,hint:i.behavior,width,height,html,css,js,dark};
+  if(id.startsWith('nav-'))return PWKitNavigation(sample,id);
+  if(id.startsWith('banner-')||id.startsWith('media-'))return PWKitStudio(PWKitHero(sample,id),id);
+  return sample
  }
  const all=catalog.map(i=>{
   const sample=originalExample(i,i.id,i.id==='ac-prompts'?'全屏对话':'官网控件');
@@ -91,10 +87,11 @@ a { text-decoration:none; color:inherit }
 :focus-visible { outline:2px solid #2450ff; outline-offset:2px }
 [hidden] { display:none!important }`;
  function source(ex){
+  const script=[ex.js,ex.flow?'if(window!==parent) ('+watchContent.toString()+')();':''].filter(Boolean).join('\n');
   const tag=(t,v)=>'<'+t+'>\n'+v+'\n</'+t+'>';
   const style=basic+`\nbody { display:grid; place-items:center; min-height:100vh; background:${ex.dark?'#163ca2':'transparent'} }
-.stage { isolation:isolate; position:relative; width:${ex.width}px; height:${ex.height}px }\n`+cleanCSS(ex.css);
-  return ['<!doctype html>','<html lang="zh-CN">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width,initial-scale=1">',tag('title',esc(ex.title)),tag('style',style),'</head>','<body>','<div class="stage">',ex.html,'</div>',...(ex.js?[tag('script',ex.js)]:[]),'</body>','</html>'].join('\n')
+.stage { isolation:isolate; position:relative; width:${ex.flow?'min(100%, '+ex.width+'px)':ex.width+'px'}; height:${ex.flow?'auto':ex.height+'px'} }\n`+cleanCSS(ex.css);
+  return ['<!doctype html>','<html lang="zh-CN">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width,initial-scale=1">',tag('title',esc(ex.title)),tag('style',style),'</head>','<body>','<div class="stage">',ex.html,'</div>',...(script?[tag('script',script)]:[]),'</body>','</html>'].join('\n')
  }
  function properties(i){
   return [['所属分组',i.en],['预览尺寸',i.examples[0].width+' × '+i.examples[0].height+' px'],['布局与样式',i.layout],['状态与交互',i.behavior],['官网页面',i.route],['组件选择器',i.selector],['样式与实现',i.source]]
@@ -236,13 +233,16 @@ a { text-decoration:none; color:inherit }
  function measure(f){
   const host=f.parentElement,mini=host.classList.contains('pk-mini');
   const ex=lookup(f.dataset.id).examples[Number(f.dataset.n)];
-  const w=ex.width+36,h=ex.height+40;
-  const factor=Math.min(1,host.clientWidth/w,(mini?host.clientHeight:640)/h);
+  // Keep navigation and footer examples readable by using their responsive layouts.
+  const w=ex.flow&&!mini?Math.min(ex.width+36,Math.max(320,host.clientWidth)):ex.width+36;
+  const h=(Number(f.dataset.contentHeight)||ex.height)+40;
+  if(f.height!==String(h))f.height=String(h);
+  const factor=Math.min(1,host.clientWidth/w,(mini?host.clientHeight:ex.flow?h:640)/h);
   if(!mini)host.style.height=Math.max(176,Math.ceil(h*factor)+28)+'px';
   f.style.width=w+'px';f.style.transform=`translate(-50%, -50%) scale(${factor})`
  }
  const resizer=new ResizeObserver(entries=>entries.forEach(({target})=>{if(target.firstElementChild)measure(target.firstElementChild)}));
- const assetToken=/\.\/assets\/[\w.\/-]+\.(?:png|webp|jpe?g|svg)(?:\?rev=[\da-f]+)?/ig;
+ const assetToken=/\.\/assets\/[\w.\/-]+\.(?:png|webp|jpe?g|svg|mp4)(?:\?rev=[\da-f]+)?/ig;
  function resolveAssets(html,assets){
   if(!assets)return html;
   return html.replace(assetToken,
@@ -259,7 +259,7 @@ a { text-decoration:none; color:inherit }
    const response=await fetch(file,{mode:'same-origin'});
    if(!response.ok)throw Error('asset');
    const image=await response.blob();
-   if(!image.type.startsWith('image/'))throw Error('media');
+   if(!image.type.startsWith('image/')&&image.type!=='video/mp4')throw Error('media');
    assets[key]=await new Promise((ok,fail)=>{
     const r=new FileReader();
     r.onload=()=>ok(r.result);r.onerror=()=>fail(r.error);
@@ -282,9 +282,25 @@ a { text-decoration:none; color:inherit }
    button.disabled=false;button.removeAttribute('aria-busy')
   }
  }
+ // Measure the natural block size inside an opaque sandbox, never its viewport height.
+ function watchContent(){
+  const stage=document.querySelector('.stage');
+  new ResizeObserver(()=>parent.postMessage({type:'pw-kit-height',height:Math.ceil(stage.getBoundingClientRect().height)},'*')).observe(stage,{box:'border-box'})
+ }
+ window.addEventListener('message',e=>{
+  if(e.data?.type!=='pw-kit-height'||!Number.isSafeInteger(e.data.height)||e.data.height<1||e.data.height>5000)return;
+  const frame=[...root.querySelectorAll('.pk-frame[data-flow]')].find(f=>f.contentWindow===e.source);
+  if(!frame||Number(frame.dataset.contentHeight)===e.data.height)return;
+  frame.dataset.contentHeight=String(e.data.height);measure(frame)
+ });
  function fill(f){
-  const fresh=f.cloneNode(false);
-  fresh.srcdoc=resolveAssets(source(lookup(f.dataset.id).examples[Number(f.dataset.n)]),window.PWOfflineAssets);
+  const fresh=f.cloneNode(false),ex=lookup(f.dataset.id).examples[Number(f.dataset.n)];
+  delete fresh.dataset.contentHeight;
+  let html=source(ex);
+  if(ex.flow)fresh.dataset.flow='';
+  // Thumbnails show the actual layout without downloading multiple full-length videos.
+  if(f.closest('.pk-mini'))html=html.replace(/\s(?:src|data-movie)="\.\/assets\/[^"]+\.mp4"/g,'');
+  fresh.srcdoc=resolveAssets(html,window.PWOfflineAssets);
   f.replaceWith(fresh);measure(fresh);return fresh
  }
  const viewport=new IntersectionObserver(entries=>{

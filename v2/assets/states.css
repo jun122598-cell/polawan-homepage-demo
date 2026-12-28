@@ -42,18 +42,24 @@
 .pw-state__actions :focus-visible,.pw-toast button:focus-visible,.pw-connect button:focus-visible{outline:2px solid var(--pw-state-brand);outline-offset:3px}
 #pw-exception{background:radial-gradient(ellipse 66% 65% at 50% 2%,#edf5ff,transparent),#fafbfe}
 #pw-exception .pw-state--page{min-height:calc(100svh - 65px)}
+/* Both kinds share one top layer. A wrapped message pushes the next one down. */
+.pw-notices{
+ position:fixed;z-index:4000;inset:calc(var(--pw-nav-height,64px) + 13px + env(safe-area-inset-top,0px)) 0 auto;
+ display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;height:auto;max-width:none;max-height:none;
+ margin:0;padding:0;border:0;overflow:visible;background:transparent;pointer-events:none
+}
 .pw-toast,.pw-connect{
- position:fixed;z-index:4000;inset:auto 0 36px;display:flex;align-items:center;justify-content:center;gap:12px;
- width:fit-content;min-width:0;max-width:min(480px,calc(100% - 32px));margin:auto;padding:12px 14px 12px 18px;
+ pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:12px;
+ width:fit-content;min-width:0;max-width:min(480px,calc(100% - 32px));padding:12px 14px 12px 18px;
  color:var(--pw-state-title);font:400 14px/22px var(--face);background:#fff;border:1px solid #e6ebf6;border-radius:12px;
  box-shadow:0 5px 22px #1c387a14,0 15px 44px #172c6321;animation:pw-notice-in .18s ease-out
 }
-.pw-connect{inset:calc(77px + env(safe-area-inset-top)) 0 auto}
 .pw-connect,.pw-issue-sample{display:flex;align-items:center;justify-content:center;gap:9px;max-width:calc(100% - 24px);min-height:46px;padding:6px 16px;border:1px solid #e8ecf4;border-radius:10px;background:#fff;box-shadow:0 3px 14px #00000012;font:500 14px/20px var(--face);color:var(--pw-state-title)}
 .pw-connect svg,.pw-issue-sample svg{flex:none}
 .pw-connect button:disabled,.pw-issue-sample button:disabled{opacity:.55;cursor:wait}
 .pw-connect button:hover,.pw-issue-sample button:hover{text-decoration:underline;text-underline-offset:3px}
-@keyframes pw-notice-in{from{transform:translateY(6px);opacity:0}}
+.pw-connect [role=status]{min-width:0;overflow-wrap:anywhere}
+@keyframes pw-notice-in{from{transform:translateY(-6px);opacity:0}}
 .pw-feedback{display:inline-flex;gap:9px;align-items:center;min-width:0;font:400 14px/22px var(--face);color:var(--pw-state-title);text-align:left;overflow-wrap:anywhere}
 .pw-feedback svg{flex:none;color:var(--pw-state-info)}
 .pw-feedback[data-tone=warning] svg{color:var(--pw-state-warning)}
@@ -72,7 +78,6 @@ body :is(#m-form,#community-root,.pa-verification,.pa-modal,#pw-gallery) :is(inp
  .pw-state--page{--art:176px;--heading:24px;--line-height:34px;--body-text:15px;--leading:24px;--pw-state-gap-art:16px;--pw-state-gap-action:22px}
  .pw-state--panel{min-height:270px;--art:128px}
  #pw-exception .pw-state--page{min-height:calc(100svh - 110px)}
- .pw-toast{bottom:max(22px,env(safe-area-inset-bottom))}
- .pw-connect{top:calc(14px + env(safe-area-inset-top))}
+ .pw-notices{top:calc(14px + env(safe-area-inset-top,0px))}
 }
 @media(prefers-reduced-motion:reduce){.pw-toast,.pw-connect{animation:none}.pw-state .pw-state__actions>:is(button,a){transition:none}}

@@ -81,9 +81,9 @@
     </section>
     <section class="ps-surface ps-rule-list">
      <div><h2>操作反馈</h2><a href="#states/notice">全部反馈 ↗</a></div>
-     <div><strong>轻提示</strong><p>操作结果停留 2.6 秒，错误停留 4.5 秒。悬停或聚焦时暂停。</p><button type="button" data-tip="success" aria-label="预览轻提示">预览</button></div>
+     <div><strong>轻提示</strong><p>统一在顶部居中显示。常规提示停留 2.6 秒，错误提示停留 4.5 秒。悬停或聚焦时暂停。</p><button type="button" data-tip="success" aria-label="预览轻提示">预览</button></div>
      <div><strong>表单校验</strong><p>在出错字段下方说明如何修改，保留已填写的内容。</p><a href="#states/notice" aria-label="查看表单校验">查看</a></div>
-     <div><strong>网络中断</strong><p>编辑中断网时在顶部提供重试。整页不可用时展示断网页。</p><button type="button" data-preview="offline" aria-label="预览网络中断">预览</button></div>
+     <div><strong>网络中断</strong><p>断网时在顶部提供重试。若同时出现轻提示，两条提示上下间隔 10 px。</p><button type="button" data-preview="offline" aria-label="预览网络中断">预览</button></div>
     </section>
    </div>
    <div class="ps-paths"><strong>站内示例</strong><a href="#community/search/polawan2026xyz">搜索无结果 ↗</a><a href="#workbench/briefs">项目简报 ↗</a><a href="#shop/records">兑换记录 ↗</a><a href="#404">页面不存在 ↗</a><a href="#offline">网络中断 ↗</a></div>
@@ -236,7 +236,7 @@
   else if(d.preview||b.closest('.pw-issue-sample'))preview(d.preview||b.closest('.pw-issue-sample').dataset.issue);
  });
  root.addEventListener('input',e=>{if(e.target.id==='ps-input')validate()});
- root.addEventListener('submit',e=>{e.preventDefault();if(validate())S.toast('校验通过','success');else root.querySelector('#ps-input').focus()});
+ root.addEventListener('submit',e=>{e.preventDefault();if(validate())S.toast('校验通过','success');else{root.querySelector('#ps-input').focus();S.toast('请填写帖子标题','warning')}});
  dialog.addEventListener('close',()=>{
   if(location.hash==='#states/notice/loading'&&!dialog.open)history.replaceState(history.state,'','#states/notice')
  });

@@ -163,7 +163,7 @@
   if(d.pcCopy)copyText(d.pcCopy,b);
   if(d.hex||d.token)copyText(d.hex||'var(--'+d.token+')',b);
   if('export' in d)download();
-  if('validate' in d){if(check())state.toast('校验通过','success');else query('#fd-input').focus()}
+  if('validate' in d){if(check())state.toast('校验通过','success');else{query('#fd-input').focus();state.toast('请填写帖子标题','warning')}}
   if('clear' in d){root.querySelectorAll('.fd-stars input').forEach(r=>r.checked=false);score()}
   if(d.width){
    const w=Number(d.width),x=w<1056?16:Math.max(80,(w-1760)/2);

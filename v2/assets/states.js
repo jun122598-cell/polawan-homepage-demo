@@ -95,13 +95,24 @@
  live.className='pw-toast';
  live.hidden=true;
  live.setAttribute('role','status');live.setAttribute('aria-atomic','true');
- document.body.append(live);
+ const connection=document.createElement('div');
+ connection.className='pw-connect';connection.hidden=true;
+ const notices=document.createElement('div');
+ notices.className='pw-notices';notices.hidden=true;
+ if(notices.showPopover)notices.popover='manual';
+ notices.append(connection,live);
+ document.body.append(notices);
+ function syncNotices(){
+  const empty=live.hidden&&connection.hidden;
+  if(empty&&notices.hidePopover&&notices.matches(':popover-open'))notices.hidePopover();
+  notices.hidden=empty;
+  if(!empty&&notices.showPopover&&!notices.matches(':popover-open'))notices.showPopover()
+ }
  const closeIcon='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
  let timer;
  function closeToast(){
   clearTimeout(timer);
-  if(live.hidePopover&&live.matches(':popover-open'))live.hidePopover();
-  live.hidden=true;live.replaceChildren()
+  live.hidden=true;live.replaceChildren();syncNotices()
  }
  function toast(message,type,ms){
   if(!message)return;
@@ -109,7 +120,7 @@
   const level=type||toneOf(message);
   live.innerHTML=feedback(message,level)+'<button type="button" aria-label="关闭提示">'+closeIcon+'</button>';
   live.hidden=false;
-  if(live.showPopover){live.popover='manual';live.showPopover()}
+  syncNotices()
   const dismiss=()=>{clearTimeout(timer);timer=setTimeout(closeToast,ms||(level==='error'?4500:2600))};
   live.querySelector('button').onclick=closeToast;
   live.onmouseenter=live.onfocusin=()=>clearTimeout(timer);
@@ -124,21 +135,17 @@
   return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="var(--pw-warning)"/><path d="M8 4.2v4.5" stroke="#fff" stroke-linecap="round" stroke-width="1.5"/><circle cx="8" cy="11.3" r=".85" fill="#fff"/></svg>'+
    '<span role="status" aria-atomic="true">'+escape(copy||title)+'</span><button type="button">'+label+'</button>'
  };
- const connection=document.createElement('div');
- connection.className='pw-connect';connection.hidden=true;
- document.body.append(connection);
  let interrupted=false,pending,transient;
  const isOffline=()=>location.protocol!=='file:'&&(!navigator.onLine||interrupted);
  function clearIssue(){
   clearTimeout(transient);
-  if(connection.hidePopover&&connection.matches(':popover-open'))connection.hidePopover();
-  connection.hidden=true;connection.replaceChildren()
+  connection.hidden=true;connection.replaceChildren();syncNotices()
  }
  function issue(kind,retry,copy){
   if(interrupted&&kind!=='offline')return;
-  clearIssue();closeToast();
+  clearIssue();
   connection.dataset.issue=kind;connection.innerHTML=issueBody(kind,copy);connection.hidden=false;
-  if(connection.showPopover){connection.popover='manual';connection.showPopover()}
+  syncNotices()
   const action=connection.querySelector('button');
   action.onclick=async()=>{
    action.disabled=true;

@@ -467,3 +467,205 @@ ${scope(endCSS,'end')}
     js:'(' + infiniteFeed.toString() + ')();'
   };
 };
+
+// Keep the captured layout and restore the home page's live scene and player states.
+window.PWKitHero = (sample, id) => {
+  const banner = id === 'banner-call' || id === 'banner-maas';
+  const slides = banner || id === 'media-switch';
+  const movie = banner || id === 'media-film';
+  if (!slides && !movie && id !== 'banner-end') return sample;
+  let { html, css } = sample;
+  const scripts = [];
+  const run = fn => scripts.push('(' + fn.toString() + ')();');
+
+  if (movie) {
+    html = html.replace('<video poster="./assets/channels.jpg"', '<video src="./assets/channels.mp4" poster="./assets/channels.jpg"');
+    html += `
+<dialog id="film" aria-label="CallWan 品牌影片">
+  <button type="button" aria-label="关闭品牌片">×</button>
+  <video src="./assets/callwan.mp4" poster="./assets/channels.jpg" controls playsinline preload="none" aria-label="CallWan 官方品牌片"></video>
+</dialog>`;
+    css += `
+#film { position:fixed; inset:0; margin:auto; width:min(960px,92vw,158vh); background:#101114; padding:0; border:0; border-radius:20px; color:white }
+#film::backdrop { background:#050a12db }
+#film video { display:block; width:100%; aspect-ratio:16/9 }
+#film button { position:absolute; top:10px; right:10px; z-index:1; border-radius:50%; width:36px; height:36px; background:#17191dcc; font-size:24px }
+#film button:hover { background:#17191d }
+.film-preview:is(:hover,:focus-visible) .film-watch { background:#10101be6; border-color:#ffffff99 }
+.film-preview video:not(.playing), .hero video.sky:not(.playing) { opacity:0 }`;
+  }
+  if (banner) {
+    const sources = ['./assets/northstar.mp4', './assets/maas.mp4'];
+    html = html.replace(/data-pending-sources="1"/g, () => 'src="' + sources.shift() + '"');
+    css += `
+.hero .hero-scene { opacity:0; visibility:hidden; z-index:0; transition:opacity 0s .65s,visibility 0s .65s }
+.hero .hero-scene.active { opacity:1; visibility:visible; z-index:1; transition:opacity .65s ease-in-out }
+.hero-scene :is(.spot-title,.spot-media,.spot-actions) { opacity:0; transform:translateY(9px); transition:opacity .48s ease,transform .62s cubic-bezier(.22,1,.36,1) }
+.hero-scene.active :is(.spot-title,.spot-media,.spot-actions) { opacity:1; transform:none }
+.active .spot-media { transition-delay:.06s }
+.active .spot-actions { transition-delay:.1s }
+.spot-actions :is(a,button) { transition:background .2s ease,transform .2s ease }
+.spot-actions :is(a,button):is(:hover,:focus-visible) { transform:translateY(-2px); background:#343457 }
+.spot-actions > :first-child:is(:hover,:focus-visible) { background:rgb(7 21 50 / 55%) }
+.routing .packet { animation:pass-signal 3.2s linear infinite paused }
+.routing [data-phase="1"] .packet { animation-delay:-.8s }
+.routing [data-phase="2"] .packet { animation-delay:-1.6s }
+.routing [data-phase="3"] .packet { animation-delay:-2.4s }
+.is-running .active .packet { animation-play-state:running }
+@keyframes pass-signal { from { stroke-dashoffset:18 } to { stroke-dashoffset:-102 } }`;
+  }
+  if (slides) {
+    css += `
+.scene-switch .hero-tab { width:24px; transition:width .35s ease }
+.scene-switch .hero-tab.active { width:45px }
+.hero-tab i { width:6px; background:#ffffffab; transition:width .35s ease }
+.hero-tab.active i { width:35px; background:#ffffff5e }
+.hero-tab i::after { content:none }
+.hero-tab.active i::after { content:""; position:absolute; inset:0; background:white; transform-origin:left; transform:scaleX(var(--fill,0)) }
+.scene-switch button:is(:hover,:focus-visible) { filter:brightness(1.2); background-color:#ffffff20 }
+.scene-switch button:focus-visible { outline:2px solid white; outline-offset:-2px }
+@media (prefers-reduced-motion:reduce) { .hero .hero-scene, .hero-scene :is(.spot-title,.spot-media,.spot-actions), .scene-switch .hero-tab, .hero-tab i { transition:none } }`;
+  }
+  if (movie || slides) run(function hero() {
+    const stage = document.querySelector('.stage');
+    const scenes = [...stage.querySelectorAll('.hero-scene')];
+    const tabs = [...stage.querySelectorAll('[data-slide]')];
+    const pause = stage.querySelector('.pause');
+    const film = stage.querySelector('#film');
+    const media = [...stage.querySelectorAll('video[muted]')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const duration = 9000;
+    let selected = tabs.findIndex(btn => btn.classList.contains('active'));
+    let stopped = reduce.matches, visible = false, frame, deadline, left = duration;
+    const play = video => video.play().catch(() => {});
+    media.forEach(video => {
+      video.muted = true;
+      video.addEventListener('playing', () => video.classList.add('playing'));
+      video.addEventListener('error', () => video.classList.remove('playing'));
+    });
+    function progress() {
+      left = Math.max(0, deadline - performance.now());
+      if (!left) return select(1 - selected);
+      tabs[selected].querySelector('i').style.setProperty('--fill', 1 - left / duration);
+      frame = requestAnimationFrame(progress);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      const running = visible && !stopped && !document.hidden && !film?.open;
+      stage.classList.toggle('is-running', running);
+      for (const video of media) {
+        const scene = video.closest('.hero-scene');
+        if (running && (!scene || scene === scenes[selected])) play(video);
+        else video.pause();
+      }
+      if (!pause) return;
+      pause.textContent = stopped ? '▶' : 'Ⅱ';
+      pause.setAttribute('aria-label', stopped ? '继续轮播' : '暂停轮播');
+      if (running) {
+        deadline = performance.now() + left;
+        progress();
+      }
+    }
+    function select(index) {
+      selected = index;
+      left = duration;
+      scenes.forEach((scene, i) => {
+        scene.classList.toggle('active', i === index);
+        scene.inert = i !== index;
+        scene.setAttribute('aria-hidden', String(scene.inert));
+      });
+      tabs.forEach((tab, i) => {
+        tab.classList.toggle('active', i === index);
+        tab.setAttribute('aria-pressed', String(i === index));
+        tab.querySelector('i').style.setProperty('--fill', 0);
+      });
+      sync();
+    }
+    tabs.forEach((tab, i) => {
+      tab.onclick = () => select(i);
+      tab.onkeydown = event => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        select(event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - i);
+        tabs[selected].focus({preventScroll:true});
+      };
+    });
+    if (pause) {
+      pause.onclick = () => { stopped = !stopped; sync(); };
+      let start;
+      stage.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
+      stage.addEventListener('touchend', e => {
+        if (!start || film?.open) return;
+        const end = e.changedTouches[0];
+        const dx = Math.abs(end.clientX - start.clientX);
+        if (dx > 55 && dx > 1.4 * Math.abs(end.clientY - start.clientY)) select(1 - selected);
+      }, {passive:true});
+    }
+    if (film) {
+      const player = film.querySelector('video');
+      stage.querySelectorAll('[data-film]').forEach(button => {
+        button.onclick = () => { film.showModal(); sync(); play(player); };
+      });
+      film.querySelector('button').onclick = () => film.close();
+      film.onclick = e => { if (e.target === film) film.close(); };
+      film.onclose = () => { player.pause(); sync(); };
+    }
+    reduce.onchange = () => { stopped = reduce.matches; sync(); };
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(stage);
+    sync();
+  });
+  if (id === 'banner-end') {
+    const [, , questions, styles] = PWParts['ac-prompts-side'];
+    html += `
+<dialog id="pw-copilot" aria-label="PolaWan AI 助手">
+  <header>PolaWan AI 助手<button type="button" aria-label="关闭助手">×</button></header>
+  ${questions.replaceAll('data-part=', 'data-question=')}
+  <p role="status" hidden></p>
+</dialog>`;
+    css += '\n' + styles.replaceAll('data-part=', 'data-question=') + `
+.cw-actions :is(a,button) { transition:transform .2s, box-shadow .2s }
+.cw-actions :is(a,button):is(:hover,:focus-visible) { transform:translateY(-2px); box-shadow:0 4px 14px #2450ff19 }
+.cw-actions button:hover { background:rgb(36 80 255 / 6%) }
+.cw-actions a::after { background:radial-gradient(100px at var(--mx) var(--my), white, transparent 70%) }
+.cw-actions a:hover::after { opacity:.5 }
+#pw-copilot { margin:auto 22px auto auto; padding:22px; border:1px solid #e4e9f5; border-radius:20px; color:#18223b; box-shadow:0 16px 44px #10204d20 }
+#pw-copilot::backdrop { background:#0b194629 }
+#pw-copilot header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; font-size:18px; font-weight:600 }
+#pw-copilot header button { font-size:24px; width:32px; height:32px }
+#pw-copilot button:is(:hover,[aria-pressed=true]) { background:#eef3ff; color:#2450ff }
+#pw-copilot p { max-width:411px; margin-top:14px; font:15px/1.6 sans-serif }`;
+    run(function closing() {
+      const link = document.querySelector('.cw-actions a');
+      link.onpointermove = e => {
+        const box = link.getBoundingClientRect();
+        link.style.setProperty('--mx', (e.clientX - box.left) + 'px');
+        link.style.setProperty('--my', (e.clientY - box.top) + 'px');
+      };
+      const dialog = document.querySelector('#pw-copilot');
+      const open = document.querySelector('[aria-controls="pw-copilot"]');
+      open.onclick = () => { dialog.showModal(); open.setAttribute('aria-expanded', 'true'); };
+      dialog.onclose = () => open.setAttribute('aria-expanded', 'false');
+      dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+      dialog.querySelector('header button').onclick = () => dialog.close();
+      const buttons = dialog.querySelectorAll('[data-ai="prompt"]');
+      const reply = dialog.querySelector('[role="status"]');
+      const answers = [
+        '想直接做营销内容，选 CallWan。需要给自己的应用接入大模型，选 MaaSWan。',
+        '打开右上角头像菜单，选择「身份认证」。当前可办理个人实名认证，企业主体认证暂未提供独立入口。',
+        '推荐用 CallWan 做营销内容。需要团队协作时，进入「需求广场」点击「发布需求」，写明交付物、预算和截止时间。'
+      ];
+      buttons.forEach((button, index) => {
+        button.onclick = () => {
+          buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+          reply.hidden = false;
+          reply.textContent = answers[index];
+        };
+      });
+    });
+  }
+  return { ...sample, html, css, js:scripts.join('\n') };
+};
