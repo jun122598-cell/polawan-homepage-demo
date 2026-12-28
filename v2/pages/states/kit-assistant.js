@@ -47,6 +47,11 @@
 .stage .pw-ai-bottom, .pw-ai-bottom :is(.pw-composer,.pw-ai-input,.pw-ai-limit,.pw-ai-actions),
 .pw-ai-bottom .pw-composer::before { width:auto; height:auto }
 .pw-ai-input :is(textarea,.pw-ai-hint) { width:100% }
+.pw-composer textarea:focus { outline:none }
+.pw-composer:focus-within { box-shadow:0 0 0 2px #d6e5ff,0 9px 36px #699fff30,6px -7px 26px #887bff26 }
+@media (forced-colors:active) {
+  .pw-composer:focus-within { outline:2px solid Highlight; outline-offset:2px }
+}
 `;
     } else return sample;
     return {...sample, flow:id !== 'ac-floating', css:sample.css + css};
