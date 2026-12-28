@@ -51,7 +51,8 @@
 #pw-quick-results a{padding:7px 10px}
 .pc-editor{display:grid;grid-template-columns:minmax(264px,30%) minmax(0,1fr);gap:16px;align-items:start}
 .pc-view,.pc-panel{min-width:0;overflow:hidden}
-.pc-panel{max-height:73vh;overflow:auto;scrollbar-width:thin}
+.pc-panel{max-height:73vh;overflow:auto;scrollbar-width:none}
+.pc-panel::-webkit-scrollbar{display:none}
 .pc-panel details+details{border-top:var(--pc-line)}
 .pc-panel summary{padding:15px 17px;cursor:pointer;font:600 15px/22px var(--face)}
 .pc-panel details[open]>summary{color:var(--pc-accent);background:var(--fd-bg)}

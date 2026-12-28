@@ -5,7 +5,8 @@ body:has(#pw-gallery:not([hidden])) > :is(.nav,#pw-gift,.pn-layer,#pw-copilot){d
 .fd-shell button{cursor:pointer}
 .fd-shell svg{flex:none;display:block}
 .fd-shell button:disabled{cursor:not-allowed;opacity:.42}
-.fd-side{position:sticky;top:14px;align-self:start;overflow-y:auto;max-height:calc(100svh - 28px);min-height:calc(100svh - 28px);padding:16px 12px;background:#ffffffed;border:1px solid var(--fd-border);border-radius:16px;z-index:4;scrollbar-width:thin}
+.fd-side{position:sticky;top:14px;align-self:start;overflow-y:auto;max-height:calc(100svh - 28px);min-height:calc(100svh - 28px);padding:16px 12px;background:#ffffffed;border:1px solid var(--fd-border);border-radius:16px;z-index:4;scrollbar-width:none}
+.fd-side::-webkit-scrollbar{display:none}
 .fd-top,.fd-logo,.fd-logo span,.fd-search,.fd-side nav a,.fd-bar,.fd-bar a,.fd-section,.fd-action,.fd-chip,.fd-var,.fd-inline,.fd-inline>div,.fd-score,.fd-font,.fd-recap,.fd-recap i,.fd-widths,.fd-top button{display:flex;align-items:center}
 .fd-top,.fd-bar,.fd-section,.fd-chip,.fd-font{justify-content:space-between}
 .fd-logo{gap:11px;font-weight:650;font-size:17px;letter-spacing:-.025em}

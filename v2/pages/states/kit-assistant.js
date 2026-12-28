@@ -1,5 +1,57 @@
 /* Each function also runs by itself inside the copied sample. */
 (() => {
+  // Only the conversation itself scrolls. The surrounding sample follows its content.
+  window.PWKitAccountLayout = function(sample,id) {
+    let css = '\n.stage { max-width:calc(100% - 28px) }\n';
+    if (id === 'ac-biography') {
+      css += `
+.stage label { width:100%; height:auto; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:none; align-items:center }
+.stage textarea { width:100%; min-width:0; grid-column:1/-1; margin-bottom:0 }
+`;
+    } else if (id === 'ac-toolbar') {
+      css += `
+.stage .pw-ai-bar { width:100% }
+.stage .pw-ai-bar::before { position:absolute; inset:0 0 auto; width:auto }
+.pw-ai-bar b { width:auto; margin-right:auto }
+@media (max-width:380px) {
+  .stage .pw-ai-bar { padding-inline:8px; gap:0 }
+  .pw-ai-bar b { font-size:14px }
+  .pw-ai-bar button { width:32px }
+}
+`;
+    } else if (id === 'ac-prompts' || id === 'ac-prompts-side') {
+      const side = id === 'ac-prompts-side';
+      css += `
+.stage .pw-ai-questions { width:100%; height:auto; grid-template-columns:minmax(0,1fr); grid-template-rows:none }
+.pw-ai-questions button { width:${side ? '100%' : 'fit-content'}; max-width:100%; min-width:0; height:auto; padding:7px ${side ? '16' : '11'}px }
+.pw-ai-questions button span { width:auto; min-width:0; height:auto; text-align:left; overflow-wrap:anywhere }
+.pw-ai-questions button > svg { margin-left:auto }
+`;
+    } else if (id === 'ac-response') {
+      css += `
+.stage :is(.pw-ai-log,.pw-ai-reply,.pw-ai-answer,.pw-record,.pw-steps,.pw-result-links),
+.pw-ai-log :is(details,summary,p) { min-width:0; width:auto; height:auto }
+.pw-ai-log .pw-ai-user { align-self:flex-end }
+.pw-ai-reply .pw-north { flex:none }
+.pw-ai-log summary :is(b,strong,span) { width:auto; height:auto }
+.pw-ai-log summary span { margin-left:auto; flex:none }
+.pw-ai-log summary > svg { transform:rotate(0) }
+.pw-ai-log details[open] > summary > svg { transform:rotate(90deg) }
+`;
+    } else if (id === 'ac-composer' || id === 'ac-floating') {
+      if (id === 'ac-floating') css = `
+.pw-ai-room .pw-ai-welcome { margin-top:auto }
+.pw-ai-room .pw-ai-questions { margin-bottom:auto }
+`;
+      css += `
+.stage .pw-ai-bottom, .pw-ai-bottom :is(.pw-composer,.pw-ai-input,.pw-ai-limit,.pw-ai-actions),
+.pw-ai-bottom .pw-composer::before { width:auto; height:auto }
+.pw-ai-input :is(textarea,.pw-ai-hint) { width:100% }
+`;
+    } else return sample;
+    return {...sample, flow:id !== 'ac-floating', css:sample.css + css};
+  };
+
   function chatDemo() {
     const root = document.querySelector('.stage');
     const find = s => root.querySelector(s);
@@ -39,8 +91,14 @@
         hint.animate([{opacity:0},{opacity:1}],{duration:380});
       },4900);
     }
+    function fitInput() {
+      field.style.height = '0px';
+      field.style.height = field.scrollHeight + 'px';
+    }
+    window.addEventListener('resize',fitInput);
     function update() {
       updateHint();
+      fitInput();
       const ended = active.length >= 10 && !pending;
       field.disabled = ended;
       send.disabled = !pending && (ended || !field.value.trim());
@@ -329,7 +387,12 @@
       const count = document.createElement('small');
       count.style.cssText = 'float:right;color:#66758c;font:12px/18px sans-serif';
       bio.before(count);
-      bio.oninput = () => count.textContent = bio.value.length + ' / ' + bio.maxLength;
+      bio.oninput = () => {
+        count.textContent = bio.value.length + ' / ' + bio.maxLength;
+        bio.style.height = '0px';
+        bio.style.height = bio.scrollHeight + bio.offsetHeight - bio.clientHeight + 'px';
+      };
+      window.addEventListener('resize',bio.oninput);
       bio.oninput();
     }
     if (slider && !canvas) {

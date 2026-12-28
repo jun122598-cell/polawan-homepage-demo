@@ -296,8 +296,9 @@
       send.style.opacity = send.disabled ? '.5' : '1';
       send.style.background = send.disabled ? '' : '#2450ff';
     });
-    form.addEventListener('submit', event => {
-      event.preventDefault();
+    // Handle the local example without submitting a form from the sandbox.
+    send.type = 'button';
+    send.addEventListener('click', () => {
       if (!text.value.trim()) return;
       const row = log.querySelector('.rt-self').cloneNode(true);
       row.querySelector('p').textContent = text.value.trim();
@@ -365,6 +366,7 @@ window.PWKitLoading = function (ex) {
 ${scope(ex.css,'load')}
 ${scope(endCSS,'end')}
 .request-stream {
+  position:relative;
   box-sizing:border-box;
   width:100%;
   height:100%;
@@ -383,7 +385,7 @@ ${scope(endCSS,'end')}
 .request-items .rq-conditions span, .request-items .m-meta, .request-items .m-meta > span { width:auto; }
 .request-items .m-heading button, .request-items .rq-link { cursor:default; }
 .request-items .rq-save[aria-pressed="true"] :is(svg,path) { color:#2450ff; fill:#2450ff; stroke:#2450ff; }
-.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }`;
+.sr-only { position:absolute; inset:0 auto auto 0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }`;
 
   function infiniteFeed() {
     const viewport = document.querySelector('.request-stream');

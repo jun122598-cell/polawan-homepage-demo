@@ -348,12 +348,12 @@ window.PWKitStudio = (sample,id) => {
 .cw-tools {display:flex;flex-direction:column;justify-content:center;background:#ffffff6e;padding:0 .8cqw;gap:1cqw}
 .cw-tools button {display:flex;align-items:center;gap:1.1cqw;color:#445c81;text-align:left;padding-left:1.2cqw;height:4.6cqw;border-radius:1cqw;white-space:nowrap}
 .cw-tools button:hover,.cw-tools button[aria-pressed=true] {background:#deeaff;color:#2450ff;font-weight:600}
-.cw-editor {display:flex;flex-direction:column;padding:2.1cqw 1.8cqw;border-inline:1px solid #d6e2f9;background:#e6f0ff38;line-height:1.4}
-.cw-field {position:relative;display:flex;flex-direction:column;background:white;border:1px solid #cfe0ff;border-radius:1.2cqw;padding:1.05cqw 1.25cqw;margin-top:.8cqw;height:11.4cqw}
+.cw-editor {display:flex;flex-direction:column;min-width:0;padding:2.1cqw 1.8cqw;border-inline:1px solid #d6e2f9;background:#e6f0ff38;line-height:1.4}
+.cw-field {position:relative;display:flex;flex-direction:column;background:white;border:1px solid #cfe0ff;border-radius:1.2cqw;padding:.9cqw 1.1cqw;margin-top:.8cqw;flex:none}
 .cw-field:focus-within {border-color:#2450ff;box-shadow:0 0 0 .35cqw #2450ff12}
-.cw-field textarea {height:100%;padding:0;border:0;background:none;resize:none;outline:none;font:400 1.41cqw/1.56 "PingFang SC",sans-serif;color:#445c81}
+.cw-field textarea {width:100%;height:9.2cqw;height:4.2lh;flex:none;padding:0;border:0;background:none;resize:none;outline:none;font:400 1.41cqw/1.56 "PingFang SC",sans-serif;color:#445c81}
 .cw-field output {text-align:right;color:#718bb1;font-size:1.2cqw}
-.cw-choices {font-size:1.43cqw;margin-top:1.65cqw}
+.cw-choices {font-size:1.43cqw;margin-top:1.1cqw}
 .cw-choices div {display:flex;background:#ddeaff;border-radius:.8cqw;margin-top:.6cqw;height:3.45cqw;padding:.3cqw}
 .cw-choices button {flex:1;color:#486083;border-radius:.6cqw}
 .cw-choices button:hover,.cw-choices button[aria-pressed=true] {color:#2450ff;background:white;box-shadow:0 .25cqw .45cqw #2749840e}

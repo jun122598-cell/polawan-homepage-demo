@@ -30,7 +30,12 @@
    const links='if(window!==parent) ('+routeDeveloperLinks.toString()+')();';
    return {...live,js:[live.js,links].filter(Boolean).join('\n')}
   }
-  if(id.startsWith('ac-'))return PWKitLogin(sample,id);
+  if(id.startsWith('ac-'))return PWKitAccountLayout(PWKitLogin(sample,id),id);
+  // The stage already provides the outer gutters of the original page.
+  if(id.startsWith('co-')&&html.trimStart().startsWith('<dialog'))sample.css+='\n.stage > dialog[data-part]{max-width:100%;max-height:none}';
+  if(id==='co-featured'||id==='co-tasks')sample.css+='\n.stage > section > .row.hd:first-child{margin-top:0}';
+  if(id==='co-actions'||id==='co-post')sample.css+='\n.stage .actions button{white-space:nowrap;width:auto}\n.stage .actions .views{margin-left:auto;white-space:nowrap}';
+  if(id==='co-thread')sample.css+='\n.stage .rt-log :is(.rt-line,.rt-line > div,.rt-line > p){width:auto;height:auto;overflow-wrap:anywhere}';
   if(id.startsWith('nav-'))return PWKitNavigation(sample,id);
   if(id==='action-docs')sample.css+='\n.pw-cloud-guide[data-part]{background:#233766d4;white-space:nowrap;transition:background .2s}\n.pw-cloud-guide[data-part]:is(:hover,:focus-visible){background:#142548}';
   if(id==='action-industry')sample.css+='\n.stage > [data-part]{box-shadow:0 3px 14px #1a3c8a1a;transition:translate .2s}\n.stage > [data-part]:hover{translate:0 -2px}';
@@ -92,15 +97,17 @@
  const basic=`* { box-sizing:border-box; margin:0; padding:0 }
 body { background:transparent; font-family:"PingFang SC","Microsoft YaHei",sans-serif }
 button,input,select,textarea { font:inherit; color:inherit; background:none; border:none }
+textarea { scrollbar-width:none }
+textarea::-webkit-scrollbar { display:none }
 button, a { cursor:pointer }
 a { text-decoration:none; color:inherit }
 :focus-visible { outline:2px solid #2450ff; outline-offset:2px }
 [hidden] { display:none!important }`;
- function source(ex){
+ function source(ex,previewCSS=''){
   const script=[ex.js,ex.flow?'if(window!==parent) ('+watchContent.toString()+')();':''].filter(Boolean).join('\n');
   const tag=(t,v)=>'<'+t+'>\n'+v+'\n</'+t+'>';
   const style=basic+`\nbody { display:grid; ${ex.flow?'grid-template-columns:minmax(0,1fr); ':''}place-items:center; min-height:100vh; background:transparent }
-.stage { isolation:isolate; position:relative; width:${ex.flow?'min(100%, '+ex.width+'px)':ex.width+'px'}; height:${ex.flow?'auto':ex.height+'px'} }\n`+cleanCSS(ex.css);
+.stage { isolation:isolate; position:relative; width:${ex.flow?'min(100%, '+ex.width+'px)':ex.width+'px'}; height:${ex.flow?'auto':ex.height+'px'} }\n`+cleanCSS(ex.css)+previewCSS;
   return ['<!doctype html>','<html lang="zh-CN">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width,initial-scale=1">',tag('title',esc(ex.title)),tag('style',style),'</head>','<body>','<div class="stage">',ex.html,'</div>',...(script?[tag('script',script)]:[]),'</body>','</html>'].join('\n')
  }
  function properties(i){
@@ -333,10 +340,17 @@ a { text-decoration:none; color:inherit }
  function fill(f){
   const fresh=f.cloneNode(false),ex=frameExample(f);
   delete fresh.dataset.contentHeight;
-  let html=source(ex);
-  if(ex.flow)fresh.dataset.flow='';
+  const mini=f.closest('.pk-mini');
+  let previewCSS='';
+  if(ex.flow){
+   fresh.dataset.flow='';
+   // The frame follows the stage. Avoid a flashing gutter while its size message is in flight.
+   previewCSS+='\n:root{scrollbar-width:none}:root::-webkit-scrollbar{display:none}'
+  }
+  if(mini&&f.dataset.id==='co-loading')previewCSS+='\n.request-stream{scrollbar-width:none}.request-stream::-webkit-scrollbar{display:none}';
+  let html=source(ex,previewCSS);
   // Thumbnails show the actual layout without downloading multiple full-length videos.
-  if(f.closest('.pk-mini'))html=html.replace(/\s(?:src|data-movie)="\.\/assets\/[^"]+\.mp4"/g,'');
+  if(mini)html=html.replace(/\s(?:src|data-movie)="\.\/assets\/[^"]+\.mp4"/g,'');
   fresh.srcdoc=resolveAssets(html,window.PWOfflineAssets);
   f.replaceWith(fresh);measure(fresh);return fresh
  }
