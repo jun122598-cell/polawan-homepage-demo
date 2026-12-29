@@ -395,8 +395,10 @@ function article(p){
  '<div class="postOps"><span>我</span><details><summary aria-label="更多操作" title="更多操作">•••</summary><div>'+btn('editPost',p.id,icon('pencil-line',16)+'编辑帖子')+btn('deletePost',p.id,'删除帖子')+'</div></details></div>';
  const byline=owner(p.user)?'<div class="person">'+btn('person',7,avatar(7)+'<span>'+author(7)+'<small>'+label+'</small></span>','personName')+
  manage+'</div>':userLine(p.user,label,mode===2&&(p.user===1||p.user===4));
+ const copy=finder.mark(p.body,term);
+ const content=threadId?copy:'<span id="post-copy-'+txt(p.id)+'">'+copy+'</span>';
  const title=threadId?'<h1>'+txt(p.title)+'</h1>':'<h3>'+btn('detail',p.id,finder.mark(p.title,term))+'</h3>';
- return '<article id="'+p.id+'" class="paper post">'+byline+'<div class="postBody">'+(p.title?title:'')+'<p class="postCopy">'+finder.mark(p.body,term)+'</p>'+photos(p)+(p.kind==='需求发布'?demand(p):'')+'<div class="actions">'+actions(p)+'</div>'+comments(p)+'</div></article>';
+ return '<article id="'+p.id+'" class="paper post">'+byline+'<div class="postBody">'+(p.title?title:'')+'<p class="postCopy">'+content+'</p>'+photos(p)+(p.kind==='需求发布'?demand(p):'')+'<div class="actions">'+actions(p)+'</div>'+comments(p)+'</div></article>';
 }
 const allPosts=()=>[...state.custom,...forumFeed];
 let threadId='',profileId=null,profileTab='posts';
@@ -495,6 +497,69 @@ function threadView(){
  $('#feed').innerHTML=p?article(p):stateBlock('missing',{title:'暂时无法查看这篇帖子',description:'帖子可能已删除，或作者更改了可见范围。',action:{label:'去逛论坛',href:'#forum'}});
 }
 const pageSize=24,feedList=$('#feed'),feedStatus=$('#feed-status');
+// 仅列表正文参与测量，详情、图片和评论始终保持完整。
+const expandedPosts=new Set();
+const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null;
+// 记录上次排版结果。点赞、评论等只改卡片高度时不反复测量正文。
+const postSizes=new WeakMap();
+function sizeOf(copy){
+ return copy.clientWidth+':'+copy.clientHeight+':'+getComputedStyle(copy).lineHeight;
+}
+function fitPost(copy){
+ if(!copy.clientWidth)return;
+ layoutPost(copy);
+ postSizes.set(copy,sizeOf(copy));
+}
+function layoutPost(copy){
+ const id=copy.closest('article').id;
+ const text=copy.firstElementChild;
+ let button=copy.querySelector('.postToggle');
+ const body=post(id)?.body;
+ if(!body)return;
+ const setText=value=>{if(term)text.innerHTML=finder.mark(value,term);else text.textContent=value};
+ if(button){
+   button.classList.add('measuring');
+   setText(body);
+ }
+ const limit=parseFloat(getComputedStyle(copy).lineHeight)*4+1;
+ if(copy.clientHeight<=limit){button?.remove();return}
+ if(!button){
+   button=document.createElement('button');
+   button.type='button';
+   button.className='postToggle';
+   button.setAttribute('aria-controls',text.id);
+   copy.append(button);
+ }
+ const open=expandedPosts.has(id);
+ button.classList.remove('measuring');
+ button.setAttribute('aria-expanded',String(open));
+ button.innerHTML=(open?'收起':'<span aria-hidden="true">…</span>展开')+icon('chevron-down',15);
+ if(open)return;
+ // 将按钮一起排进第四行。按字素切分，避免截断表情、中文标点或搜索高亮标签。
+ const glyphs=graphemes?Array.from(graphemes.segment(body),s=>s.segment):Array.from(body);
+ const prefix=n=>glyphs.slice(0,n).join('');
+ let lo=0,hi=glyphs.length-1;
+ while(lo<hi){
+   const mid=Math.ceil((lo+hi)/2);
+   setText(prefix(mid));
+   if(copy.clientHeight<=limit)lo=mid;
+   else hi=mid-1;
+ }
+ setText(prefix(lo));
+}
+function fitFeed(force=false){
+ if(!active||threadId||!feedList.clientWidth)return;
+ feedList.querySelectorAll('.postCopy').forEach(copy=>{
+   if(force||postSizes.get(copy)!==sizeOf(copy))fitPost(copy);
+ });
+}
+if(window.ResizeObserver){
+ const observer=new ResizeObserver(()=>requestAnimationFrame(()=>fitFeed()));
+ observer.observe(feedList);
+}else window.addEventListener('resize',()=>fitFeed());
+document.fonts?.addEventListener('loadingdone',()=>fitFeed(true));
+
+
 let limit=pageSize,paging=null;
 function stopPaging(){
  if(!paging)return;
@@ -505,6 +570,7 @@ function stopPaging(){
 }
 function showRows(list,rows,render,prefix=''){
  list.innerHTML=prefix+rows.slice(0,limit).map(render).join('');
+ if(render===article)fitFeed();
  if(!rows.length)return;
  const tail=document.createElement('div');
  tail.className='listTail';
@@ -535,6 +601,10 @@ function loadMore(){
    if(task!==paging||!active||!tail.isConnected)return;
    const batch=rows.slice(limit,limit+pageSize);
    list.insertAdjacentHTML('beforeend',batch.map(render).join(''));
+   if(render===article){
+     let el=list.lastElementChild;
+     for(let n=batch.length;n>0&&el;n--,el=el.previousElementSibling)fitPost(el.querySelector('.postCopy'));
+   }
    limit+=batch.length;
    list.removeAttribute('aria-busy');
    if(list===feedList)feedStatus.textContent='新增 '+batch.length+' 条，已显示 '+limit+' 条。';
@@ -1060,8 +1130,27 @@ function openThread(id){
  visit('#forum/post/'+id)
 }
 root.addEventListener('click',e=>{
- if(threadId||!e.target.matches('.postCopy')||window.getSelection()?.toString())return;
- openThread(e.target.closest('article').id);
+ const copy=e.target.closest('.postCopy');
+ if(threadId||!copy)return;
+ const card=copy.closest('article');
+ const button=e.target.closest('.postToggle');
+ if(!button){
+   if(!window.getSelection()?.toString())openThread(card.id);
+   return;
+ }
+ const closing=expandedPosts.has(card.id);
+ if(closing)expandedPosts.delete(card.id);
+ else expandedPosts.add(card.id);
+ fitPost(copy);
+ if(e.detail===0)button.focus({preventScroll:true});
+ if(closing){
+   // 读到长帖底部后收起，保留原帖上下文，避免掉到下一条。
+   const top=Math.max(0,document.querySelector('.nav')?.getBoundingClientRect().bottom||0,
+     $('#forumHead').getBoundingClientRect().bottom)+12;
+   const delta=card.getBoundingClientRect().top-top;
+   if(delta<0)window.scrollBy({top:delta,behavior:'instant'});
+   loadMore();
+ }
 });
 async function onCommunityAction(e){
  if(!active)return;

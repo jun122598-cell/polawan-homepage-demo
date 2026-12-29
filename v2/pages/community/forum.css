@@ -24,6 +24,19 @@
 #threadTop{margin-bottom:16px}
 #threadTop>span{font-weight:500}
 #community-root:not(.reading) .postCopy{cursor:pointer}
+/* 跟随正文基线，在第四行给操作留出实际宽度。 */
+.postCopy .postToggle{
+ display:inline-block;white-space:nowrap;vertical-align:baseline;
+ color:var(--pw-brand);font-size:inherit;font-weight:500;line-height:1.35;
+ padding:0 2px 0 6px;border-radius:4px;
+}
+.postCopy .postToggle.measuring{position:absolute;inset:0 auto auto 0}
+.postCopy .postToggle span{color:#4a5364;font-weight:400;margin-right:5px}
+.postCopy .postToggle svg{display:inline-block;vertical-align:-.13em;margin-left:2px;stroke-width:2}
+.postCopy .postToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.postCopy .postToggle:hover{color:#143ecc}
+.postCopy .postToggle:focus-visible{outline:2px solid var(--pw-brand);outline-offset:1px}
+
 .reading .postBody{margin:24px 0 0}
 .reading .postBody>h1{font-size:clamp(21px,1.7vw,31px);font-weight:600;line-height:1.5}
 .reading .postBody>.postCopy{line-height:1.95;color:#313948;margin:16px 0}
